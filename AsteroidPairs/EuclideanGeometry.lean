@@ -34,6 +34,12 @@ abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
 /-- Interpret Cartesian coordinates as a Euclidean-normed physical vector. -/
 def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp 2 q
 
+/-- The Cartesian-to-physical Euclidean map preserves the zero vector.
+This also makes the property available to downstream modules, where
+the body of `toPhysicalVec3` is deliberately opaque. -/
+@[simp] theorem toPhysicalVec3_zero : toPhysicalVec3 (0 : Vec3) = 0 := by
+  rfl
+
 /-- Euclidean angular momentum as a cross product, with no norm ambiguity. -/
 def physicalCross (q v : PhysicalVec3) : PhysicalVec3 :=
   WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)
