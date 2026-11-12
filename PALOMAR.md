@@ -54,6 +54,14 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 **R006 — Typed 3D relative acceleration model.**  
 `AsteroidPairs.RelativeModel.acceleration_torque` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) instantiates the torque identity in a model with nonzero relative separation, nonnegative masses and gravitational constant, Euclidean radius, time-/position-dependent tidal force and two time-dependent vector NG accelerations. **Lean 4.35 build verified in run 43270727533; not Comparator-selected**. This is an acceleration-field identity, **not yet a theorem about the derivative of angular momentum along an ODE solution**.
 
+<!-- RESULT:R007 -->
+**R007 — Differentiation of cross products of 3D trajectories.**  
+`AsteroidPairs.hasDerivAt_crossProduct` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) proves the ordinary product rule using coordinatewise differentiation. **Lean and Comparator CI pending; selected for independent checking**.
+
+<!-- RESULT:R008 -->
+**R008 — Relative angular-momentum derivative under the ODE at a time.**  
+`AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) derives external-only tidal and differential NG torque from the trajectory's position and velocity derivative hypotheses. **Lean CI pending; not Comparator-selected**. No global trajectory, time-integral budget, or astronomical event is certified.
+
 ## Roadmap — open proof obligations
 
 <!-- ROADMAP:M001 -->

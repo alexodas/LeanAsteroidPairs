@@ -8,7 +8,7 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.”
 
-**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
+**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. R007–R008 now target the time-derivative connection (verification pending). We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
 
 ### Who may find this useful, and why?
 
@@ -78,6 +78,24 @@ The instantaneous torque of central mutual gravity plus arbitrary external tidal
 **Verification:** Compiled by Lean 4.35 in [run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533); **not** Comparator-selected.
 
 A three-dimensional relative-state/model structure explicitly represents nonzero separation, nonnegative masses and gravitational parameter, time/position-dependent tidal acceleration and two time-dependent NG vector accelerations. The formalized model's Newtonian relative acceleration uses the **Euclidean radius**, not the coordinatewise maximum norm. The theorem proves the acceleration-field torque identity. **It does not yet prove an ODE product rule or integrate motion over a historical interval.**
+
+<!-- RESULT:R007 -->
+### R007 — Time-derivative product rule for the 3D cross product
+
+**Lean statement:** `AsteroidPairs.hasDerivAt_crossProduct`  
+**Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean)  
+**Verification:** Submitted for Lean and independent Comparator verification in this PR; **CI pending**.
+
+For two differentiable 3D vector trajectories `q(t)` and `v(t)`, their cross product is differentiable and its derivative is `q'(t) × v(t) + q(t) × v'(t)`. The proof reduces to the coordinatewise scalar differentiation rules. It is an ordinary calculus fact, not a new theorem of mechanics.
+
+<!-- RESULT:R008 -->
+### R008 — Angular-momentum derivative along a relative-motion solution
+
+**Lean statement:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt`  
+**Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean)  
+**Verification:** Submitted for complete Lean-library compilation in this PR; **CI pending**, not Comparator-selected.
+
+Under explicit assumptions that `q'(t) = v(t)` and `v'(t)` equals the relative Newtonian-plus-tidal-plus-vector-NG acceleration at a consistent noncolliding state, the derivative of `q × v` contains **only** external tidal and differential NG torques. This removes mutual central gravity algebraically without assuming a bound or a numerical trajectory. The result is **pointwise**; it does not yet integrate torque over a time interval.
 
 ### Verification status and reproducibility
 

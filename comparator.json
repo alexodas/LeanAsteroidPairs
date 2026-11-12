@@ -5,7 +5,8 @@
     "AsteroidPairs.no_close_slow_from_angular_budget",
     "AsteroidPairs.no_close_slow_for_all_models",
     "AsteroidPairs.central_gravity_torque_zero",
-    "AsteroidPairs.relative_torque_cancels_gravity"
+    "AsteroidPairs.relative_torque_cancels_gravity",
+    "AsteroidPairs.hasDerivAt_crossProduct"
   ],
   "definition_names": [],
   "permitted_axioms": [

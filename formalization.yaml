@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "R001/R002: conditional exclusion (Comparator verified). R003: set-theoretic containment (Lean compiled). R004/R005: central-force torque algebra (Comparator verified). R006: typed spatial acceleration model and torque identity (Lean compiled only). ODE time derivative, accumulated force bounds and real-pair windows remain open.",
+    "scope": "R001/R002: conditional exclusion (Comparator verified). R003: set-theoretic containment (Lean compiled). R004/R005: central-force torque algebra (Comparator verified). R006: typed spatial acceleration model and torque identity (Lean compiled only). ODE time derivative, accumulated force bounds and real-pair windows remain open. R007/R008 proposed: cross-product differentiation and model-specialized pointwise angular-momentum derivative, CI pending.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "R001/R002 require separate force/torque budgets; R003 is set-theoretic. R004–R006 prove pointwise algebraic cancellation in a relative acceleration model, not ODE solution regularity, angular-momentum time derivatives or integral bounds. No asteroid-pair observational enclosure or historical event is certified."
+    "divergences": "R001/R002 require independently certified force/torque budgets; R003 is set-theoretic; R004–R006 establish pointwise acceleration torques. New R007/R008 propose the differentiable trajectory identity but not a globally valid or integrated force estimate. No real pair is certified."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -109,6 +109,16 @@
         "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
         "module": "AsteroidPairs.RelativeDynamics",
         "status": "Lean 4.35 compilation in complete library build (run 43270727533); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.hasDerivAt_crossProduct",
+        "module": "AsteroidPairs.AngularMomentumEvolution",
+        "status": "Source proposed; awaiting Lean and Comparator CI"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt",
+        "module": "AsteroidPairs.AngularMomentumEvolution",
+        "status": "Source proposed; awaiting Lean compilation only"
       }
     ]
   },
@@ -196,6 +206,26 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Noncolliding state and time-dependent force model; no solution regularity or time-integrated bounds. The proof was accepted in GitHub Actions run 43270727533."
+    },
+    {
+      "id": "R007",
+      "title": "3D cross-product derivative",
+      "lean": "AsteroidPairs.hasDerivAt_crossProduct",
+      "module": "AsteroidPairs.AngularMomentumEvolution",
+      "file": "AsteroidPairs/AngularMomentumEvolution.lean",
+      "verification": "compiled-and-comparator",
+      "status": "pending-CI",
+      "qualification": "Ordinary derivative product rule on 3-vectors; no physical model or priority claim."
+    },
+    {
+      "id": "R008",
+      "title": "Relative angular momentum derivative under instantaneous dynamics",
+      "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt",
+      "module": "AsteroidPairs.AngularMomentumEvolution",
+      "file": "AsteroidPairs/AngularMomentumEvolution.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "Position/velocity derivative hypotheses are explicit; no uniform time-integrated bound or real-pair claim."
     }
   ],
   "research_roadmap": [

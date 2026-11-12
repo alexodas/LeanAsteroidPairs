@@ -49,4 +49,11 @@ theorem relative_torque_cancels_gravity
       q ⨯₃ tidal + q ⨯₃ nongrav := by
   sorry
 
+theorem hasDerivAt_crossProduct
+    (q v : ℝ → Fin 3 → ℝ) (q' v' : Fin 3 → ℝ) (t : ℝ)
+    (hq : HasDerivAt q q' t) (hv : HasDerivAt v v' t) :
+    HasDerivAt (fun τ => q τ ⨯₃ v τ)
+      (q' ⨯₃ v t + q t ⨯₃ v') t := by
+  sorry
+
 end AsteroidPairs
