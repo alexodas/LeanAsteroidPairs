@@ -19,7 +19,7 @@ open Matrix
 namespace AsteroidPairs
 
 /-- Time-dependent relative angular momentum. -/
-def relativeAngularMomentum (q v : ℝ → Vec3) : ℝ → Vec3 :=
+@[expose] def relativeAngularMomentum (q v : ℝ → Vec3) : ℝ → Vec3 :=
   fun t => q t ⨯₃ v t
 
 /-- Unfold the angular momentum at a time without exposing the definition
