@@ -8,7 +8,7 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.”
 
-**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. This PR adds a typed spatial relative-acceleration model and classical central-force torque identities (R004–R006); their CI status must be confirmed before treating them as verified. We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
+**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
 
 ### Who may find this useful, and why?
 
@@ -57,7 +57,7 @@ If every event time outside the candidate windows is excluded, all event times i
 
 **Lean statement:** `AsteroidPairs.central_gravity_torque_zero`  
 **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
-**Verification:** Lean compilation and independent Comparator verification targeted in this PR (pending new CI).
+**Verification:** Lean 4.35 compilation and Comparator accepted by NanoDa and con-ron in [run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533).
 
 For an arbitrary relative displacement vector and arbitrary mass parameters, the cross product of the displacement with a gravitational acceleration **parallel to it** vanishes identically. This is an exact classical algebraic identity, not a new physical law; it does not by itself control an orbit over time.
 
@@ -66,7 +66,7 @@ For an arbitrary relative displacement vector and arbitrary mass parameters, the
 
 **Lean statement:** `AsteroidPairs.relative_torque_cancels_gravity`  
 **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
-**Verification:** Lean compilation and independent Comparator verification targeted in this PR (pending new CI).
+**Verification:** Lean 4.35 compilation and Comparator accepted by NanoDa and con-ron in [run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533).
 
 The instantaneous torque of central mutual gravity plus arbitrary external tidal and non-gravitational vectors equals the sum of the two **external torques**. No assumption about directions of the NG forces or numerical asteroid masses is used.
 
@@ -75,13 +75,13 @@ The instantaneous torque of central mutual gravity plus arbitrary external tidal
 
 **Lean statement:** `AsteroidPairs.RelativeModel.acceleration_torque`  
 **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
-**Verification:** Lean compilation targeted in this PR; **not** Comparator-selected.
+**Verification:** Compiled by Lean 4.35 in [run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533); **not** Comparator-selected.
 
 A three-dimensional relative-state/model structure explicitly represents nonzero separation, nonnegative masses and gravitational parameter, time/position-dependent tidal acceleration and two time-dependent NG vector accelerations. The formalized model's Newtonian relative acceleration uses the **Euclidean radius**, not the coordinatewise maximum norm. The theorem proves the acceleration-field torque identity. **It does not yet prove an ODE product rule or integrate motion over a historical interval.**
 
 ### Verification status and reproducibility
 
-The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The initial successful run selected R001 and R002; the pending extended comparison also targets R004 and R005. R003 and R006 remain compiled-only. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
+The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The original successful run selected R001 and R002. The later [run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) compiled the complete library and independently verified R001, R002, R004 and R005. R003 and R006 remain compiled-only. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
 
 The single CI workflow is [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml). It uses Lean 4.35.0 and a pinned Mathlib revision, performs static coverage/documentation checks, builds `AsteroidPairs Challenge Solution`, then invokes independent-kernel Comparator. See [`PALOMAR.md`](PALOMAR.md) and [`formalization.yaml`](formalization.yaml) for submission-oriented scope, metadata, and fidelity details.
 

@@ -22,7 +22,7 @@ q'' = −G(m₁+m₂) q/‖q‖³ + f_tidal + a_NG
 
 Here `a_NG` is a **vector** difference of non-gravitational accelerations. The model must eventually specify its admissible function class and the allowed mass and observational uncertainty sets.
 
-The currently verified statements R001–R003 are conditional algebraic and set-theoretic implications. The new R004–R006 source defines an explicit three-dimensional relative acceleration field and proves **pointwise central-force torque cancellation** (pending CI). This does **not** yet derive the differential time evolution of angular momentum from an ODE solution, bound accumulated force/torque, certify realistic observation/mass/NG enclosures, or validate any historical encounter.
+The currently verified statements R001–R003 are conditional algebraic and set-theoretic implications. The R004–R006 source defines a three-dimensional relative acceleration field and proves **pointwise central-force torque cancellation**; Lean 4.35 compilation passed, and independent Comparator kernels checked R004/R005 ([run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533)). This does **not** yet derive the differential time evolution of angular momentum from an ODE solution, bound accumulated force/torque, certify realistic observation/mass/NG enclosures, or validate any historical encounter.
 
 An observational covariance region is not automatically an absolute uncertainty enclosure. Non-exclusion does not imply existence. No simulation-driven or astrophysical claim follows from R001–R006 alone.
 
@@ -44,15 +44,15 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R004 -->
 **R004 — Exact cancellation of central Newtonian torque.**  
-`AsteroidPairs.central_gravity_torque_zero` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) is an exact vector algebra identity with masses and a generic radial denominator. **Comparator-targeted in this PR; verification pending new CI**.
+`AsteroidPairs.central_gravity_torque_zero` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) is an exact vector algebra identity with masses and a generic radial denominator. **Lean compiled and independently Comparator-verified in GitHub Actions run 43270727533**.
 
 <!-- RESULT:R005 -->
 **R005 — Relative torque splits into tidal and NG torques.**  
-`AsteroidPairs.relative_torque_cancels_gravity` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) cancels central gravity and retains arbitrary differential vectors. **Comparator-targeted in this PR; verification pending new CI**.
+`AsteroidPairs.relative_torque_cancels_gravity` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) cancels central gravity and retains arbitrary differential vectors. **Lean compiled and independently Comparator-verified in GitHub Actions run 43270727533**.
 
 <!-- RESULT:R006 -->
 **R006 — Typed 3D relative acceleration model.**  
-`AsteroidPairs.RelativeModel.acceleration_torque` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) instantiates the torque identity in a model with nonzero relative separation, nonnegative masses and gravitational constant, Euclidean radius, time-/position-dependent tidal force and two time-dependent vector NG accelerations. **Lean-build only; pending new CI, not Comparator-selected**. This is an acceleration-field identity, **not yet a theorem about the derivative of angular momentum along an ODE solution**.
+`AsteroidPairs.RelativeModel.acceleration_torque` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) instantiates the torque identity in a model with nonzero relative separation, nonnegative masses and gravitational constant, Euclidean radius, time-/position-dependent tidal force and two time-dependent vector NG accelerations. **Lean 4.35 build verified in run 43270727533; not Comparator-selected**. This is an acceleration-field identity, **not yet a theorem about the derivative of angular momentum along an ODE solution**.
 
 ## Roadmap — open proof obligations
 
@@ -77,7 +77,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 - **Pinned toolchain:** Lean 4.35.0 and Mathlib as declared by `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
 - **Full-build gate:** `lake build AsteroidPairs Challenge Solution`, with the root `AsteroidPairs.lean` importing every substantive mathematical module.
 - **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 and newly selected R004/R005 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
-- **Observed verification:** GitHub Actions run [43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) passed full build, independent Comparator and static proof checks.
+- **Observed verification:** GitHub Actions run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) passed the full mathematical build and independent Comparator for R001, R002, R004 and R005; R003 and R006 were checked in the full Lean build.
 - **Permitted logical axioms:** `propext`, `Quot.sound`, `Classical.choice`. No `sorry`/`admit`/custom `axiom` in substantive proof sources; intentional `sorry` placeholders in standalone Challenge.
 - **Review:** no independent mathematical peer review; Palomar submission readiness is provisional.
 

@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "R001/R002 Comparator-verified conditional exclusion; R003 Lean-compiled set-theoretic containment. New R004/R005 central-force torque algebra selected for Comparator; R006 typed 3D relative model is compiled-only; new CI pending. Time-derivative and uniform force budgets still open.",
+    "scope": "R001/R002: conditional exclusion (Comparator verified). R003: set-theoretic containment (Lean compiled). R004/R005: central-force torque algebra (Comparator verified). R006: typed spatial acceleration model and torque identity (Lean compiled only). ODE time derivative, accumulated force bounds and real-pair windows remain open.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions 43262922843: full build succeeded and Comparator NanoDa + con-ron accepted selected R001/R002."
+    "verification": "GitHub Actions 43270727533: full Lean build succeeded (9055 jobs); Comparator con-ron verified 7668 declarations and NanoDa accepted the selected solution."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "R001/R002 use assumed angular budgets; R003 is set-theoretic. R004–R006 supply the algebraic cancellation and the relative-acceleration field, not time-derivative identities, ODE existence or integrated estimates. No observations, realistic uncertainty enclosures or real-pair events are certified."
+    "divergences": "R001/R002 require separate force/torque budgets; R003 is set-theoretic. R004–R006 prove pointwise algebraic cancellation in a relative acceleration model, not ODE solution regularity, angular-momentum time derivatives or integral bounds. No asteroid-pair observational enclosure or historical event is certified."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -98,17 +98,17 @@
       {
         "lean": "AsteroidPairs.central_gravity_torque_zero",
         "module": "AsteroidPairs.RelativeDynamics",
-        "status": "Source proposed; awaiting Lean/Comparator CI"
+        "status": "Lean 4.35 compilation and independent Comparator NanoDa/con-ron acceptance (run 43270727533)"
       },
       {
         "lean": "AsteroidPairs.relative_torque_cancels_gravity",
         "module": "AsteroidPairs.RelativeDynamics",
-        "status": "Source proposed; awaiting Lean/Comparator CI"
+        "status": "Lean 4.35 compilation and independent Comparator NanoDa/con-ron acceptance (run 43270727533)"
       },
       {
         "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
         "module": "AsteroidPairs.RelativeDynamics",
-        "status": "Source proposed; awaiting Lean compilation, not Comparator-selected"
+        "status": "Lean 4.35 compilation in complete library build (run 43270727533); not Comparator-selected"
       }
     ]
   },
@@ -174,8 +174,8 @@
       "module": "AsteroidPairs.RelativeDynamics",
       "file": "AsteroidPairs/RelativeDynamics.lean",
       "verification": "compiled-and-comparator",
-      "status": "pending-CI",
-      "qualification": "Algebraic central-force identity; not an ODE or historical encounter statement."
+      "status": "verified-conditional",
+      "qualification": "Algebraic central-force identity; not an ODE or historical encounter statement. The proof was accepted in GitHub Actions run 43270727533."
     },
     {
       "id": "R005",
@@ -184,8 +184,8 @@
       "module": "AsteroidPairs.RelativeDynamics",
       "file": "AsteroidPairs/RelativeDynamics.lean",
       "verification": "compiled-and-comparator",
-      "status": "pending-CI",
-      "qualification": "Pointwise acceleration-field torque decomposition under arbitrary external vectors."
+      "status": "verified-conditional",
+      "qualification": "Pointwise acceleration-field torque decomposition under arbitrary external vectors. The proof was accepted in GitHub Actions run 43270727533."
     },
     {
       "id": "R006",
@@ -194,8 +194,8 @@
       "module": "AsteroidPairs.RelativeDynamics",
       "file": "AsteroidPairs/RelativeDynamics.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "Noncolliding state and time-dependent force model; no solution regularity or time-integrated bounds."
+      "status": "verified-conditional",
+      "qualification": "Noncolliding state and time-dependent force model; no solution regularity or time-integrated bounds. The proof was accepted in GitHub Actions run 43270727533."
     }
   ],
   "research_roadmap": [
