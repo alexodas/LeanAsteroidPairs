@@ -17,11 +17,13 @@ The main theorem proves existence of an actual local integral curve for
 the model, and establishes noncollision on an open neighborhood of the
 initial epoch whenever the initial separation is nonzero.
 
-**Open obligations:** R020 establishes local spatial Lipschitz regularity
-of the Cartesian Newtonian term off collision, but the complete
-Picard--Lindelöf assumptions for the combined phase field, including
-time regularity and tidal/NG spatial Lipschitz and boundedness, remain
-hypotheses not derived from observational data.
+**Open obligations:** R020 establishes Cartesian Newtonian regularity.
+R021 further derives fixed-time local spatial Lipschitz regularity of
+the *complete* noncolliding phase field when the tidal force is C¹ in
+position; time-only NG terms require no spatial Lipschitz assumption.
+The tidal C¹ condition, uniformity across time, time continuity and
+boundedness needed for full Picard--Lindelöf remain unverified for
+observational force families.
 The theorem does not prove global continuation or uniqueness of physical
 trajectories and does not produce a data-calibrated existence interval.
 -/
