@@ -1,14 +1,14 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "LeanAsteroidPairs — robust asteroid-pair convergence-window exclusion",
-    "description": "Formal Lean 4 conditional exclusion certificates, preparatory to a physically modeled, mass- and NG-robust convergence-window verifier.",
+    "name": "LeanAsteroidPairs — formal verification of asteroid-pair convergence and exclusion windows",
+    "description": "Human-directed, GPT-6-developed Lean 4 research program for universal exclusion and possible convergence windows under uncertain gravitational and non-gravitational dynamics; only conditional initial results proved.",
     "authors": [
-      "TBD"
+      "Alessandro Odasso (research direction and responsible project lead)"
     ],
     "license": "TBD",
     "responsible_maintainers": [
-      "alexodas"
+      "Alessandro Odasso"
     ]
   },
   "repository": {
@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "Two conditional exclusion lemmas and a window-containment bridge; physical force-bound derivation is still open.",
+    "scope": "R001/R002: Comparator-verified conditional angular-momentum exclusion; R003: Lean-compiled set-theoretic window lemma. No physical force budget, real-pair history or astronomical certificate established.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "Lean and Comparator validation awaiting CI on setup branch."
+    "verification": "GitHub Actions 43262922843: full build succeeded and Comparator NanoDa + con-ron accepted selected R001/R002."
   },
   "automation": {
     "methods": [
@@ -63,17 +63,18 @@
           "OpenAI GPT-6"
         ],
         "framework": "ChatGPT",
-        "tool_setup": "GitHub connector and GitHub Actions"
+        "tool_setup": "Connected GitHub and GitHub Actions (Lean 4.35, Mathlib, independent-kernel Comparator)",
+        "contributions": "GPT-6 formulated current conditional mathematical statements, drafted Lean implementations and proofs, and prepared repository documentation and CI in response to Alessandro Odasso's research line."
       }
     ],
     "spend_usd": "not tracked",
-    "notes": "AI-assisted initial research scaffold; no priority or peer-review claim."
+    "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "Only conditional bounds are proved; physical torque identity, observational enclosures, and encounter witnesses remain open."
+    "divergences": "R001/R002 depend on unproved physical hypotheses and do not instantiate masses, state uncertainty or NG forces. R003 is only set-theoretic. Real asteroid encounters and results from observations are not certified. Challenge placeholders are intentional."
   },
   "review": {
-    "status": "Draft; unreviewed; scientific originality unverified",
+    "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
     "reviewers": []
   },
   "alignment": {
@@ -82,13 +83,101 @@
       {
         "lean": "AsteroidPairs.no_close_slow_from_angular_budget",
         "module": "AsteroidPairs.AngularMomentum",
-        "status": "Source written; CI pending"
+        "status": "Lean 4.35 compilation passed; Comparator con-ron and NanoDa accepted (run 43262922843)"
       },
       {
         "lean": "AsteroidPairs.no_close_slow_for_all_models",
         "module": "AsteroidPairs.AngularMomentum",
-        "status": "Source written; CI pending"
+        "status": "Lean 4.35 compilation passed; Comparator con-ron and NanoDa accepted (run 43262922843)"
+      },
+      {
+        "lean": "AsteroidPairs.event_times_subset_candidate_windows",
+        "module": "AsteroidPairs.Windows",
+        "status": "Lean 4.35 compiled in full build; not Comparator-selected"
       }
     ]
-  }
+  },
+  "research_program": {
+    "scientific_question": "Can possible or excluded convergence epochs for asteroid pairs be rigorously certified for all admissible masses, initial states and vector non-gravitational accelerations without relying solely on sampled orbital clones?",
+    "origin_and_responsibility": "Alessandro Odasso proposed and directs the research direction to test LLM capabilities in scientific work. GPT-6 generated the current conditional theorem formulations, proofs and formalization.",
+    "target_audiences": [
+      {
+        "community": "Celestial mechanics and asteroid-pair astronomy",
+        "reason": "Rigorously bounded separation-epoch alternatives under uncertain dynamics."
+      },
+      {
+        "community": "Validated numerics and dynamical systems",
+        "reason": "Universal exclusion certificates and quantified uncertainties beyond finite cloning."
+      },
+      {
+        "community": "Lean/Mathlib and formal verification",
+        "reason": "Auditable proof artifacts for differential dynamics and physical models."
+      },
+      {
+        "community": "AI for science and research methodology",
+        "reason": "Transparent human-directed LLM theorem development and validation."
+      }
+    ],
+    "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
+    "documentation_policy": "README is the operational research record and cumulative result ledger. Update README, PALOMAR.md and formalization.yaml together whenever a PR adds or changes results, preserve previous result IDs, and revise roadmap with Odasso's agreement."
+  },
+  "research_results": [
+    {
+      "id": "R001",
+      "title": "Conditional angular-momentum exclusion",
+      "lean": "AsteroidPairs.no_close_slow_from_angular_budget",
+      "module": "AsteroidPairs.AngularMomentum",
+      "file": "AsteroidPairs/AngularMomentum.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Requires assumed initial angular-momentum bound, variation budget and geometric product inequality."
+    },
+    {
+      "id": "R002",
+      "title": "Uniform exclusion across admissible models",
+      "lean": "AsteroidPairs.no_close_slow_for_all_models",
+      "module": "AsteroidPairs.AngularMomentum",
+      "file": "AsteroidPairs/AngularMomentum.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Abstract model index; no real force or mass constraints instantiated."
+    },
+    {
+      "id": "R003",
+      "title": "Containment of event times in candidate windows",
+      "lean": "AsteroidPairs.event_times_subset_candidate_windows",
+      "module": "AsteroidPairs.Windows",
+      "file": "AsteroidPairs/Windows.lean",
+      "verification": "compiled-only",
+      "status": "verified-set-theoretic",
+      "qualification": "Non-exclusion never implies actual existence of an encounter."
+    }
+  ],
+  "research_roadmap": [
+    {
+      "id": "M001",
+      "title": "Relative-motion semantics",
+      "status": "open"
+    },
+    {
+      "id": "M002",
+      "title": "Uniform torque/force budgets",
+      "status": "open"
+    },
+    {
+      "id": "M003",
+      "title": "Nontrivial universal exclusion windows",
+      "status": "open"
+    },
+    {
+      "id": "M004",
+      "title": "Existential convergence witnesses",
+      "status": "open"
+    },
+    {
+      "id": "M005",
+      "title": "Real-pair application and scientific review",
+      "status": "open"
+    }
+  ]
 }
