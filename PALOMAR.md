@@ -22,7 +22,7 @@ q'' = −G(m₁+m₂) q/‖q‖³ + f_tidal + a_NG
 
 Here `a_NG` is a **vector** difference of non-gravitational accelerations. The model must eventually specify its admissible function class and the allowed mass and observational uncertainty sets.
 
-The currently verified statements R001–R003 are conditional algebraic and set-theoretic implications. The R004–R006 source defines a three-dimensional relative acceleration field and proves **pointwise central-force torque cancellation**; Lean 4.35 compilation passed, and independent Comparator kernels checked R004/R005 ([run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533)). This does **not** yet derive the differential time evolution of angular momentum from an ODE solution, bound accumulated force/torque, certify realistic observation/mass/NG enclosures, or validate any historical encounter.
+The currently verified statements R001–R003 are conditional algebraic and set-theoretic implications. The R004–R006 source defines a three-dimensional relative acceleration field and proves **pointwise central-force torque cancellation**; Lean 4.35 compilation passed, and independent Comparator kernels checked R004/R005 ([run 43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533)). Those pointwise R004–R006 results alone do not derive time evolution; R007–R010 now establish the conditional derivative and finite-time torque-variation implications, and R011–R015 extend them to a **norm-consistent Euclidean physical exclusion theorem**. These results still do **not** certify observational/mass/NG envelopes or validate any historical encounter.
 
 An observational covariance region is not automatically an absolute uncertainty enclosure. Non-exclusion does not imply existence. No simulation-driven or astrophysical claim follows from R001–R006 alone.
 
@@ -72,23 +72,23 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R011 -->
 **R011 — Sharp Euclidean cross-product bound.**  
-`AsteroidPairs.euclidean_cross_norm_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit. **Lean and independent Comparator CI pending**.
+`AsteroidPairs.euclidean_cross_norm_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit. **Lean 4.35 and independent Comparator NanoDa/con-ron verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741)**.
 
 <!-- RESULT:R012 -->
 **R012 — Euclidean close-and-slow exclusion without an assumed cross bound.**  
-`AsteroidPairs.euclidean_no_close_slow_from_angular_budget` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound. **Lean CI pending**.
+`AsteroidPairs.euclidean_no_close_slow_from_angular_budget` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected**.
 
 <!-- RESULT:R013 -->
 **R013 — HasDerivAt transport from Cartesian to Euclidean vector.**  
-`AsteroidPairs.hasDerivAt_toPhysicalVec3` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty. **Lean CI pending**.
+`AsteroidPairs.hasDerivAt_toPhysicalVec3` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected**.
 
 <!-- RESULT:R014 -->
 **R014 — Euclidean torque-to-momentum variation.**  
-`AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses. **Lean CI pending**.
+`AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected**.
 
 <!-- RESULT:R015 -->
 **R015 — Norm-consistent physical model conditional exclusion.**  
-`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. **Lean CI pending**.
+`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected**.
 
 ## Roadmap — open proof obligations
 
@@ -96,7 +96,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 **M001 — Relative-motion semantics (partially implemented).** R006 now introduces 3D relative states, masses, a Newtonian acceleration term and vector NG/tidal fields. Still required: physical parameter uncertainty sets, fully specified relative differential equations, collision-domain restrictions, and rigorously justified existence/regularity.
 
 <!-- ROADMAP:M002 -->
-**M002 — Dynamical bounds (pointwise step implemented).** R004–R006 cancel central-gravity torque at the acceleration-field level. Still required: derivative identity for \`q × q'\` on ODE solutions, integrated uniform budgets for tidal/NG forces, and hypotheses connecting those bounds to R001/R002.
+**M002 — Dynamical bounds (analytical and Euclidean proof chain verified, numerical uncertainty bounds still open).** R004–R006 cancel central-gravity torque; R007–R008 derive the angular-momentum derivative under ODE hypotheses; R009–R010 derive finite-time variation inequalities; R011–R015 use the sharp Euclidean cross inequality, derivative transport and a single L² norm in the exclusion criterion. Still required: certified finite-time envelopes for *all* admissible mass/state/NG histories, positive initial momentum bounds and a numerically usable gap.
 
 <!-- ROADMAP:M003 -->
 **M003 — Universal exclusion windows.** Certify a genuinely nontrivial temporal interval, including rigorous bounds over every admissible history; avoid wrapping-driven false inconclusiveness.
@@ -109,7 +109,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 ## Euclidean norm consistency for physical thresholds
 
-**R011–R015 (CI pending)** define a physically Euclidean vector representation `PhysicalVec3 = EuclideanSpace ℝ (Fin 3)` and an explicit conversion from the raw Cartesian coordinate type `Vec3`. Unlike the coefficient-one inequality in R001, which was only a hypothesis for arbitrary norms, the L² cross-product inequality is proved outright with coefficient one. Derivative transport, torque bound and exclusion use the same Euclidean norm. Existing R001–R010 are preserved, not silently reinterpreted.
+**R011–R015 (verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741))** define a physically Euclidean vector representation `PhysicalVec3 = EuclideanSpace ℝ (Fin 3)` and an explicit conversion from the raw Cartesian coordinate type `Vec3`. Unlike the coefficient-one inequality in R001, which was only a hypothesis for arbitrary norms, the L² cross-product inequality is proved outright with coefficient one. Derivative transport, torque bound and exclusion use the same Euclidean norm. Existing R001–R010 are preserved, not silently reinterpreted.
 
 The remaining scientific obstacle is certifying observational/mass/NG uncertainty envelopes and deriving usable numerical force/torque bounds, not a choice-of-norm ambiguity. The new theorems remain *conditional* and are not a validated real-pair certificate.
 
@@ -118,8 +118,8 @@ The remaining scientific obstacle is certifying observational/mass/NG uncertaint
 - **Single CI job/workflow:** [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml), Ubuntu 24.04.
 - **Pinned toolchain:** Lean 4.35.0 and Mathlib as declared by `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
 - **Full-build gate:** `lake build AsteroidPairs Challenge Solution`, with the root `AsteroidPairs.lean` importing every substantive mathematical module.
-- **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 and newly selected R004/R005 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
-- **Observed verification:** GitHub Actions run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) passed the full Lean build, including R008, and Comparator for R001, R002, R004, R005 and R007; R003 and R006 are Lean-compiled only. R009 was additionally Comparator-verified and R010 compiled in [run 43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203).
+- **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002/R004/R005/R007/R009/R011 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
+- **Observed verification:** GitHub Actions run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) passed the full Lean build, including R008, and Comparator for R001, R002, R004, R005 and R007; R003 and R006 are Lean-compiled only. R009 was independently Comparator-verified and R010 compiled in [run 43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203). The latest [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741) also Comparator-verified R011 and Lean-compiled R012–R015, preserving all earlier results. There are now **7 Comparator-verified and 8 Lean-compiled-only** results.
 - **Permitted logical axioms:** `propext`, `Quot.sound`, `Classical.choice`. No `sorry`/`admit`/custom `axiom` in substantive proof sources; intentional `sorry` placeholders in standalone Challenge.
 - **Review:** no independent mathematical peer review; Palomar submission readiness is provisional.
 

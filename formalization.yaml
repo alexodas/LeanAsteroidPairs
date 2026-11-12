@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "R001–R010 previously verified. R011–R015 proposed Euclidean physical-norm certification bridge (CI pending): sharp cross-product bound, derivative transport, L² torque variation and physical close/slow exclusion.",
+    "scope": "15 cumulatively verified results: seven selected for independent Comparator (R001,R002,R004,R005,R007,R009,R011) and eight compiled by Lean. R011–R015 close the norm-consistency gap for conditional physical exclusions by using Euclidean L² throughout. No numerical/observational asteroid-window certificate yet.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "Last passed on existing R001–R010: GitHub Actions 43277259066. New R011–R015 pending CI."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829): complete Lean 4.35 build passed, comparator con-ron verified 22311 declarations and NanoDa accepted the solution; static proof-hole and cumulative documentation checks passed."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "Physical norm conversion from Cartesian to Euclidean is being formalized. Real observational uncertainty enclosures, uniform force/torque bounds and numerical excluded windows remain open. Conditional exclusion is not an astronomical discovery."
+    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -133,27 +133,27 @@
       {
         "lean": "AsteroidPairs.euclidean_cross_norm_le",
         "module": "AsteroidPairs.EuclideanGeometry",
-        "status": "Source prepared; CI pending"
+        "status": "Lean 4.35 compiled; independent Comparator con-ron and NanoDa verified in run 43282656741"
       },
       {
         "lean": "AsteroidPairs.euclidean_no_close_slow_from_angular_budget",
         "module": "AsteroidPairs.EuclideanGeometry",
-        "status": "Source prepared; CI pending"
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
       },
       {
         "lean": "AsteroidPairs.hasDerivAt_toPhysicalVec3",
         "module": "AsteroidPairs.EuclideanGeometry",
-        "status": "Source prepared; CI pending"
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
       },
       {
         "lean": "AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le",
         "module": "AsteroidPairs.EuclideanGeometry",
-        "status": "Source prepared; CI pending"
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
       },
       {
         "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
         "module": "AsteroidPairs.EuclideanGeometry",
-        "status": "Source prepared; CI pending"
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
       }
     ]
   },
@@ -289,8 +289,8 @@
       "module": "AsteroidPairs.EuclideanGeometry",
       "file": "AsteroidPairs/EuclideanGeometry.lean",
       "verification": "compiled-and-comparator",
-      "status": "pending-CI",
-      "qualification": "Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit."
+      "status": "verified-conditional",
+      "qualification": "Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
     },
     {
       "id": "R012",
@@ -299,8 +299,8 @@
       "module": "AsteroidPairs.EuclideanGeometry",
       "file": "AsteroidPairs/EuclideanGeometry.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound."
+      "status": "verified-conditional",
+      "qualification": "R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
     },
     {
       "id": "R013",
@@ -309,8 +309,8 @@
       "module": "AsteroidPairs.EuclideanGeometry",
       "file": "AsteroidPairs/EuclideanGeometry.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty."
+      "status": "verified-conditional",
+      "qualification": "Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
     },
     {
       "id": "R014",
@@ -319,8 +319,8 @@
       "module": "AsteroidPairs.EuclideanGeometry",
       "file": "AsteroidPairs/EuclideanGeometry.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses."
+      "status": "verified-conditional",
+      "qualification": "Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
     },
     {
       "id": "R015",
@@ -329,8 +329,8 @@
       "module": "AsteroidPairs.EuclideanGeometry",
       "file": "AsteroidPairs/EuclideanGeometry.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified."
+      "status": "verified-conditional",
+      "qualification": "Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
     }
   ],
   "research_roadmap": [

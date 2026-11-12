@@ -8,7 +8,7 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.”
 
-**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. R007–R008 establish the time-derivative identity (R007 additionally independent-kernel verified). R009–R010 now establish a quantitative interval bound (R009 independently Comparator-verified, R010 Lean-compiled). We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
+**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. R007–R008 establish the time-derivative identity (R007 additionally independent-kernel verified). R009–R010 now establish a quantitative interval bound (R009 independently Comparator-verified, R010 Lean-compiled). R011–R015 now establish norm-consistent **Euclidean** physical certificates: a sharp coefficient-one cross-product bound, linear derivative transport, L² torque variation, and an end-to-end conditional exclusion theorem. We have **not** yet derived numerical physical torque envelopes from admissible observations, masses and NG histories, certified a real pair, or established a new astronomical conclusion.
 
 ### Who may find this useful, and why?
 
@@ -120,7 +120,7 @@ For differentiable relative position/velocity trajectories satisfying the 3D rel
 
 **Lean statement:** `AsteroidPairs.euclidean_cross_norm_le`  
 **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean)  
-**Verification:** new Lean and Comparator CI pending.
+**Verification:** Lean 4.35 and independent Comparator con-ron/NanoDa verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741).
 
 In three-dimensional Euclidean space the angular-momentum cross product satisfies `‖q × v‖₂ ≤ ‖q‖₂‖v‖₂` with the sharp coefficient **1**, with an explicit conversion between Cartesian coordinates and the L² physical vector space.
 
@@ -129,7 +129,7 @@ In three-dimensional Euclidean space the angular-momentum cross product satisfie
 
 **Lean statement:** `AsteroidPairs.euclidean_no_close_slow_from_angular_budget`  
 **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean)  
-**Verification:** new Lean CI pending; not Comparator-selected.
+**Verification:** Lean 4.35 compiled in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected.
 
 Instantiates R001 in the correct physical Euclidean norm; the geometric cross-product hypothesis is **proved automatically** rather than assumed. The initial angular-momentum bound and variation budget remain explicit hypotheses.
 
@@ -138,7 +138,7 @@ Instantiates R001 in the correct physical Euclidean norm; the geometric cross-pr
 
 **Lean statement:** `AsteroidPairs.hasDerivAt_toPhysicalVec3`  
 **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean)  
-**Verification:** new Lean CI pending; not Comparator-selected.
+**Verification:** Lean 4.35 compiled in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected.
 
 Cartesian differentiable vector trajectories are transferred through a continuous linear equivalence into `EuclideanSpace ℝ (Fin 3)` without changing the mathematical derivative.
 
@@ -147,7 +147,7 @@ Cartesian differentiable vector trajectories are transferred through a continuou
 
 **Lean statement:** `AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le`  
 **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean)  
-**Verification:** new Lean CI pending; not Comparator-selected.
+**Verification:** Lean 4.35 compiled in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected.
 
 A uniform **Euclidean** external-torque bound yields a finite-time **Euclidean** angular-momentum budget for every model-consistent differentiable trajectory, without any factor introduced merely by switching norms.
 
@@ -156,19 +156,19 @@ A uniform **Euclidean** external-torque bound yields a finite-time **Euclidean**
 
 **Lean statement:** `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow`  
 **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean)  
-**Verification:** new Lean CI pending; not Comparator-selected.
+**Verification:** Lean 4.35 compiled in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected.
 
 Combines the geometric norm estimate, differentiable relative acceleration equations, the external torque envelope and the time horizon to rule out all close-and-slow events on a convex window **under those stated assumptions**. This does not supply observationally certified numerical bounds or exclude any real historical window yet.
 
 ### Verification status and reproducibility
 
-The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The original run selected R001/R002. Run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) independently verified R001, R002, R004 and R005; run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) added R007 to the independently checked statements and compiled R008. R003/R006/R008 are compiled-only. Run [43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203) also independently verified R009 and compiled R010; R003, R006, R008 and R010 remain compiled-only. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
+The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The original run selected R001/R002. Run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) independently verified R001, R002, R004 and R005; run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) added R007 to the independently checked statements and compiled R008. R003/R006/R008 are compiled-only. Run [43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203) independently verified R009 and compiled R010. The latest [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741) independently verified **R011** and compiled **R012–R015**, while rechecking all earlier modules. **Seven results are Comparator-verified** (R001, R002, R004, R005, R007, R009, R011); the other eight are Lean-compiled, not Comparator-selected. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
 
 The single CI workflow is [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml). It uses Lean 4.35.0 and a pinned Mathlib revision, performs static coverage/documentation checks, builds `AsteroidPairs Challenge Solution`, then invokes independent-kernel Comparator. See [`PALOMAR.md`](PALOMAR.md) and [`formalization.yaml`](formalization.yaml) for submission-oriented scope, metadata, and fidelity details.
 
 ## Euclidean norm consistency for physical certificates
 
-**R011–R015 (pending CI)** correct the previously identified mismatch without modifying the existing verified abstract theorems. The internal `Vec3 = Fin 3 → ℝ` remains an algebraic coordinate representation (with the supremum norm), but `toPhysicalVec3` explicitly maps it into `EuclideanSpace ℝ (Fin 3)`, whose norm is **Euclidean**. Physical separation, speed, angular momentum, torque and time-window bounds in the new certificates all use this L² norm. R011 proves the coefficient-one cross-product inequality; R013 transfers derivatives exactly; R014 and R015 apply the same norm to dynamics and exclusion.
+**R011–R015 (verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741))** correct the previously identified mismatch without modifying the existing verified abstract theorems. The internal `Vec3 = Fin 3 → ℝ` remains an algebraic coordinate representation (with the supremum norm), but `toPhysicalVec3` explicitly maps it into `EuclideanSpace ℝ (Fin 3)`, whose norm is **Euclidean**. Physical separation, speed, angular momentum, torque and time-window bounds in the new certificates all use this L² norm. R011 proves the coefficient-one cross-product inequality; R013 transfers derivatives exactly; R014 and R015 apply the same norm to dynamics and exclusion.
 
 **Outstanding physical work:** establish admissible observational state/mass/NG-force sets and produce a certified, non-vacuous numerical upper bound for the Euclidean torque and a positive initial angular-momentum margin. Nothing here establishes a specific historical encounter or a new astronomical result.
 
@@ -184,7 +184,7 @@ These are research objectives, not results. Their order and mathematical approac
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
 
-**Pointwise cancellation implemented:** the mutual central-force acceleration creates no torque (R004–R006). **Still open:** differentiation of \`q × q'\` along ODE solutions, controlled integrals/time variation, computable uniform bounds over the uncertainty sets, and the connection to R001/R002.
+**Formal proof chain established:** R004–R006 cancel the gravitational torque, R007–R008 differentiate the relative angular momentum along trajectories satisfying the ODE, R009–R010 bound the variation over intervals, and R011–R015 do so using physically appropriate Euclidean norms and link the result to R001. **Still open:** computable, robust torque envelopes and initial angular-momentum lower bounds over certified observational, mass and NG uncertainty sets. No asteroid-specific exclusion has been obtained.
 
 <!-- ROADMAP:M003 -->
 ### M003 — Certify nontrivial excluded windows
