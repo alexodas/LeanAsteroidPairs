@@ -74,8 +74,14 @@ theorem euclidean_noncollision_of_speed_gap
   have hpositive : 0 < ‖toPhysicalVec3 (q t)‖ := by
     linarith only [hlower, hbudget, hgap]
   intro hzero
+  have hto_zero : toPhysicalVec3 (0 : Vec3) = 0 := by
+    let e : Vec3 →L[ℝ] PhysicalVec3 :=
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap
+    have he : e 0 = 0 := map_zero e
+    change toPhysicalVec3 0 = 0 at he
+    exact he
   have hzero_norm : ‖toPhysicalVec3 (q t)‖ = 0 := by
-    simp [hzero, toPhysicalVec3]
+    rw [hzero, hto_zero, norm_zero]
   linarith only [hpositive, hzero_norm]
 
 /-- Assemble a noncolliding `RelativeMotion` from an independently
@@ -96,7 +102,7 @@ def RelativeMotion.of_euclidean_speed_gap
     (ht₀ : t₀ ∈ window)
     (htime : ∀ t ∈ window, ‖t - t₀‖ ≤ T)
     (hgap : V * T < ‖toPhysicalVec3 (q t₀)‖)
-    (hacc : ∀ (t : ℝ) (ht : t ∈ window) (hne : q t ≠ 0),
+    (hacc : ∀ (t : ℝ) (_ht : t ∈ window) (hne : q t ≠ 0),
       HasDerivAt v
         (p.acceleration t {
           separation := q t
