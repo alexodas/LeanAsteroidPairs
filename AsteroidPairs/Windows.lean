@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 /-! The set-theoretic bridge from pointwise non-events outside the chosen
 candidate windows to a universal containment of all event times. -/
