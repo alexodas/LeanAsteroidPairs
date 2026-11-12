@@ -53,6 +53,11 @@ theorem toPhysicalVec3_eq_continuousLinearEquiv (q : Vec3) :
       ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm) q := by
   rfl
 
+/-- The inverse conversion returns the original Cartesian vector. -/
+@[simp] theorem ofLp_toPhysicalVec3 (q : Vec3) :
+    WithLp.ofLp (toPhysicalVec3 q) = q := by
+  rfl
+
 /-- Euclidean angular momentum as a cross product, with no norm ambiguity. -/
 def physicalCross (q v : PhysicalVec3) : PhysicalVec3 :=
   WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)

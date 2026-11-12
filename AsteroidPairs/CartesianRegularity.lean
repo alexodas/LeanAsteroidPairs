@@ -51,7 +51,7 @@ theorem RelativeModel.centralAcceleration_eq_cartesianNewtonianField
   rw [p.centralAcceleration_eq_formula s]
   rw [RelativeModel.cartesianNewtonianField, physicalNewtonianAcceleration_eq_smul]
   rw [← euclideanRadius_eq_physical_norm]
-  rfl
+  rw [WithLp.ofLp_smul, ofLp_toPhysicalVec3]
 
 /-- The project's actual Cartesian Newtonian field inherits local C¹
 regularity from its Euclidean physical representation at every
