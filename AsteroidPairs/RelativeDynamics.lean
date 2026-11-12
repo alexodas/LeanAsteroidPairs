@@ -11,10 +11,11 @@ This module specifies a mathematical relative-acceleration model with
 mutual Newtonian gravity, a generic external tidal field, and two
 time-dependent vector-valued non-gravitational accelerations.
 
-The torques are identities *of the acceleration field*. A future theorem
-must still connect them to the time derivative of q × q' along solutions
-of the corresponding differential equation. No trajectory existence or
-physical ephemeris assumptions are proved here.
+This module proves identities *of the acceleration field*. R008/R016
+subsequently connect them to angular-momentum derivatives along coherent
+ODE trajectories; R018 establishes local solution existence under
+Picard–Lindelöf hypotheses. This module itself proves no existence or
+physical ephemeris assumptions.
 -/
 
 open Matrix

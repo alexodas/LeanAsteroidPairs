@@ -19,10 +19,11 @@ but no regularity at zero is claimed or used. This module isolates the
 central-gravity part from the still-open regularity obligations on tidal
 and non-gravitational perturbations.
 
-The remaining model-bridging task is to identify this Euclidean vector
-field with the Cartesian `RelativeModel.centralAcceleration` via the
-coordinate/Euclidean norm correspondence, and to transfer the result
-to the total phase-space field of R018 under appropriate force hypotheses.
+R020 now identifies this Euclidean vector field with the model's
+Cartesian `RelativeModel.centralAcceleration` and transfers the C¹/local
+Lipschitz conclusion. Verifying the complete time-dependent phase-space
+field of R018 still requires regularity conditions on tidal and
+non-gravitational force families.
 -/
 
 open scoped NNReal Topology

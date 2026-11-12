@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "LeanAsteroidPairs — formal verification of asteroid-pair convergence and exclusion windows",
-    "description": "Human-directed, GPT-6-developed Lean 4 research program with cumulative R001–R019 formally verified conditional/analytic statements about asteroid-pair dynamics, local existence and exclusion criteria. Observationally calibrated physical conditions, global motion and numerical asteroid-pair certificates remain open.",
+    "description": "Human-directed, GPT-6-developed Lean 4 research program with cumulative R001–R020 formal conditional/analytic results: asteroid-pair exclusion criteria, local existence under Picard–Lindelöf hypotheses and proven Newtonian spatial regularity in both Euclidean and actual Cartesian model coordinates. Real observational calibration, full-force regularity, global motion and astronomical certificates remain open.",
     "authors": [
       "Alessandro Odasso (research direction and responsible project lead)"
     ],
@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "19 cumulative conditional/formal results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011) and twelve Lean-compiled-only, including M001 R016–R019. R018 provides local nonsingular phase-solution existence assuming the full IsPicardLindelof condition on the Cartesian model field. R019 proves the Euclidean Newtonian central field is C¹ and locally Lipschitz at noncollision positions, but the formal link to the Cartesian field and external-force regularity are not yet proved. No full phase-field Picard–Lindelöf certification, real-data-calibrated uncertainty sets, uniqueness/global continuation or asteroid-specific window.",
+    "scope": "20 cumulative formal/conditional results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011), thirteen Lean-compiled-only (including M001 R016–R020). R018 constructs local nonsingular trajectories assuming the complete IsPicardLindelof condition for the modeled Cartesian phase field; R019 proves Newtonian Euclidean C¹/local Lipschitz and R020 proves exact radius/acceleration identity and Cartesian local Lipschitz for the model's central term. The combined phase-field PL conditions with tidal/NG forces, real-data-calibrated admissibility, uniqueness/global continuation and asteroid-specific certificates remain open.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only. Run 43295157788 (commit d4fced8e) passed static checks, full Lean 4.35 compilation including the new R017 and supporting zero-preservation lemma, plus con-ron/NanoDa/Lean Comparator for seven previously selected results; R017 was not Comparator-selected. GitHub Actions run 43300746526 (commit 58e3f2ff) passed complete Lean 4.35 build of LocalExistence/R018, source and proof-hole checks, and independent con-ron/NanoDa/Lean Comparator for seven previously selected results. R018 was not Comparator-selected. Run 43314686332 (commit 1b3d0336) passed source coverage/proof-hole checks, complete Lean 4.35 compilation including NewtonianRegularity/R019, and independent con-ron/NanoDa/Lean Comparator for seven prior selected results; R019 is Lean-compiled only."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only. Run 43295157788 (commit d4fced8e) passed static checks, full Lean 4.35 compilation including the new R017 and supporting zero-preservation lemma, plus con-ron/NanoDa/Lean Comparator for seven previously selected results; R017 was not Comparator-selected. GitHub Actions run 43300746526 (commit 58e3f2ff) passed complete Lean 4.35 build of LocalExistence/R018, source and proof-hole checks, and independent con-ron/NanoDa/Lean Comparator for seven previously selected results. R018 was not Comparator-selected. Run 43314686332 (commit 1b3d0336) passed source coverage/proof-hole checks, complete Lean 4.35 compilation including NewtonianRegularity/R019, and independent con-ron/NanoDa/Lean Comparator for seven prior selected results; R019 is Lean-compiled only. GitHub Actions run 43321324635 (commit f3c42633) passed all source, metadata and proof-hole checks, complete Lean 4.35 build including CartesianRegularity/R020, and independent con-ron/NanoDa/Lean Comparator on seven prior selected statements. R020 is Lean-compiled-only."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded. R018 separately gives model-specific local phase solution existence under an assumed IsPicardLindelof property of an artificially totalized field, with nonzero physical separation on an open neighborhood. That assumption is not established from real admissible tidal/NG-force regularity; the artificial collision extension is not a physical collision model. R019 separately establishes local C¹/Lipschitz regularity of the Newtonian field in physical EuclideanSpace ℝ (Fin 3) away from collision. A formal equivalence/transfer to the Cartesian RelativeModel.centralAcceleration used in R018 and assumptions for tidal/NG forces have not been verified; neither global Lipschitz nor observational numerical constants follow."
+    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded. R018 separately gives model-specific local phase solution existence under an assumed IsPicardLindelof property of an artificially totalized field, with nonzero physical separation on an open neighborhood. That assumption is not established from real admissible tidal/NG-force regularity; the artificial collision extension is not a physical collision model. R019 separately establishes local C¹/Lipschitz regularity of the Newtonian field in physical EuclideanSpace ℝ (Fin 3) away from collision. R020 now proves exact equivalence/transfer to the Cartesian RelativeModel.centralAcceleration and obtains local Lipschitz regularity in its native coordinate norm. Regularity of the combined field with tidal/NG forces remains unverified; neither global Lipschitz nor observational numerical constants follow."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -174,6 +174,11 @@
         "lean": "AsteroidPairs.physicalNewtonianAcceleration_exists_lipschitzOnWith",
         "module": "AsteroidPairs.NewtonianRegularity",
         "status": "Full Lean 4.35 build passed in run 43314686332; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.cartesianNewtonianField_exists_lipschitzOnWith",
+        "module": "AsteroidPairs.CartesianRegularity",
+        "status": "Full Lean 4.35 build passed run 43321324635; not Comparator-selected"
       }
     ]
   },
@@ -390,7 +395,17 @@
       "file": "AsteroidPairs/NewtonianRegularity.lean",
       "verification": "compiled-only",
       "status": "verified-conditional",
-      "qualification": "The physical Euclidean central-force field (−μ / ‖q‖₂³) • q is C¹ at every q ≠ 0 and thus has a finite local spatial Lipschitz constant on a neighborhood of any nonzero position. Verified by full Lean 4.35 build in run 43314686332, not selected for independent Comparator. Formal Euclidean-to-Cartesian correspondence with RelativeModel.centralAcceleration, tidal/NG regularity, full phase-field Picard–Lindelöf conditions and numerical observational bounds remain open. No regularity at collision or global Lipschitz constant is claimed."
+      "qualification": "The physical Euclidean central-force field (−μ / ‖q‖₂³) • q is C¹ at every q ≠ 0 and thus has a finite local spatial Lipschitz constant on a neighborhood of any nonzero position. Verified by full Lean 4.35 build in run 43314686332, not selected for independent Comparator. R019 alone did not prove the Euclidean-to-Cartesian correspondence, which R020 now establishes. Tidal/NG regularity, full phase-field Picard–Lindelöf conditions and numerical observational bounds remain open. No regularity at collision or global Lipschitz constant is claimed."
+    },
+    {
+      "id": "R020",
+      "title": "Cartesian Newtonian local Lipschitz regularity via exact Euclidean norm and acceleration transfer",
+      "lean": "AsteroidPairs.RelativeModel.cartesianNewtonianField_exists_lipschitzOnWith",
+      "module": "AsteroidPairs.CartesianRegularity",
+      "file": "AsteroidPairs/CartesianRegularity.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "The Cartesian model's euclideanRadius equals the physical Euclidean norm, and centralAcceleration on noncolliding RelativeState agrees exactly with the Newtonian field transported through the canonical finite-dimensional continuous linear equivalence. That field is C¹ and locally Lipschitz at each q ≠ 0 in the actual Cartesian model norm. Full Lean 4.35 build passed run 43321324635; not Comparator-selected. Neither tidal/NG regularity nor the full Picard–Lindelöf hypotheses for the combined time-dependent phase field nor quantitative observational envelopes are proved."
     }
   ],
   "research_roadmap": [
