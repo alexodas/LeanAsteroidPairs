@@ -22,6 +22,11 @@ namespace AsteroidPairs
 def relativeAngularMomentum (q v : ℝ → Vec3) : ℝ → Vec3 :=
   fun t => q t ⨯₃ v t
 
+/-- Unfold the angular momentum at a time without exposing the definition
+across Lean module boundaries. -/
+@[simp] theorem relativeAngularMomentum_apply (q v : ℝ → Vec3) (t : ℝ) :
+    relativeAngularMomentum q v t = q t ⨯₃ v t := rfl
+
 /-- The ordinary product rule for the cross product of two real 3-vectors
 depending differentiably on time. -/
 theorem hasDerivAt_crossProduct

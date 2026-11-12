@@ -159,7 +159,10 @@ theorem RelativeModel.euclidean_excludes_close_slow
       ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀) - toPhysicalVec3 (q t ⨯₃ v t)‖ =
           ‖toPhysicalVec3 (relativeAngularMomentum q v t) -
             toPhysicalVec3 (relativeAngularMomentum q v t₀)‖ := by
-              exact norm_sub_rev _ _
+              simp only [relativeAngularMomentum_apply]
+              exact norm_sub_rev
+                (toPhysicalVec3 (q t₀ ⨯₃ v t₀))
+                (toPhysicalVec3 (q t ⨯₃ v t))
       _ ≤ K * ‖t - t₀‖ := hvar
       _ ≤ K * T := mul_le_mul_of_nonneg_left (htime t ht) hK
   · exact hgap
