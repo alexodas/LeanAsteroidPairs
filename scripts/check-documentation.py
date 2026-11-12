@@ -65,7 +65,7 @@ for r in results:
     if not path.is_file():
         issues.append(f"Result {r.get('id')} refers to absent Lean source")
         continue
-    if not re.search(r"\btheorem\s+" + re.escape(r.get("lean", "").rsplit(".", 1)[-1]) + r"\b", path.read_text(encoding="utf-8")):
+    if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(r.get("lean", "").rsplit(".", 1)[-1]) + r"\b", path.read_text(encoding="utf-8")):
         issues.append(f"Result {r.get('id')} theorem not declared in {r.get('file')}")
     if r.get("verification") == "compiled-and-comparator":
         if r.get("lean") not in comparator.get("theorem_names", []):
