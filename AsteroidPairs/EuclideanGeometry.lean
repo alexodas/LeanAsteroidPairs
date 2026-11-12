@@ -1,6 +1,7 @@
 module
 
 public import AsteroidPairs.AngularMomentumBudget
+public import AsteroidPairs.AngularMomentum
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 
 public section
@@ -22,7 +23,7 @@ All results are conditional on stated trajectory dynamics, initial lower
 bounds and universal torque envelopes; no asteroid observations are used.
 -/
 
-open Matrix WithLp
+open Matrix WithLp InnerProductGeometry
 open scoped RealInnerProductSpace
 
 namespace AsteroidPairs
@@ -158,7 +159,6 @@ theorem RelativeModel.euclidean_excludes_close_slow
       ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀) - toPhysicalVec3 (q t ⨯₃ v t)‖ =
           ‖toPhysicalVec3 (relativeAngularMomentum q v t) -
             toPhysicalVec3 (relativeAngularMomentum q v t₀)‖ := by
-              simp only [relativeAngularMomentum]
               exact norm_sub_rev _ _
       _ ≤ K * ‖t - t₀‖ := hvar
       _ ≤ K * T := mul_le_mul_of_nonneg_left (htime t ht) hK
