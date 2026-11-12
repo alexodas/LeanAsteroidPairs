@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "15 cumulatively verified conditional/formal results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011) and eight compiled by Lean. Run #18 revalidated the unchanged theorem library; it did not add a new theorem. M001 physical model completion is the next agreed research priority before additional M002 torque numerical work. No observational/numerical asteroid-window certificate or trajectory-existence theorem yet.",
+    "scope": "16 cumulative conditional/formal results: seven selected for independent Comparator (R001,R002,R004,R005,R007,R009,R011) and nine compiled-only (including M001 R016). R016 adds admissible physical inputs and a coherent noncolliding ODE motion interface but assumes the existence of a suitable trajectory. No proved ODE existence/uniqueness, calibrated observational bounds, or asteroid-specific certificate.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected."
   },
   "automation": {
     "methods": [
@@ -154,6 +154,11 @@
         "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
         "module": "AsteroidPairs.EuclideanGeometry",
         "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt",
+        "module": "AsteroidPairs.AdmissibleMotion",
+        "status": "Lean 4.35 full project build passed in run 43286682798; not Comparator-selected"
       }
     ]
   },
@@ -331,6 +336,16 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R016",
+      "title": "State-consistent torque derivative on a noncolliding relative motion",
+      "lean": "AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt",
+      "module": "AsteroidPairs.AdmissibleMotion",
+      "file": "AsteroidPairs/AdmissibleMotion.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "A RelativeMotion packages coherent position/velocity, both ODE derivatives and noncollision on a time window. Lean 4.35 full build passed in run 43286682798; not Comparator-selected. Existence/uniqueness of such a motion, nonempty observationally calibrated input sets and collision avoidance are not proved."
     }
   ],
   "research_roadmap": [
