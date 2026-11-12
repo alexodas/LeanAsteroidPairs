@@ -11,10 +11,11 @@ This module specifies a mathematical relative-acceleration model with
 mutual Newtonian gravity, a generic external tidal field, and two
 time-dependent vector-valued non-gravitational accelerations.
 
-The torques are identities *of the acceleration field*. A future theorem
-must still connect them to the time derivative of q × q' along solutions
-of the corresponding differential equation. No trajectory existence or
-physical ephemeris assumptions are proved here.
+This module proves identities *of the acceleration field*. R008/R016
+subsequently connect them to angular-momentum derivatives along coherent
+ODE trajectories; R018 establishes local solution existence under
+Picard–Lindelöf hypotheses. This module itself proves no existence or
+physical ephemeris assumptions.
 -/
 
 open Matrix
@@ -27,6 +28,12 @@ abbrev Vec3 := Fin 3 → ℝ
 /-- The Euclidean radius of a displacement vector (NOT the Pi/sup norm). -/
 noncomputable def euclideanRadius (q : Vec3) : ℝ :=
   Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2)
+
+/-- Explicit Euclidean radius formula, made available to downstream modules
+without exposing the entire definition across the module boundary. -/
+theorem euclideanRadius_eq_coordinates (q : Vec3) :
+    euclideanRadius q = Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2) := by
+  rfl
 
 /-- A noncolliding relative state, with relative position and velocity. -/
 structure RelativeState where
@@ -54,6 +61,15 @@ noncomputable def RelativeModel.centralAcceleration
     (p : RelativeModel) (s : RelativeState) : Vec3 :=
   (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
       (euclideanRadius s.separation) ^ 3) • s.separation
+
+/-- Public scalar-multiple expression for the actual relative model's
+Newtonian central acceleration, used to link it to Euclidean analysis. -/
+theorem RelativeModel.centralAcceleration_eq_formula
+    (p : RelativeModel) (s : RelativeState) :
+    p.centralAcceleration s =
+      (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
+        (euclideanRadius s.separation) ^ 3) • s.separation := by
+  rfl
 
 /-- Relative equation's right-hand side:
 central mutual gravity + external differential gravity + differential NG force. -/

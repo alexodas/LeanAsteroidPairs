@@ -8,3 +8,4 @@ import AsteroidPairs.AdmissibleMotion
 import AsteroidPairs.Noncollision
 import AsteroidPairs.LocalExistence
 import AsteroidPairs.NewtonianRegularity
+import AsteroidPairs.CartesianRegularity
