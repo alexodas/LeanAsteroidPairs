@@ -25,7 +25,7 @@ namespace AsteroidPairs
 abbrev Vec3 := Fin 3 → ℝ
 
 /-- The Euclidean radius of a displacement vector (NOT the Pi/sup norm). -/
-def euclideanRadius (q : Vec3) : ℝ :=
+noncomputable def euclideanRadius (q : Vec3) : ℝ :=
   Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2)
 
 /-- A noncolliding relative state, with relative position and velocity. -/
@@ -50,14 +50,14 @@ structure RelativeModel where
 
 /-- Mutual Newtonian relative acceleration, in the nonsingular
 domain used by RelativeState. -/
-def RelativeModel.centralAcceleration
+noncomputable def RelativeModel.centralAcceleration
     (p : RelativeModel) (s : RelativeState) : Vec3 :=
   (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
       (euclideanRadius s.separation) ^ 3) • s.separation
 
 /-- Relative equation's right-hand side:
 central mutual gravity + external differential gravity + differential NG force. -/
-def RelativeModel.acceleration
+noncomputable def RelativeModel.acceleration
     (p : RelativeModel) (t : ℝ) (s : RelativeState) : Vec3 :=
   p.centralAcceleration s + p.tidal t s.separation +
     (p.ngSecond t - p.ngFirst t)
