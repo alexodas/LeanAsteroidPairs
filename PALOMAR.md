@@ -70,6 +70,26 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 **R010 — Relative angular-momentum variation from a torque bound.**  
 `AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) connects differentiable relative-motion trajectories, external tidal/differential NG torque and a uniform torque bound to a finite-time variation certificate. **Lean 4.35 compiled in run 43276150203; not Comparator-selected**. The force/torque upper bound is an explicit hypothesis; no numerical real-pair certificate is claimed.
 
+<!-- RESULT:R011 -->
+**R011 — Sharp Euclidean cross-product bound.**  
+`AsteroidPairs.euclidean_cross_norm_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit. **Lean and independent Comparator CI pending**.
+
+<!-- RESULT:R012 -->
+**R012 — Euclidean close-and-slow exclusion without an assumed cross bound.**  
+`AsteroidPairs.euclidean_no_close_slow_from_angular_budget` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound. **Lean CI pending**.
+
+<!-- RESULT:R013 -->
+**R013 — HasDerivAt transport from Cartesian to Euclidean vector.**  
+`AsteroidPairs.hasDerivAt_toPhysicalVec3` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty. **Lean CI pending**.
+
+<!-- RESULT:R014 -->
+**R014 — Euclidean torque-to-momentum variation.**  
+`AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses. **Lean CI pending**.
+
+<!-- RESULT:R015 -->
+**R015 — Norm-consistent physical model conditional exclusion.**  
+`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. **Lean CI pending**.
+
 ## Roadmap — open proof obligations
 
 <!-- ROADMAP:M001 -->
@@ -87,9 +107,11 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 <!-- ROADMAP:M005 -->
 **M005 — Astronomical instantiation and review.** Compare a real pair against the current scientific literature and observational uncertainty; seek expert scrutiny before any novelty/relevance claim.
 
-## Norm consistency for physical thresholds
+## Euclidean norm consistency for physical thresholds
 
-The modeled `Vec3` is a function `Fin 3 → ℝ` with a **supremum norm**, while `euclideanRadius` explicitly denotes Euclidean length. The R001 geometric cross-product bound, with coefficient one, is a **hypothesis**, not a proved fact in this normed representation: it is not valid in general for the supremum norm. Combining R001/R002 with R009/R010 requires a proved, norm-consistent inequality (including any necessary constant) or a Euclidean-normed representation with certified conversions. This gap precludes an asteroid-specific exclusion claim at present.
+**R011–R015 (CI pending)** define a physically Euclidean vector representation `PhysicalVec3 = EuclideanSpace ℝ (Fin 3)` and an explicit conversion from the raw Cartesian coordinate type `Vec3`. Unlike the coefficient-one inequality in R001, which was only a hypothesis for arbitrary norms, the L² cross-product inequality is proved outright with coefficient one. Derivative transport, torque bound and exclusion use the same Euclidean norm. Existing R001–R010 are preserved, not silently reinterpreted.
+
+The remaining scientific obstacle is certifying observational/mass/NG uncertainty envelopes and deriving usable numerical force/torque bounds, not a choice-of-norm ambiguity. The new theorems remain *conditional* and are not a validated real-pair certificate.
 
 ## Verification and submission packaging
 

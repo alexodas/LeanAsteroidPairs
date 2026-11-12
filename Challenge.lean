@@ -65,4 +65,9 @@ theorem norm_variation_le_of_bounded_derivative
     ‖H t - H t₀‖ ≤ K * ‖t - t₀‖ := by
   sorry
 
+theorem euclidean_cross_norm_le
+    (q v : EuclideanSpace ℝ (Fin 3)) :
+    ‖WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)‖ ≤ ‖q‖ * ‖v‖ := by
+  sorry
+
 end AsteroidPairs

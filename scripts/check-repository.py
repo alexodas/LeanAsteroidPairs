@@ -16,6 +16,7 @@ expected = [
   "AsteroidPairs.relative_torque_cancels_gravity",
   "AsteroidPairs.hasDerivAt_crossProduct",
   "AsteroidPairs.norm_variation_le_of_bounded_derivative",
+  "AsteroidPairs.euclidean_cross_norm_le",
 ]
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
@@ -35,7 +36,7 @@ challenge = (root / "Challenge.lean").read_text()
 solution = (root / "Solution.lean").read_text()
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M) != ["Mathlib"]:
     issues.append("Challenge must import only Mathlib")
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.AngularMomentum", "AsteroidPairs.RelativeDynamics", "AsteroidPairs.AngularMomentumEvolution", "AsteroidPairs.AngularMomentumBudget"]:
+if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.AngularMomentum", "AsteroidPairs.RelativeDynamics", "AsteroidPairs.AngularMomentumEvolution", "AsteroidPairs.AngularMomentumBudget", "AsteroidPairs.EuclideanGeometry"]:
     issues.append("Solution must import substantive proof module")
 for theorem in expected:
     if not re.search(r"\btheorem\s+" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):

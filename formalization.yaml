@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "Verified: R001/R002 and R004/R005, R007/R009 by independent Comparator; R003/R006/R008/R010 compiled in the full Lean build. R009–R010 establish a conditional bounded-torque time-window variation estimate. Missing: numerical/validated force envelopes, norm-consistent event cross bound and real-pair certificates.",
+    "scope": "R001–R010 previously verified. R011–R015 proposed Euclidean physical-norm certification bridge (CI pending): sharp cross-product bound, derivative transport, L² torque variation and physical close/slow exclusion.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43276150203: complete Lean 4.35 build passed (9057 jobs), Comparator con-ron accepted 19675 declarations and NanoDa accepted the solution. All six selected theorem statements checked; four additional results compiled only."
+    "verification": "Last passed on existing R001–R010: GitHub Actions 43277259066. New R011–R015 pending CI."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "R009/R010 assume a uniform external torque norm bound and differentiable model-consistent motion; astronomical data and realistic uncertainty envelopes not yet certified. Vec3 has Pi/sup norm whereas euclideanRadius is Euclidean; the R001 cross-product norm condition with coefficient one is not automatic in this norm and cannot be applied to the physical trajectory without a corrected estimate or norm conversion. No real-pair event/window claim."
+    "divergences": "Physical norm conversion from Cartesian to Euclidean is being formalized. Real observational uncertainty enclosures, uniform force/torque bounds and numerical excluded windows remain open. Conditional exclusion is not an astronomical discovery."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -129,6 +129,31 @@
         "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le",
         "module": "AsteroidPairs.AngularMomentumBudget",
         "status": "Lean compiled, run 43276150203; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.euclidean_cross_norm_le",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Source prepared; CI pending"
+      },
+      {
+        "lean": "AsteroidPairs.euclidean_no_close_slow_from_angular_budget",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Source prepared; CI pending"
+      },
+      {
+        "lean": "AsteroidPairs.hasDerivAt_toPhysicalVec3",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Source prepared; CI pending"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Source prepared; CI pending"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Source prepared; CI pending"
       }
     ]
   },
@@ -154,7 +179,7 @@
       }
     ],
     "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
-    "documentation_policy": "README is the operational research record and cumulative result ledger. Update README, PALOMAR.md and formalization.yaml together whenever a PR adds or changes results, preserve previous result IDs, and revise roadmap with Odasso's agreement."
+    "documentation_policy": "README is the operational research record and cumulative result ledger. Update README, PALOMAR.md and formalization.yaml together whenever a PR adds or changes results, preserve previous result IDs, and revise roadmap with Odasso's agreement. Norm-sensitive physical claims must cite the Euclidean physical vector representation and never use R001's abstract cross inequality for coordinatewise sup norm without proof."
   },
   "research_results": [
     {
@@ -256,6 +281,56 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Quantifies over model-consistent differentiable relative trajectories, with assumed uniform tidal and NG torque bound. Lean compiled in run 43276150203 (not Comparator-selected)."
+    },
+    {
+      "id": "R011",
+      "title": "Sharp Euclidean cross-product bound",
+      "lean": "AsteroidPairs.euclidean_cross_norm_le",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-and-comparator",
+      "status": "pending-CI",
+      "qualification": "Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit."
+    },
+    {
+      "id": "R012",
+      "title": "Euclidean close-and-slow exclusion without an assumed cross bound",
+      "lean": "AsteroidPairs.euclidean_no_close_slow_from_angular_budget",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound."
+    },
+    {
+      "id": "R013",
+      "title": "HasDerivAt transport from Cartesian to Euclidean vector",
+      "lean": "AsteroidPairs.hasDerivAt_toPhysicalVec3",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty."
+    },
+    {
+      "id": "R014",
+      "title": "Euclidean torque-to-momentum variation",
+      "lean": "AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses."
+    },
+    {
+      "id": "R015",
+      "title": "Norm-consistent physical model conditional exclusion",
+      "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified."
     }
   ],
   "research_roadmap": [
