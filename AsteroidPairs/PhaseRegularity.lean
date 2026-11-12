@@ -84,7 +84,7 @@ theorem RelativeModel.phaseRHS_contDiffAt_of_tidal
     (hsep : x.1 ≠ 0)
     (htidal : ContDiffAt ℝ 1 (p.tidal t) x.1) :
     ContDiffAt ℝ 1 (p.phaseRHS t) x := by
-  have hnear : {y : RelativePhase | y.1 ≠ 0} ∈ 𝓝 x :=
+  have hnear : ∀ᶠ y : RelativePhase in 𝓝 x, y.1 ≠ 0 :=
     (continuousAt_fst : ContinuousAt
       (fun y : RelativePhase => y.1) x).eventually_ne hsep
   have heq : p.phaseRHS t =ᶠ[𝓝 x] p.regularPhaseField t :=
