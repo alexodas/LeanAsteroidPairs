@@ -21,8 +21,8 @@ if config.get("definition_names") != []:
     issues.append("unexpected Comparator definition list")
 if meta.get("status", {}).get("axioms") != config.get("permitted_axioms"):
     issues.append("axioms mismatch metadata / Comparator")
-if [x.get("lean") for x in meta.get("alignment", {}).get("statements", [])] != expected:
-    issues.append("metadata / theorem mismatch")
+if [x.get("lean") for x in meta.get("alignment", {}).get("statements", [])] != [r.get("lean") for r in meta.get("research_results", [])]:
+    issues.append("formalization alignment must cover the complete cumulative result ledger")
 if "external_kernels" in config:
     issues.append("external_kernels must be registered in temporary config only")
 if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.35.0":
