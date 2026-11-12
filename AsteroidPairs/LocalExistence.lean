@@ -94,10 +94,9 @@ theorem RelativeModel.exists_local_noncolliding_phase_of_picard
     hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   have hder₀ : HasDerivAt α (p.phaseRHS (t₀ : ℝ) (α (t₀ : ℝ))) (t₀ : ℝ) :=
     (hder (t₀ : ℝ) t₀.property).hasDerivAt
-      (Set.Icc_mem_nhds htmin htmax)
+      (Icc_mem_nhds htmin htmax)
   have hcont : ContinuousAt (fun t : ℝ => (α t).1) (t₀ : ℝ) :=
-    (continuous_fst : Continuous (fun x : RelativePhase => x.1)).comp_continuousAt
-      hder₀.continuousAt
+    hder₀.continuousAt.fst
   have hne₀ : (α (t₀ : ℝ)).1 ≠ 0 := by
     simpa only [hinit] using hq₀
   have hnear : {t : ℝ | (α t).1 ≠ 0} ∈ 𝓝 (t₀ : ℝ) :=
@@ -105,13 +104,13 @@ theorem RelativeModel.exists_local_noncolliding_phase_of_picard
   let window : Set ℝ :=
     Set.Ioo tmin tmax ∩ {t : ℝ | (α t).1 ≠ 0}
   have hwindow : window ∈ 𝓝 (t₀ : ℝ) :=
-    Filter.inter_mem (Set.Ioo_mem_nhds htmin htmax) hnear
+    Filter.inter_mem (Ioo_mem_nhds htmin htmax) hnear
   refine ⟨α, window, hinit, hwindow, Set.inter_subset_left, ?_⟩
   intro t ht
   obtain ⟨htI, hne⟩ := ht
   have hderAt : HasDerivAt α (p.phaseRHS t (α t)) t :=
     (hder t ⟨le_of_lt htI.1, le_of_lt htI.2⟩).hasDerivAt
-      (Set.Icc_mem_nhds htI.1 htI.2)
+      (Icc_mem_nhds htI.1 htI.2)
   refine ⟨hne, ?_⟩
   simpa only [p.phaseRHS_of_noncollision t (α t) hne] using hderAt
 
