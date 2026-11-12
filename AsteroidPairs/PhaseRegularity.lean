@@ -39,6 +39,15 @@ noncomputable def RelativeModel.regularPhaseField (p : RelativeModel)
   (x.2, p.cartesianNewtonianField x.1 +
     p.tidal t x.1 + (p.ngSecond t - p.ngFirst t))
 
+/-- Expose the nonsingular field formula to downstream time-regularity
+lemmas without unfolding an imported definition. -/
+theorem RelativeModel.regularPhaseField_eq
+    (p : RelativeModel) (t : ℝ) (x : RelativePhase) :
+    p.regularPhaseField t x =
+      (x.2, p.cartesianNewtonianField x.1 +
+        p.tidal t x.1 + (p.ngSecond t - p.ngFirst t)) := by
+  rfl
+
 /-- The field used for R018 agrees with the nonsingular smooth
 expression at every phase-space state with nonzero separation. -/
 theorem RelativeModel.phaseRHS_eq_regularPhaseField_of_ne
