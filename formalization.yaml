@@ -1,0 +1,94 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "LeanAsteroidPairs — robust asteroid-pair convergence-window exclusion",
+    "description": "Formal Lean 4 conditional exclusion certificates, preparatory to a physically modeled, mass- and NG-robust convergence-window verifier.",
+    "authors": [
+      "TBD"
+    ],
+    "license": "TBD",
+    "responsible_maintainers": [
+      "alexodas"
+    ]
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "type": "paper",
+      "relationship": "motivation",
+      "id": "https://doi.org/10.1051/0004-6361/202244589"
+    },
+    {
+      "title": "Mathlib4",
+      "type": "other",
+      "relationship": "dependency",
+      "id": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "title": "spectral_geometry",
+      "type": "other",
+      "relationship": "workflow-reference",
+      "id": "https://github.com/alexodas/spectral_geometry"
+    }
+  ],
+  "status": {
+    "scope": "Two conditional exclusion lemmas and a window-containment bridge; physical force-bound derivation is still open.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "verification": "Lean and Comparator validation awaiting CI on setup branch."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "GitHub connector and GitHub Actions"
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "AI-assisted initial research scaffold; no priority or peer-review claim."
+  },
+  "fidelity": {
+    "divergences": "Only conditional bounds are proved; physical torque identity, observational enclosures, and encounter witnesses remain open."
+  },
+  "review": {
+    "status": "Draft; unreviewed; scientific originality unverified",
+    "reviewers": []
+  },
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "lean": "AsteroidPairs.no_close_slow_from_angular_budget",
+        "module": "AsteroidPairs.AngularMomentum",
+        "status": "Source written; CI pending"
+      },
+      {
+        "lean": "AsteroidPairs.no_close_slow_for_all_models",
+        "module": "AsteroidPairs.AngularMomentum",
+        "status": "Source written; CI pending"
+      }
+    ]
+  }
+}
