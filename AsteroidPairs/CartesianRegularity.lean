@@ -30,8 +30,8 @@ norm of the corresponding physical three-vector, not the Cartesian
 supremum norm. -/
 theorem euclideanRadius_eq_physical_norm (q : Vec3) :
     euclideanRadius q = ‖toPhysicalVec3 q‖ := by
-  rw [euclideanRadius, EuclideanSpace.norm_eq]
-  simp [toPhysicalVec3, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]
+  rw [euclideanRadius_eq_coordinates, EuclideanSpace.norm_eq]
+  simp [Fin.sum_univ_three, toPhysicalVec3_apply, Real.norm_eq_abs, sq_abs]
 
 /-- The total Cartesian representation of the transported Newtonian
 physical field. Its arbitrary value at q = 0 is not physically used. -/
@@ -48,8 +48,8 @@ for all admissible, noncolliding relative states. -/
 theorem RelativeModel.centralAcceleration_eq_cartesianNewtonianField
     (p : RelativeModel) (s : RelativeState) :
     p.centralAcceleration s = p.cartesianNewtonianField s.separation := by
-  simp only [RelativeModel.centralAcceleration, RelativeModel.cartesianNewtonianField,
-    physicalNewtonianAcceleration]
+  rw [p.centralAcceleration_eq_formula s]
+  rw [RelativeModel.cartesianNewtonianField, physicalNewtonianAcceleration_eq_smul]
   rw [← euclideanRadius_eq_physical_norm]
   rfl
 
@@ -77,10 +77,15 @@ theorem RelativeModel.cartesianNewtonianField_contDiffAt
           (p.gravitationalConstant * (p.firstMass + p.secondMass)) (e x))) q :=
     (e.symm.contDiff.contDiffAt).comp q
       (hphys.comp q e.contDiff.contDiffAt)
-  change ContDiffAt ℝ 1
-    (fun x : Vec3 =>
-      e.symm (physicalNewtonianAcceleration
-        (p.gravitationalConstant * (p.firstMass + p.secondMass)) (e x))) q
+  have hfield : p.cartesianNewtonianField =
+      (fun x : Vec3 =>
+        e.symm (physicalNewtonianAcceleration
+          (p.gravitationalConstant * (p.firstMass + p.secondMass)) (e x))) := by
+    funext x
+    rw [RelativeModel.cartesianNewtonianField,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+    rfl
+  rw [hfield]
   exact hcomp
 
 /-- R020: local Lipschitz regularity of the *Cartesian* central

@@ -28,6 +28,12 @@ abbrev Vec3 := Fin 3 → ℝ
 noncomputable def euclideanRadius (q : Vec3) : ℝ :=
   Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2)
 
+/-- Explicit Euclidean radius formula, made available to downstream modules
+without exposing the entire definition across the module boundary. -/
+theorem euclideanRadius_eq_coordinates (q : Vec3) :
+    euclideanRadius q = Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2) := by
+  rfl
+
 /-- A noncolliding relative state, with relative position and velocity. -/
 structure RelativeState where
   separation : Vec3
@@ -54,6 +60,15 @@ noncomputable def RelativeModel.centralAcceleration
     (p : RelativeModel) (s : RelativeState) : Vec3 :=
   (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
       (euclideanRadius s.separation) ^ 3) • s.separation
+
+/-- Public scalar-multiple expression for the actual relative model's
+Newtonian central acceleration, used to link it to Euclidean analysis. -/
+theorem RelativeModel.centralAcceleration_eq_formula
+    (p : RelativeModel) (s : RelativeState) :
+    p.centralAcceleration s =
+      (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
+        (euclideanRadius s.separation) ^ 3) • s.separation := by
+  rfl
 
 /-- Relative equation's right-hand side:
 central mutual gravity + external differential gravity + differential NG force. -/

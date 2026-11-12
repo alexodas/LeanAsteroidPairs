@@ -36,6 +36,12 @@ noncomputable def physicalNewtonianAcceleration
     (μ : ℝ) (q : PhysicalVec3) : PhysicalVec3 :=
   (-(μ) / ‖q‖ ^ 3) • q
 
+/-- Public scalar-multiple form of physical Newtonian acceleration for
+linking Euclidean regularity to the original Cartesian dynamics. -/
+theorem physicalNewtonianAcceleration_eq_smul (μ : ℝ) (q : PhysicalVec3) :
+    physicalNewtonianAcceleration μ q = (-(μ) / ‖q‖ ^ 3) • q := by
+  rfl
+
 /-- The physical Newtonian central field is continuously differentiable
 at every nonzero separation. In contrast, no smoothness at the
 collision point is asserted. -/

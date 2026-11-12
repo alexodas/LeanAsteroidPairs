@@ -40,6 +40,19 @@ the body of `toPhysicalVec3` is deliberately opaque. -/
 @[simp] theorem toPhysicalVec3_zero : toPhysicalVec3 (0 : Vec3) = 0 := by
   rfl
 
+/-- Cartesian coordinates are unchanged componentwise by the
+conversion to the Euclidean-normed physical vector representation. -/
+@[simp] theorem toPhysicalVec3_apply (q : Vec3) (i : Fin 3) :
+    toPhysicalVec3 q i = q i := by
+  rfl
+
+/-- The physical coordinate conversion is the canonical continuous
+linear equivalence, enabling regularity transfer without unfolding. -/
+theorem toPhysicalVec3_eq_continuousLinearEquiv (q : Vec3) :
+    toPhysicalVec3 q =
+      ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm) q := by
+  rfl
+
 /-- Euclidean angular momentum as a cross product, with no norm ambiguity. -/
 def physicalCross (q v : PhysicalVec3) : PhysicalVec3 :=
   WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)
