@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "17 cumulative conditional/formal results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011), ten Lean-compiled-only including M001 R016 and R017. R017 proves a finite-window noncollision certificate from a strict Euclidean speed/separation margin for an assumed differentiable path. Still no ODE existence/uniqueness theorem, nonempty calibrated observational admissibility set, certified global collision avoidance, or real-pair window.",
+    "scope": "18 cumulative formal/conditional results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011) and eleven Lean-compiled-only (including M001 R016–R018). R018 constructs a local noncolliding phase-space solution for the model from an explicit Picard–Lindelöf hypothesis on its time-dependent phase field; this is an existence theorem conditional on analytically unverified regularity of actual force classes. No physical-data-certified Lipschitz bounds, uniqueness theorem, global collision-domain continuation, calibrated nonempty observational uncertainty sets, or real asteroid-pair window.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only. Run 43295157788 (commit d4fced8e) passed static checks, full Lean 4.35 compilation including the new R017 and supporting zero-preservation lemma, plus con-ron/NanoDa/Lean Comparator for seven previously selected results; R017 was not Comparator-selected."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only. Run 43295157788 (commit d4fced8e) passed static checks, full Lean 4.35 compilation including the new R017 and supporting zero-preservation lemma, plus con-ron/NanoDa/Lean Comparator for seven previously selected results; R017 was not Comparator-selected. GitHub Actions run 43300746526 (commit 58e3f2ff) passed complete Lean 4.35 build of LocalExistence/R018, source and proof-hole checks, and independent con-ron/NanoDa/Lean Comparator for seven previously selected results. R018 was not Comparator-selected."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded."
+    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded. R018 separately gives model-specific local phase solution existence under an assumed IsPicardLindelof property of an artificially totalized field, with nonzero physical separation on an open neighborhood. That assumption is not established from real admissible tidal/NG-force regularity; the artificial collision extension is not a physical collision model."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -164,6 +164,11 @@
         "lean": "AsteroidPairs.euclidean_noncollision_of_speed_gap",
         "module": "AsteroidPairs.Noncollision",
         "status": "Lean 4.35 full project build passed in run 43295157788; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard",
+        "module": "AsteroidPairs.LocalExistence",
+        "status": "Lean 4.35 full project build passed run 43300746526; not Comparator-selected"
       }
     ]
   },
@@ -350,7 +355,7 @@
       "file": "AsteroidPairs/AdmissibleMotion.lean",
       "verification": "compiled-only",
       "status": "verified-conditional",
-      "qualification": "A RelativeMotion packages coherent position/velocity, both ODE derivatives and noncollision on a time window. Lean 4.35 full build passed in run 43286682798; not Comparator-selected. Existence/uniqueness of such a motion, nonempty observationally calibrated input sets and collision avoidance are not proved."
+      "qualification": "A RelativeMotion packages coherent position/velocity, both ODE derivatives and noncollision on a time window. Lean 4.35 full build passed in run 43286682798; not Comparator-selected. R016 by itself does not prove existence/uniqueness of such a motion, nonempty observationally calibrated input sets and collision avoidance are not proved."
     },
     {
       "id": "R017",
@@ -360,7 +365,17 @@
       "file": "AsteroidPairs/Noncollision.lean",
       "verification": "compiled-only",
       "status": "verified-conditional",
-      "qualification": "For a supplied differentiable relative path q with derivative v on a convex time window, a uniform Euclidean speed bound V, finite time horizon T and strict initial separation margin ‖q(t₀)‖₂ > V*T imply q(t) ≠ 0 throughout the window, without assuming noncollision. Full Lean 4.35 build passed run 43295157788; not Comparator-selected. Includes separation lower bound and conditional RelativeMotion constructor. No ODE existence/uniqueness or calibrated physical speed bound is proved."
+      "qualification": "For a supplied differentiable relative path q with derivative v on a convex time window, a uniform Euclidean speed bound V, finite time horizon T and strict initial separation margin ‖q(t₀)‖₂ > V*T imply q(t) ≠ 0 throughout the window, without assuming noncollision. Full Lean 4.35 build passed run 43295157788; not Comparator-selected. Includes separation lower bound and conditional RelativeMotion constructor. R017 alone does not prove ODE existence/uniqueness or calibrated physical speed bounds; R018 separately gives local existence under Picard–Lindelöf conditions."
+    },
+    {
+      "id": "R018",
+      "title": "Local noncolliding relative phase solution under Picard–Lindelöf hypotheses",
+      "lean": "AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard",
+      "module": "AsteroidPairs.LocalExistence",
+      "file": "AsteroidPairs/LocalExistence.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "The Newtonian-plus-tidal-plus-NG acceleration is totalized solely for ODE existence formalism and agrees with the physical model for nonzero separation. Given an interior initial epoch, nonzero initial position, and IsPicardLindelof hypotheses for that concrete time-dependent phase vector field, constructs an actual local integral curve and an open neighborhood with nonzero separation and the physical phase equation. Full Lean 4.35 build passed run 43300746526; not Comparator-selected. Spatial Lipschitz/time regularity/boundedness for observed admissible forces, uniqueness, physical uncertainty calibration, and global continuation remain open."
     }
   ],
   "research_roadmap": [
