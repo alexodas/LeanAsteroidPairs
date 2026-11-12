@@ -21,9 +21,11 @@ initial epoch whenever the initial separation is nonzero.
 R021 further derives fixed-time local spatial Lipschitz regularity of
 the *complete* noncolliding phase field when the tidal force is C¹ in
 position; time-only NG terms require no spatial Lipschitz assumption.
-The tidal C¹ condition, uniformity across time, time continuity and
-boundedness needed for full Picard--Lindelöf remain unverified for
-observational force families.
+R022 subsequently derives a time-uniform spatial phase bound from
+an *assumed* common tidal Lipschitz envelope and proves fixed-state
+time-continuity under explicit tidal/NG hypotheses. Deriving those
+hypotheses for observational forces, joint continuity and boundedness
+needed for full Picard--Lindelöf remains open.
 The theorem does not prove global continuation or uniqueness of physical
 trajectories and does not produce a data-calibrated existence interval.
 -/
