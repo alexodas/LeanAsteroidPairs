@@ -1,0 +1,47 @@
+name: Full Lean 4 build and independent Comparator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  all-proofs-and-comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # Preserve base/previous commit for append-only result ledger checking
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Lean toolchain
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if lake --version && lean --version; then exit 0; fi
+            echo "Retry Lean toolchain download: $attempt/5"
+            sleep $((5 * attempt))
+          done
+          exit 1
+      - name: Download pinned Mathlib cache
+        run: lake exe cache get
+      - name: Validate full source coverage and metadata
+        run: |
+          python3 scripts/check-repository.py
+          python3 scripts/check-documentation.py
+          python3 scripts/check-no-proof-holes.py
+      - name: Compile the complete substantive library and Comparator modules
+        run: lake build AsteroidPairs Challenge Solution
+      - name: Install Comparator sandbox dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run Comparator with independent kernels
+        run: timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh

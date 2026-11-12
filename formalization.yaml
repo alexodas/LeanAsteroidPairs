@@ -1,0 +1,378 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "LeanAsteroidPairs — formal verification of asteroid-pair convergence and exclusion windows",
+    "description": "Human-directed, GPT-6-developed Lean 4 research program for universal exclusion and possible convergence windows under uncertain gravitational and non-gravitational dynamics; only conditional initial results proved.",
+    "authors": [
+      "Alessandro Odasso (research direction and responsible project lead)"
+    ],
+    "license": "TBD",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "type": "paper",
+      "relationship": "motivation",
+      "id": "https://doi.org/10.1051/0004-6361/202244589"
+    },
+    {
+      "title": "Mathlib4",
+      "type": "other",
+      "relationship": "dependency",
+      "id": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "title": "spectral_geometry",
+      "type": "other",
+      "relationship": "workflow-reference",
+      "id": "https://github.com/alexodas/spectral_geometry"
+    }
+  ],
+  "status": {
+    "scope": "16 cumulative conditional/formal results: seven selected for independent Comparator (R001,R002,R004,R005,R007,R009,R011) and nine compiled-only (including M001 R016). R016 adds admissible physical inputs and a coherent noncolliding ODE motion interface but assumes the existence of a suitable trajectory. No proved ODE existence/uniqueness, calibrated observational bounds, or asteroid-specific certificate.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "Connected GitHub and GitHub Actions (Lean 4.35, Mathlib, independent-kernel Comparator)",
+        "contributions": "GPT-6 generated initial conditional exclusion theorems and later modeled 3D relative acceleration and proved classical central-force torque-cancellation identities as directed by Alessandro Odasso; ChatGPT GitHub Actions CI checks formal proof code."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
+  },
+  "fidelity": {
+    "divergences": "The algebraic model still stores Cartesian coordinate functions, but R011–R015 convert to EuclideanSpace L² for physically meaningful event, torque and angular-momentum norms, with no artificial cross-product coefficient. The certified end-to-end exclusion remains conditional on global differentiability, model-consistent trajectory, uniform Euclidean torque envelope, time horizon, and positive initial momentum lower bound. These are NOT instantiated using real observations/mass or vector NG uncertainties; no actual historical window is excluded."
+  },
+  "review": {
+    "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
+    "reviewers": []
+  },
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "lean": "AsteroidPairs.no_close_slow_from_angular_budget",
+        "module": "AsteroidPairs.AngularMomentum",
+        "status": "Lean 4.35 compilation passed; Comparator con-ron and NanoDa accepted (run 43262922843)"
+      },
+      {
+        "lean": "AsteroidPairs.no_close_slow_for_all_models",
+        "module": "AsteroidPairs.AngularMomentum",
+        "status": "Lean 4.35 compilation passed; Comparator con-ron and NanoDa accepted (run 43262922843)"
+      },
+      {
+        "lean": "AsteroidPairs.event_times_subset_candidate_windows",
+        "module": "AsteroidPairs.Windows",
+        "status": "Lean 4.35 compiled in full build; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.central_gravity_torque_zero",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Lean 4.35 compilation and independent Comparator NanoDa/con-ron acceptance (run 43270727533)"
+      },
+      {
+        "lean": "AsteroidPairs.relative_torque_cancels_gravity",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Lean 4.35 compilation and independent Comparator NanoDa/con-ron acceptance (run 43270727533)"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Lean 4.35 compilation in complete library build (run 43270727533); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.hasDerivAt_crossProduct",
+        "module": "AsteroidPairs.AngularMomentumEvolution",
+        "status": "Lean 4.35 and independent Comparator verified, run 43274767399"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt",
+        "module": "AsteroidPairs.AngularMomentumEvolution",
+        "status": "Lean 4.35 compiled, run 43274767399; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.norm_variation_le_of_bounded_derivative",
+        "module": "AsteroidPairs.AngularMomentumBudget",
+        "status": "Lean compilation and independent Comparator NanoDa/con-ron verified, run 43276150203"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le",
+        "module": "AsteroidPairs.AngularMomentumBudget",
+        "status": "Lean compiled, run 43276150203; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.euclidean_cross_norm_le",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Lean 4.35 compiled; independent Comparator con-ron and NanoDa verified in run 43282656741"
+      },
+      {
+        "lean": "AsteroidPairs.euclidean_no_close_slow_from_angular_budget",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.hasDerivAt_toPhysicalVec3",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
+        "module": "AsteroidPairs.EuclideanGeometry",
+        "status": "Lean 4.35 compiled in full build (run 43282656741); not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt",
+        "module": "AsteroidPairs.AdmissibleMotion",
+        "status": "Lean 4.35 full project build passed in run 43286682798; not Comparator-selected"
+      }
+    ]
+  },
+  "research_program": {
+    "scientific_question": "Can possible or excluded convergence epochs for asteroid pairs be rigorously certified for all admissible masses, initial states and vector non-gravitational accelerations without relying solely on sampled orbital clones?",
+    "origin_and_responsibility": "Alessandro Odasso proposed and directs the research direction to test LLM capabilities in scientific work. GPT-6 generated the current conditional theorem formulations, proofs and formalization.",
+    "target_audiences": [
+      {
+        "community": "Celestial mechanics and asteroid-pair astronomy",
+        "reason": "Rigorously bounded separation-epoch alternatives under uncertain dynamics."
+      },
+      {
+        "community": "Validated numerics and dynamical systems",
+        "reason": "Universal exclusion certificates and quantified uncertainties beyond finite cloning."
+      },
+      {
+        "community": "Lean/Mathlib and formal verification",
+        "reason": "Auditable proof artifacts for differential dynamics and physical models."
+      },
+      {
+        "community": "AI for science and research methodology",
+        "reason": "Transparent human-directed LLM theorem development and validation."
+      }
+    ],
+    "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
+    "documentation_policy": "README is the operational research record and cumulative result ledger. Update README, PALOMAR.md and formalization.yaml together whenever a PR adds or changes results, preserve previous result IDs, and revise roadmap with Odasso's agreement. Norm-sensitive physical claims must cite the Euclidean physical vector representation and never use R001's abstract cross inequality for coordinatewise sup norm without proof."
+  },
+  "research_results": [
+    {
+      "id": "R001",
+      "title": "Conditional angular-momentum exclusion",
+      "lean": "AsteroidPairs.no_close_slow_from_angular_budget",
+      "module": "AsteroidPairs.AngularMomentum",
+      "file": "AsteroidPairs/AngularMomentum.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Requires assumed initial angular-momentum bound, variation budget and geometric product inequality."
+    },
+    {
+      "id": "R002",
+      "title": "Uniform exclusion across admissible models",
+      "lean": "AsteroidPairs.no_close_slow_for_all_models",
+      "module": "AsteroidPairs.AngularMomentum",
+      "file": "AsteroidPairs/AngularMomentum.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Abstract model index; no real force or mass constraints instantiated."
+    },
+    {
+      "id": "R003",
+      "title": "Containment of event times in candidate windows",
+      "lean": "AsteroidPairs.event_times_subset_candidate_windows",
+      "module": "AsteroidPairs.Windows",
+      "file": "AsteroidPairs/Windows.lean",
+      "verification": "compiled-only",
+      "status": "verified-set-theoretic",
+      "qualification": "Non-exclusion never implies actual existence of an encounter."
+    },
+    {
+      "id": "R004",
+      "title": "Central Newtonian gravity contributes zero relative torque",
+      "lean": "AsteroidPairs.central_gravity_torque_zero",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Algebraic central-force identity; not an ODE or historical encounter statement. The proof was accepted in GitHub Actions run 43270727533."
+    },
+    {
+      "id": "R005",
+      "title": "External tidal and NG torque decomposition",
+      "lean": "AsteroidPairs.relative_torque_cancels_gravity",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Pointwise acceleration-field torque decomposition under arbitrary external vectors. The proof was accepted in GitHub Actions run 43270727533."
+    },
+    {
+      "id": "R006",
+      "title": "Typed 3D relative Newtonian acceleration and torque identity",
+      "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Noncolliding state and time-dependent force model; no solution regularity or time-integrated bounds. The proof was accepted in GitHub Actions run 43270727533."
+    },
+    {
+      "id": "R007",
+      "title": "3D cross-product derivative",
+      "lean": "AsteroidPairs.hasDerivAt_crossProduct",
+      "module": "AsteroidPairs.AngularMomentumEvolution",
+      "file": "AsteroidPairs/AngularMomentumEvolution.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Ordinary derivative product rule on 3-vectors; no physical model or priority claim. Accepted by Comparator (NanoDa/con-ron) in run 43274767399."
+    },
+    {
+      "id": "R008",
+      "title": "Relative angular momentum derivative under instantaneous dynamics",
+      "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt",
+      "module": "AsteroidPairs.AngularMomentumEvolution",
+      "file": "AsteroidPairs/AngularMomentumEvolution.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Position/velocity derivative hypotheses are explicit; no uniform time-integrated bound or real-pair claim. Lean 4.35 compilation passed in run 43274767399, not Comparator selected."
+    },
+    {
+      "id": "R009",
+      "title": "Vector variation estimate on convex intervals",
+      "lean": "AsteroidPairs.norm_variation_le_of_bounded_derivative",
+      "module": "AsteroidPairs.AngularMomentumBudget",
+      "file": "AsteroidPairs/AngularMomentumBudget.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Classical mean-value inequality applied to vector-valued derivatives; K is assumed. Lean and Comparator NanoDa/con-ron verified in run 43276150203."
+    },
+    {
+      "id": "R010",
+      "title": "Finite-time relative angular momentum budget from bounded torque",
+      "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le",
+      "module": "AsteroidPairs.AngularMomentumBudget",
+      "file": "AsteroidPairs/AngularMomentumBudget.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Quantifies over model-consistent differentiable relative trajectories, with assumed uniform tidal and NG torque bound. Lean compiled in run 43276150203 (not Comparator-selected)."
+    },
+    {
+      "id": "R011",
+      "title": "Sharp Euclidean cross-product bound",
+      "lean": "AsteroidPairs.euclidean_cross_norm_le",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-and-comparator",
+      "status": "verified-conditional",
+      "qualification": "Unit constant in the physically natural Euclidean norm; L²-vector conversion is explicit. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R012",
+      "title": "Euclidean close-and-slow exclusion without an assumed cross bound",
+      "lean": "AsteroidPairs.euclidean_no_close_slow_from_angular_budget",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "R001 cross-product inequality is now proved in Euclidean norm rather than assumed; momentum variation still requires a bound. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R013",
+      "title": "HasDerivAt transport from Cartesian to Euclidean vector",
+      "lean": "AsteroidPairs.hasDerivAt_toPhysicalVec3",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Conversion is linear and continuous: differentiation and torque norms are transported without a factor-2 sup-norm penalty. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R014",
+      "title": "Euclidean torque-to-momentum variation",
+      "lean": "AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Uniform L² torque bound yields L² angular-momentum variation on convex time windows for solutions satisfying the stated derivative hypotheses. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R015",
+      "title": "Norm-consistent physical model conditional exclusion",
+      "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow",
+      "module": "AsteroidPairs.EuclideanGeometry",
+      "file": "AsteroidPairs/EuclideanGeometry.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. Verified by GitHub Actions 43282656741 (R011 independent Comparator+Lean; R012–R015 Lean compilation only)."
+    },
+    {
+      "id": "R016",
+      "title": "State-consistent torque derivative on a noncolliding relative motion",
+      "lean": "AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt",
+      "module": "AsteroidPairs.AdmissibleMotion",
+      "file": "AsteroidPairs/AdmissibleMotion.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "A RelativeMotion packages coherent position/velocity, both ODE derivatives and noncollision on a time window. Lean 4.35 full build passed in run 43286682798; not Comparator-selected. Existence/uniqueness of such a motion, nonempty observationally calibrated input sets and collision avoidance are not proved."
+    }
+  ],
+  "research_roadmap": [
+    {
+      "id": "M001",
+      "title": "Relative-motion semantics",
+      "status": "in-progress"
+    },
+    {
+      "id": "M002",
+      "title": "Uniform torque/force budgets",
+      "status": "in-progress"
+    },
+    {
+      "id": "M003",
+      "title": "Nontrivial universal exclusion windows",
+      "status": "open"
+    },
+    {
+      "id": "M004",
+      "title": "Existential convergence witnesses",
+      "status": "open"
+    },
+    {
+      "id": "M005",
+      "title": "Real-pair application and scientific review",
+      "status": "open"
+    }
+  ]
+}
