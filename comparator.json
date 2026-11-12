@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "AsteroidPairs.no_close_slow_from_angular_budget",
-    "AsteroidPairs.no_close_slow_for_all_models"
+    "AsteroidPairs.no_close_slow_for_all_models",
+    "AsteroidPairs.central_gravity_torque_zero",
+    "AsteroidPairs.relative_torque_cancels_gravity"
   ],
   "definition_names": [],
   "permitted_axioms": [

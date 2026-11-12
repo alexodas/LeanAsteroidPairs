@@ -22,9 +22,9 @@ q'' = −G(m₁+m₂) q/‖q‖³ + f_tidal + a_NG
 
 Here `a_NG` is a **vector** difference of non-gravitational accelerations. The model must eventually specify its admissible function class and the allowed mass and observational uncertainty sets.
 
-The current formalized statements only establish **conditional algebraic and set-theoretic implications**. In particular, Lean has **not** yet proved the relative-motion equation, its torque identity, bounds on the force/torque integral, admissibility of realistic masses and NG forces, a rigorous observational enclosure, or the existence/absence of any particular encounter in historical data.
+The currently verified statements R001–R003 are conditional algebraic and set-theoretic implications. The new R004–R006 source defines an explicit three-dimensional relative acceleration field and proves **pointwise central-force torque cancellation** (pending CI). This does **not** yet derive the differential time evolution of angular momentum from an ODE solution, bound accumulated force/torque, certify realistic observation/mass/NG enclosures, or validate any historical encounter.
 
-An observational covariance region is not automatically an absolute uncertainty enclosure. Non-exclusion does not imply existence. No simulation-driven or astrophysical claim follows merely from R001–R003.
+An observational covariance region is not automatically an absolute uncertainty enclosure. Non-exclusion does not imply existence. No simulation-driven or astrophysical claim follows from R001–R006 alone.
 
 ## Acquired results — cumulative audit ledger
 
@@ -42,13 +42,25 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 **R003 — Candidate-window containment.**  
 `AsteroidPairs.event_times_subset_candidate_windows` in [`AsteroidPairs/Windows.lean`](AsteroidPairs/Windows.lean) is a set-theoretic implication from universal exclusion outside candidate windows. Lean compiled in the complete library build; **not Comparator-selected**. It does not establish existence inside the windows.
 
+<!-- RESULT:R004 -->
+**R004 — Exact cancellation of central Newtonian torque.**  
+`AsteroidPairs.central_gravity_torque_zero` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) is an exact vector algebra identity with masses and a generic radial denominator. **Comparator-targeted in this PR; verification pending new CI**.
+
+<!-- RESULT:R005 -->
+**R005 — Relative torque splits into tidal and NG torques.**  
+`AsteroidPairs.relative_torque_cancels_gravity` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) cancels central gravity and retains arbitrary differential vectors. **Comparator-targeted in this PR; verification pending new CI**.
+
+<!-- RESULT:R006 -->
+**R006 — Typed 3D relative acceleration model.**  
+`AsteroidPairs.RelativeModel.acceleration_torque` in [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) instantiates the torque identity in a model with nonzero relative separation, nonnegative masses and gravitational constant, Euclidean radius, time-/position-dependent tidal force and two time-dependent vector NG accelerations. **Lean-build only; pending new CI, not Comparator-selected**. This is an acceleration-field identity, **not yet a theorem about the derivative of angular momentum along an ODE solution**.
+
 ## Roadmap — open proof obligations
 
 <!-- ROADMAP:M001 -->
-**M001 — Relative-motion semantics.** Define 3D state spaces, mutual masses, Newtonian and tidal dynamics, and admissible vector NG accelerations with explicit existence/regularity hypotheses.
+**M001 — Relative-motion semantics (partially implemented).** R006 now introduces 3D relative states, masses, a Newtonian acceleration term and vector NG/tidal fields. Still required: physical parameter uncertainty sets, fully specified relative differential equations, collision-domain restrictions, and rigorously justified existence/regularity.
 
 <!-- ROADMAP:M002 -->
-**M002 — Dynamical bounds.** Prove torque cancellation for central mutual gravity; derive uniform angular-momentum budgets and verify their hypotheses for a parametrized family.
+**M002 — Dynamical bounds (pointwise step implemented).** R004–R006 cancel central-gravity torque at the acceleration-field level. Still required: derivative identity for \`q × q'\` on ODE solutions, integrated uniform budgets for tidal/NG forces, and hypotheses connecting those bounds to R001/R002.
 
 <!-- ROADMAP:M003 -->
 **M003 — Universal exclusion windows.** Certify a genuinely nontrivial temporal interval, including rigorous bounds over every admissible history; avoid wrapping-driven false inconclusiveness.
@@ -64,7 +76,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 - **Single CI job/workflow:** [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml), Ubuntu 24.04.
 - **Pinned toolchain:** Lean 4.35.0 and Mathlib as declared by `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
 - **Full-build gate:** `lake build AsteroidPairs Challenge Solution`, with the root `AsteroidPairs.lean` importing every substantive mathematical module.
-- **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
+- **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 and newly selected R004/R005 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
 - **Observed verification:** GitHub Actions run [43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) passed full build, independent Comparator and static proof checks.
 - **Permitted logical axioms:** `propext`, `Quot.sound`, `Classical.choice`. No `sorry`/`admit`/custom `axiom` in substantive proof sources; intentional `sorry` placeholders in standalone Challenge.
 - **Review:** no independent mathematical peer review; Palomar submission readiness is provisional.

@@ -8,7 +8,7 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.”
 
-**Present scope:** Lean and independent Comparator kernels have accepted two **conditional** angular-momentum exclusion theorems; a separate set-theoretic containment lemma compiles in Lean. We have **not** yet proved the required dynamical bounds from the gravitational equations, identified a certified convergence window for a real asteroid pair, or established a new astronomical conclusion.
+**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. This PR adds a typed spatial relative-acceleration model and classical central-force torque identities (R004–R006); their CI status must be confirmed before treating them as verified. We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
 
 ### Who may find this useful, and why?
 
@@ -52,9 +52,36 @@ Lifts R001 to every member of an abstract family of admissible models. In future
 
 If every event time outside the candidate windows is excluded, all event times inside the examined period belong to those windows. This is a set-theoretic organizational lemma; it **does not** prove an encounter exists inside any surviving window.
 
+<!-- RESULT:R004 -->
+### R004 — Central Newtonian gravity produces no relative torque
+
+**Lean statement:** `AsteroidPairs.central_gravity_torque_zero`  
+**Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
+**Verification:** Lean compilation and independent Comparator verification targeted in this PR (pending new CI).
+
+For an arbitrary relative displacement vector and arbitrary mass parameters, the cross product of the displacement with a gravitational acceleration **parallel to it** vanishes identically. This is an exact classical algebraic identity, not a new physical law; it does not by itself control an orbit over time.
+
+<!-- RESULT:R005 -->
+### R005 — Decomposition of relative torque under tidal and NG forces
+
+**Lean statement:** `AsteroidPairs.relative_torque_cancels_gravity`  
+**Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
+**Verification:** Lean compilation and independent Comparator verification targeted in this PR (pending new CI).
+
+The instantaneous torque of central mutual gravity plus arbitrary external tidal and non-gravitational vectors equals the sum of the two **external torques**. No assumption about directions of the NG forces or numerical asteroid masses is used.
+
+<!-- RESULT:R006 -->
+### R006 — Typed 3D mass/NG model and torque identity
+
+**Lean statement:** `AsteroidPairs.RelativeModel.acceleration_torque`  
+**Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean)  
+**Verification:** Lean compilation targeted in this PR; **not** Comparator-selected.
+
+A three-dimensional relative-state/model structure explicitly represents nonzero separation, nonnegative masses and gravitational parameter, time/position-dependent tidal acceleration and two time-dependent NG vector accelerations. The formalized model's Newtonian relative acceleration uses the **Euclidean radius**, not the coordinatewise maximum norm. The theorem proves the acceleration-field torque identity. **It does not yet prove an ODE product rule or integrate motion over a historical interval.**
+
 ### Verification status and reproducibility
 
-The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The selected Comparator statements are precisely R001 and R002. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
+The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The initial successful run selected R001 and R002; the pending extended comparison also targets R004 and R005. R003 and R006 remain compiled-only. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
 
 The single CI workflow is [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml). It uses Lean 4.35.0 and a pinned Mathlib revision, performs static coverage/documentation checks, builds `AsteroidPairs Challenge Solution`, then invokes independent-kernel Comparator. See [`PALOMAR.md`](PALOMAR.md) and [`formalization.yaml`](formalization.yaml) for submission-oriented scope, metadata, and fidelity details.
 
@@ -65,12 +92,12 @@ These are research objectives, not results. Their order and mathematical approac
 <!-- ROADMAP:M001 -->
 ### M001 — Formalize the physical relative-motion model
 
-Define three-dimensional relative position/velocity, mutual Newtonian gravity, admissible mass intervals, external tidal gravity, and time-dependent vector NG accelerations. State regularity and collision-avoidance assumptions without hiding uncertainty in constants.
+**Partially implemented:** typed three-dimensional relative state, Newtonian central acceleration with Euclidean radius, nonnegative mass parameters, generic tidal and vector NG accelerations (R006). **Still open:** observational admissibility sets, bounded mass intervals, full orbital equations, rigorous existence/regularity of solutions and physical collision-domain constraints.
 
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
 
-Derive the relative torque identity and computable variation bounds from the actual differential equations, with explicit quantification over admissible masses, initial states, and NG forces. Connect these hypotheses to R001 and R002.
+**Pointwise cancellation implemented:** the mutual central-force acceleration creates no torque (R004–R006). **Still open:** differentiation of \`q × q'\` along ODE solutions, controlled integrals/time variation, computable uniform bounds over the uncertainty sets, and the connection to R001/R002.
 
 <!-- ROADMAP:M003 -->
 ### M003 — Certify nontrivial excluded windows

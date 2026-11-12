@@ -36,4 +36,17 @@ theorem no_close_slow_for_all_models
       ¬(‖q m t‖ ≤ d ∧ ‖v m t‖ ≤ speedLimit) := by
   sorry
 
+open Matrix
+
+theorem central_gravity_torque_zero
+    (q : Fin 3 → ℝ) (G m1 m2 r : ℝ) :
+    q ⨯₃ ((-(G * (m1 + m2)) / r ^ 3) • q) = 0 := by
+  sorry
+
+theorem relative_torque_cancels_gravity
+    (q tidal nongrav : Fin 3 → ℝ) (G m1 m2 r : ℝ) :
+    q ⨯₃ (((-(G * (m1 + m2)) / r ^ 3) • q) + tidal + nongrav) =
+      q ⨯₃ tidal + q ⨯₃ nongrav := by
+  sorry
+
 end AsteroidPairs

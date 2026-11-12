@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "R001/R002: Comparator-verified conditional angular-momentum exclusion; R003: Lean-compiled set-theoretic window lemma. No physical force budget, real-pair history or astronomical certificate established.",
+    "scope": "R001/R002 Comparator-verified conditional exclusion; R003 Lean-compiled set-theoretic containment. New R004/R005 central-force torque algebra selected for Comparator; R006 typed 3D relative model is compiled-only; new CI pending. Time-derivative and uniform force budgets still open.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -64,14 +64,14 @@
         ],
         "framework": "ChatGPT",
         "tool_setup": "Connected GitHub and GitHub Actions (Lean 4.35, Mathlib, independent-kernel Comparator)",
-        "contributions": "GPT-6 formulated current conditional mathematical statements, drafted Lean implementations and proofs, and prepared repository documentation and CI in response to Alessandro Odasso's research line."
+        "contributions": "GPT-6 generated initial conditional exclusion theorems and later modeled 3D relative acceleration and proved classical central-force torque-cancellation identities as directed by Alessandro Odasso; ChatGPT GitHub Actions CI checks formal proof code."
       }
     ],
     "spend_usd": "not tracked",
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "R001/R002 depend on unproved physical hypotheses and do not instantiate masses, state uncertainty or NG forces. R003 is only set-theoretic. Real asteroid encounters and results from observations are not certified. Challenge placeholders are intentional."
+    "divergences": "R001/R002 use assumed angular budgets; R003 is set-theoretic. R004–R006 supply the algebraic cancellation and the relative-acceleration field, not time-derivative identities, ODE existence or integrated estimates. No observations, realistic uncertainty enclosures or real-pair events are certified."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -94,6 +94,21 @@
         "lean": "AsteroidPairs.event_times_subset_candidate_windows",
         "module": "AsteroidPairs.Windows",
         "status": "Lean 4.35 compiled in full build; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.central_gravity_torque_zero",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Source proposed; awaiting Lean/Comparator CI"
+      },
+      {
+        "lean": "AsteroidPairs.relative_torque_cancels_gravity",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Source proposed; awaiting Lean/Comparator CI"
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
+        "module": "AsteroidPairs.RelativeDynamics",
+        "status": "Source proposed; awaiting Lean compilation, not Comparator-selected"
       }
     ]
   },
@@ -151,18 +166,48 @@
       "verification": "compiled-only",
       "status": "verified-set-theoretic",
       "qualification": "Non-exclusion never implies actual existence of an encounter."
+    },
+    {
+      "id": "R004",
+      "title": "Central Newtonian gravity contributes zero relative torque",
+      "lean": "AsteroidPairs.central_gravity_torque_zero",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-and-comparator",
+      "status": "pending-CI",
+      "qualification": "Algebraic central-force identity; not an ODE or historical encounter statement."
+    },
+    {
+      "id": "R005",
+      "title": "External tidal and NG torque decomposition",
+      "lean": "AsteroidPairs.relative_torque_cancels_gravity",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-and-comparator",
+      "status": "pending-CI",
+      "qualification": "Pointwise acceleration-field torque decomposition under arbitrary external vectors."
+    },
+    {
+      "id": "R006",
+      "title": "Typed 3D relative Newtonian acceleration and torque identity",
+      "lean": "AsteroidPairs.RelativeModel.acceleration_torque",
+      "module": "AsteroidPairs.RelativeDynamics",
+      "file": "AsteroidPairs/RelativeDynamics.lean",
+      "verification": "compiled-only",
+      "status": "pending-CI",
+      "qualification": "Noncolliding state and time-dependent force model; no solution regularity or time-integrated bounds."
     }
   ],
   "research_roadmap": [
     {
       "id": "M001",
       "title": "Relative-motion semantics",
-      "status": "open"
+      "status": "in-progress"
     },
     {
       "id": "M002",
       "title": "Uniform torque/force budgets",
-      "status": "open"
+      "status": "in-progress"
     },
     {
       "id": "M003",
