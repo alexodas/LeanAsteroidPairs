@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "16 cumulative conditional/formal results: seven selected for independent Comparator (R001,R002,R004,R005,R007,R009,R011) and nine compiled-only (including M001 R016). R016 adds admissible physical inputs and a coherent noncolliding ODE motion interface but assumes the existence of a suitable trajectory. No proved ODE existence/uniqueness, calibrated observational bounds, or asteroid-specific certificate.",
+    "scope": "17 cumulative conditional/formal results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011), ten Lean-compiled-only including M001 R016 and R017. R017 proves a finite-window noncollision certificate from a strict Euclidean speed/separation margin for an assumed differentiable path. Still no ODE existence/uniqueness theorem, nonempty calibrated observational admissibility set, certified global collision avoidance, or real-pair window.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only. Run 43295157788 (commit d4fced8e) passed static checks, full Lean 4.35 compilation including the new R017 and supporting zero-preservation lemma, plus con-ron/NanoDa/Lean Comparator for seven previously selected results; R017 was not Comparator-selected."
   },
   "automation": {
     "methods": [
@@ -159,6 +159,11 @@
         "lean": "AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt",
         "module": "AsteroidPairs.AdmissibleMotion",
         "status": "Lean 4.35 full project build passed in run 43286682798; not Comparator-selected"
+      },
+      {
+        "lean": "AsteroidPairs.euclidean_noncollision_of_speed_gap",
+        "module": "AsteroidPairs.Noncollision",
+        "status": "Lean 4.35 full project build passed in run 43295157788; not Comparator-selected"
       }
     ]
   },
@@ -346,6 +351,16 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "A RelativeMotion packages coherent position/velocity, both ODE derivatives and noncollision on a time window. Lean 4.35 full build passed in run 43286682798; not Comparator-selected. Existence/uniqueness of such a motion, nonempty observationally calibrated input sets and collision avoidance are not proved."
+    },
+    {
+      "id": "R017",
+      "title": "Euclidean finite-window noncollision from a speed/separation gap",
+      "lean": "AsteroidPairs.euclidean_noncollision_of_speed_gap",
+      "module": "AsteroidPairs.Noncollision",
+      "file": "AsteroidPairs/Noncollision.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "For a supplied differentiable relative path q with derivative v on a convex time window, a uniform Euclidean speed bound V, finite time horizon T and strict initial separation margin ‖q(t₀)‖₂ > V*T imply q(t) ≠ 0 throughout the window, without assuming noncollision. Full Lean 4.35 build passed run 43295157788; not Comparator-selected. Includes separation lower bound and conditional RelativeMotion constructor. No ODE existence/uniqueness or calibrated physical speed bound is proved."
     }
   ],
   "research_roadmap": [
