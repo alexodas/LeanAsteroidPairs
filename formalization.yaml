@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration. GitHub Actions run 43286682798 (commit 31823450) passed metadata/proof-hole checks, complete Lean 4.35 compilation including new R016, and independent Comparator for the seven selected earlier results. R016 was not Comparator-selected. GitHub Actions run 43288162897 (commit 52c783f6) passed aligned registry checks (16 results, 5 roadmap items), full Lean 4.35 build including R016, and con-ron/NanoDa/Lean kernel Comparator for the original seven selected theorems; R016 remains compiled-only."
   },
   "automation": {
     "methods": [
