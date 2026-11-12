@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "15 cumulatively verified results: seven selected for independent Comparator (R001,R002,R004,R005,R007,R009,R011) and eight compiled by Lean. R011–R015 close the norm-consistency gap for conditional physical exclusions by using Euclidean L² throughout. No numerical/observational asteroid-window certificate yet.",
+    "scope": "15 cumulatively verified conditional/formal results: seven independently Comparator-selected (R001,R002,R004,R005,R007,R009,R011) and eight compiled by Lean. Run #18 revalidated the unchanged theorem library; it did not add a new theorem. M001 physical model completion is the next agreed research priority before additional M002 torque numerical work. No observational/numerical asteroid-window certificate or trajectory-existence theorem yet.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions run 43282656741 (commit ac3a4829): complete Lean 4.35 build passed, comparator con-ron verified 22311 declarations and NanoDa accepted the solution; static proof-hole and cumulative documentation checks passed."
+    "verification": "GitHub Actions run 43282656741 (commit ac3a4829) passed the complete Lean 4.35 build, Comparator con-ron (22311 declarations) and NanoDa; subsequent run 43283893004 (commit abcc6014) passed source/metadata checks, complete Lean 4.35 build and independent Comparator. The latter commit changed documentation/metadata only, not mathematical sources or Comparator configuration."
   },
   "automation": {
     "methods": [
