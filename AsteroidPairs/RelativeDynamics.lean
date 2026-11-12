@@ -78,6 +78,15 @@ noncomputable def RelativeModel.acceleration
   p.centralAcceleration s + p.tidal t s.separation +
     (p.ngSecond t - p.ngFirst t)
 
+/-- Public equation for the three acceleration contributions. The NG
+histories depend on time but **not** on relative position or velocity. -/
+theorem RelativeModel.acceleration_eq_components
+    (p : RelativeModel) (t : ℝ) (s : RelativeState) :
+    p.acceleration t s =
+      p.centralAcceleration s + p.tidal t s.separation +
+        (p.ngSecond t - p.ngFirst t) := by
+  rfl
+
 /-- Mutual Newtonian gravity contributes no torque about the relative origin.
 This holds for any mass parameters; no small-perturbation approximation. -/
 theorem central_gravity_torque_zero
