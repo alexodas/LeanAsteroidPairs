@@ -56,11 +56,19 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R007 -->
 **R007 — Differentiation of cross products of 3D trajectories.**  
-`AsteroidPairs.hasDerivAt_crossProduct` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) proves the ordinary product rule using coordinatewise differentiation. **Lean and Comparator CI pending; selected for independent checking**.
+`AsteroidPairs.hasDerivAt_crossProduct` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) proves the ordinary product rule using coordinatewise differentiation. **Lean and independent Comparator (NanoDa/con-ron) verified in run 43274767399**.
 
 <!-- RESULT:R008 -->
 **R008 — Relative angular-momentum derivative under the ODE at a time.**  
-`AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) derives external-only tidal and differential NG torque from the trajectory's position and velocity derivative hypotheses. **Lean CI pending; not Comparator-selected**. No global trajectory, time-integral budget, or astronomical event is certified.
+`AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt` in [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) derives external-only tidal and differential NG torque from the trajectory's position and velocity derivative hypotheses. **Lean 4.35 compilation verified in run 43274767399; not Comparator-selected**. No global trajectory, time-integral budget, or astronomical event is certified.
+
+<!-- RESULT:R009 -->
+**R009 — Norm variation bound from bounded vector derivative.**  
+`AsteroidPairs.norm_variation_le_of_bounded_derivative` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) establishes a Lipschitz variation estimate on a convex time interval via the mean-value theorem. **Comparator-selected, CI pending**.
+
+<!-- RESULT:R010 -->
+**R010 — Relative angular-momentum variation from a torque bound.**  
+`AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) connects differentiable relative-motion trajectories, external tidal/differential NG torque and a uniform torque bound to a finite-time variation certificate. **Lean-build only, CI pending**. The force/torque upper bound is an explicit hypothesis; no numerical real-pair certificate is claimed.
 
 ## Roadmap — open proof obligations
 
@@ -85,7 +93,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 - **Pinned toolchain:** Lean 4.35.0 and Mathlib as declared by `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
 - **Full-build gate:** `lake build AsteroidPairs Challenge Solution`, with the root `AsteroidPairs.lean` importing every substantive mathematical module.
 - **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 and newly selected R004/R005 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
-- **Observed verification:** GitHub Actions run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) passed the full mathematical build and independent Comparator for R001, R002, R004 and R005; R003 and R006 were checked in the full Lean build.
+- **Observed verification:** GitHub Actions run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) passed the full Lean build, including R008, and Comparator for R001, R002, R004, R005 and R007; R003 and R006 are Lean-compiled only. R009–R010 await the next CI run.
 - **Permitted logical axioms:** `propext`, `Quot.sound`, `Classical.choice`. No `sorry`/`admit`/custom `axiom` in substantive proof sources; intentional `sorry` placeholders in standalone Challenge.
 - **Review:** no independent mathematical peer review; Palomar submission readiness is provisional.
 

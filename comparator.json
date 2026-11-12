@@ -6,7 +6,8 @@
     "AsteroidPairs.no_close_slow_for_all_models",
     "AsteroidPairs.central_gravity_torque_zero",
     "AsteroidPairs.relative_torque_cancels_gravity",
-    "AsteroidPairs.hasDerivAt_crossProduct"
+    "AsteroidPairs.hasDerivAt_crossProduct",
+    "AsteroidPairs.norm_variation_le_of_bounded_derivative"
   ],
   "definition_names": [],
   "permitted_axioms": [

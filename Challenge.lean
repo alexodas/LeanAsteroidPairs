@@ -56,4 +56,13 @@ theorem hasDerivAt_crossProduct
       (q' ⨯₃ v t + q t ⨯₃ v') t := by
   sorry
 
+theorem norm_variation_le_of_bounded_derivative
+    (H torque : ℝ → Fin 3 → ℝ) (window : Set ℝ) (K : ℝ)
+    (hconvex : Convex ℝ window)
+    (hder : ∀ t ∈ window, HasDerivAt H (torque t) t)
+    (hbound : ∀ t ∈ window, ‖torque t‖ ≤ K)
+    (t₀ t : ℝ) (ht₀ : t₀ ∈ window) (ht : t ∈ window) :
+    ‖H t - H t₀‖ ≤ K * ‖t - t₀‖ := by
+  sorry
+
 end AsteroidPairs
