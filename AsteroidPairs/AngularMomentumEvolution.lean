@@ -37,11 +37,11 @@ theorem hasDerivAt_crossProduct
     (hasDerivAt_pi.mp hv) j
   fin_cases i
   · convert ((hqj 1).mul (hvj 2)).sub ((hqj 2).mul (hvj 1)) using 1 <;>
-      simp [Matrix.cross_apply, Pi.add_apply] <;> ring
+      simp [cross_apply, Pi.add_apply] <;> ring
   · convert ((hqj 2).mul (hvj 0)).sub ((hqj 0).mul (hvj 2)) using 1 <;>
-      simp [Matrix.cross_apply, Pi.add_apply] <;> ring
+      simp [cross_apply, Pi.add_apply] <;> ring
   · convert ((hqj 0).mul (hvj 1)).sub ((hqj 1).mul (hvj 0)) using 1 <;>
-      simp [Matrix.cross_apply, Pi.add_apply] <;> ring
+      simp [cross_apply, Pi.add_apply] <;> ring
 
 /-- The torque identity at a time t along a differentiable trajectory
 that satisfies the relative equations of motion at t.
@@ -61,6 +61,6 @@ theorem RelativeModel.relativeAngularMomentum_hasDerivAt
       q t ⨯₃ p.tidal t (q t) + q t ⨯₃ (p.ngSecond t - p.ngFirst t) := by
     rw [← hsep]
     exact p.acceleration_torque t s
-  simpa only [relativeAngularMomentum, Matrix.cross_self, zero_add, htorque] using hder
+  simpa only [relativeAngularMomentum, cross_self, zero_add, htorque] using hder
 
 end AsteroidPairs
