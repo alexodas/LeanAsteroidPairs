@@ -25,6 +25,7 @@ trajectories and does not produce a data-calibrated existence interval.
 -/
 
 open Set Filter
+open scoped NNReal Topology
 
 namespace AsteroidPairs
 
@@ -56,7 +57,7 @@ theorem RelativeModel.phaseRHS_of_noncollision
         velocity := x.2
         separation_ne_zero := hne
       }) := by
-  simp only [RelativeModel.phaseRHS, dif_pos hne]
+  simp only [RelativeModel.phaseRHS, dite_eq_left hne]
 
 /-- R018: **local, noncolliding existence under explicit Picard--Lindelöf
 hypotheses for the model's actual phase-space field**. The initial
