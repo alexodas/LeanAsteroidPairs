@@ -8,7 +8,7 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.”
 
-**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. R007–R008 establish the time-derivative identity (R007 additionally independent-kernel verified). New R009–R010 target a quantitative interval bound (pending CI). We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
+**Present scope:** R001–R002 are Comparator-verified conditional angular-momentum exclusions and R003 is Lean-compiled. The typed spatial relative-acceleration model and classical central-force torque identities R004–R006 are now verified: R004/R005 by Comparator plus independent kernels, R006 by the complete Lean build. R007–R008 establish the time-derivative identity (R007 additionally independent-kernel verified). R009–R010 now establish a quantitative interval bound (R009 independently Comparator-verified, R010 Lean-compiled). We have **not** yet derived time-integrated force bounds, certified a real pair, or established any new astronomical conclusion.
 
 ### Who may find this useful, and why?
 
@@ -102,7 +102,7 @@ Under explicit assumptions that `q'(t) = v(t)` and `v'(t)` equals the relative N
 
 **Lean statement:** `AsteroidPairs.norm_variation_le_of_bounded_derivative`  
 **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean)  
-**Verification:** Source submitted for Lean and independent Comparator CI; **pending verification**.
+**Verification:** Lean compilation and independent Comparator verified in [run 43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203).
 
 A time-dependent vector function with derivative norm bounded by `K` throughout a convex interval obeys the quantitative estimate `‖H(t) − H(t₀)‖ ≤ K ‖t − t₀‖`. This is a mathematically rigorous consequence of the mean-value inequality, not a novel inequality.
 
@@ -111,15 +111,19 @@ A time-dependent vector function with derivative norm bounded by `K` throughout 
 
 **Lean statement:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le`  
 **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean)  
-**Verification:** Submitted for full Lean compilation; **pending verification**, not Comparator-selected.
+**Verification:** Compiled by Lean 4.35 in [run 43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203); not Comparator-selected.
 
 For differentiable relative position/velocity trajectories satisfying the 3D relative acceleration equation, if the **sum of tidal and differential NG torque vectors has uniformly bounded norm**, the relative angular-momentum variation over the interval is bounded by the torque bound times the elapsed time. The mathematical bound is universal over any trajectories meeting these assumptions; the bound itself is **not** yet certified from orbital observation uncertainties or the admissible force family.
 
 ### Verification status and reproducibility
 
-The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The original run selected R001/R002. Run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) independently verified R001, R002, R004 and R005; run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) added R007 to the independently checked statements and compiled R008. R003/R006/R008 are compiled-only. R009 and R010 await the next CI run. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
+The successful GitHub Actions run [#43262922843](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43262922843) compiled the substantive library, `Challenge`, and `Solution`, then passed Comparator using the independent con-ron and NanoDa kernels. The original run selected R001/R002. Run [43270727533](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43270727533) independently verified R001, R002, R004 and R005; run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) added R007 to the independently checked statements and compiled R008. R003/R006/R008 are compiled-only. Run [43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203) also independently verified R009 and compiled R010; R003, R006, R008 and R010 remain compiled-only. `Challenge.lean` has intentional statement placeholders; the substantive library contains no `sorry`, `admit`, or custom `axiom` declarations. This does not replace checking the correctness of physical assumptions.
 
 The single CI workflow is [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml). It uses Lean 4.35.0 and a pinned Mathlib revision, performs static coverage/documentation checks, builds `AsteroidPairs Challenge Solution`, then invokes independent-kernel Comparator. See [`PALOMAR.md`](PALOMAR.md) and [`formalization.yaml`](formalization.yaml) for submission-oriented scope, metadata, and fidelity details.
+
+## Norm compatibility before physical certification
+
+The current `Vec3 = Fin 3 → ℝ` uses a coordinatewise **supremum norm**, whereas `euclideanRadius` uses the Euclidean length. Consequently the elementary inequality `‖q × v‖ ≤ ‖q‖ ‖v‖` used as an **explicit hypothesis** in R001 is *not automatic* for `Vec3` with its supremum norm; in general the cross product can be larger than that product. Before combining R001/R002 with the new physical model, the project must prove a **norm-consistent cross-product inequality** (with the correct constant), or use a fully Euclidean-normed representation and certify all conversions. No real-pair exclusion certificate is yet inferred from R009/R010.
 
 ## Roadmap — results **not yet demonstrated**
 

@@ -64,11 +64,11 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R009 -->
 **R009 — Norm variation bound from bounded vector derivative.**  
-`AsteroidPairs.norm_variation_le_of_bounded_derivative` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) establishes a Lipschitz variation estimate on a convex time interval via the mean-value theorem. **Comparator-selected, CI pending**.
+`AsteroidPairs.norm_variation_le_of_bounded_derivative` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) establishes a Lipschitz variation estimate on a convex time interval via the mean-value theorem. **Lean and independent Comparator verified in run 43276150203**.
 
 <!-- RESULT:R010 -->
 **R010 — Relative angular-momentum variation from a torque bound.**  
-`AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) connects differentiable relative-motion trajectories, external tidal/differential NG torque and a uniform torque bound to a finite-time variation certificate. **Lean-build only, CI pending**. The force/torque upper bound is an explicit hypothesis; no numerical real-pair certificate is claimed.
+`AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` in [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) connects differentiable relative-motion trajectories, external tidal/differential NG torque and a uniform torque bound to a finite-time variation certificate. **Lean 4.35 compiled in run 43276150203; not Comparator-selected**. The force/torque upper bound is an explicit hypothesis; no numerical real-pair certificate is claimed.
 
 ## Roadmap — open proof obligations
 
@@ -87,13 +87,17 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 <!-- ROADMAP:M005 -->
 **M005 — Astronomical instantiation and review.** Compare a real pair against the current scientific literature and observational uncertainty; seek expert scrutiny before any novelty/relevance claim.
 
+## Norm consistency for physical thresholds
+
+The modeled `Vec3` is a function `Fin 3 → ℝ` with a **supremum norm**, while `euclideanRadius` explicitly denotes Euclidean length. The R001 geometric cross-product bound, with coefficient one, is a **hypothesis**, not a proved fact in this normed representation: it is not valid in general for the supremum norm. Combining R001/R002 with R009/R010 requires a proved, norm-consistent inequality (including any necessary constant) or a Euclidean-normed representation with certified conversions. This gap precludes an asteroid-specific exclusion claim at present.
+
 ## Verification and submission packaging
 
 - **Single CI job/workflow:** [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml), Ubuntu 24.04.
 - **Pinned toolchain:** Lean 4.35.0 and Mathlib as declared by `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
 - **Full-build gate:** `lake build AsteroidPairs Challenge Solution`, with the root `AsteroidPairs.lean` importing every substantive mathematical module.
 - **Independent verification:** `lake comparator`, with NanoDa and con-ron, for R001/R002 and newly selected R004/R005 using `Challenge.lean`, `Solution.lean`, `comparator.json`.
-- **Observed verification:** GitHub Actions run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) passed the full Lean build, including R008, and Comparator for R001, R002, R004, R005 and R007; R003 and R006 are Lean-compiled only. R009–R010 await the next CI run.
+- **Observed verification:** GitHub Actions run [43274767399](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43274767399) passed the full Lean build, including R008, and Comparator for R001, R002, R004, R005 and R007; R003 and R006 are Lean-compiled only. R009 was additionally Comparator-verified and R010 compiled in [run 43276150203](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43276150203).
 - **Permitted logical axioms:** `propext`, `Quot.sound`, `Classical.choice`. No `sorry`/`admit`/custom `axiom` in substantive proof sources; intentional `sorry` placeholders in standalone Challenge.
 - **Review:** no independent mathematical peer review; Palomar submission readiness is provisional.
 

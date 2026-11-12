@@ -45,7 +45,7 @@
     }
   ],
   "status": {
-    "scope": "Comparator verified R001/R002 and R004/R005; R003 and R006 Lean compiled; R007 Comparator verified in 43274767399, R008 Lean compiled there. R009/R010 proposed: quantified variation bound from torque norm on convex time windows (CI pending). No observational model-specific force bounds or real-pair exclusions yet.",
+    "scope": "Verified: R001/R002 and R004/R005, R007/R009 by independent Comparator; R003/R006/R008/R010 compiled in the full Lean build. R009–R010 establish a conditional bounded-torque time-window variation estimate. Missing: numerical/validated force envelopes, norm-consistent event cross bound and real-pair certificates.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -53,7 +53,7 @@
       "Quot.sound",
       "Classical.choice"
     ],
-    "verification": "GitHub Actions 43274767399: complete Lean build, Comparator with NanoDa/con-ron accepted five selected statements (R001/R002/R004/R005/R007). New R009/R010 require next CI."
+    "verification": "GitHub Actions run 43276150203: complete Lean 4.35 build passed (9057 jobs), Comparator con-ron accepted 19675 declarations and NanoDa accepted the solution. All six selected theorem statements checked; four additional results compiled only."
   },
   "automation": {
     "methods": [
@@ -71,7 +71,7 @@
     "notes": "Alessandro Odasso initiated and guides the scientific research program to evaluate LLM capabilities in scientific research; GPT-6 devised and formalized the present conditional lemmas. Exact mathematical novelty and relevance remain unassessed by independent scientists."
   },
   "fidelity": {
-    "divergences": "New R009/R010 are conditional finite-time mean-value bounds; a uniform torque norm bound is assumed, not derived from certified astrometric uncertainty, masses or vector NG force histories. The 3D vector type currently carries a Pi/sup norm; a future physical event certificate must make the angular-momentum norm and event thresholds consistent. No real asteroidal encounter/exclusion is certified."
+    "divergences": "R009/R010 assume a uniform external torque norm bound and differentiable model-consistent motion; astronomical data and realistic uncertainty envelopes not yet certified. Vec3 has Pi/sup norm whereas euclideanRadius is Euclidean; the R001 cross-product norm condition with coefficient one is not automatic in this norm and cannot be applied to the physical trajectory without a corrected estimate or norm conversion. No real-pair event/window claim."
   },
   "review": {
     "status": "No claims of originality/priority/significance; automatic assessments are provisional; scientific community/expert peer review must judge novelty and relevance.",
@@ -123,12 +123,12 @@
       {
         "lean": "AsteroidPairs.norm_variation_le_of_bounded_derivative",
         "module": "AsteroidPairs.AngularMomentumBudget",
-        "status": "Source proposed; Lean and Comparator CI pending"
+        "status": "Lean compilation and independent Comparator NanoDa/con-ron verified, run 43276150203"
       },
       {
         "lean": "AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le",
         "module": "AsteroidPairs.AngularMomentumBudget",
-        "status": "Source proposed; Lean compilation CI pending"
+        "status": "Lean compiled, run 43276150203; not Comparator-selected"
       }
     ]
   },
@@ -244,8 +244,8 @@
       "module": "AsteroidPairs.AngularMomentumBudget",
       "file": "AsteroidPairs/AngularMomentumBudget.lean",
       "verification": "compiled-and-comparator",
-      "status": "pending-CI",
-      "qualification": "Classical mean-value inequality applied to vector-valued derivatives; K is assumed."
+      "status": "verified-conditional",
+      "qualification": "Classical mean-value inequality applied to vector-valued derivatives; K is assumed. Lean and Comparator NanoDa/con-ron verified in run 43276150203."
     },
     {
       "id": "R010",
@@ -254,8 +254,8 @@
       "module": "AsteroidPairs.AngularMomentumBudget",
       "file": "AsteroidPairs/AngularMomentumBudget.lean",
       "verification": "compiled-only",
-      "status": "pending-CI",
-      "qualification": "Quantifies over model-consistent differentiable relative trajectories, with assumed uniform tidal and NG torque bound."
+      "status": "verified-conditional",
+      "qualification": "Quantifies over model-consistent differentiable relative trajectories, with assumed uniform tidal and NG torque bound. Lean compiled in run 43276150203 (not Comparator-selected)."
     }
   ],
   "research_roadmap": [
