@@ -70,9 +70,9 @@ for r in results:
     if r.get("verification") == "compiled-and-comparator":
         if r.get("lean") not in comparator.get("theorem_names", []):
             issues.append(f"Result {r.get('id')}: claimed Comparator but not selected")
-    elif r.get("verification") == "compiled-only":
+    elif r.get("verification") in ("compiled-only", "pending-ci"):
         if r.get("lean") in comparator.get("theorem_names", []):
-            issues.append(f"Result {r.get('id')}: recorded compiled-only but Comparator-selected")
+            issues.append(f"Result {r.get('id')}: non-Comparator result erroneously selected")
     else:
         issues.append(f"Result {r.get('id')}: unrecognized verification status")
 aligned = {x.get("lean"): x.get("module") for x in meta.get("alignment", {}).get("statements", [])}

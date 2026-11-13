@@ -50,7 +50,7 @@ private theorem joint_continuousAt_of_uniform_lipschitz
   obtain ⟨rx, hrx, hxBall⟩ := Metric.nhds_basis_ball.mem_iff.mp hstates
   have hK : 0 ≤ (K : ℝ) := K.property
   have hKplus : 0 < (K : ℝ) + 1 := by positivity
-  let δ : ℝ := min rt (min rx (min dt (ε / (2 * ((K : ℝ) + 1))))
+  let δ : ℝ := min rt (min rx (min dt (ε / (2 * ((K : ℝ) + 1)))))
   have hfrac : 0 < ε / (2 * ((K : ℝ) + 1)) := by positivity
   have hδ : 0 < δ := by
     dsimp [δ]
