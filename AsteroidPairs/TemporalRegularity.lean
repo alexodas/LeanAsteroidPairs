@@ -16,9 +16,10 @@ a uniform spatial Lipschitz constant on one neighborhood over that set.
 The NG histories are time-only and disappear from spatial differences.
 
 The tidal envelope is an explicit assumption, not a theorem about
-observed perturbations. The results do not establish joint continuity,
-uniform temporal boundedness, the full IsPicardLindelof hypothesis,
-uniqueness, global motion or an asteroid-pair certificate.
+observed perturbations. These theorems alone do not prove joint continuity, but R023 subsequently
+derives it conditionally; proposed R024 addresses local boundedness.
+The full IsPicardLindelof hypothesis, physical force assumptions,
+uniqueness, global motion and real-pair certificates remain open.
 -/
 
 open scoped NNReal Topology
