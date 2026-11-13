@@ -11,7 +11,9 @@ R023 establishes joint continuity of the time-dependent phase field at a
 noncolliding reference pair, conditional on a spatial tidal Lipschitz
 envelope and time continuity of the tide and the two NG histories.
 R024 derives a finite local norm bound on a positive-radius cylinder
-which avoids collision. The radius and force bound are not calibrated,
+which avoids collision. Proposed R025 combines this type of bound
+with time-uniform spatial Lipschitzness on a single radius. The
+radius and force bound are not calibrated,
 and the complete Picard--Lindelof hypotheses are still open.
 -/
 
