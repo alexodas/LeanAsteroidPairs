@@ -90,11 +90,12 @@ theorem RelativeModel.noncolliding_phase_solutions_eventuallyEq_of_forces
     have hcenter : states ∈ 𝓝 (β t₀) := by
       simpa only [hβ₀] using hstates
     exact hβcont.preimage_mem_nhds hcenter
+  have htimesEvent : ∀ᶠ t in 𝓝 t₀, t ∈ times := htimes
   have htimeLipschitz :
       ∀ᶠ t in 𝓝 t₀,
         LipschitzOnWith (1 + Kg + Kt)
           (p.phaseRHS t) states :=
-    htimes.mono (fun t ht => hlip t ht)
+    htimesEvent.mono (fun t ht => hlip t ht)
   exact ODE_solution_unique_of_eventually
     htimeLipschitz
     (hαPhase.and hαstates)
