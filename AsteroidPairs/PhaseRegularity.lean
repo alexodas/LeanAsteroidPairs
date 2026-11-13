@@ -26,8 +26,10 @@ a *common assumed* spatial tidal Lipschitz envelope to a time-uniform
 spatial bound on the full phase field, and gives a separate time-
 continuity theorem at a fixed noncolliding state. R023 subsequently
 proves joint continuity under explicit force assumptions; R024
-establishes a local norm bound under the same conditions. Observational validation and complete
-Picard–Lindelöf premises remain open.
+establishes a local norm bound under the same conditions. R025 supplies
+a shared cylinder; R026 constructs the full conditional Picard–Lindelöf premises
+under stronger temporal force continuity.
+Observational validation remains open.
 -/
 
 open scoped NNReal Topology

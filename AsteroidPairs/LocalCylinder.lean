@@ -15,10 +15,10 @@ R025 strengthens the local bridge: under the same explicit assumptions,
 a *single positive radius* supports noncollision, a finite field-norm
 bound, and the time-uniform spatial Lipschitz estimate simultaneously.
 
-This does not prove the complete `IsPicardLindelof` structure: its
-closed-ball and closed-interval domain, continuity in time at every
-state in that domain, and the time-length/field-bound inequality must
-still be addressed. No observational force envelope is certified.
+R025 alone does not prove the complete `IsPicardLindelof` structure.
+R026 addresses the closed-ball/closed-interval domain, per-state
+time continuity and length inequality under the *stronger* assumption
+of temporal continuity at every position. No observational force envelope is certified.
 -/
 
 open scoped NNReal Topology
