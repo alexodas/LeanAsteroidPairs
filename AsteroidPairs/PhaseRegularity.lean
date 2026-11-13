@@ -21,10 +21,12 @@ totalized field agrees with a smooth expression without collision
 branching. The C¹ theorem yields an existential local Lipschitz
 constant in the *actual Cartesian phase-space norm*.
 
-The conclusion is pointwise in time: it does not establish a uniform
-space-Lipschitz constant on a time interval, time-continuity of the
-tidal or NG histories, a global collision-domain bound, the complete
-Picard–Lindelöf assumption of R018, or observational calibration.
+The R021 conclusion is pointwise in time. R022 subsequently transfers
+a *common assumed* spatial tidal Lipschitz envelope to a time-uniform
+spatial bound on the full phase field, and gives a separate time-
+continuity theorem at a fixed noncolliding state. Neither module
+verifies real force-history assumptions, joint time-state continuity,
+the complete Picard–Lindelöf hypothesis or observational calibration.
 -/
 
 open scoped NNReal Topology
@@ -38,6 +40,15 @@ noncomputable def RelativeModel.regularPhaseField (p : RelativeModel)
     (t : ℝ) (x : RelativePhase) : RelativePhase :=
   (x.2, p.cartesianNewtonianField x.1 +
     p.tidal t x.1 + (p.ngSecond t - p.ngFirst t))
+
+/-- Expose the nonsingular field formula to downstream time-regularity
+lemmas without unfolding an imported definition. -/
+theorem RelativeModel.regularPhaseField_eq
+    (p : RelativeModel) (t : ℝ) (x : RelativePhase) :
+    p.regularPhaseField t x =
+      (x.2, p.cartesianNewtonianField x.1 +
+        p.tidal t x.1 + (p.ngSecond t - p.ngFirst t)) := by
+  rfl
 
 /-- The field used for R018 agrees with the nonsingular smooth
 expression at every phase-space state with nonzero separation. -/
