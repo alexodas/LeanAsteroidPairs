@@ -25,8 +25,9 @@ R022 proves conditional uniform spatial bounds and fixed-state time
 continuity; R023 proves conditional joint continuity. R024 now
 establishes a local magnitude bound on a collision-free cylinder.
 R025 proves that one radius supports the field bound and spatial
-Lipschitzness. Deriving physical hypotheses and the full Picard--Lindelöf conditions
-for observational forces remains open.
+Lipschitzness. Proposed R026 derives the full conditional Picard--Lindelöf
+structure with stronger all-position temporal tidal/NG assumptions.
+Verifying those assumptions for observational forces remains open.
 The theorem does not prove global continuation or uniqueness of physical
 trajectories and does not produce a data-calibrated existence interval.
 -/
