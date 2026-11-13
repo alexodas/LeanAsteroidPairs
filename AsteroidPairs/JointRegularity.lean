@@ -112,7 +112,7 @@ private theorem joint_continuousAt_of_uniform_lipschitz
         dist (f y.1 y.2) (f y.1 x₀) + dist (f y.1 x₀) (f t₀ x₀) :=
       dist_triangle _ _ _
     _ ≤ (K : ℝ) * dist y.2 x₀ + dist (f y.1 x₀) (f t₀ x₀) :=
-      exact add_le_add hspatial (le_refl _)
+      add_le_add hspatial (le_refl _)
     _ < ε := by linarith
 
 /-- R023: R020/R022's common Newtonian-and-tidal spatial bound,
