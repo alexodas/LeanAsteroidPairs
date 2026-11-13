@@ -17,7 +17,7 @@ The NG histories are time-only and disappear from spatial differences.
 
 The tidal envelope is an explicit assumption, not a theorem about
 observed perturbations. These theorems alone do not prove joint continuity, but R023 subsequently
-derives it conditionally; proposed R024 addresses local boundedness.
+derives it conditionally; R024 establishes a conditional local norm bound.
 The full IsPicardLindelof hypothesis, physical force assumptions,
 uniqueness, global motion and real-pair certificates remain open.
 -/

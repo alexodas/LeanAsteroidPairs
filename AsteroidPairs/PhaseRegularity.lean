@@ -25,8 +25,8 @@ The R021 conclusion is pointwise in time. R022 subsequently transfers
 a *common assumed* spatial tidal Lipschitz envelope to a time-uniform
 spatial bound on the full phase field, and gives a separate time-
 continuity theorem at a fixed noncolliding state. R023 subsequently
-proves joint continuity under explicit force assumptions; proposed
-R024 derives a local norm bound. Observational validation and complete
+proves joint continuity under explicit force assumptions; R024
+establishes a local norm bound under the same conditions. Observational validation and complete
 Picard–Lindelöf premises remain open.
 -/
 

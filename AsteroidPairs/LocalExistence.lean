@@ -22,8 +22,8 @@ R021 further derives fixed-time local spatial Lipschitz regularity of
 the *complete* noncolliding phase field when the tidal force is C¹ in
 position; time-only NG terms require no spatial Lipschitz assumption.
 R022 proves conditional uniform spatial bounds and fixed-state time
-continuity; R023 proves conditional joint continuity. Proposed R024
-further derives a local magnitude bound on a collision-free cylinder.
+continuity; R023 proves conditional joint continuity. R024 now
+establishes a local magnitude bound on a collision-free cylinder.
 Deriving physical hypotheses and the full Picard--Lindelöf conditions
 for observational forces remains open.
 The theorem does not prove global continuation or uniqueness of physical
