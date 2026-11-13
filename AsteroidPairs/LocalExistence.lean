@@ -31,8 +31,9 @@ R027 composes R026 with the present R018 theorem so that
 local solution existence follows from explicit conditional force
 regularity instead of a supplied Picard--Lindelöf certificate.
 Verifying those assumptions for observational forces remains open.
-The theorem does not prove global continuation or uniqueness of physical
-trajectories and does not produce a data-calibrated existence interval.
+R018 itself does not prove uniqueness or global continuation and does
+not provide a data-calibrated existence interval. Proposed R028
+separately addresses local uniqueness of physical phase solution germs.
 -/
 
 open Set Filter
