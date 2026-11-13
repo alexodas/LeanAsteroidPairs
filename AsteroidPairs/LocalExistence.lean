@@ -27,6 +27,9 @@ establishes a local magnitude bound on a collision-free cylinder.
 R025 proves that one radius supports the field bound and spatial
 Lipschitzness. R026 derives the full conditional Picard--Lindelöf structure
 under stronger all-position temporal tidal/NG assumptions.
+R027 composes R026 with the present R018 theorem so that
+local solution existence follows from explicit conditional force
+regularity instead of a supplied Picard--Lindelöf certificate.
 Verifying those assumptions for observational forces remains open.
 The theorem does not prove global continuation or uniqueness of physical
 trajectories and does not produce a data-calibrated existence interval.
