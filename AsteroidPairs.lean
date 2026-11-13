@@ -15,3 +15,4 @@ import AsteroidPairs.JointRegularity
 import AsteroidPairs.LocalBoundedness
 import AsteroidPairs.LocalCylinder
 import AsteroidPairs.PicardLindelof
+import AsteroidPairs.ForceRegularityExistence
