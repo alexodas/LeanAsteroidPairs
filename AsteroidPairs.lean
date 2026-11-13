@@ -12,3 +12,4 @@ import AsteroidPairs.CartesianRegularity
 import AsteroidPairs.PhaseRegularity
 import AsteroidPairs.TemporalRegularity
 import AsteroidPairs.JointRegularity
+import AsteroidPairs.LocalBoundedness
