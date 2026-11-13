@@ -25,8 +25,7 @@ not statements about observed perturbations; the uniform spatial tide
 envelope is still explicitly assumed. No observational calibration,
 common interval across uncertain models, physical uniqueness theorem or
 global continuation is claimed. The artificial value assigned at
-collision is not used inside the resulting phase ball. Proposed R027
-applies this certificate to R018 to obtain a local physical ODE
+collision is not used inside the resulting phase ball. R027 applies this certificate to R018 to obtain a local physical ODE
 trajectory without an externally supplied Picard--Lindelöf hypothesis.
 -/
 
