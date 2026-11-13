@@ -22,8 +22,8 @@ The tidal envelope and time-continuity assumptions remain hypotheses,
 not validated observational facts. Joint continuity alone is not the
 full Picard--Lindelof property. R024 subsequently derives a conditional
 local magnitude bound. R025 assembles the spatial Lipschitz
-estimate and the bound on one radius. Proposed R026 addresses the
-complete Picard--Lindelof domain conditionally on stronger temporal
+estimate and the bound on one radius. R026 addresses the complete Picard--Lindelof domain
+conditionally on stronger temporal
 force continuity; astronomical calibration and other dynamical
 obligations remain open.
 -/

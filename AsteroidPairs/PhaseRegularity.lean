@@ -27,8 +27,8 @@ spatial bound on the full phase field, and gives a separate time-
 continuity theorem at a fixed noncolliding state. R023 subsequently
 proves joint continuity under explicit force assumptions; R024
 establishes a local norm bound under the same conditions. R025 supplies
-a shared cylinder; proposed R026 constructs the full conditional
-Picard–Lindelöf premises under stronger temporal force continuity.
+a shared cylinder; R026 constructs the full conditional Picard–Lindelöf premises
+under stronger temporal force continuity.
 Observational validation remains open.
 -/
 

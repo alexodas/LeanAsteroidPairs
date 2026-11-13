@@ -16,7 +16,7 @@ a *single positive radius* supports noncollision, a finite field-norm
 bound, and the time-uniform spatial Lipschitz estimate simultaneously.
 
 R025 alone does not prove the complete `IsPicardLindelof` structure.
-Proposed R026 addresses the closed-ball/closed-interval domain, per-state
+R026 addresses the closed-ball/closed-interval domain, per-state
 time continuity and length inequality under the *stronger* assumption
 of temporal continuity at every position. No observational force envelope is certified.
 -/
