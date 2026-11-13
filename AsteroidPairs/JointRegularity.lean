@@ -21,7 +21,8 @@ presuppose continuity at collision.
 The tidal envelope and time-continuity assumptions remain hypotheses,
 not validated observational facts. Joint continuity alone is not the
 full Picard--Lindelof property. R024 subsequently derives a conditional
-local magnitude bound; suitable Picard--Lindelof domains, calibration
+local magnitude bound. R025 assembles the spatial Lipschitz
+estimate and the bound on one radius; suitable Picard--Lindelof domains, calibration
 and other dynamical obligations remain open.
 -/
 
