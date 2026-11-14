@@ -301,4 +301,121 @@ theorem RelativeModel.unitPointSourceTidalBenchmark_exists_local_motion
   simpa only [p, RelativeModel.unitPointSourceTidalBenchmark,
     Pi.zero_apply, sub_self, map_zero, add_zero] using hder
 
+
+/-!
+## R034: local C¹ regularity of the *exact* nonlinear point-source tide
+
+R033 defined the inverse-cube point-source acceleration and exact
+two-position differential acceleration, but established only algebraic
+identities of its proposed linearization tensor. The next analytical
+bridge is to verify differentiability of the actual nonlinear field
+away from the point-source singularity, using R019's verified Euclidean
+Newtonian regularity and R020's exact Cartesian/Euclidean conversion.
+
+These R034 statements do not identify the Fréchet derivative with
+R033's explicit tidal matrix and do not establish a quantitative
+Taylor remainder, ephemeris-based force model, or asteroid encounter.
+R034 passed full Lean 4.35 source compilation in GitHub Actions #92
+(43614671372). It is compiled-only, not individually Comparator-selected.
+The final documentation-status head still requires its own full CI.
+-/
+
+/-- The exact point-source acceleration in Cartesian coordinates is
+the same physical Newtonian acceleration whose Euclidean smoothness
+was established in R019, transported back by the canonical conversion.
+No coordinate sup norm is substituted for the physical L² radius. -/
+theorem NewtonianPointSource.accelerationField_eq_physical
+    (c : NewtonianPointSource) (x : Vec3) :
+    c.accelerationField x =
+      WithLp.ofLp
+        (physicalNewtonianAcceleration c.gravitationalParameter
+          (toPhysicalVec3 x)) := by
+  rw [NewtonianPointSource.accelerationField,
+    physicalNewtonianAcceleration_eq_smul]
+  rw [← euclideanRadius_eq_physical_norm]
+  rw [WithLp.ofLp_smul, ofLp_toPhysicalVec3]
+
+/-- The exact source field, not merely its candidate tidal tensor,
+is C¹ at every nonzero source separation, by transporting R019's
+Euclidean regularity to the actual Cartesian source field. -/
+theorem NewtonianPointSource.accelerationField_contDiffAt
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    ContDiffAt ℝ 1 c.accelerationField x := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hn : e x ≠ 0 := by
+    intro hzero
+    apply hx
+    apply e.injective
+    simpa only [map_zero] using hzero
+  have hphys : ContDiffAt ℝ 1
+      (physicalNewtonianAcceleration c.gravitationalParameter) (e x) :=
+    physicalNewtonianAcceleration_contDiffAt
+      c.gravitationalParameter (e x) hn
+  have hcomp : ContDiffAt ℝ 1
+      (fun y : Vec3 =>
+        e.symm (physicalNewtonianAcceleration
+          c.gravitationalParameter (e y))) x :=
+    (e.symm.contDiff.contDiffAt).comp x
+      (hphys.comp x e.contDiff.contDiffAt)
+  have hfield : c.accelerationField =
+      (fun y : Vec3 =>
+        e.symm (physicalNewtonianAcceleration
+          c.gravitationalParameter (e y))) := by
+    funext y
+    rw [c.accelerationField_eq_physical y,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+    rfl
+  rw [hfield]
+  exact hcomp
+
+/-- R034: the *exact nonlinear* point-source differential acceleration
+q ↦ gμ(R+q)−gμ(R) is C¹ wherever its displaced source separation
+R+q is nonzero. This is an analytical regularity theorem for the exact
+force, not an identification of the linearization tensor with its
+Fréchet derivative and not a quantified Taylor bound. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_contDiffAt
+    (c : NewtonianPointSource) (q : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    ContDiffAt ℝ 1 c.exactDifferentialAcceleration q := by
+  have hbase : ContDiffAt ℝ 1
+      c.accelerationField (c.displacement + q) :=
+    c.accelerationField_contDiffAt (c.displacement + q) hsep
+  have htranslate : ContDiffAt ℝ 1
+      (fun z : Vec3 => c.displacement + z) q :=
+    contDiffAt_const.add contDiffAt_id
+  have hcomp : ContDiffAt ℝ 1
+      (fun z : Vec3 => c.accelerationField (c.displacement + z)) q :=
+    hbase.comp q htranslate
+  have hconstant : ContDiffAt ℝ 1
+      (fun _ : Vec3 => c.accelerationField c.displacement) q :=
+    contDiffAt_const
+  change ContDiffAt ℝ 1
+    (fun z : Vec3 =>
+      c.accelerationField (c.displacement + z) -
+        c.accelerationField c.displacement) q
+  exact hcomp.sub hconstant
+
+/-- The source/reference noncollision assumption in R033 puts zero
+relative displacement in the regular part of the exact nonlinear
+differential field. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_contDiffAt_zero
+    (c : NewtonianPointSource) :
+    ContDiffAt ℝ 1 c.exactDifferentialAcceleration 0 := by
+  apply c.exactDifferentialAcceleration_contDiffAt 0
+  simpa only [add_zero] using c.displacement_ne_zero
+
+/-- The exact differential field stays away from the source
+singularity on some neighborhood of zero relative displacement;
+no numerical common radius across uncertain sources is supplied. -/
+theorem NewtonianPointSource.eventually_noncollision_of_relative_zero
+    (c : NewtonianPointSource) :
+    ∀ᶠ q : Vec3 in 𝓝 (0 : Vec3), c.displacement + q ≠ 0 := by
+  have hcont : ContinuousAt
+      (fun q : Vec3 => c.displacement + q) (0 : Vec3) :=
+    continuousAt_const.add continuousAt_id
+  have hbase : c.displacement + (0 : Vec3) ≠ 0 := by
+    simpa only [add_zero] using c.displacement_ne_zero
+  exact hcont.eventually_ne hbase
+
 end AsteroidPairs
