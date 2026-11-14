@@ -23,10 +23,13 @@ positive time radius, and verifies the four fields of Mathlib's
 These global-in-time hypotheses are mathematical sufficient conditions,
 not statements about observed perturbations; the uniform spatial tide
 envelope is still explicitly assumed. No observational calibration,
-common interval across uncertain models, physical uniqueness theorem or
-global continuation is claimed. The artificial value assigned at
-collision is not used inside the resulting phase ball. R027 applies this certificate to R018 to obtain a local physical ODE
-trajectory without an externally supplied Picard--Lindelöf hypothesis.
+common interval across uncertain models or global continuation is claimed.
+R028 separately proves local uniqueness of classical physical solution
+germs under the spatial tidal bound (Lean run #70). The artificial
+value assigned at collision is not used inside the resulting phase
+ball. R027 applies this certificate to R018 to construct a local
+physical ODE trajectory without an externally supplied Picard--Lindelöf
+hypothesis.
 -/
 
 open Set Metric

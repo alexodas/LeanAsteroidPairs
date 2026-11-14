@@ -22,8 +22,9 @@ physical acceleration equation throughout an open time neighborhood.
 The assumed tidal spatial envelope and temporal regularity are *not*
 validated for a physical uncertainty class. The existence window and
 its constants may depend on the selected model and initial state; no
-calibrated interval, family-uniform domain, uniqueness, global
-continuation, or asteroid-specific encounter conclusion follows.
+calibrated interval or family-uniform domain, global continuation,
+or asteroid-specific encounter conclusion follows. R028 separately proves local uniqueness of classical physical
+solution germs under the spatial tidal envelope (Lean run #70).
 -/
 
 open scoped NNReal Topology

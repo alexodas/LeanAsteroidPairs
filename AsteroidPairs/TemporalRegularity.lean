@@ -20,8 +20,9 @@ observed perturbations. These theorems alone do not prove joint continuity, but 
 derives it conditionally; R024 establishes a conditional local norm
 bound, and R025 puts both estimates on one cylinder. R026 constructs a conditional full IsPicardLindelof certificate given
 stronger temporal continuity of all position-evaluated tidal histories.
-The real physical force assumptions,
-uniqueness, global motion and real-pair certificates remain open.
+The real physical force assumptions, global motion and real-pair
+certificates remain open. R028 proves local uniqueness of classical noncolliding solutions
+under the R022 spatial envelope (Lean run #70).
 -/
 
 open scoped NNReal Topology
