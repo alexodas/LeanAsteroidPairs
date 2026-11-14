@@ -33,7 +33,8 @@ regularity instead of a supplied Picard--Lindelöf certificate.
 Verifying those assumptions for observational forces remains open.
 R018 itself does not prove uniqueness or global continuation and does
 not provide a data-calibrated existence interval. R028 separately proves local uniqueness of classical physical
-phase solution germs (Lean run #70).
+phase solution germs (Lean run #70). R029 uses R027 to construct a local `RelativeMotion` and apply
+R016's torque identity (Lean run #73).
 -/
 
 open Set Filter
