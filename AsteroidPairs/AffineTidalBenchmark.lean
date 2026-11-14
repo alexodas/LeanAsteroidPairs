@@ -39,9 +39,9 @@ not a calibrated planetary tidal history. An arbitrary `A` and offset
 gravitational tides. No observational uncertainty-family validation,
 family-uniform existence time, numerical torque budget, global uniqueness,
 continuation or specific asteroid encounter is inferred.
-Proposed R031 separately handles continuous time-dependent linear
-operator histories with zero tide at zero separation; it remains
-mathematical and CI-unverified, not a planetary force certificate.
+R031 also handles continuous time-dependent linear operator histories
+with zero tide at zero separation; its local existence/torque theorem
+passed Lean compilation in runs #79/#81, not a planetary force certificate.
 -/
 
 open Matrix
