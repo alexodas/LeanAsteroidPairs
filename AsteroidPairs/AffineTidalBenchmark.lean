@@ -28,6 +28,8 @@ The derived local motion has exactly the external torque
 `q ⨯₃ A q + q ⨯₃ b t + q ⨯₃ (ngSecond t - ngFirst t)`.
 A concrete mass-positive benchmark instance with zero NG terms is
 defined below to demonstrate mathematical nonemptiness.
+Both theorem declarations and the example compiled in GitHub Actions
+run #77 (43574404975); R030 is not individually Comparator-selected.
 
 **Scientific boundary:** this is an illustrative affine-force class,
 not a calibrated planetary tidal history. An arbitrary `A` and offset
