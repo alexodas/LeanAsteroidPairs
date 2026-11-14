@@ -32,7 +32,7 @@ namespace AsteroidPairs
 abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
 
 /-- Interpret Cartesian coordinates as a Euclidean-normed physical vector. -/
-def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp 2 q
+def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal) q
 
 /-- The Cartesian-to-physical Euclidean map preserves the zero vector.
 This also makes the property available to downstream modules, where
