@@ -24,6 +24,8 @@ a numerical orbit certificate or physical non-vacuity for a real pair.
 R031 broadens the mathematical benchmark to continuous operator-valued
 tidal histories with zero force at zero separation (Lean runs #79/#81);
 observational admissibility remains unverified.
+R032 gives symmetric/trace-free Cartesian operator histories with a
+Lean-compiled nonzero mathematical example (run #85), not calibrated admissible forces.
 -/
 
 open Matrix

@@ -42,6 +42,8 @@ continuation or specific asteroid encounter is inferred.
 R031 also handles continuous time-dependent linear operator histories
 with zero tide at zero separation; its local existence/torque theorem
 passed Lean compilation in runs #79/#81, not a planetary force certificate.
+R032 proves symmetric/trace-free Cartesian tensor identities for
+time-dependent linear tides (Lean #85).
 -/
 
 open Matrix
