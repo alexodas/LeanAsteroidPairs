@@ -151,7 +151,9 @@ linear tide, and zero time-only NG histories. The model's fields
 are defined explicitly in this module so the benchmark corollary
 can reduce them without unfolding a non-exposed imported definition.
 This adjustment addresses the first R032 CI #84 elaboration error;
-the replacement is pending a new full Lean CI. Not ephemeris data. -/
+the corrected theorem and benchmark compiled in full GitHub Actions run
+#85 (43592393832); R032 is compiled-only, not Comparator-selected.
+Not ephemeris data. -/
 noncomputable def RelativeModel.symmetricTraceFreeDiagonalBenchmark :
     RelativeModel where
   gravitationalConstant := 1

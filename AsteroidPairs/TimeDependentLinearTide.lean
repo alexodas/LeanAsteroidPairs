@@ -14,8 +14,8 @@ R030's final PR #15 head passed Actions #78 and merged into main at
 on its original source commit and #81 after PR #16 was retargeted to main.
 R031 is compiled-only, not individually Comparator-selected.
 R031's final PR #16 commit passed CI #82, merged into main at
-f61b2bb3, and postmerge CI #83 passed. Proposed R032 narrows the class
-to symmetric, trace-free matrix histories (CI pending).
+f61b2bb3, and postmerge CI #83 passed. R032 restricts the class to symmetric, trace-free matrix histories,
+with bilinear reciprocity and a nonzero example (Lean #85).
 R031 instead considers a genuinely **time-dependent** family
 `A : ℝ → (Vec3 →L[ℝ] Vec3)` and a purely linear differential tide
 
