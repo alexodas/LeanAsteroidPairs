@@ -31,7 +31,7 @@ if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M) != ["Mathlib
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.AngularMomentum", "AsteroidPairs.RelativeDynamics", "AsteroidPairs.AngularMomentumEvolution", "AsteroidPairs.AngularMomentumBudget", "AsteroidPairs.EuclideanGeometry"]:
     issues.append("Solution must import substantive proof module")
 for theorem in expected:
-    if not re.search(r"\btheorem\s+" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
+    if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
 imports = re.findall(r"^import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)
