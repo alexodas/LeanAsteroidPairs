@@ -32,8 +32,8 @@ local solution existence follows from explicit conditional force
 regularity instead of a supplied Picard--Lindelöf certificate.
 Verifying those assumptions for observational forces remains open.
 R018 itself does not prove uniqueness or global continuation and does
-not provide a data-calibrated existence interval. Proposed R028
-separately addresses local uniqueness of physical phase solution germs.
+not provide a data-calibrated existence interval. R028 separately proves local uniqueness of classical physical
+phase solution germs (Lean run #70).
 -/
 
 open Set Filter

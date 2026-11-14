@@ -13,9 +13,9 @@ envelope and time continuity of the tide and the two NG histories.
 R024 derives a finite local norm bound on a positive-radius cylinder
 which avoids collision. R025 combines this type of bound
 with time-uniform spatial Lipschitzness on a single radius. The
-radius and force bound are not calibrated. R026 provides a conditional full Picard--Lindelof bridge
-with extra temporal-force
-regularity; no physical calibration is established.
+radius and force bound are not calibrated. R026 provides a conditional full Picard--Lindelof bridge under stronger
+temporal regularity; R028 separately proves conditional local uniqueness
+of classical physical solutions. No physical calibration is established.
 -/
 
 open scoped NNReal Topology
