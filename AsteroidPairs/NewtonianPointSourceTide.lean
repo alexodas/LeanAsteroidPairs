@@ -152,7 +152,9 @@ radius-square identity. No zero-trace hypothesis is assumed.
 The first R033 CI #88 failed at an unavailable `Matrix.dotProduct`
 qualified name and an over-aggressive `norm_num` simplification;
 this corrected proof uses the root-level `dotProduct` and exact
-cardinality/cast rewriting. A new full Lean CI is pending. -/
+cardinality/cast rewriting. The corrected full Lean source successfully
+compiled in GitHub Actions #89 (43609218051); R033 is compiled-only,
+not individually Comparator-selected. -/
 theorem NewtonianPointSource.tidalMatrix_trace_zero
     (c : NewtonianPointSource) : c.tidalMatrix.trace = 0 := by
   have hsq := c.dotProduct_self_eq_radius_sq

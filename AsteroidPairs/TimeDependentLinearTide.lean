@@ -16,8 +16,8 @@ R031 is compiled-only, not individually Comparator-selected.
 R031's final PR #16 commit passed CI #82, merged into main at
 f61b2bb3, and postmerge CI #83 passed. R032 restricts the class to symmetric, trace-free matrix histories,
 with bilinear reciprocity and a nonzero example (Lean #85; merged main #87).
-Proposed R033 supplies an inverse-cube point-source tidal matrix template,
-not yet a proven Fréchet derivative or observed force (CI pending).
+R033 Lean-compiles an inverse-cube point-source tidal matrix template
+(run #89), without proving its Fréchet derivative or observed force.
 R031 instead considers a genuinely **time-dependent** family
 `A : ℝ → (Vec3 →L[ℝ] Vec3)` and a purely linear differential tide
 
