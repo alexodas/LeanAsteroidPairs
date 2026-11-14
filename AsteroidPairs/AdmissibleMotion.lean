@@ -25,7 +25,9 @@ R031 broadens the mathematical benchmark to continuous operator-valued
 tidal histories with zero force at zero separation (Lean runs #79/#81);
 observational admissibility remains unverified.
 R032 gives symmetric/trace-free Cartesian operator histories with a
-Lean-compiled nonzero mathematical example (run #85), not calibrated admissible forces.
+Lean-compiled nonzero mathematical example (run #85, postmerge #87), not calibrated admissible forces.
+R033 adds a Lean-compiled inverse-cube point-source formula and
+mathematical source example (run #89), not observational admissibility.
 -/
 
 open Matrix

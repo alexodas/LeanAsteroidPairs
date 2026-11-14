@@ -32,7 +32,9 @@ R031 specializes R029 to a continuous time-varying linear differential
 tide, deriving a local uniform operator-norm bound without an assumed
 tidal spatial Lipschitz constant (Lean runs #79/#81).
 R032 restricts this operator family to symmetric, trace-free
-Cartesian tensors with proved bilinear reciprocity (Lean #85).
+Cartesian tensors with proved bilinear reciprocity (Lean #85; postmerge #87).
+R033 specializes that class to an explicit Newtonian point-source
+inverse-cube tensor template (Lean #89), without physical Jacobian identification.
 -/
 
 open Matrix
