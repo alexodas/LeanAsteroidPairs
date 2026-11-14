@@ -352,13 +352,13 @@ The module **proves directly from this explicit inverse-cube-law formula**, rath
 <!-- RESULT:R034 -->
 ### R034 — C¹ regularity of the exact nonlinear point-source differential acceleration (proposed)
 
-**Lean statement:** \`AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_contDiffAt\`  
-**Source:** [\`AsteroidPairs/NewtonianPointSourceTide.lean\`](AsteroidPairs/NewtonianPointSourceTide.lean)  
+**Lean statement:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_contDiffAt`  
+**Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
 **Verification:** **Proposed on a separate draft PR; CI pending.** The R034 proof source has **not yet** been certified by a successful Lean build or individually checked by Comparator. The previously merged R001–R033 remain 33 Lean-compiled results; R034 must not be counted among them until verification succeeds.
 
-The new proof attempts to identify \`NewtonianPointSource.accelerationField\` in Cartesian coordinates with the existing physical Newtonian field via the exact \`toPhysicalVec3\` conversion and Euclidean radius (R019/R020). It then transports the established Euclidean C¹ regularity to the *actual nonlinear* source acceleration at every nonzero separation. For any relative offset \`q\` with \`R + q ≠ 0\`, composition with translation and subtraction of a constant give \`ContDiffAt ℝ 1\` of the **exact differential acceleration** \`gμ(R+q)−gμ(R)\` at \`q\`. In particular, it is C¹ at \`q=0\` because R033 assumes \`R ≠ 0\`, and the source separation stays nonzero locally.
+The new proof attempts to identify `NewtonianPointSource.accelerationField` in Cartesian coordinates with the existing physical Newtonian field via the exact `toPhysicalVec3` conversion and Euclidean radius (R019/R020). It then transports the established Euclidean C¹ regularity to the *actual nonlinear* source acceleration at every nonzero separation. For any relative offset `q` with `R + q ≠ 0`, composition with translation and subtraction of a constant give `ContDiffAt ℝ 1` of the **exact differential acceleration** `gμ(R+q)−gμ(R)` at `q`. In particular, it is C¹ at `q=0` because R033 assumes `R ≠ 0`, and the source separation stays nonzero locally.
 
-**Analytical boundary:** this does **not** prove that R033's explicit candidate matrix equals \`fderiv ℝ gμ R\`, nor quantify any Taylor remainder, identify a physically calibrated operator norm, verify planetary ephemerides or establish a real asteroid encounter. The next objective remains the exact Fréchet-Jacobian identification, and R034 is not a substitute for it.
+**Analytical boundary:** this does **not** prove that R033's explicit candidate matrix equals `fderiv ℝ gμ R`, nor quantify any Taylor remainder, identify a physically calibrated operator norm, verify planetary ephemerides or establish a real asteroid encounter. The next objective remains the exact Fréchet-Jacobian identification, and R034 is not a substitute for it.
 
 ### Verification status and reproducibility
 
