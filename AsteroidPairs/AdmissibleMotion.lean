@@ -17,7 +17,9 @@ The last obligation is NOT proved here. The structure below packages a
 solution and its regularity as hypotheses; R027 subsequently derives a
 local phase solution under mathematical force regularity, and R029
 constructs this `RelativeMotion` interface from it to apply R016's torque
-identity (Lean run #73). Neither result establishes calibrated observational admissibility,
+identity (Lean run #73). Proposed R030 instantiates a mathematically
+explicit fixed-linear-plus-continuous-offset tidal class, still without
+calibrating observational admissibility. Neither result establishes
 a numerical orbit certificate or physical non-vacuity for a real pair.
 -/
 
