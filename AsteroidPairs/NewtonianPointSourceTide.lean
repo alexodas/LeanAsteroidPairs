@@ -106,7 +106,7 @@ noncomputable def NewtonianPointSource.tidalMatrix
 
 /-- The explicit inverse-cube-law matrix formula is symmetric for
 every admissible source configuration; symmetry is a theorem here,
-not a separately supplied tensor axiom. -/
+not a separately supplied tensor assumption. -/
 theorem NewtonianPointSource.tidalMatrix_symmetric
     (c : NewtonianPointSource) : c.tidalMatrix.IsSymm := by
   have houter :

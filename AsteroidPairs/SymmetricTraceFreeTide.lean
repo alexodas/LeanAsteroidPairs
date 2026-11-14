@@ -38,6 +38,10 @@ tidal/torque bound, uniform existence interval across an uncertain
 model family, global continuation, or actual asteroid encounter is
 established. Symmetry and trace-freeness do not by themselves certify
 astrophysical validity.
+R032's final documentation CI #86 and postmerge main CI #87 passed.
+Proposed R033 specializes the symmetric trace-free class to an explicit
+inverse-cube-law point-source tensor matrix formula; proving its actual
+Fréchet derivative relationship and physical calibration remains open.
 -/
 
 open Matrix
