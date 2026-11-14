@@ -315,8 +315,9 @@ Newtonian regularity and R020's exact Cartesian/Euclidean conversion.
 These R034 statements do not identify the Fréchet derivative with
 R033's explicit tidal matrix and do not establish a quantitative
 Taylor remainder, ephemeris-based force model, or asteroid encounter.
-The R034 statements are proposed and must not be described as Lean-
-compiled before the full GitHub Actions check succeeds.
+R034 passed full Lean 4.35 source compilation in GitHub Actions #92
+(43614671372). It is compiled-only, not individually Comparator-selected.
+The final documentation-status head still requires its own full CI.
 -/
 
 /-- The exact point-source acceleration in Cartesian coordinates is
