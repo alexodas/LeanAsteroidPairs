@@ -26,6 +26,8 @@ The foundational statements R001–R003 are conditional algebraic and set-theore
 
 An observational covariance region is not automatically an absolute uncertainty enclosure. Non-exclusion does not imply existence. No simulation-driven or astrophysical claim follows from R001–R006 alone.
 
+**Active Comparator policy (14 November 2026; proposed):** only R015 is selected by `comparator.json`. Earlier R001/R002/R004/R005/R007/R009/R011 NanoDa/con-ron checks remain independently verified **historical** evidence, with their proof modules intact. The new R015 Challenge reproduces exact model definitions (Mathlib-only imports) and the theorem's actual physical assumptions; no astrophysical calibration is claimed. Direct R015 Comparator success is pending. Independent PR #22 retains the R037/M006 changes.
+
 ## Acquired results — cumulative audit ledger
 
 These same stable result IDs appear in [`README.md`](README.md) and [`formalization.yaml`](formalization.yaml). Prior results must not be dropped during subsequent merges.
@@ -88,7 +90,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R015 -->
 **R015 — Norm-consistent physical model conditional exclusion.**  
-`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); not Comparator-selected**.
+`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` in [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean). Combines Euclidean geometric cross-product bound, ODE torque evolution and bounded time horizon into a single conditional exclusion. No data-specific K or hmin certified. **Lean 4.35 compilation verified in [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); now the sole active Comparator candidate, awaiting direct independent CI**.
 
 <!-- RESULT:R016 -->
 **R016 — State-consistent noncolliding relative-motion torque derivative.**  
@@ -199,7 +201,7 @@ Outstanding scientific and formalization obligations now center on validating th
 
 ## Verification and submission packaging
 
-**Current verification:** R033 postmerge [GitHub Actions #91 (43613877430)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43613877430) passed on `main` `2ace17752534`; R034 source [GitHub Actions #92 (43614671372)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43614671372) passed on PR #19 `34dacfc9c6c3`. Total **36 Lean-compiled results (7 Comparator-selected, 29 compiled-only)** following R036 source CI #99; five milestones. Final documentation-promotion [GitHub Actions #93](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43615762477) passed on `b3c06ca4f1ae`; [PR #19](https://github.com/alexodas/LeanAsteroidPairs/pull/19) merged at `2d0549cd33d9`. R035's initial Actions #95 failed Lean, while corrected source Actions #96 passed full Lean and independent Comparator rechecks of seven older selected results. R035's final documentation-head Actions #97 passed and PR #20 merged as `cc9727fc4e32`. R036 source [GitHub Actions #99 (43620346875)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43620346875) passed and R036 is compiled-only; the final documentation-status commit still needs its own full green CI before merge.
+**Current verification (historical CI snapshot follows; active Comparator now selects R015 alone, pending direct CI):** R033 postmerge [GitHub Actions #91 (43613877430)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43613877430) passed on `main` `2ace17752534`; R034 source [GitHub Actions #92 (43614671372)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43614671372) passed on PR #19 `34dacfc9c6c3`. Total **36 Lean-compiled results (7 Comparator-selected, 29 compiled-only)** following R036 source CI #99; five milestones. Final documentation-promotion [GitHub Actions #93](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43615762477) passed on `b3c06ca4f1ae`; [PR #19](https://github.com/alexodas/LeanAsteroidPairs/pull/19) merged at `2d0549cd33d9`. R035's initial Actions #95 failed Lean, while corrected source Actions #96 passed full Lean and independent Comparator rechecks of seven older selected results. R035's final documentation-head Actions #97 passed and PR #20 merged as `cc9727fc4e32`. R036 source [GitHub Actions #99 (43620346875)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43620346875) passed and R036 is compiled-only; the final documentation-status commit still needs its own full green CI before merge.
 
 
 
