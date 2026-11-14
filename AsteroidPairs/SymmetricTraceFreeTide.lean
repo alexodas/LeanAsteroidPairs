@@ -147,11 +147,23 @@ theorem RelativeModel.exists_local_motion_with_torque_of_symmetric_traceFree_tid
 
 /-- A concrete nonzero symmetric trace-free tensor benchmark:
 positive unit masses and gravitation, constant diag(1,-1,0)
-linear tide, and zero time-only NG histories. Not ephemeris data. -/
+linear tide, and zero time-only NG histories. The model's fields
+are defined explicitly in this module so the benchmark corollary
+can reduce them without unfolding a non-exposed imported definition.
+This adjustment addresses the first R032 CI #84 elaboration error;
+the replacement is pending a new full Lean CI. Not ephemeris data. -/
 noncomputable def RelativeModel.symmetricTraceFreeDiagonalBenchmark :
-    RelativeModel :=
-  RelativeModel.timeDependentLinearTidalBenchmark
-    (fun _ => SymmetricTraceFreeTidalTensor.diagonalBenchmark.toOperator)
+    RelativeModel where
+  gravitationalConstant := 1
+  firstMass := 1
+  secondMass := 1
+  gravitationalConstant_nonneg := by norm_num
+  firstMass_nonneg := by norm_num
+  secondMass_nonneg := by norm_num
+  tidal := fun _ q =>
+    SymmetricTraceFreeTidalTensor.diagonalBenchmark.toOperator q
+  ngFirst := fun _ => 0
+  ngSecond := fun _ => 0
 
 /-- The explicit nonzero diagonal tensor model constructs a local
 noncolliding physical motion with its exact tidal torque derivative.
@@ -196,7 +208,6 @@ theorem RelativeModel.symmetricTraceFreeDiagonalBenchmark_exists_local_motion
   intro t ht
   have hder := (htorque t ht).1
   simpa only [p, RelativeModel.symmetricTraceFreeDiagonalBenchmark,
-    RelativeModel.timeDependentLinearTidalBenchmark,
     Pi.zero_apply, sub_self, map_zero, add_zero] using hder
 
 end AsteroidPairs
