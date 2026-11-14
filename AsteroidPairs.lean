@@ -19,3 +19,4 @@ import AsteroidPairs.ForceRegularityExistence
 import AsteroidPairs.LocalUniqueness
 import AsteroidPairs.LocalMotionBridge
 import AsteroidPairs.AffineTidalBenchmark
+import AsteroidPairs.TimeDependentLinearTide
