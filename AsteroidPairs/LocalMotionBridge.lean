@@ -28,6 +28,9 @@ R030 verifies the tidal regularity assumptions for a specific
 fixed-linear-plus-continuous-offset affine benchmark and invokes R029
 (Lean run #77),
 without claiming astrophysical fidelity or calibrated force bounds.
+Proposed R031 will also specialize R029 to a continuous time-varying
+linear differential tide, deriving a local uniform operator-norm bound
+without an assumed tidal spatial Lipschitz constant (CI pending).
 -/
 
 open Matrix

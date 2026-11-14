@@ -21,6 +21,9 @@ identity (Lean run #73). R030 proves local existence and the torque derivative f
 explicit fixed-linear-plus-continuous-offset tidal class (Lean run #77),
 still without calibrating observational admissibility. Neither result establishes
 a numerical orbit certificate or physical non-vacuity for a real pair.
+Proposed R031 broadens the mathematical benchmark to continuous
+operator-valued tidal histories with zero force at zero separation;
+observational admissibility remains unverified (CI pending).
 -/
 
 open Matrix
