@@ -178,6 +178,6 @@ theorem RelativeModel.affineTidalBenchmark_exists_local_motion
   intro t ht
   have hder := htorque t ht
   simpa only [p, RelativeModel.affineTidalBenchmark, Pi.zero_apply,
-    sub_self, cross_zero, add_zero] using hder
+    sub_self, map_zero, add_zero] using hder
 
 end AsteroidPairs
