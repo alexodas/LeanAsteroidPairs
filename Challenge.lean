@@ -92,13 +92,3 @@ theorem RelativeModel.euclidean_excludes_close_slow
   sorry
 
 end AsteroidPairs
-
-/- Temporary diagnostic for exact Comparator declaration equality.
-   This will be removed before verification/promotion. -/
-open Lean Elab Command in
-run_cmd do
-  let some (.defnInfo ci) := (← getEnv).find? `AsteroidPairs.toPhysicalVec3
-    | throwError "missing toPhysicalVec3 probe target"
-  logInfo m!"R015_TO_PHYSICAL_PROBE type: {repr ci.type}"
-  logInfo m!"R015_TO_PHYSICAL_PROBE value: {repr ci.value}"
-
