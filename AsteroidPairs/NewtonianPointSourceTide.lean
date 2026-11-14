@@ -142,13 +142,17 @@ theorem NewtonianPointSource.dotProduct_self_eq_radius_sq
     c.displacement ⬝ᵥ c.displacement =
         (c.displacement 0) ^ 2 + (c.displacement 1) ^ 2 +
           (c.displacement 2) ^ 2 := by
-            simp only [Matrix.dotProduct, Fin.sum_univ_three]
+            simp only [dotProduct, Fin.sum_univ_three]
             ring
     _ = euclideanRadius c.displacement ^ 2 := hsq.symm
 
 /-- The explicit inverse-cube-law tensor is exactly trace-free in 3D.
 This uses tr(R Rᵀ)=R·R and tr(I₃)=3, with the **Euclidean**
-radius-square identity. No zero-trace hypothesis is assumed. -/
+radius-square identity. No zero-trace hypothesis is assumed.
+The first R033 CI #88 failed at an unavailable `Matrix.dotProduct`
+qualified name and an over-aggressive `norm_num` simplification;
+this corrected proof uses the root-level `dotProduct` and exact
+cardinality/cast rewriting. A new full Lean CI is pending. -/
 theorem NewtonianPointSource.tidalMatrix_trace_zero
     (c : NewtonianPointSource) : c.tidalMatrix.trace = 0 := by
   have hsq := c.dotProduct_self_eq_radius_sq
@@ -160,7 +164,8 @@ theorem NewtonianPointSource.tidalMatrix_trace_zero
   simp only [Matrix.trace_smul, Matrix.trace_sub,
     Matrix.trace_vecMulVec, Matrix.trace_one, smul_eq_mul]
   rw [hsq]
-  norm_num [Fintype.card_fin] <;> ring
+  simp only [Fintype.card_fin, Nat.cast_ofNat]
+  ring
 
 /-- Package a Newtonian inverse-cube-law candidate tidal matrix
 into R032's symmetric, trace-free linear tide interface.

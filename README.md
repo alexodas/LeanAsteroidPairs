@@ -335,7 +335,7 @@ The main theorem assumes a time-indexed history `A : ℝ → SymmetricTraceFreeT
 
 **Lean statement:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_pointSource_linearization`  
 **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
-**Verification:** **Proposed, Lean 4.35 CI pending; not individually Comparator-selected.**
+**Verification:** **Proposed; corrected Lean 4.35 CI pending; not individually Comparator-selected.** [GitHub Actions #88 (43608505258)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43608505258) failed on initial R033 commit `0ec0361c8e2035120333d78d29ba37c8f0572cb0` during `NewtonianPointSourceTide.lean` compilation: line 145 used a non-existent qualified `Matrix.dotProduct` (the definition is the root-level `dotProduct`), causing the radius-square proof to fail; at line 163, `norm_num [Fintype.card_fin] <;> ring` left an extra normalization goal `(μ=0 ∨ ‖R‖₂=0) ∨ True`. Static source/metadata/proof-hole coverage passed; Comparator installation and independent rechecks were **skipped** after Lean failed. The correction uses `dotProduct` without the invalid qualifier and rewrites finite cardinality/casts with `simp only [Fintype.card_fin, Nat.cast_ofNat]` before closing the algebraic trace calculation by `ring`. **The corrected source has not yet passed CI.**
 
 R033 defines `NewtonianPointSource` with a nonnegative source gravitational parameter `μ` and a nonzero source/reference displacement `R : Vec3`. It makes the **exact nonlinear Newtonian acceleration** `g_μ(x)=-(μ/‖x‖₂³)x` explicit using the physical Euclidean radius, and separately defines the exact two-position differential acceleration `g_μ(R+q)-g_μ(R)`, proving it vanishes at `q=0`.
 
