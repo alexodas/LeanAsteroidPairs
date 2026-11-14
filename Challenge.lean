@@ -94,3 +94,7 @@ theorem RelativeModel.euclidean_excludes_close_slow
   sorry
 
 end AsteroidPairs
+
+/- Temporary Comparator diagnostics: remove before final CI. -/
+set_option pp.all true in
+#print AsteroidPairs.euclideanRadius

@@ -125,3 +125,7 @@ theorem RelativeModel.acceleration_torque
     (euclideanRadius s.separation)
 
 end AsteroidPairs
+
+/- Temporary Comparator diagnostics: remove before final CI. -/
+set_option pp.all true in
+#print AsteroidPairs.euclideanRadius
