@@ -13,9 +13,12 @@ This module separates three obligations:
   of the chosen window;
 * the question whether such a trajectory exists for actual physical data.
 
-The last obligation is NOT proved here. In particular, the structure below
-packages a solution and its regularity as hypotheses; it is not a Picard–Lindelöf
-existence theorem, a numerical orbit certificate, or a proof of non-vacuity.
+The last obligation is NOT proved here. The structure below packages a
+solution and its regularity as hypotheses; R027 subsequently derives a
+local phase solution under mathematical force regularity, and proposed R029
+constructs this `RelativeMotion` interface from it to apply R016's torque
+identity. Neither result establishes calibrated observational admissibility,
+a numerical orbit certificate or physical non-vacuity for a real pair.
 -/
 
 open Matrix
