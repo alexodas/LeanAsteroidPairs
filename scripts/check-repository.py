@@ -9,15 +9,7 @@ root = Path(__file__).resolve().parent.parent
 config = json.loads((root / "comparator.json").read_text())
 meta = json.loads((root / "formalization.yaml").read_text())
 issues = []
-expected = [
-  "AsteroidPairs.no_close_slow_from_angular_budget",
-  "AsteroidPairs.no_close_slow_for_all_models",
-  "AsteroidPairs.central_gravity_torque_zero",
-  "AsteroidPairs.relative_torque_cancels_gravity",
-  "AsteroidPairs.hasDerivAt_crossProduct",
-  "AsteroidPairs.norm_variation_le_of_bounded_derivative",
-  "AsteroidPairs.euclidean_cross_norm_le",
-]
+expected = ["AsteroidPairs.RelativeModel.euclidean_excludes_close_slow"]
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:

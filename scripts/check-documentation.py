@@ -67,14 +67,16 @@ for r in results:
         continue
     if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(r.get("lean", "").rsplit(".", 1)[-1]) + r"\b", path.read_text(encoding="utf-8")):
         issues.append(f"Result {r.get('id')} theorem not declared in {r.get('file')}")
-    if r.get("verification") == "compiled-and-comparator":
+    if r.get("verification") in ("compiled-and-comparator", "pending-comparator"):
         if r.get("lean") not in comparator.get("theorem_names", []):
-            issues.append(f"Result {r.get('id')}: claimed Comparator but not selected")
-    elif r.get("verification") in ("compiled-only", "pending-ci"):
+            issues.append(f"Result {r.get('id')}: active Comparator claim not selected")
+    elif r.get("verification") in ("compiled-only", "pending-ci", "historical-comparator"):
         if r.get("lean") in comparator.get("theorem_names", []):
-            issues.append(f"Result {r.get('id')}: non-Comparator result erroneously selected")
+            issues.append(f"Result {r.get('id')}: inactive result selected")
     else:
         issues.append(f"Result {r.get('id')}: unrecognized verification status")
+if [r.get("lean") for r in results if r.get("verification") in ("compiled-and-comparator", "pending-comparator")] != comparator.get("theorem_names", []):
+    issues.append("Active Comparator config and result registry disagree")
 aligned = {x.get("lean"): x.get("module") for x in meta.get("alignment", {}).get("statements", [])}
 for r in results:
     if aligned.get(r.get("lean")) != r.get("module"):
