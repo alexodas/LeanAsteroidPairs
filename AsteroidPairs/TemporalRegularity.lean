@@ -25,6 +25,9 @@ certificates remain open. R028 proves local uniqueness of classical noncolliding
 under the R022 spatial envelope (Lean run #70). R030 derives an explicit time-uniform spatial tide bound `‖A‖` for a
 fixed bounded linear operator plus continuous time-only offset,
 using the Cartesian/Pi-space operator norm (Lean run #77).
+R031 derives a local time-uniform Lipschitz bound from continuity
+of the norm of time-dependent linear tidal operators rather than
+assuming such a bound (Lean runs #79/#81).
 -/
 
 open scoped NNReal Topology

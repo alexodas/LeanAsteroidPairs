@@ -29,7 +29,9 @@ The derived local motion has exactly the external torque
 A concrete mass-positive benchmark instance with zero NG terms is
 defined below to demonstrate mathematical nonemptiness.
 Both theorem declarations and the example compiled in GitHub Actions
-run #77 (43574404975); R030 is not individually Comparator-selected.
+run #77 (43574404975), and the final documentation-aligned PR #15
+head passed run #78 (43575232070) before merge into main at 439552f4;
+R030 is not individually Comparator-selected.
 
 **Scientific boundary:** this is an illustrative affine-force class,
 not a calibrated planetary tidal history. An arbitrary `A` and offset
@@ -37,6 +39,9 @@ not a calibrated planetary tidal history. An arbitrary `A` and offset
 gravitational tides. No observational uncertainty-family validation,
 family-uniform existence time, numerical torque budget, global uniqueness,
 continuation or specific asteroid encounter is inferred.
+R031 also handles continuous time-dependent linear operator histories
+with zero tide at zero separation; its local existence/torque theorem
+passed Lean compilation in runs #79/#81, not a planetary force certificate.
 -/
 
 open Matrix
