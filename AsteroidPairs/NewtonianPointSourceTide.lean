@@ -160,8 +160,7 @@ theorem NewtonianPointSource.tidalMatrix_trace_zero
   simp only [Matrix.trace_smul, Matrix.trace_sub,
     Matrix.trace_vecMulVec, Matrix.trace_one, smul_eq_mul]
   rw [hsq]
-  norm_num [Fintype.card_fin]
-  ring
+  norm_num [Fintype.card_fin] <;> ring
 
 /-- Package a Newtonian inverse-cube-law candidate tidal matrix
 into R032's symmetric, trace-free linear tide interface.
