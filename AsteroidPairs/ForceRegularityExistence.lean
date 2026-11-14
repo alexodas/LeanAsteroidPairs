@@ -26,7 +26,8 @@ calibrated interval or family-uniform domain, global continuation,
 or asteroid-specific encounter conclusion follows. R028 separately proves local uniqueness of classical physical
 solution germs under the spatial tidal envelope (Lean run #70). R029 packages the R027 local trajectory into R016's `RelativeMotion`
 interface and derives its exact external-torque angular-momentum
-identity (Lean run #73).
+identity (Lean run #73). R030 instantiates the required tidal spatial and temporal hypotheses
+for an affine benchmark `Aq+b(t)` (Lean run #77).
 -/
 
 open scoped NNReal Topology

@@ -24,6 +24,10 @@ remain explicit and unvalidated for observational asteroid models. No
 calibrated numerical interval, mass/force uncertainty-family certificate,
 global continuation, global uniqueness or actual asteroid encounter is
 inferred from this purely conditional local existence theorem.
+R030 verifies the tidal regularity assumptions for a specific
+fixed-linear-plus-continuous-offset affine benchmark and invokes R029
+(Lean run #77),
+without claiming astrophysical fidelity or calibrated force bounds.
 -/
 
 open Matrix
