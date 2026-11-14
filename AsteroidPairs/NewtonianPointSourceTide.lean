@@ -491,7 +491,7 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero
 
 
 /-!
-## R036 (PROPOSED): scalar product-rule decomposition of the true Newtonian derivative
+## R036: scalar product-rule decomposition of the true Newtonian derivative (Lean-compiled in #99)
 
 The actual inverse-cube acceleration is a scalar Euclidean radial
 prefactor times Cartesian displacement. The proposed R036 theorem
@@ -502,7 +502,10 @@ differentiable at the chosen point. R036 does not derive that
 assumption from noncollision, compute its scalar radial derivative,
 identify R033's candidate tidal matrix with the actual derivative,
 prove a Taylor remainder, or validate any astronomical data.
-No complete Lean CI on R036 has succeeded yet.
+Full Lean 4.35 and independent Comparator rechecks passed in
+GitHub Actions #99 (43620346875) on 22f2325aaeafb4e4a6566c6498786303749dfce8;
+R036 is compiled-only, not individually Comparator-selected. The final
+documentation-status HEAD still requires full CI on its exact SHA.
 -/
 
 /-- Scalar Euclidean inverse-cube prefactor in the exact force. -/
