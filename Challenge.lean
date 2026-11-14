@@ -92,3 +92,10 @@ theorem RelativeModel.euclidean_excludes_close_slow
   sorry
 
 end AsteroidPairs
+
+/- Temporary diagnostic: expose fully elaborated declarations for the two
+   independently compiled modules. Remove before any final CI. -/
+set_option pp.all true in
+#print AsteroidPairs.toPhysicalVec3
+set_option pp.all true in
+#print AsteroidPairs.PhysicalVec3
