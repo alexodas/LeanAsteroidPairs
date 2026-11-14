@@ -24,9 +24,9 @@ abbrev Vec3 := Fin 3 → ℝ
 
 /-- The Euclidean radius of a displacement vector (NOT the Pi/sup norm). -/
 noncomputable def euclideanRadius (q : Vec3) : ℝ :=
-  Real.sqrt (q ⟨0, Nat.zero_lt_succ 2⟩ ^ 2 +
-    q ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ^ 2 +
-    q ⟨2, Nat.lt_succ_self 2⟩ ^ 2)
+  Real.sqrt (q (Fin.castSucc (Fin.castSucc (Fin.last 0))) ^ 2 +
+    q (Fin.castSucc (Fin.last 1)) ^ 2 +
+    q (Fin.last 2) ^ 2)
 
 /-- A noncolliding relative state, with relative position and velocity. -/
 structure RelativeState where
@@ -94,7 +94,3 @@ theorem RelativeModel.euclidean_excludes_close_slow
   sorry
 
 end AsteroidPairs
-
-/- Temporary Comparator diagnostics: remove before final CI. -/
-set_option pp.all true in
-#print AsteroidPairs.euclideanRadius
