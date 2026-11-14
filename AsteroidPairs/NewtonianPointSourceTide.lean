@@ -422,7 +422,7 @@ theorem NewtonianPointSource.eventually_noncollision_of_relative_zero
 
 
 /-!
-## R035 (proposed, pending CI): exact nonlinear tide Fréchet derivative
+## R035: exact nonlinear tide Fréchet derivative (Lean-compiled in #96)
 
 The new proposed identity transports the actual derivative from the
 Newtonian source acceleration at R+q to the two-position force
@@ -431,7 +431,10 @@ explicit candidate tidal matrix, nor prove a quantitative remainder.
 Initial GitHub Actions #95 (43617129728) failed at the final `simpa`
 step of R035's auxiliary HasFDerivAt proof; the definition of the
 exact force difference was not explicit in the expected type.
-A corrective `change` is proposed, but full Lean CI is pending.
+The corrected source passed full Lean 4.35/Comparator workflow in
+Actions #96 (43617829173) on 9429a6e53decf1af0de271404da319e59378f479.
+R035 is Lean-compiled-only, not individually Comparator-selected. Its
+final documentation-status HEAD still requires a separate green CI.
 -/
 
 /-- The exact nonlinear point-source force difference has the
