@@ -428,7 +428,10 @@ The new proposed identity transports the actual derivative from the
 Newtonian source acceleration at R+q to the two-position force
 gμ(R+q) - gμ(R). It does NOT identify the derivative with R033's
 explicit candidate tidal matrix, nor prove a quantitative remainder.
-R035 has NOT yet passed full Lean CI.
+Initial GitHub Actions #95 (43617129728) failed at the final `simpa`
+step of R035's auxiliary HasFDerivAt proof; the definition of the
+exact force difference was not explicit in the expected type.
+A corrective `change` is proposed, but full Lean CI is pending.
 -/
 
 /-- The exact nonlinear point-source force difference has the
@@ -453,8 +456,15 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_hasFDerivAt
         (ContinuousLinearMap.id ℝ Vec3)) q :=
     hfield.comp q hshift
   have hminus := hcompose.sub_const (c.accelerationField c.displacement)
-  simpa only [ContinuousLinearMap.comp_id,
-    NewtonianPointSource.exactDifferentialAcceleration] using hminus
+  -- The first R035 CI #95 failed because `simpa` did not unfold
+  -- the force-difference definition in the expected type. Expose it
+  -- explicitly before simplifying the derivative operator.
+  change HasFDerivAt
+    (fun z : Vec3 =>
+      c.accelerationField (c.displacement + z) -
+        c.accelerationField c.displacement)
+    (fderiv ℝ c.accelerationField (c.displacement + q)) q
+  simpa only [ContinuousLinearMap.comp_id] using hminus
 
 /-- R035: the derivative of the exact two-position Newtonian
 difference equals the actual acceleration derivative at R+q. -/
