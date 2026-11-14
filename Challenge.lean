@@ -95,6 +95,7 @@ end AsteroidPairs
 
 /- Temporary diagnostic for exact Comparator declaration equality.
    This will be removed before verification/promotion. -/
+open Lean Elab Command in
 run_cmd do
   let some (.defnInfo ci) := (← getEnv).find? `AsteroidPairs.toPhysicalVec3
     | throwError "missing toPhysicalVec3 probe target"
