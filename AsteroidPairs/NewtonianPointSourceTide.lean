@@ -317,7 +317,9 @@ R033's explicit tidal matrix and do not establish a quantitative
 Taylor remainder, ephemeris-based force model, or asteroid encounter.
 R034 passed full Lean 4.35 source compilation in GitHub Actions #92
 (43614671372). It is compiled-only, not individually Comparator-selected.
-The final documentation-status head still requires its own full CI.
+The final documentation-status HEAD passed complete CI #93 on
+b3c06ca4f1ae040811908b0d4608d750bc896e2c; PR #19 merged
+as 2d0549cd33d9fe738be161cc6c5e1600ead3ac2a.
 -/
 
 /-- The exact point-source acceleration in Cartesian coordinates is
@@ -417,5 +419,74 @@ theorem NewtonianPointSource.eventually_noncollision_of_relative_zero
   have hbase : c.displacement + (0 : Vec3) ≠ 0 := by
     simpa only [add_zero] using c.displacement_ne_zero
   exact hcont.eventually_ne hbase
+
+
+/-!
+## R035: exact nonlinear tide Fréchet derivative (Lean-compiled in #96)
+
+The new proposed identity transports the actual derivative from the
+Newtonian source acceleration at R+q to the two-position force
+gμ(R+q) - gμ(R). It does NOT identify the derivative with R033's
+explicit candidate tidal matrix, nor prove a quantitative remainder.
+Initial GitHub Actions #95 (43617129728) failed at the final `simpa`
+step of R035's auxiliary HasFDerivAt proof; the definition of the
+exact force difference was not explicit in the expected type.
+The corrected source passed full Lean 4.35/Comparator workflow in
+Actions #96 (43617829173) on 9429a6e53decf1af0de271404da319e59378f479.
+R035 is Lean-compiled-only, not individually Comparator-selected. Its
+final documentation-status HEAD still requires a separate green CI.
+-/
+
+/-- The exact nonlinear point-source force difference has the
+source field's actual Fréchet derivative at the displaced point. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_hasFDerivAt
+    (c : NewtonianPointSource) (q : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    HasFDerivAt c.exactDifferentialAcceleration
+      (fderiv ℝ c.accelerationField (c.displacement + q)) q := by
+  have hfield : HasFDerivAt c.accelerationField
+      (fderiv ℝ c.accelerationField (c.displacement + q))
+      (c.displacement + q) :=
+    (c.accelerationField_contDiffAt
+      (c.displacement + q) hsep).differentiableAt_one.hasFDerivAt
+  have hshift : HasFDerivAt
+      (fun z : Vec3 => c.displacement + z)
+      (ContinuousLinearMap.id ℝ Vec3) q :=
+    (hasFDerivAt_id q).const_add c.displacement
+  have hcompose : HasFDerivAt
+      (fun z : Vec3 => c.accelerationField (c.displacement + z))
+      ((fderiv ℝ c.accelerationField (c.displacement + q)).comp
+        (ContinuousLinearMap.id ℝ Vec3)) q :=
+    hfield.comp q hshift
+  have hminus := hcompose.sub_const (c.accelerationField c.displacement)
+  -- The first R035 CI #95 failed because `simpa` did not unfold
+  -- the force-difference definition in the expected type. Expose it
+  -- explicitly before simplifying the derivative operator.
+  change HasFDerivAt
+    (fun z : Vec3 =>
+      c.accelerationField (c.displacement + z) -
+        c.accelerationField c.displacement)
+    (fderiv ℝ c.accelerationField (c.displacement + q)) q
+  simpa only [ContinuousLinearMap.comp_id] using hminus
+
+/-- R035: the derivative of the exact two-position Newtonian
+difference equals the actual acceleration derivative at R+q. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv
+    (c : NewtonianPointSource) (q : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    fderiv ℝ c.exactDifferentialAcceleration q =
+      fderiv ℝ c.accelerationField (c.displacement + q) := by
+  exact (c.exactDifferentialAcceleration_hasFDerivAt q hsep).fderiv
+
+/-- Coincident-position corollary. The derivative-matrix formula
+Jμ(R) is still a separate, unproved obligation. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero
+    (c : NewtonianPointSource) :
+    fderiv ℝ c.exactDifferentialAcceleration 0 =
+      fderiv ℝ c.accelerationField c.displacement := by
+  have hsep : c.displacement + (0 : Vec3) ≠ 0 := by
+    simpa only [add_zero] using c.displacement_ne_zero
+  simpa only [add_zero] using
+    c.exactDifferentialAcceleration_fderiv (0 : Vec3) hsep
 
 end AsteroidPairs
