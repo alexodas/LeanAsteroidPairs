@@ -20,8 +20,8 @@ Uniqueness of *already-existing* classical solutions requires only
 the assumed common spatial tidal Lipschitz envelope, not the stronger
 temporal tide/NG continuity required by R027 for existence. This is
 germ uniqueness, not global uniqueness or astronomical calibration.
-Proposed R029 separately connects R027's existence result to R016's
-`RelativeMotion` and angular-momentum torque identity.
+R029 separately connects R027's conditional existence result to R016's
+`RelativeMotion` and angular-momentum torque identity (Lean run #73).
 -/
 
 open Set Filter

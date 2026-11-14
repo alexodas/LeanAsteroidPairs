@@ -15,9 +15,9 @@ This module separates three obligations:
 
 The last obligation is NOT proved here. The structure below packages a
 solution and its regularity as hypotheses; R027 subsequently derives a
-local phase solution under mathematical force regularity, and proposed R029
+local phase solution under mathematical force regularity, and R029
 constructs this `RelativeMotion` interface from it to apply R016's torque
-identity. Neither result establishes calibrated observational admissibility,
+identity (Lean run #73). Neither result establishes calibrated observational admissibility,
 a numerical orbit certificate or physical non-vacuity for a real pair.
 -/
 

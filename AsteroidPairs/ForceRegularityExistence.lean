@@ -24,9 +24,9 @@ validated for a physical uncertainty class. The existence window and
 its constants may depend on the selected model and initial state; no
 calibrated interval or family-uniform domain, global continuation,
 or asteroid-specific encounter conclusion follows. R028 separately proves local uniqueness of classical physical
-solution germs under the spatial tidal envelope (Lean run #70). Proposed R029
-packages the R027 local trajectory into R016's `RelativeMotion` interface
-and derives its external-torque angular-momentum equation (CI pending).
+solution germs under the spatial tidal envelope (Lean run #70). R029 packages the R027 local trajectory into R016's `RelativeMotion`
+interface and derives its exact external-torque angular-momentum
+identity (Lean run #73).
 -/
 
 open scoped NNReal Topology
