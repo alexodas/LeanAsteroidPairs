@@ -434,7 +434,7 @@ exact force difference was not explicit in the expected type.
 The corrected source passed full Lean 4.35/Comparator workflow in
 Actions #96 (43617829173) on 9429a6e53decf1af0de271404da319e59378f479.
 R035 is Lean-compiled-only, not individually Comparator-selected. Its
-final documentation-status HEAD still requires a separate green CI.
+final documentation-status HEAD passed Actions #97 (43618617100), and PR #20 merged into main as cc9727fc4e322f26d4a2c29da6860ad636bfcc7b.
 -/
 
 /-- The exact nonlinear point-source force difference has the
@@ -488,5 +488,65 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero
     simpa only [add_zero] using c.displacement_ne_zero
   simpa only [add_zero] using
     c.exactDifferentialAcceleration_fderiv (0 : Vec3) hsep
+
+
+/-!
+## R036 (PROPOSED): scalar product-rule decomposition of the true Newtonian derivative
+
+The actual inverse-cube acceleration is a scalar Euclidean radial
+prefactor times Cartesian displacement. The proposed R036 theorem
+factors its Fréchet derivative by the scalar-vector product rule.
+
+This result has an EXPLICIT assumption that the scalar prefactor is
+differentiable at the chosen point. R036 does not derive that
+assumption from noncollision, compute its scalar radial derivative,
+identify R033's candidate tidal matrix with the actual derivative,
+prove a Taylor remainder, or validate any astronomical data.
+No complete Lean CI on R036 has succeeded yet.
+-/
+
+/-- Scalar Euclidean inverse-cube prefactor in the exact force. -/
+noncomputable def NewtonianPointSource.radialCoefficient
+    (c : NewtonianPointSource) (x : Vec3) : ℝ :=
+  -(c.gravitationalParameter) / euclideanRadius x ^ 3
+
+/-- Exact acceleration factorization into scalar and vector. -/
+theorem NewtonianPointSource.accelerationField_eq_radialCoefficient_smul
+    (c : NewtonianPointSource) (x : Vec3) :
+    c.accelerationField x = c.radialCoefficient x • x := by
+  rfl
+
+/-- R036: conditional product-rule factorization of the TRUE
+Fréchet derivative. The scalar differentiability assumption is
+supplied rather than proved from noncollision. -/
+theorem NewtonianPointSource.accelerationField_fderiv_product
+    (c : NewtonianPointSource) (x : Vec3)
+    (hcoeff : DifferentiableAt ℝ c.radialCoefficient x) :
+    fderiv ℝ c.accelerationField x =
+      c.radialCoefficient x • ContinuousLinearMap.id ℝ Vec3 +
+        (fderiv ℝ c.radialCoefficient x).smulRight x := by
+  have hc : HasFDerivAt c.radialCoefficient
+      (fderiv ℝ c.radialCoefficient x) x :=
+    hcoeff.hasFDerivAt
+  have hid : HasFDerivAt (fun y : Vec3 => y)
+      (ContinuousLinearMap.id ℝ Vec3) x :=
+    hasFDerivAt_id x
+  have hsmul := hc.smul hid
+  change fderiv ℝ (fun y : Vec3 => c.radialCoefficient y • y) x =
+    c.radialCoefficient x • ContinuousLinearMap.id ℝ Vec3 +
+      (fderiv ℝ c.radialCoefficient x).smulRight x
+  exact hsmul.fderiv
+
+/-- Transfer the conditional product formula to the exact nonlinear
+two-position force at zero relative offset, using R035. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product
+    (c : NewtonianPointSource)
+    (hcoeff : DifferentiableAt ℝ c.radialCoefficient c.displacement) :
+    fderiv ℝ c.exactDifferentialAcceleration 0 =
+      c.radialCoefficient c.displacement • ContinuousLinearMap.id ℝ Vec3 +
+        (fderiv ℝ c.radialCoefficient c.displacement).smulRight
+          c.displacement := by
+  rw [c.exactDifferentialAcceleration_fderiv_zero]
+  exact c.accelerationField_fderiv_product c.displacement hcoeff
 
 end AsteroidPairs
