@@ -21,3 +21,4 @@ import AsteroidPairs.LocalMotionBridge
 import AsteroidPairs.AffineTidalBenchmark
 import AsteroidPairs.TimeDependentLinearTide
 import AsteroidPairs.SymmetricTraceFreeTide
+import AsteroidPairs.NewtonianPointSourceTide
