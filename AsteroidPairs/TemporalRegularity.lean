@@ -28,6 +28,8 @@ using the Cartesian/Pi-space operator norm (Lean run #77).
 R031 derives a local time-uniform Lipschitz bound from continuity
 of the norm of time-dependent linear tidal operators rather than
 assuming such a bound (Lean runs #79/#81).
+Proposed R032 adds symmetric/trace-free tensor conditions to the
+same local operator-norm regularity framework, not observational bounds.
 -/
 
 open scoped NNReal Topology

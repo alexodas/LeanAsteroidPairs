@@ -31,6 +31,8 @@ without claiming astrophysical fidelity or calibrated force bounds.
 R031 specializes R029 to a continuous time-varying linear differential
 tide, deriving a local uniform operator-norm bound without an assumed
 tidal spatial Lipschitz constant (Lean runs #79/#81).
+Proposed R032 restricts this operator family to symmetric, trace-free
+Cartesian tensors with bilinear reciprocity (CI pending).
 -/
 
 open Matrix
