@@ -599,7 +599,6 @@ theorem NewtonianPointSource.radialCoefficient_contDiffAt
       -(c.gravitationalParameter) / ‖e y‖ ^ 3
     rw [euclideanRadius_eq_physical_norm,
       toPhysicalVec3_eq_continuousLinearEquiv]
-    rfl
   rw [hrepr]
   exact hscalar
 
