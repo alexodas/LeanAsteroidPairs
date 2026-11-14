@@ -9,6 +9,8 @@ public section
 
 R030 establishes a local coherent motion under a spatially affine tidal
 field with *fixed* bounded linear part and continuous time offset.
+R030's final PR #15 head passed Actions #78 and merged into main at
+439552f4; R031 remains proposed pending its own CI.
 R031 instead considers a genuinely **time-dependent** family
 `A : ℝ → (Vec3 →L[ℝ] Vec3)` and a purely linear differential tide
 
