@@ -18,7 +18,9 @@ R030 verifies those abstract tidal hypotheses for a concrete mathematical
 
 where `A : Vec3 →L[ℝ] Vec3` is a fixed bounded linear operator and
 `b : ℝ → Vec3` is continuous. The spatial Lipschitz constant is the
-finite operator norm `‖A‖`, with no assumed tidal Lipschitz certificate.
+finite operator norm `‖A‖` for the **Lean Cartesian / Pi-space norm**
+(not automatically the physically Euclidean L² operator norm), with no
+assumed tidal Lipschitz certificate.
 Time continuity at each fixed Cartesian position follows from that of b.
 Both time-only NG acceleration histories remain explicitly continuous.
 
