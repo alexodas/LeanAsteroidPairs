@@ -17,3 +17,4 @@ import AsteroidPairs.LocalCylinder
 import AsteroidPairs.PicardLindelof
 import AsteroidPairs.ForceRegularityExistence
 import AsteroidPairs.LocalUniqueness
+import AsteroidPairs.LocalMotionBridge
