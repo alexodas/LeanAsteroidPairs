@@ -37,8 +37,10 @@ model force.
 prove a Fréchet-derivative identity `fderiv g_μ R = J_μ(R)`, or a
 Taylor-remainder bound. Consequently its matrix is an *explicit
 Newtonian inverse-cube-law Jacobian candidate* whose algebraic
-properties are machine-checked, not yet a machine-checked derivation
-of the full Jacobian of the physical point-source field. A positive
+properties are machine-checked, not yet a machine-checked identification with the
+actual Jacobian of the physical point-source field. R043 now separately
+computes that full vector derivative in arbitrary directions, without
+proving its equality with this candidate matrix. A positive
 source parameter and nonzero source displacement are mathematical
 inputs, not observational ephemeris/uncertainty certificates.
 
@@ -1006,14 +1008,17 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
   field_simp [hr] <;> ring
 
 /-!
-## R043: actual full vector Newtonian acceleration Fréchet derivative (proposed; CI pending)
+## R043: actual full vector Newtonian acceleration Fréchet derivative (Lean-compiled)
 
 R036's scalar-vector product rule and R042's arbitrary-direction scalar
 derivative determine the full vector-valued acceleration derivative.
 R035 transfers this expression to the true two-position nonlinear force
-at every noncolliding relative offset. Equality with the explicit R033
-candidate tidal matrix and quantitative Taylor/astronomical bounds
-remain separate, unproved obligations.
+at every noncolliding relative offset. Full Lean 4.35, source/metadata/
+proof-hole and independent R015 Comparator checks PASSED in Actions #149
+(43729128830) on source commit aa174f8697f2a14db4c68c5d5697f28bef94770f.
+R043 itself is compiled-only, not independently Comparator-selected.
+Equality with R033's explicit candidate tidal matrix and quantitative
+Taylor/astronomical bounds remain separate, unproved obligations.
 -/
 
 /-- R043: actual vector-valued Newtonian acceleration Fréchet derivative,
