@@ -34,7 +34,7 @@ for theorem in expected:
     if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
-imports = re.findall(r"^import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)
+imports = re.findall(r"^(?:public\s+)?import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)
 expectedImports = ["AsteroidPairs." + str(p.relative_to(root / "AsteroidPairs").with_suffix("")).replace("/", ".") for p in modules]
 if sorted(imports) != sorted(expectedImports):
     issues.append("root module does not import EVERY substantive Lean source")

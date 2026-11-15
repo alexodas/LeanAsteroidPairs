@@ -26,22 +26,18 @@
   },
   "sources": [
     {
+      "title": "Conditional Euclidean angular-momentum exclusion of close-and-slow relative motion (R015)",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/1963e0fc69ed725fad8cbc784197bf31f2ceedc1/AsteroidPairs/EuclideanGeometry.lean",
+      "note": "This precise conditional Lean theorem and its proof were developed within LeanAsteroidPairs from classical geometric and angular-momentum reasoning, following the research direction proposed by Alessandro Odasso; GPT-6 formulated and formalized the result. 'Original-proof' here identifies the present formal proof development, not mathematical novelty, priority, or observational validation. R015 is conditional on an actual path and supplied force/torque and angular-momentum estimates."
+    },
+    {
       "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
       "type": "paper",
-      "relationship": "motivation",
-      "id": "https://doi.org/10.1051/0004-6361/202244589"
-    },
-    {
-      "title": "Mathlib4",
-      "type": "other",
-      "relationship": "dependency",
-      "id": "https://github.com/leanprover-community/mathlib4"
-    },
-    {
-      "title": "spectral_geometry",
-      "type": "other",
-      "relationship": "workflow-reference",
-      "id": "https://github.com/alexodas/spectral_geometry"
+      "relationship": "background",
+      "id": "https://doi.org/10.1051/0004-6361/202244589",
+      "note": "Observational motivation for studying young asteroid pairs, not the source of the conditional R015 angular-momentum theorem and not a certified asteroid-pair analysis."
     }
   ],
   "status": {
@@ -725,5 +721,6 @@
       "status": "open",
       "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies."
     }
-  ]
+  ],
+  "acknowledgements": "LeanAsteroidPairs uses Lean 4 and Mathlib for the mathematical formalization. The initial GitHub Actions/Comparator workflow was adapted from alexodas/spectral_geometry as a read-only software-workflow reference, not as a mathematical source for R015. The human project lead proposed and directs the research question; GPT-6 developed the current formal conditional statements and proofs. No mathematical priority or observational certification is claimed."
 }

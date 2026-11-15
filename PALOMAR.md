@@ -12,6 +12,8 @@ Potential readers include **celestial mechanicians and asteroid-pair researchers
 
 **Priority and relevance policy:** the project makes **no claim of novelty or research significance**. They may be examined by automated assessments, but any eventual novelty, originality, and relevance must be judged by the scientific community and independent experts, not by the model or by a successful kernel check.
 
+**Structured provenance for Palomar:** R015's conditional Euclidean close-and-slow theorem is presented and Lean-proved in this development (an `original-proof` entry with relationship `other` in `formalization.yaml`). This designation asserts the origin of the *recorded formalization only*, not mathematical priority or scientific novelty. The published UM26/RN221 article is `background` for the scientific motivation, not a source whose theorem R015 purports to formalize. Mathlib is a Lean software dependency, and `spectral_geometry` supplied a read-only Comparator/CI workflow reference; neither is misrepresented as a mathematical source.
+
 ## Mathematical scope and fidelity
 
 The relative-acceleration equation modeled in R006 (and recast as a first-order phase-space system in R018) is:

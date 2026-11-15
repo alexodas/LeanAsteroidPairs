@@ -21,6 +21,8 @@ The scientific goal is to determine when two asteroids **could** have approached
 
 **Novelty and relevance are explicitly open questions.** Neither the human author nor GPT-6 claims mathematical priority, a new astronomical discovery, or publication-level significance. Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature.
 
+**Provenance for Palomar:** The selected R015 conditional theorem and its Lean proof were developed within this repository under human-directed, GPT-6-assisted research. `formalization.yaml` records this formal presentation as `original-proof`/`other`, **not** as a claim of mathematical novelty or priority. The published UM26/RN221 study supplies observational background; Mathlib is a software library dependency, and `spectral_geometry` was used only as a workflow reference.
+
 ## Comparator selection
 
 Currently selected for independent Comparator verification:
