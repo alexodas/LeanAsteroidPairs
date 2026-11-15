@@ -431,6 +431,15 @@ The Lean-compiled statement evaluates the **actual vector-valued Fréchet deriva
 
 R041 proves, for any Cartesian relative displacement `q` with `c.displacement + q ≠ 0`, the exact identity `(fderiv ℝ c.exactDifferentialAcceleration q) (c.displacement + q) = (-2 : ℝ) • c.accelerationField (c.displacement + q)`. It combines R035's derivative-translation theorem with the now Lean-compiled R040 radial acceleration derivative. The direction is the **shifted source-radial vector** `R+q`, not an arbitrary direction; the formula generalizes R040's zero-offset corollary without identifying the full Jacobian or R033's candidate tidal matrix, bounding Taylor errors, or certifying observations.
 
+<!-- RESULT:R042 -->
+### R042 — Full scalar inverse-cube Fréchet derivative in arbitrary directions (proposed; CI pending)
+
+**Lean statement:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_full`  
+**Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
+**Verification:** **Awaiting complete Lean 4.35 compilation, source/metadata and independent R015 Comparator rechecks.** R042 is *not yet verified* or independently Comparator-selected.
+
+For each nonzero source separation `x` and **arbitrary** tangent vector `h`, R042 proposes the explicit physical-Euclidean formula `(fderiv ℝ c.radialCoefficient x) h = (3 * c.gravitationalParameter / euclideanRadius x ^ 5) * ⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ`. The proof candidate differentiates the physical norm-square and square-root through the Cartesian-to-Euclidean linear equivalence before applying the inverse-cube chain rule. This would close the full **scalar** derivative, not yet the full vector acceleration Jacobian or the R033 matrix identification, a Taylor bound or observational certification.
+
 ### Verification status and reproducibility
 
 **Current verified source status (15 November 2026):** **41 Lean-compiled results R001–R041**, comprising **R015** as the sole active independent Comparator selection, seven earlier historically independently verified results, and **33 additional compiled-only** results; six milestones M001–M006. The merged-main baseline passed complete [Actions #134](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43696051229), R040 passed full [source Actions #135](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43697873320), and R041 passed full [source Actions #136](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43699860518) on exact commit `b787788398035f3d6694a2a56fc1c2d91e0385ef`. Both R040 and R041 are **Lean-compiled-only**, not individually Comparator-selected. The independent Comparator continues to recheck R015; this source verification establishes neither the complete Newtonian Jacobian nor any asteroid-specific physical certificate.

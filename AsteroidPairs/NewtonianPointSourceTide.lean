@@ -907,4 +907,100 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self
   rw [c.exactDifferentialAcceleration_fderiv q hsep]
   exact c.accelerationField_fderiv_self (c.displacement + q) hsep
 
+
+
+/-!
+## R042: full scalar Newtonian inverse-cube Fréchet derivative (proposed, CI pending)
+
+For every nonzero Cartesian displacement x and arbitrary tangent direction h,
+the true scalar Newtonian radial coefficient has the explicit derivative
+
+  D aμ(x)[h] = 3μ ⟪x,h⟫₂ / ‖x‖₂⁵.
+
+The Euclidean norm and inner product are transported through the actual
+Cartesian-to-physical continuous linear equivalence. The proof uses
+the derivative of the Euclidean squared norm, the real square-root
+chain rule and the inverse-cube derivative. It supplies the *entire*
+scalar Fréchet derivative on arbitrary directions, unlike R039.
+
+This is not yet the vector Newtonian Jacobian, its equality to the
+candidate R033 matrix, a Taylor bound or an asteroid-specific result.
+Verification of this proposed source is pending complete Lean 4.35 CI.
+-/
+
+/-- R042: explicit actual scalar Fréchet derivative of the Newtonian
+inverse-cube coefficient in every direction, with Euclidean norm and
+inner product transported from the physical EuclideanSpace representation.
+The formula is a full linear functional, not only its radial value. -/
+theorem NewtonianPointSource.radialCoefficient_fderiv_full
+    (c : NewtonianPointSource) (x h : Vec3) (hx : x ≠ 0) :
+    (fderiv ℝ c.radialCoefficient x) h =
+      (3 * c.gravitationalParameter / euclideanRadius x ^ 5) *
+        ⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hphys : e x ≠ 0 := by
+    intro hz
+    apply hx
+    apply e.injective
+    simpa only [map_zero] using hz
+  have hr : ‖e x‖ ≠ 0 := norm_ne_zero_iff.mpr hphys
+  let Q : Vec3 →L[ℝ] ℝ :=
+    ((2 : ℝ) • (innerSL ℝ) (e x)).comp
+      (e : Vec3 →L[ℝ] PhysicalVec3)
+  have hsq :
+      HasFDerivAt (fun y : Vec3 => ‖e y‖ ^ 2) Q x := by
+    dsimp only [Q]
+    exact ((hasStrictFDerivAt_norm_sq (e x)).hasFDerivAt).comp
+      x e.hasFDerivAt
+  have hroot :
+      HasFDerivAt (fun y : Vec3 => ‖e y‖)
+        ((1 / (2 * ‖e x‖)) • Q) x := by
+    have hs := hsq.sqrt (pow_ne_zero 2 hr)
+    have hfun :
+        (fun y : Vec3 => Real.sqrt (‖e y‖ ^ 2)) =
+          (fun y : Vec3 => ‖e y‖) := by
+      funext y
+      exact Real.sqrt_sq (norm_nonneg (e y))
+    rw [hfun, Real.sqrt_sq (norm_nonneg (e x))] at hs
+    exact hs
+  have hpow :
+      HasDerivAt (fun t : ℝ => t ^ 3)
+        (3 * ‖e x‖ ^ 2) ‖e x‖ := by
+    convert (hasDerivAt_id (‖e x‖)).pow 3 using 1 <;> ring
+    funext t
+    rfl
+  have hquot :
+      HasDerivAt
+        (fun t : ℝ => -(c.gravitationalParameter) / t ^ 3)
+        (3 * c.gravitationalParameter / ‖e x‖ ^ 4) ‖e x‖ := by
+    have h :=
+      (hasDerivAt_const (‖e x‖) (-(c.gravitationalParameter))).div
+        hpow (pow_ne_zero 3 hr)
+    convert h using 1 <;> field_simp [hr] <;> ring
+    funext t
+    rfl
+  have hchain :=
+    hquot.comp_hasFDerivAt x hroot
+  have hrepr : c.radialCoefficient =
+      (fun y : Vec3 => -(c.gravitationalParameter) / ‖e y‖ ^ 3) := by
+    funext y
+    change -(c.gravitationalParameter) / euclideanRadius y ^ 3 =
+      -(c.gravitationalParameter) / ‖e y‖ ^ 3
+    rw [euclideanRadius_eq_physical_norm,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+  have hf :
+      fderiv ℝ c.radialCoefficient x =
+        (3 * c.gravitationalParameter / ‖e x‖ ^ 4) •
+          ((1 / (2 * ‖e x‖)) • Q) := by
+    rw [hrepr]
+    simpa only [Function.comp_def] using hchain.fderiv
+  rw [hf, euclideanRadius_eq_physical_norm,
+    toPhysicalVec3_eq_continuousLinearEquiv]
+  change (3 * c.gravitationalParameter / ‖e x‖ ^ 4) *
+        ((1 / (2 * ‖e x‖)) * (2 * ⟪e x, e h⟫_ℝ)) =
+      (3 * c.gravitationalParameter / ‖e x‖ ^ 5) *
+        ⟪e x, e h⟫_ℝ
+  field_simp [hr] <;> ring
+
 end AsteroidPairs
