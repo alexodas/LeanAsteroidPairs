@@ -27,7 +27,9 @@ abbrev Vec3 := Fin 3 → ℝ
 
 /-- The Euclidean radius of a displacement vector (NOT the Pi/sup norm). -/
 noncomputable def euclideanRadius (q : Vec3) : ℝ :=
-  Real.sqrt (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2)
+  Real.sqrt (q (Fin.castSucc (Fin.castSucc (Fin.last 0))) ^ 2 +
+    q (Fin.castSucc (Fin.last 1)) ^ 2 +
+    q (Fin.last 2) ^ 2)
 
 /-- Explicit Euclidean radius formula, made available to downstream modules
 without exposing the entire definition across the module boundary. -/

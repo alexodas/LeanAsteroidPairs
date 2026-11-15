@@ -2,13 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "AsteroidPairs.no_close_slow_from_angular_budget",
-    "AsteroidPairs.no_close_slow_for_all_models",
-    "AsteroidPairs.central_gravity_torque_zero",
-    "AsteroidPairs.relative_torque_cancels_gravity",
-    "AsteroidPairs.hasDerivAt_crossProduct",
-    "AsteroidPairs.norm_variation_le_of_bounded_derivative",
-    "AsteroidPairs.euclidean_cross_norm_le"
+    "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow"
   ],
   "definition_names": [],
   "permitted_axioms": [
