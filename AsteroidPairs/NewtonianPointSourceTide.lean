@@ -37,8 +37,10 @@ model force.
 prove a Fréchet-derivative identity `fderiv g_μ R = J_μ(R)`, or a
 Taylor-remainder bound. Consequently its matrix is an *explicit
 Newtonian inverse-cube-law Jacobian candidate* whose algebraic
-properties are machine-checked, not yet a machine-checked derivation
-of the full Jacobian of the physical point-source field. A positive
+properties are machine-checked, not yet a machine-checked identification with the
+actual Jacobian of the physical point-source field. R043 now separately
+computes that full vector derivative in arbitrary directions, without
+proving its equality with this candidate matrix. A positive
 source parameter and nonzero source displacement are mathematical
 inputs, not observational ephemeris/uncertainty certificates.
 
@@ -1004,5 +1006,49 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
     innerSL_apply_apply, smul_eq_mul, ContinuousLinearEquiv.coe_coe]
   field_simp [hr] <;> ring
+
+/-!
+## R043: actual full vector Newtonian acceleration Fréchet derivative (Lean-compiled)
+
+R036's scalar-vector product rule and R042's arbitrary-direction scalar
+derivative determine the full vector-valued acceleration derivative.
+R035 transfers this expression to the true two-position nonlinear force
+at every noncolliding relative offset. Full Lean 4.35, source/metadata/
+proof-hole and independent R015 Comparator checks PASSED in Actions #149
+(43729128830) on source commit aa174f8697f2a14db4c68c5d5697f28bef94770f.
+R043 itself is compiled-only, not independently Comparator-selected.
+Equality with R033's explicit candidate tidal matrix and quantitative
+Taylor/astronomical bounds remain separate, unproved obligations.
+-/
+
+/-- R043: actual vector-valued Newtonian acceleration Fréchet derivative,
+evaluated on every direction at each nonzero source separation. The inner
+product is the physical Euclidean L² inner product, not the Pi-space norm. -/
+theorem NewtonianPointSource.accelerationField_fderiv_full
+    (c : NewtonianPointSource) (x h : Vec3) (hx : x ≠ 0) :
+    (fderiv ℝ c.accelerationField x) h =
+      (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • h +
+        ((3 * c.gravitationalParameter / euclideanRadius x ^ 5) *
+            ⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) • x := by
+  rw [c.accelerationField_fderiv_product_of_ne_zero x hx]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.id_apply, ContinuousLinearMap.smulRight_apply]
+  rw [c.radialCoefficient_fderiv_full x h hx]
+  rfl
+
+/-- The complete directional derivative of the true nonlinear differential
+force follows from R035 at every noncolliding relative displacement. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_full
+    (c : NewtonianPointSource) (q h : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    (fderiv ℝ c.exactDifferentialAcceleration q) h =
+      (-(c.gravitationalParameter) /
+          euclideanRadius (c.displacement + q) ^ 3) • h +
+        ((3 * c.gravitationalParameter /
+              euclideanRadius (c.displacement + q) ^ 5) *
+            ⟪toPhysicalVec3 (c.displacement + q), toPhysicalVec3 h⟫_ℝ) •
+          (c.displacement + q) := by
+  rw [c.exactDifferentialAcceleration_fderiv q hsep]
+  exact c.accelerationField_fderiv_full (c.displacement + q) h hsep
 
 end AsteroidPairs
