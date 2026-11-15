@@ -1331,4 +1331,134 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuous_time
   exact NewtonianPointSource.exactDifferentialAcceleration_continuousAt_time
     source q t hμ.continuousAt hR.continuousAt (hsep t)
 
+
+/-!
+## R047: a safe time-space cylinder for the exact moving Newtonian tide
+(proposed; first complete Lean/Comparator CI pending)
+
+R046 proves time continuity at each fixed safe offset. R047 proposes
+two positive radii guaranteeing noncollision at every time and offset
+inside a common open product cylinder. It also proposes joint
+time-offset continuity of the *exact nonlinear* differential gravity
+and continuity over its mathematical noncollision domain.
+
+No uniform spatial Lipschitz estimate, observed ephemeris or NG
+history, source-family common radius or M001 completion follows.
+-/
+
+/-- Generic joint continuity of a Newtonian point-source acceleration
+formula with an arbitrary parameter space at a noncolliding input. -/
+private theorem acceleration_formula_continuousAt_R047
+    {α : Type*} [TopologicalSpace α]
+    (μ : α → ℝ) (x : α → Vec3) (a : α)
+    (hμ : ContinuousAt μ a)
+    (hx : ContinuousAt x a)
+    (hne : x a ≠ 0) :
+    ContinuousAt
+      (fun z => (-(μ z) / euclideanRadius (x z) ^ 3) • x z) a := by
+  have hrad : ContinuousAt (fun z => euclideanRadius (x z)) a :=
+    continuous_euclideanRadius_R046.continuousAt.comp hx
+  have hrne : euclideanRadius (x a) ^ 3 ≠ 0 :=
+    pow_ne_zero 3 (euclideanRadius_ne_zero_R046 (x a) hne)
+  exact (hμ.neg.div (hrad.pow 3) hrne).smul hx
+
+/-- R047: safety at a reference time and offset plus source continuity
+gives two positive radii for a common time-space noncollision cylinder. -/
+theorem NewtonianPointSource.exists_safe_spacetime_cylinder
+    (source : ℝ → NewtonianPointSource) (t₀ : ℝ) (q₀ : Vec3)
+    (hR : ContinuousAt (fun t => (source t).displacement) t₀)
+    (hsep : (source t₀).displacement + q₀ ≠ 0) :
+    ∃ (δt δq : ℝ), 0 < δt ∧ 0 < δq ∧
+      ∀ t ∈ Metric.ball t₀ δt,
+        ∀ q ∈ Metric.ball q₀ δq,
+          (source t).displacement + q ≠ 0 := by
+  have hRjoint : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement) (t₀, q₀) :=
+    hR.comp continuousAt_fst
+  have hshift : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement + z.2) (t₀, q₀) :=
+    hRjoint.add continuousAt_snd
+  have hsafe :
+      {z : ℝ × Vec3 | (source z.1).displacement + z.2 ≠ 0} ∈
+        𝓝 (t₀, q₀) :=
+    hshift.eventually_ne hsep
+  rw [nhds_prod_eq, Filter.mem_prod_iff] at hsafe
+  obtain ⟨times, htimes, positions, hpositions, hsubset⟩ := hsafe
+  obtain ⟨δt, hδt, htball⟩ := Metric.mem_nhds_iff.mp htimes
+  obtain ⟨δq, hδq, hqball⟩ := Metric.mem_nhds_iff.mp hpositions
+  refine ⟨δt, δq, hδt, hδq, ?_⟩
+  intro t ht q hq
+  have hpair : (t, q) ∈ times ×ˢ positions :=
+    ⟨htball ht, hqball hq⟩
+  exact hsubset hpair
+
+/-- R047: the genuine nonlinear two-position differential Newtonian
+force is jointly continuous in time and relative offset at a safe
+pair, if both source-parameter histories are continuous at the epoch. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_continuousAt_spacetime
+    (source : ℝ → NewtonianPointSource) (t₀ : ℝ) (q₀ : Vec3)
+    (hμ : ContinuousAt
+      (fun t => (source t).gravitationalParameter) t₀)
+    (hR : ContinuousAt
+      (fun t => (source t).displacement) t₀)
+    (hsep : (source t₀).displacement + q₀ ≠ 0) :
+    ContinuousAt
+      (fun z : ℝ × Vec3 =>
+        (source z.1).exactDifferentialAcceleration z.2) (t₀, q₀) := by
+  have hμjoint : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).gravitationalParameter) (t₀, q₀) :=
+    hμ.comp continuousAt_fst
+  have hRjoint : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement) (t₀, q₀) :=
+    hR.comp continuousAt_fst
+  have hshift : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement + z.2) (t₀, q₀) :=
+    hRjoint.add continuousAt_snd
+  have hfirst : ContinuousAt
+      (fun z : ℝ × Vec3 =>
+        (source z.1).accelerationField
+          ((source z.1).displacement + z.2)) (t₀, q₀) := by
+    change ContinuousAt
+      (fun z : ℝ × Vec3 =>
+        (-(source z.1).gravitationalParameter /
+          euclideanRadius ((source z.1).displacement + z.2) ^ 3) •
+            ((source z.1).displacement + z.2)) (t₀, q₀)
+    exact acceleration_formula_continuousAt_R047
+      (fun z : ℝ × Vec3 => (source z.1).gravitationalParameter)
+      (fun z : ℝ × Vec3 => (source z.1).displacement + z.2)
+      (t₀, q₀) hμjoint hshift hsep
+  have hsecond : ContinuousAt
+      (fun z : ℝ × Vec3 =>
+        (source z.1).accelerationField (source z.1).displacement) (t₀, q₀) := by
+    change ContinuousAt
+      (fun z : ℝ × Vec3 =>
+        (-(source z.1).gravitationalParameter /
+          euclideanRadius (source z.1).displacement ^ 3) •
+            (source z.1).displacement) (t₀, q₀)
+    exact acceleration_formula_continuousAt_R047
+      (fun z : ℝ × Vec3 => (source z.1).gravitationalParameter)
+      (fun z : ℝ × Vec3 => (source z.1).displacement)
+      (t₀, q₀) hμjoint hRjoint (source t₀).displacement_ne_zero
+  change ContinuousAt
+    (fun z : ℝ × Vec3 =>
+      (source z.1).accelerationField
+        ((source z.1).displacement + z.2) -
+        (source z.1).accelerationField (source z.1).displacement) (t₀, q₀)
+  exact hfirst.sub hsecond
+
+/-- Joint continuity on the full mathematical noncollision domain
+for globally continuous moving-source parameter histories. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_continuousOn_safe_spacetime
+    (source : ℝ → NewtonianPointSource)
+    (hμ : Continuous (fun t => (source t).gravitationalParameter))
+    (hR : Continuous (fun t => (source t).displacement)) :
+    ContinuousOn
+      (fun z : ℝ × Vec3 =>
+        (source z.1).exactDifferentialAcceleration z.2)
+      {z : ℝ × Vec3 | (source z.1).displacement + z.2 ≠ 0} := by
+  intro z hz
+  exact
+    (NewtonianPointSource.exactDifferentialAcceleration_continuousAt_spacetime
+      source z.1 z.2 hμ.continuousAt hR.continuousAt hz).continuousWithinAt
+
 end AsteroidPairs
