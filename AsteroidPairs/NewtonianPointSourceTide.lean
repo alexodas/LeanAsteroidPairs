@@ -1250,7 +1250,7 @@ private theorem acceleration_formula_continuousAt_time_R046
     ContinuousAt
       (fun t => (-(μ t) / euclideanRadius (x t) ^ 3) • x t) t₀ := by
   have hrad : ContinuousAt (fun t => euclideanRadius (x t)) t₀ :=
-    continuous_euclideanRadius_R046.continuousAt.comp t₀ hx
+    continuous_euclideanRadius_R046.continuousAt.comp hx
   have hrne : euclideanRadius (x t₀) ^ 3 ≠ 0 :=
     pow_ne_zero 3 (euclideanRadius_ne_zero_R046 (x t₀) hne)
   exact (hμ.neg.div (hrad.pow 3) hrne).smul hx
