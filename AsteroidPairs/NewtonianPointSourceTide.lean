@@ -946,7 +946,7 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
     simpa only [map_zero] using hz
   have hr : ‖e x‖ ≠ 0 := norm_ne_zero_iff.mpr hphys
   let Q : Vec3 →L[ℝ] ℝ :=
-    ((2 : ℝ) • (innerSL ℝ) (e x)).comp
+    ((2 : ℕ) • (innerSL ℝ) (e x)).comp
       (e : Vec3 →L[ℝ] PhysicalVec3)
   have hsq :
       HasFDerivAt (fun y : Vec3 => ‖e y‖ ^ 2) Q x := by
@@ -967,9 +967,7 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
   have hpow :
       HasDerivAt (fun t : ℝ => t ^ 3)
         (3 * ‖e x‖ ^ 2) ‖e x‖ := by
-    convert (hasDerivAt_id (‖e x‖)).pow 3 using 1 <;> ring
-    funext t
-    rfl
+    simpa using (hasDerivAt_pow 3 (‖e x‖))
   have hquot :
       HasDerivAt
         (fun t : ℝ => -(c.gravitationalParameter) / t ^ 3)
@@ -978,8 +976,6 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
       (hasDerivAt_const (‖e x‖) (-(c.gravitationalParameter))).div
         hpow (pow_ne_zero 3 hr)
     convert h using 1 <;> field_simp [hr] <;> ring
-    funext t
-    rfl
   have hchain :=
     hquot.comp_hasFDerivAt x hroot
   have hrepr : c.radialCoefficient =
@@ -995,12 +991,12 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
           ((1 / (2 * ‖e x‖)) • Q) := by
     rw [hrepr]
     simpa only [Function.comp_def] using hchain.fderiv
-  rw [hf, euclideanRadius_eq_physical_norm,
+  rw [hf]
+  simp only [Q, two_smul, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
+    innerSL_apply_apply, smul_eq_mul,
+    euclideanRadius_eq_physical_norm,
     toPhysicalVec3_eq_continuousLinearEquiv]
-  change (3 * c.gravitationalParameter / ‖e x‖ ^ 4) *
-        ((1 / (2 * ‖e x‖)) * (2 * ⟪e x, e h⟫_ℝ)) =
-      (3 * c.gravitationalParameter / ‖e x‖ ^ 5) *
-        ⟪e x, e h⟫_ℝ
   field_simp [hr] <;> ring
 
 end AsteroidPairs
