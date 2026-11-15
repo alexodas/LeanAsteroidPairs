@@ -32,7 +32,7 @@ This section records results already obtained, with their exact Lean sources. **
 
 **Lean statement:** `AsteroidPairs.no_close_slow_from_angular_budget`  
 **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean)  
-**Verification:** Compiled with Lean 4.35.0; selected for Comparator and accepted by NanoDa and con-ron.
+**Verification:** Compiled with Lean 4.35.0; historically selected for Comparator (then accepted by NanoDa and con-ron); no longer an active Comparator selection.
 
 Given a lower bound on initial relative angular momentum, an upper bound on its variation during a time window, and the usual geometric product bound, a strict margin excludes **simultaneously small separation and small relative speed** throughout that window. This is a conditional classical inequality, not a proven property of any observed pair.
 
@@ -41,7 +41,7 @@ Given a lower bound on initial relative angular momentum, an upper bound on its 
 
 **Lean statement:** `AsteroidPairs.no_close_slow_for_all_models`  
 **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean)  
-**Verification:** Compiled with Lean 4.35.0; selected for Comparator and accepted by NanoDa and con-ron.
+**Verification:** Compiled with Lean 4.35.0; historically selected for Comparator (then accepted by NanoDa and con-ron); no longer an active Comparator selection.
 
 Lifts R001 to every member of an abstract family of admissible models. R002 itself remains an abstract universal implication, with no physical masses or NG-force admissibility built into its statement. Concrete model and admissibility *structures* were subsequently introduced in R006/R016, and R018 now addresses local solution existence under explicit Picard–Lindelöf assumptions.
 
@@ -394,7 +394,7 @@ The Lean-compiled proof transfers the physical Euclidean norm's known C¹ regula
 
 **Lean statement:** `AsteroidPairs.NewtonianPointSource.accelerationField_smul_pos`  
 **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
-**Verification:** **PROPOSED; full Lean 4.35 CI pending on the new branch, not Comparator-selected.**
+**Verification:** **PROPOSED; not Comparator-selected.** Initial [R038 Actions 43659488187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43659488187) passed static documentation checks but failed Lean at two proof-elaboration obligations (Euclidean zero conversion and explicit noncollision hypothesis); both are corrected in the branch, with complete corrected CI still pending.
 
 This proposed supporting step formalizes the physical Euclidean-radius scaling, then the inverse-cube scalar radial coefficient scaling as `s⁻³` and the exact Newtonian acceleration scaling as `s⁻²` along positive noncolliding rays. It is a preparation for the next unproved analytical step, **computing the scalar Fréchet derivative and proving the R033 candidate matrix equals the actual Newtonian Jacobian**. Until new source CI passes, the verified cumulative ledger remains **37** results through R037; the six milestones remain unchanged. No asteroid-specific physical certificate follows.
 

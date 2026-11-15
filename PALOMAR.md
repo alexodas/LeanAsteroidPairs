@@ -34,11 +34,11 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R001 -->
 **R001 — Conditional angular-momentum exclusion.**  
-`AsteroidPairs.no_close_slow_from_angular_budget` in [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) proves exclusion of a close-and-slow event under explicit lower and upper bounds. Lean compiled; **Comparator-selected**, accepted by NanoDa and con-ron. These are hypotheses, not yet derived from asteroid dynamics.
+`AsteroidPairs.no_close_slow_from_angular_budget` in [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) proves exclusion of a close-and-slow event under explicit lower and upper bounds. Lean compiled; **historically Comparator-selected**, accepted by NanoDa and con-ron in earlier runs; R015 is the sole current selection. These are hypotheses, not yet derived from asteroid dynamics.
 
 <!-- RESULT:R002 -->
 **R002 — Uniform exclusion for admissible models.**  
-`AsteroidPairs.no_close_slow_for_all_models` in [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) quantifies R001 across an abstract family. Lean compiled; **Comparator-selected**, accepted by NanoDa and con-ron. No astrophysical model constraints have yet been instantiated.
+`AsteroidPairs.no_close_slow_for_all_models` in [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) quantifies R001 across an abstract family. Lean compiled; **historically Comparator-selected**, accepted by NanoDa and con-ron in earlier runs; R015 is the sole current selection. No astrophysical model constraints have yet been instantiated.
 
 <!-- RESULT:R003 -->
 **R003 — Candidate-window containment.**  
@@ -182,7 +182,7 @@ These same stable result IDs appear in [`README.md`](README.md) and [`formalizat
 
 <!-- RESULT:R038 -->
 **R038 — Positive-ray inverse-cube scaling laws (PROPOSED; no successful source CI yet).**  
-`AsteroidPairs.NewtonianPointSource.accelerationField_smul_pos` in [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) aims to establish the exact `s⁻³` radial-coefficient and `s⁻²` acceleration scaling on positive noncolliding rays, using the actual physical Euclidean L² radius. **Pending full source Lean/Comparator CI; not independently Comparator-selected.** This supports later explicit radial derivative work but does not identify R033's candidate tidal matrix with the true Jacobian, prove Taylor remainders or validate real asteroid states. The **37 previously Lean-compiled results and six roadmap milestones** remain the verified baseline pending new CI.
+`AsteroidPairs.NewtonianPointSource.accelerationField_smul_pos` in [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) aims to establish the exact `s⁻³` radial-coefficient and `s⁻²` acceleration scaling on positive noncolliding rays, using the actual physical Euclidean L² radius. **Not independently Comparator-selected; corrected source CI pending.** Initial [Actions 43659488187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43659488187) passed documentation checks but failed Lean at two explicit elaboration obligations; the branch now corrects them. This supports later explicit radial derivative work but does not identify R033's candidate tidal matrix with the true Jacobian, prove Taylor remainders or validate real asteroid states. The **37 previously Lean-compiled results and six roadmap milestones** remain the verified baseline pending new CI.
 
 ## Roadmap — open proof obligations
 

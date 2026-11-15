@@ -670,11 +670,16 @@ theorem NewtonianPointSource.radialCoefficient_smul_pos
     (x : Vec3) (hx : x ≠ 0) :
     c.radialCoefficient (s • x) =
       c.radialCoefficient x / s ^ 3 := by
-  have hxphys : toPhysicalVec3 x ≠ 0 := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hphys : e x ≠ 0 := by
     intro hz
     apply hx
-    have hback := congrArg (fun q : PhysicalVec3 => WithLp.ofLp q) hz
-    simpa only [ofLp_toPhysicalVec3, map_zero] using hback
+    apply e.injective
+    simpa only [map_zero] using hz
+  have hxphys : toPhysicalVec3 x ≠ 0 := by
+    rw [toPhysicalVec3_eq_continuousLinearEquiv]
+    exact hphys
   have hr : euclideanRadius x ≠ 0 := by
     rw [euclideanRadius_eq_physical_norm]
     exact norm_ne_zero_iff.mpr hxphys
@@ -695,7 +700,7 @@ theorem NewtonianPointSource.accelerationField_smul_pos
       (1 / s ^ 2) • c.accelerationField x := by
   rw [c.accelerationField_eq_radialCoefficient_smul,
     c.accelerationField_eq_radialCoefficient_smul,
-    c.radialCoefficient_smul_pos s hs x]
+    c.radialCoefficient_smul_pos s hs x hx]
   simp only [smul_smul]
   have hs0 : s ≠ 0 := ne_of_gt hs
   congr 1
