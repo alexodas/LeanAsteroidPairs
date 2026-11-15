@@ -1469,4 +1469,172 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuousOn_safe_spa
     (NewtonianPointSource.exactDifferentialAcceleration_continuousAt_spacetime
       source z.1 z.2 hμ.continuousAt hR.continuousAt hz).continuousWithinAt
 
+
+/-!
+## R048: time-uniform local spatial Lipschitz bound for the exact moving tide
+(proposed; first Lean/Comparator CI pending)
+
+R047 constructs a common noncolliding time-space cylinder and proves
+joint continuity for the *exact nonlinear* moving Newtonian source tide.
+R048 proposes a stronger quantitative regularity certificate: after
+possibly shrinking that cylinder, a *single* Lipschitz constant K
+works for all its times and all pairs of relative offsets in the
+same spatial ball.
+
+The proof uses R034's local C¹ regularity for the unit-gravitational-
+parameter Newtonian field; the source's time-varying gravitational
+parameter only multiplies that fixed field and is locally bounded
+by temporal continuity. It does not assume a tidal Lipschitz envelope
+as an extra hypothesis. The source/reference separation and offsets
+are constrained jointly to keep the actual nonlinear field nonsingular.
+
+The bound is local in one mathematical source history, uses the
+native Cartesian/Pi-space metric and noncollision, and is not a
+physical Euclidean numerical constant, a uniform estimate over
+uncertain source/NG histories, or an observational certification.
+M001 remains in progress.
+-/
+
+/-- For all source parameters the inverse-cube acceleration is a scalar
+multiple of the same unit-gravitational-parameter acceleration field.
+The unit source's reference displacement does not enter this field. -/
+private theorem NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048
+    (c : NewtonianPointSource) (x : Vec3) :
+    c.accelerationField x =
+      c.gravitationalParameter •
+        NewtonianPointSource.unitAxis.accelerationField x := by
+  change (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • x =
+    c.gravitationalParameter •
+      ((-(1 : ℝ) / euclideanRadius x ^ 3) • x)
+  rw [smul_smul]
+  congr 1
+  ring
+
+/-- R048: for a continuously moving mathematical Newtonian point
+source, there are positive local time and spatial radii and a *single*
+finite Lipschitz constant K valid for every time in the time ball
+and every pair of offsets in the spatial ball, while remaining
+noncolliding throughout the cylinder.
+
+The locally derived constant and both radii depend on this source
+history and on the selected safe epoch/offset, not on an observationally
+validated uncertainty family. -/
+theorem NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder
+    (source : ℝ → NewtonianPointSource) (t₀ : ℝ) (q₀ : Vec3)
+    (hμ : ContinuousAt
+      (fun t => (source t).gravitationalParameter) t₀)
+    (hR : ContinuousAt
+      (fun t => (source t).displacement) t₀)
+    (hsep : (source t₀).displacement + q₀ ≠ 0) :
+    ∃ (δt δq : ℝ) (K : ℝ≥0),
+      0 < δt ∧ 0 < δq ∧
+        ∀ t ∈ Metric.ball t₀ δt,
+          (∀ q ∈ Metric.ball q₀ δq,
+            (source t).displacement + q ≠ 0) ∧
+          LipschitzOnWith K
+            ((source t).exactDifferentialAcceleration)
+            (Metric.ball q₀ δq) := by
+  have hunitReg : ContDiffAt ℝ 1
+      NewtonianPointSource.unitAxis.accelerationField
+      ((source t₀).displacement + q₀) :=
+    NewtonianPointSource.unitAxis.accelerationField_contDiffAt
+      ((source t₀).displacement + q₀) hsep
+  obtain ⟨K₀, U, hU, hLip⟩ := hunitReg.exists_lipschitzOnWith
+  let M : ℝ≥0 :=
+    ⟨(source t₀).gravitationalParameter + 1,
+      add_nonneg (source t₀).gravitationalParameter_nonneg (by norm_num)⟩
+  have hM0 : (source t₀).gravitationalParameter < (M : ℝ) := by
+    change (source t₀).gravitationalParameter <
+      (source t₀).gravitationalParameter + 1
+    linarith
+  have hμnear :
+      {t : ℝ | (source t).gravitationalParameter ≤ (M : ℝ)} ∈ 𝓝 t₀ := by
+    exact (hμ.eventually_mem (Iio_mem_nhds hM0)).mono
+      (fun t ht => le_of_lt ht)
+  have hRjoint : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement) (t₀, q₀) :=
+    ContinuousAt.comp' (f := fun z : ℝ × Vec3 => z.1)
+      (g := fun t : ℝ => (source t).displacement)
+      hR continuousAt_fst
+  have hshift : ContinuousAt
+      (fun z : ℝ × Vec3 => (source z.1).displacement + z.2) (t₀, q₀) :=
+    hRjoint.add continuousAt_snd
+  have hlocal :
+      {z : ℝ × Vec3 |
+        (source z.1).displacement + z.2 ∈ U ∧
+          (source z.1).displacement + z.2 ≠ 0} ∈ 𝓝 (t₀, q₀) :=
+    (hshift.eventually_mem hU).and (hshift.eventually_ne hsep)
+  rw [nhds_prod_eq, Filter.mem_prod_iff] at hlocal
+  obtain ⟨times, htimes, positions, hpositions, hsubset⟩ := hlocal
+  have htimes' :
+      times ∩ {t : ℝ | (source t).gravitationalParameter ≤ (M : ℝ)}
+        ∈ 𝓝 t₀ := inter_mem htimes hμnear
+  obtain ⟨δt, hδt, htball⟩ := Metric.mem_nhds_iff.mp htimes'
+  obtain ⟨δq, hδq, hqball⟩ := Metric.mem_nhds_iff.mp hpositions
+  refine ⟨δt, δq, K₀ * M, hδt, hδq, ?_⟩
+  intro t ht
+  have htset : t ∈
+      times ∩ {t : ℝ | (source t).gravitationalParameter ≤ (M : ℝ)} :=
+    htball ht
+  have hμle : (source t).gravitationalParameter ≤ (M : ℝ) := htset.2
+  have hins (q : Vec3) (hq : q ∈ Metric.ball q₀ δq) :
+      (source t).displacement + q ∈ U ∧
+        (source t).displacement + q ≠ 0 := by
+    exact hsubset ⟨htset.1, hqball hq⟩
+  constructor
+  · intro q hq
+    exact (hins q hq).2
+  · apply LipschitzOnWith.of_dist_le_mul
+    intro q₁ hq₁ q₂ hq₂
+    have hbase :
+        dist
+          (NewtonianPointSource.unitAxis.accelerationField
+            ((source t).displacement + q₁))
+          (NewtonianPointSource.unitAxis.accelerationField
+            ((source t).displacement + q₂)) ≤
+        (K₀ : ℝ) * dist
+          ((source t).displacement + q₁)
+          ((source t).displacement + q₂) :=
+      hLip.dist_le_mul _ (hins q₁ hq₁).1 _ (hins q₂ hq₂).1
+    have hscaled :
+        dist ((source t).exactDifferentialAcceleration q₁)
+          ((source t).exactDifferentialAcceleration q₂) =
+        (source t).gravitationalParameter *
+          dist
+            (NewtonianPointSource.unitAxis.accelerationField
+              ((source t).displacement + q₁))
+            (NewtonianPointSource.unitAxis.accelerationField
+              ((source t).displacement + q₂)) := by
+      unfold NewtonianPointSource.exactDifferentialAcceleration
+      rw [dist_sub_right]
+      rw [NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048
+        (source t) ((source t).displacement + q₁)]
+      rw [NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048
+        (source t) ((source t).displacement + q₂)]
+      rw [dist_smul₀, Real.norm_eq_abs,
+        abs_of_nonneg (source t).gravitationalParameter_nonneg]
+    calc
+      dist ((source t).exactDifferentialAcceleration q₁)
+          ((source t).exactDifferentialAcceleration q₂) =
+          (source t).gravitationalParameter *
+            dist
+              (NewtonianPointSource.unitAxis.accelerationField
+                ((source t).displacement + q₁))
+              (NewtonianPointSource.unitAxis.accelerationField
+                ((source t).displacement + q₂)) := hscaled
+      _ ≤ (source t).gravitationalParameter * ((K₀ : ℝ) *
+          dist ((source t).displacement + q₁)
+            ((source t).displacement + q₂)) :=
+        mul_le_mul_of_nonneg_left hbase
+          (source t).gravitationalParameter_nonneg
+      _ = (source t).gravitationalParameter * (K₀ : ℝ) *
+          dist q₁ q₂ := by rw [dist_add_left]; ring
+      _ ≤ (M : ℝ) * (K₀ : ℝ) * dist q₁ q₂ := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right hμle (NNReal.coe_nonneg K₀))
+          dist_nonneg
+      _ = ((K₀ * M : ℝ≥0) : ℝ) * dist q₁ q₂ := by
+        simp only [NNReal.coe_mul]
+        ring
+
 end AsteroidPairs
