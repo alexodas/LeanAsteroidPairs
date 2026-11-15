@@ -638,14 +638,19 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product_o
 
 
 /-!
-## R038 (candidate pending CI): positive-ray inverse-cube scaling
+## R038 (Lean-compiled in 43659971507): positive-ray inverse-cube scaling
 
 The next step toward an explicit radial Fréchet derivative is to check
 the exact homogeneity laws using the physical Euclidean radius. For a
 positive scaling factor, the scalar radial prefactor has degree -3
 and the Newtonian acceleration vector has degree -2. These identities
 are not yet an explicit derivative formula or R033 Jacobian equality.
-They must not be counted as Lean-verified before exact-head CI passes.
+Full source Lean 4.35 compilation, metadata/proof-hole checks and
+independent Comparator rechecks of the active R015 theorem passed in
+GitHub Actions 43659971507 (source SHA e6923937aa80).
+R038 is compiled-only and is not independently Comparator-selected.
+The explicit radial Fréchet derivative and R033 tidal Jacobian equality
+remain unproved.
 -/
 
 /-- The Cartesian model's physical Euclidean radius is positively
@@ -689,7 +694,7 @@ theorem NewtonianPointSource.radialCoefficient_smul_pos
   have hr3 : euclideanRadius x ^ 3 ≠ 0 := pow_ne_zero _ hr
   field_simp [hs3, hr3] <;> ring
 
-/-- R038 candidate: the exact Newtonian point-source acceleration is
+/-- R038: the exact Newtonian point-source acceleration is
 homogeneous of degree -2 on positive rays away from the singularity.
 No differentiation, physical ephemeris, or linear tidal Jacobian
 identification is implied by this algebraic scaling certificate. -/
