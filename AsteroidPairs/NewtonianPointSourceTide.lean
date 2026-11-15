@@ -649,9 +649,9 @@ Full source Lean 4.35 compilation, metadata/proof-hole checks and
 independent Comparator rechecks of the active R015 theorem passed in
 GitHub Actions 43659971507 (source SHA e6923937aa80).
 R038 is compiled-only and is not independently Comparator-selected.
-The full scalar Fréchet derivative formula on arbitrary directions and
-R033 tidal Jacobian equality remain unproved; R039 has since proved
-the derivative's value in the radial direction.
+R039 subsequently proved the derivative's radial-direction value, and R042
+now proves its full scalar formula in arbitrary directions (Actions #146).
+R033's vector tidal Jacobian equality remains unproved.
 -/
 
 /-- The Cartesian model's physical Euclidean radius is positively
@@ -910,7 +910,7 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self
 
 
 /-!
-## R042: full scalar Newtonian inverse-cube Fréchet derivative (proposed, CI pending)
+## R042: full scalar Newtonian inverse-cube Fréchet derivative (Lean-compiled)
 
 For every nonzero Cartesian displacement x and arbitrary tangent direction h,
 the true scalar Newtonian radial coefficient has the explicit derivative
@@ -925,7 +925,10 @@ scalar Fréchet derivative on arbitrary directions, unlike R039.
 
 This is not yet the vector Newtonian Jacobian, its equality to the
 candidate R033 matrix, a Taylor bound or an asteroid-specific result.
-Verification of this proposed source is pending complete Lean 4.35 CI.
+Full Lean 4.35 source/metadata/proof-hole checks and the independent
+Comparator recheck of the sole active R015 theorem passed in GitHub
+Actions #146 (43722267263) on exact source SHA 620e8d2dcac34c1f471689c8de15675c331af953.
+R042 is Lean-compiled-only, not individually Comparator-selected.
 -/
 
 /-- R042: explicit actual scalar Fréchet derivative of the Newtonian
