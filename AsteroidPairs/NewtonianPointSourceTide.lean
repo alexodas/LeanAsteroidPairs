@@ -1194,13 +1194,16 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_bound
 
 /-!
 ## R046: temporal regularity of a moving Newtonian point-source tide
-(proposed; full Lean/Comparator CI pending)
+(Lean-compiled; corrected source Actions #160)
 
 M001's general local-motion construction requires a continuous tidal
 history at each fixed admissible position. For an explicit mathematical
-moving Newtonian point source, R046 proposes to derive that time
-continuity from continuity of its gravitational parameter and
-source/reference displacement, at every safe relative offset.
+moving Newtonian point source, R046 derives that time continuity
+from continuity of its gravitational parameter and source/reference
+displacement, at every safe relative offset. The corrected source
+passed full Lean/source/metadata and independent R015 Comparator
+recheck in Actions #160 (43755754633); R046 itself is compiled-only,
+not individually Comparator-selected.
 
 It also derives temporal noncollision on a neighborhood of a safe
 epoch, and global-in-time pointwise continuity if the chosen offset
