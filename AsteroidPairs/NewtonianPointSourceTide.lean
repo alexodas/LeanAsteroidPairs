@@ -787,4 +787,124 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_self
       (hcoeff_at_one.comp_hasDerivAt (1 : ℝ) hscale)
   exact hcomp.unique (c.radialCoefficient_hasDerivAt_unit_scale x hx)
 
+
+/-!
+## R040: radial Fréchet derivative of the exact Newtonian acceleration (Lean-compiled in Actions #135)
+
+R038 proves degree-minus-two positive-ray homogeneity of the actual
+Newtonian point-source acceleration. Differentiating that local scaling
+law at scale one and composing with the verified C¹ acceleration field
+from R034 yields the **actual vector-valued Fréchet derivative applied
+to the source radial vector**:
+
+  D gμ(x)[x] = -2 • gμ(x),  for x ≠ 0.
+
+R035 transfers this evaluated derivative to the exact two-position
+differential force at zero relative offset. Neither theorem computes
+the full derivative on arbitrary directions, proves equality with
+R033's candidate tidal matrix, supplies a Taylor bound or calibrates
+an astronomical history. Full Lean 4.35 source/metadata/proof-hole checks and the independent Comparator recheck of the sole active R015 selection passed in Actions #135 (43697873320) on R040 source commit d86c797da8ee6d0573ccabba34bfc4ae03cedb85. R040 is Lean-compiled-only, not individually Comparator-selected.
+-/
+
+/-- The degree-minus-two scaling law from R038 gives the vector-valued
+ordinary derivative along the positive ray through x at scale one. -/
+theorem NewtonianPointSource.accelerationField_hasDerivAt_unit_scale
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    HasDerivAt (fun s : ℝ => c.accelerationField (s • x))
+      ((-2 : ℝ) • c.accelerationField x) (1 : ℝ) := by
+  have hpow :
+      HasDerivAt (fun s : ℝ => s ^ 2) (2 : ℝ) (1 : ℝ) := by
+    convert (hasDerivAt_id (1 : ℝ)).pow 2 using 1 <;> norm_num
+    funext s
+    rfl
+  have hquot :
+      HasDerivAt (fun s : ℝ => (1 : ℝ) / s ^ 2)
+        (-2 : ℝ) (1 : ℝ) := by
+    have h :=
+      (hasDerivAt_const (1 : ℝ) (1 : ℝ)).div
+        hpow (by norm_num : (1 : ℝ) ^ 2 ≠ 0)
+    convert h using 1 <;> norm_num <;> ring
+  have hvector :
+      HasDerivAt
+        (fun s : ℝ => ((1 : ℝ) / s ^ 2) • c.accelerationField x)
+        ((-2 : ℝ) • c.accelerationField x) (1 : ℝ) :=
+    hquot.smul_const (c.accelerationField x)
+  have hlocal :
+      (fun s : ℝ => c.accelerationField (s • x)) =ᶠ[𝓝 (1 : ℝ)]
+        (fun s : ℝ =>
+          ((1 : ℝ) / s ^ 2) • c.accelerationField x) := by
+    filter_upwards [eventually_gt_nhds
+      (by norm_num : (0 : ℝ) < 1)] with s hs
+    exact c.accelerationField_smul_pos s hs x hx
+  exact hvector.congr_of_eventuallyEq hlocal
+
+/-- R040: Euler's degree-minus-two identity for the true Newtonian
+acceleration's Fréchet derivative, evaluated on the radial direction.
+The full Jacobian on arbitrary directions is not identified here. -/
+theorem NewtonianPointSource.accelerationField_fderiv_self
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    (fderiv ℝ c.accelerationField x) x =
+      (-2 : ℝ) • c.accelerationField x := by
+  have hscale :
+      HasDerivAt (fun s : ℝ => s • x) x (1 : ℝ) := by
+    simpa only [id_eq, one_smul] using
+      (hasDerivAt_id (1 : ℝ)).smul_const x
+  have hfield :
+      HasFDerivAt c.accelerationField
+        (fderiv ℝ c.accelerationField x) x :=
+    (c.accelerationField_contDiffAt x hx).differentiableAt_one.hasFDerivAt
+  have hfield_at_one :
+      HasFDerivAt c.accelerationField
+        (fderiv ℝ c.accelerationField x)
+        ((fun s : ℝ => s • x) (1 : ℝ)) := by
+    simpa only [one_smul] using hfield
+  have hcomp :
+      HasDerivAt (fun s : ℝ => c.accelerationField (s • x))
+        ((fderiv ℝ c.accelerationField x) x) (1 : ℝ) := by
+    simpa only [Function.comp_def] using
+      (hfield_at_one.comp_hasDerivAt (1 : ℝ) hscale)
+  exact hcomp.unique (c.accelerationField_hasDerivAt_unit_scale x hx)
+
+/-- At zero relative offset, the actual exact differential Newtonian
+force has the same radial-direction derivative as the source field.
+This does not identify the candidate tensor on other directions. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_self
+    (c : NewtonianPointSource) :
+    (fderiv ℝ c.exactDifferentialAcceleration 0) c.displacement =
+      (-2 : ℝ) • c.accelerationField c.displacement := by
+  rw [c.exactDifferentialAcceleration_fderiv_zero]
+  exact c.accelerationField_fderiv_self
+    c.displacement c.displacement_ne_zero
+
+
+
+/-!
+## R041: radial derivative of the exact nonlinear differential force at any offset (Lean-compiled in Actions #136)
+
+R035 identifies the actual Fréchet derivative of the *nonlinear*
+two-position force difference at any relative displacement q with that
+of the source acceleration at the shifted source position R+q, whenever
+R+q is nonzero. R040 computes that source derivative on its own radial
+direction. This yields an exact radial evaluation for every such q,
+not just q=0 as in the R040 corollary.
+
+This is not the Jacobian as a whole, an arbitrary-direction derivative
+formula, R033's candidate matrix equality, or a Taylor-error bound.
+The R041 source passed complete Lean 4.35 compilation, source/metadata/proof-hole checks and independent Comparator rechecks of the sole actively selected R015 theorem in Actions #136 (43699860518) on exact source commit b787788398035f3d6694a2a56fc1c2d91e0385ef. R041 itself is compiled-only, not individually Comparator-selected.
+-/
+
+/-- R041: evaluate the true Fréchet derivative of the exact nonlinear
+two-position Newtonian differential force in the nonzero source-radial
+direction at an arbitrary relative offset q.
+
+The displacement R+q itself is the direction; this does not claim
+the corresponding identity along arbitrary tangent directions. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self
+    (c : NewtonianPointSource) (q : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    (fderiv ℝ c.exactDifferentialAcceleration q) (c.displacement + q) =
+      (-2 : ℝ) • c.accelerationField (c.displacement + q) := by
+  rw [c.exactDifferentialAcceleration_fderiv q hsep]
+  exact c.accelerationField_fderiv_self (c.displacement + q) hsep
+
 end AsteroidPairs
