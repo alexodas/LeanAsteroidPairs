@@ -1191,4 +1191,141 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_bound
   intro q hq
   exact ⟨(hball q hq).2, (hball q hq).1⟩
 
+
+/-!
+## R046: temporal regularity of a moving Newtonian point-source tide
+(proposed; full Lean/Comparator CI pending)
+
+M001's general local-motion construction requires a continuous tidal
+history at each fixed admissible position. For an explicit mathematical
+moving Newtonian point source, R046 proposes to derive that time
+continuity from continuity of its gravitational parameter and
+source/reference displacement, at every safe relative offset.
+
+It also derives temporal noncollision on a neighborhood of a safe
+epoch, and global-in-time pointwise continuity if the chosen offset
+remains source-noncolliding at every time.
+
+These local, parameter-dependent results do not yet give the uniform
+spatial Lipschitz estimate or all-position temporal continuity required
+by R026/R029, nor observed ephemeris, mass or NG validation. M001
+remains in progress.
+-/
+
+/-- Physical Euclidean radius is continuous as a function of the
+Cartesian coordinates, even though the native Pi-space norm differs. -/
+private theorem continuous_euclideanRadius_R046 :
+    Continuous euclideanRadius := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hradius : euclideanRadius = (fun x : Vec3 => ‖e x‖) := by
+    funext x
+    rw [euclideanRadius_eq_physical_norm,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+  rw [hradius]
+  exact continuous_norm.comp e.continuous
+
+/-- A nonzero Cartesian displacement has nonzero physical L² radius;
+this does not assert equality with the Cartesian/Pi-space norm. -/
+private theorem euclideanRadius_ne_zero_R046
+    (x : Vec3) (hx : x ≠ 0) : euclideanRadius x ≠ 0 := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hphys : e x ≠ 0 := by
+    intro hz
+    apply hx
+    apply e.injective
+    simpa only [map_zero] using hz
+  rw [euclideanRadius_eq_physical_norm,
+    toPhysicalVec3_eq_continuousLinearEquiv]
+  exact norm_ne_zero_iff.mpr hphys
+
+/-- Continuity of the exact inverse-cube field for continuously varying
+gravitational parameter and noncolliding displacement at a given time. -/
+private theorem acceleration_formula_continuousAt_time_R046
+    (μ : ℝ → ℝ) (x : ℝ → Vec3) (t₀ : ℝ)
+    (hμ : ContinuousAt μ t₀)
+    (hx : ContinuousAt x t₀)
+    (hne : x t₀ ≠ 0) :
+    ContinuousAt
+      (fun t => (-(μ t) / euclideanRadius (x t) ^ 3) • x t) t₀ := by
+  have hrad : ContinuousAt (fun t => euclideanRadius (x t)) t₀ :=
+    continuous_euclideanRadius_R046.continuousAt.comp t₀ hx
+  have hrne : euclideanRadius (x t₀) ^ 3 ≠ 0 :=
+    pow_ne_zero 3 (euclideanRadius_ne_zero_R046 (x t₀) hne)
+  exact (hμ.neg.div (hrad.pow 3) hrne).smul hx
+
+/-- R046: at an offset which does not collide with the moving source at
+the epoch, continuity of source displacement implies that this offset
+remains noncolliding for all times in some epoch neighborhood. -/
+theorem NewtonianPointSource.eventually_time_noncollision
+    (source : ℝ → NewtonianPointSource) (q : Vec3) (t₀ : ℝ)
+    (hR : ContinuousAt (fun t => (source t).displacement) t₀)
+    (hsep : (source t₀).displacement + q ≠ 0) :
+    ∀ᶠ t in 𝓝 t₀, (source t).displacement + q ≠ 0 := by
+  have hcont : ContinuousAt
+      (fun t : ℝ => (source t).displacement + q) t₀ :=
+    hR.add continuousAt_const
+  exact hcont.eventually_ne hsep
+
+/-- R046: continuity in time of the true *nonlinear* two-position
+differential Newtonian acceleration at any safe relative offset,
+from continuity of the point-source parameter and displacement alone.
+No linear-tide approximation is used. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_continuousAt_time
+    (source : ℝ → NewtonianPointSource) (q : Vec3) (t₀ : ℝ)
+    (hμ : ContinuousAt
+      (fun t => (source t).gravitationalParameter) t₀)
+    (hR : ContinuousAt
+      (fun t => (source t).displacement) t₀)
+    (hsep : (source t₀).displacement + q ≠ 0) :
+    ContinuousAt
+      (fun t => (source t).exactDifferentialAcceleration q) t₀ := by
+  have hshift : ContinuousAt
+      (fun t : ℝ => (source t).displacement + q) t₀ :=
+    hR.add continuousAt_const
+  have hfirst : ContinuousAt
+      (fun t : ℝ =>
+        (source t).accelerationField ((source t).displacement + q)) t₀ := by
+    change ContinuousAt
+      (fun t : ℝ =>
+        (-(source t).gravitationalParameter /
+          euclideanRadius ((source t).displacement + q) ^ 3) •
+            ((source t).displacement + q)) t₀
+    exact acceleration_formula_continuousAt_time_R046
+      (fun t => (source t).gravitationalParameter)
+      (fun t => (source t).displacement + q)
+      t₀ hμ hshift hsep
+  have hsecond : ContinuousAt
+      (fun t : ℝ =>
+        (source t).accelerationField (source t).displacement) t₀ := by
+    change ContinuousAt
+      (fun t : ℝ =>
+        (-(source t).gravitationalParameter /
+          euclideanRadius (source t).displacement ^ 3) •
+            (source t).displacement) t₀
+    exact acceleration_formula_continuousAt_time_R046
+      (fun t => (source t).gravitationalParameter)
+      (fun t => (source t).displacement)
+      t₀ hμ hR (source t₀).displacement_ne_zero
+  change ContinuousAt
+    (fun t : ℝ =>
+      (source t).accelerationField ((source t).displacement + q) -
+        (source t).accelerationField (source t).displacement) t₀
+  exact hfirst.sub hsecond
+
+/-- Continuity at every epoch gives pointwise global-in-time continuity
+when the chosen relative offset remains source-noncolliding for all
+epochs. This is not all-position continuity across the singularity. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_continuous_time
+    (source : ℝ → NewtonianPointSource) (q : Vec3)
+    (hμ : Continuous (fun t => (source t).gravitationalParameter))
+    (hR : Continuous (fun t => (source t).displacement))
+    (hsep : ∀ t, (source t).displacement + q ≠ 0) :
+    Continuous (fun t => (source t).exactDifferentialAcceleration q) := by
+  apply continuous_iff_continuousAt.mpr
+  intro t
+  exact NewtonianPointSource.exactDifferentialAcceleration_continuousAt_time
+    source q t hμ.continuousAt hR.continuousAt (hsep t)
+
 end AsteroidPairs
