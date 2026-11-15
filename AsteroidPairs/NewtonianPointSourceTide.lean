@@ -649,8 +649,9 @@ Full source Lean 4.35 compilation, metadata/proof-hole checks and
 independent Comparator rechecks of the active R015 theorem passed in
 GitHub Actions 43659971507 (source SHA e6923937aa80).
 R038 is compiled-only and is not independently Comparator-selected.
-The explicit radial Fréchet derivative and R033 tidal Jacobian equality
-remain unproved.
+The full scalar Fréchet derivative formula on arbitrary directions and
+R033 tidal Jacobian equality remain unproved; R039 has since proved
+the derivative's value in the radial direction.
 -/
 
 /-- The Cartesian model's physical Euclidean radius is positively
@@ -710,5 +711,80 @@ theorem NewtonianPointSource.accelerationField_smul_pos
   have hs0 : s ≠ 0 := ne_of_gt hs
   congr 1
   field_simp [hs0] <;> ring
+
+
+/-!
+## R039 (Lean-compiled in Actions #127): a radial component of the scalar Fréchet derivative
+
+R038 proved positive-ray homogeneity of the exact Newtonian radial
+coefficient. Combining that equality locally near scale one with the
+ordinary derivative of the inverse cube and R037's full differentiability
+yields a *Fréchet derivative evaluated on the radial vector*:
+
+  D aμ(x)[x] = -3 aμ(x),  for x ≠ 0.
+
+This is a nontrivial evaluated derivative, not the full formula of the
+Fréchet derivative on arbitrary directions, not R033's candidate
+Jacobian identification, and not a quantified Taylor remainder.
+Complete Lean 4.35 compilation, metadata/source checks and independent
+Comparator rechecks of the sole selected R015 passed in GitHub Actions
+#127 (43682839119) on source head 78b44d26bb66d90d993376550a45d09350ea2189.
+R039 itself is compiled-only, not individually Comparator-selected.
+-/
+
+/-- The exact inverse-cube scalar coefficient has the expected
+one-variable derivative along the positive radial ray through x.
+The ray stays noncolliding near scaling parameter one. -/
+theorem NewtonianPointSource.radialCoefficient_hasDerivAt_unit_scale
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    HasDerivAt (fun s : ℝ => c.radialCoefficient (s • x))
+      ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
+  have hpow :
+      HasDerivAt (fun s : ℝ => s ^ 3) (3 : ℝ) (1 : ℝ) := by
+    convert (hasDerivAt_id (1 : ℝ)).pow 3 using 1 <;> norm_num
+    funext s
+    rfl
+  have hquot :
+      HasDerivAt (fun s : ℝ => c.radialCoefficient x / s ^ 3)
+        ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
+    have h :=
+      (hasDerivAt_const (1 : ℝ) (c.radialCoefficient x)).div
+        hpow (by norm_num : (1 : ℝ) ^ 3 ≠ 0)
+    convert h using 1 <;> norm_num <;> ring
+  have hlocal :
+      (fun s : ℝ => c.radialCoefficient (s • x)) =ᶠ[𝓝 (1 : ℝ)]
+        (fun s : ℝ => c.radialCoefficient x / s ^ 3) := by
+    filter_upwards [eventually_gt_nhds
+      (by norm_num : (0 : ℝ) < 1)] with s hs
+    exact c.radialCoefficient_smul_pos s hs x hx
+  exact hquot.congr_of_eventuallyEq hlocal
+
+/-- R039: Euler's inverse-cube identity for the *actual* scalar
+Fréchet derivative, evaluated on the nonzero radial vector x.
+It uses the physical Euclidean radius from R020, differentiability
+from R037 and positive-ray homogeneity from R038. -/
+theorem NewtonianPointSource.radialCoefficient_fderiv_self
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    (fderiv ℝ c.radialCoefficient x) x =
+      (-3 : ℝ) * c.radialCoefficient x := by
+  have hscale :
+      HasDerivAt (fun s : ℝ => s • x) x (1 : ℝ) := by
+    simpa only [id_eq, one_smul] using
+      (hasDerivAt_id (1 : ℝ)).smul_const x
+  have hcoeff :
+      HasFDerivAt c.radialCoefficient
+        (fderiv ℝ c.radialCoefficient x) x :=
+    (c.radialCoefficient_differentiableAt_of_ne_zero x hx).hasFDerivAt
+  have hcoeff_at_one :
+      HasFDerivAt c.radialCoefficient
+        (fderiv ℝ c.radialCoefficient x)
+        ((fun s : ℝ => s • x) (1 : ℝ)) := by
+    simpa only [one_smul] using hcoeff
+  have hcomp :
+      HasDerivAt (fun s : ℝ => c.radialCoefficient (s • x))
+        ((fderiv ℝ c.radialCoefficient x) x) (1 : ℝ) := by
+    simpa only [Function.comp_def] using
+      (hcoeff_at_one.comp_hasDerivAt (1 : ℝ) hscale)
+  exact hcomp.unique (c.radialCoefficient_hasDerivAt_unit_scale x hx)
 
 end AsteroidPairs
