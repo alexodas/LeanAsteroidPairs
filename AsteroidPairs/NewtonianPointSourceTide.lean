@@ -879,7 +879,7 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_self
 
 
 /-!
-## R041: radial derivative of the exact nonlinear differential force at any offset (pending CI)
+## R041: radial derivative of the exact nonlinear differential force at any offset (Lean-compiled in Actions #136)
 
 R035 identifies the actual Fréchet derivative of the *nonlinear*
 two-position force difference at any relative displacement q with that
@@ -890,7 +890,7 @@ not just q=0 as in the R040 corollary.
 
 This is not the Jacobian as a whole, an arbitrary-direction derivative
 formula, R033's candidate matrix equality, or a Taylor-error bound.
-The R041 source awaits a complete Lean 4.35 and Comparator CI run.
+The R041 source passed complete Lean 4.35 compilation, source/metadata/proof-hole checks and independent Comparator rechecks of the sole actively selected R015 theorem in Actions #136 (43699860518) on exact source commit b787788398035f3d6694a2a56fc1c2d91e0385ef. R041 itself is compiled-only, not individually Comparator-selected.
 -/
 
 /-- R041: evaluate the true Fréchet derivative of the exact nonlinear
