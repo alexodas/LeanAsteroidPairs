@@ -1334,13 +1334,15 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuous_time
 
 /-!
 ## R047: a safe time-space cylinder for the exact moving Newtonian tide
-(proposed; first complete Lean/Comparator CI pending)
+(Lean-compiled; corrected source Actions #164)
 
-R046 proves time continuity at each fixed safe offset. R047 proposes
+R046 proves time continuity at each fixed safe offset. R047 proves
 two positive radii guaranteeing noncollision at every time and offset
-inside a common open product cylinder. It also proposes joint
+inside a common open product cylinder. It also proves joint
 time-offset continuity of the *exact nonlinear* differential gravity
-and continuity over its mathematical noncollision domain.
+and continuity over its mathematical noncollision domain. Corrected
+source Actions #164 passed the full Lean build and independent R015
+Comparator recheck; R047 itself is compiled-only.
 
 No uniform spatial Lipschitz estimate, observed ephemeris or NG
 history, source-family common radius or M001 completion follows.
