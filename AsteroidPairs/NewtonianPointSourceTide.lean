@@ -1166,7 +1166,8 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_isLittl
     simpa only [add_zero] using c.displacement_ne_zero
   have h :=
     (c.exactDifferentialAcceleration_hasFDerivAt 0 hsep).isLittleO
-  rw [c.exactDifferentialAcceleration_fderiv_zero_eq_tidalMatrix] at h
+  simp only [add_zero] at h
+  rw [c.accelerationField_fderiv_eq_tidalMatrix] at h
   simpa only [c.exactDifferentialAcceleration_zero, sub_zero] using h
 
 /-- Epsilon/delta version of R045, simultaneously guaranteeing that all
@@ -1184,7 +1185,7 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_bound
     (c.exactDifferentialAcceleration_linearization_isLittleO).bound hε
   have hnoncollision := c.eventually_noncollision_of_relative_zero
   obtain ⟨δ, hδ, hball⟩ :=
-    eventually_nhds_iff_ball.1 (herror.and hnoncollision)
+    Metric.eventually_nhds_iff_ball.1 (herror.and hnoncollision)
   refine ⟨δ, hδ, ?_⟩
   intro q hq
   exact ⟨(hball q hq).2, (hball q hq).1⟩
