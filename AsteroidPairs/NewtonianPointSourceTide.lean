@@ -1135,13 +1135,14 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_eq_tidalM
 
 /-!
 ## R045: quantified local first-order consistency of the exact Newtonian tide
-(proposed; complete Lean/Comparator CI pending)
+(Lean-compiled; corrected source Actions #156)
 
 R044 proves that R033's matrix operator is exactly the derivative of the
 genuine nonlinear two-position point-source acceleration at zero relative
-offset. R045 proposes the resulting *little-o* linearization remainder
+offset. R045 proves the resulting *little-o* linearization remainder
 and an explicit epsilon/delta neighborhood form, with noncollision built
-into the same local radius.
+into the same local radius (corrected Lean 4.35 source Actions #156).
+R045 is compiled-only; independent Comparator rechecked R015, not R045.
 
 The bound is local and uses the native Cartesian/Pi-space vector norm:
 for every epsilon > 0, there is a positive delta such that the
