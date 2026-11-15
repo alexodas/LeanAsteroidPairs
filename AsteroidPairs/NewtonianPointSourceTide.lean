@@ -997,8 +997,6 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
     innerSL_apply_apply, smul_eq_mul,
     euclideanRadius_eq_physical_norm,
     toPhysicalVec3_eq_continuousLinearEquiv]
-  field_simp [hr]
-  simp only [← inv_pow]
   field_simp [hr] <;> ring_nf
 
 end AsteroidPairs
