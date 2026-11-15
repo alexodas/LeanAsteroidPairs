@@ -33,14 +33,12 @@ identities. It also distinguishes the *exact nonlinear differential
 force*, which is zero at zero relative displacement, from the linearized
 model force.
 
-**Important unresolved analytical step:** this module does NOT yet
-prove a Fréchet-derivative identity `fderiv g_μ R = J_μ(R)`, or a
-Taylor-remainder bound. Consequently its matrix is an *explicit
-Newtonian inverse-cube-law Jacobian candidate* whose algebraic
-properties are machine-checked, not yet a machine-checked identification with the
-actual Jacobian of the physical point-source field. R043 now separately
-computes that full vector derivative in arbitrary directions, without
-proving its equality with this candidate matrix. A positive
+**Historical R033-stage analytical gap, resolved by R044:** this module
+originally constructed only the candidate Jacobian matrix and its
+algebraic properties. R043 subsequently computed the actual full vector
+Fréchet derivative; R044 now proves its equality to this explicit R033
+matrix at the reference displacement (full source Actions #152).
+A quantitative Taylor remainder is not proved. A positive
 source parameter and nonzero source displacement are mathematical
 inputs, not observational ephemeris/uncertainty certificates.
 
@@ -96,9 +94,9 @@ acceleration field at the source/reference separation R:
 
   μ / ‖R‖₂⁵ · (3 R Rᵀ - ‖R‖₂² I).
 
-R is nonzero. This definition follows the analytic inverse-cube
-differentiation formula, but the **actual Fréchet-derivative equality**
-is a separate, currently open proof obligation. -/
+R is nonzero. At the original R033 stage this was an algebraic matrix
+candidate; the **actual Fréchet-derivative equality** was proved later
+by R044 (full source Actions #152). -/
 noncomputable def NewtonianPointSource.tidalMatrix
     (c : NewtonianPointSource) : Matrix (Fin 3) (Fin 3) ℝ :=
   (c.gravitationalParameter / euclideanRadius c.displacement ^ 5) •
@@ -1017,8 +1015,9 @@ at every noncolliding relative offset. Full Lean 4.35, source/metadata/
 proof-hole and independent R015 Comparator checks PASSED in Actions #149
 (43729128830) on source commit aa174f8697f2a14db4c68c5d5697f28bef94770f.
 R043 itself is compiled-only, not independently Comparator-selected.
-Equality with R033's explicit candidate tidal matrix and quantitative
-Taylor/astronomical bounds remain separate, unproved obligations.
+R044 subsequently proves equality with R033's explicit candidate tidal
+matrix at the reference separation (full source Actions #152). Quantitative
+Taylor and astronomical bounds remain separate, unproved obligations.
 -/
 
 /-- R043: actual vector-valued Newtonian acceleration Fréchet derivative,
@@ -1052,14 +1051,17 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_full
   exact c.accelerationField_fderiv_full (c.displacement + q) h hsep
 
 /-!
-## R044: the R033 tidal matrix as the true Newtonian Jacobian (proposed; CI pending)
+## R044: the R033 tidal matrix as the true Newtonian Jacobian (Lean-compiled)
 
 Use R043's actual vector Fréchet derivative, an exact conversion between
 Euclidean physical inner products and Cartesian dot products, and the
 action of R033's explicit symmetric trace-free matrix on each vector.
 The two-position exact nonlinear force has this same derivative at zero
-relative displacement by R035. No Taylor or astronomical calibration
-claim follows. Source proof and Comparator validation are pending.
+relative displacement by R035. No Taylor or astronomical calibration claim follows. Complete Lean 4.35,
+source/metadata/proof-hole validation and independent Comparator
+rechecks of sole active R015 PASSED in Actions #152 (43733359787)
+on source SHA 461b0bdc660257a9376c89bf81d8dddda49b3633. R044 is compiled-only,
+not individually Comparator-selected.
 -/
 
 /-- Physical Euclidean L² inner product expressed as a Cartesian dot
