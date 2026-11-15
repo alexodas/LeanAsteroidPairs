@@ -991,12 +991,15 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
           ((1 / (2 * ‖e x‖)) • Q) := by
     rw [hrepr]
     simpa only [Function.comp_def] using hchain.fderiv
-  rw [hf]
+  rw [hf, euclideanRadius_eq_physical_norm,
+    toPhysicalVec3_eq_continuousLinearEquiv]
+  change (((3 * c.gravitationalParameter / ‖e x‖ ^ 4) •
+      ((1 / (2 * ‖e x‖)) • Q)) h) =
+    (3 * c.gravitationalParameter / ‖e x‖ ^ 5) *
+      ⟪e x, e h⟫_ℝ
   simp only [Q, two_smul, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
-    innerSL_apply_apply, smul_eq_mul,
-    euclideanRadius_eq_physical_norm,
-    toPhysicalVec3_eq_continuousLinearEquiv]
-  field_simp [hr] <;> ring_nf
+    innerSL_apply_apply, smul_eq_mul]
+  field_simp [hr] <;> ring
 
 end AsteroidPairs
