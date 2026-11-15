@@ -1374,7 +1374,9 @@ theorem NewtonianPointSource.exists_safe_spacetime_cylinder
           (source t).displacement + q ≠ 0 := by
   have hRjoint : ContinuousAt
       (fun z : ℝ × Vec3 => (source z.1).displacement) (t₀, q₀) :=
-    hR.comp continuousAt_fst
+    ContinuousAt.comp' (f := fun z : ℝ × Vec3 => z.1)
+      (g := fun t : ℝ => (source t).displacement)
+      hR continuousAt_fst
   have hshift : ContinuousAt
       (fun z : ℝ × Vec3 => (source z.1).displacement + z.2) (t₀, q₀) :=
     hRjoint.add continuousAt_snd
@@ -1407,10 +1409,14 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuousAt_spacetim
         (source z.1).exactDifferentialAcceleration z.2) (t₀, q₀) := by
   have hμjoint : ContinuousAt
       (fun z : ℝ × Vec3 => (source z.1).gravitationalParameter) (t₀, q₀) :=
-    hμ.comp continuousAt_fst
+    ContinuousAt.comp' (f := fun z : ℝ × Vec3 => z.1)
+      (g := fun t : ℝ => (source t).gravitationalParameter)
+      hμ continuousAt_fst
   have hRjoint : ContinuousAt
       (fun z : ℝ × Vec3 => (source z.1).displacement) (t₀, q₀) :=
-    hR.comp continuousAt_fst
+    ContinuousAt.comp' (f := fun z : ℝ × Vec3 => z.1)
+      (g := fun t : ℝ => (source t).displacement)
+      hR continuousAt_fst
   have hshift : ContinuousAt
       (fun z : ℝ × Vec3 => (source z.1).displacement + z.2) (t₀, q₀) :=
     hRjoint.add continuousAt_snd
