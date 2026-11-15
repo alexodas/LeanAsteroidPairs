@@ -505,7 +505,9 @@ prove a Taylor remainder, or validate any astronomical data.
 Full Lean 4.35 and independent Comparator rechecks passed in
 GitHub Actions #99 (43620346875) on 22f2325aaeafb4e4a6566c6498786303749dfce8;
 R036 is compiled-only, not individually Comparator-selected. The final
-documentation-status HEAD still requires full CI on its exact SHA.
+documentation-status HEAD passed full Actions #100 (43621371838) on
+c143b288969cd7b48044c238343df0693125719e, and PR #21 merged to
+main at fdd8213986d7c300b8baad4567a04db57aa05523. R036 remains compiled-only, not Comparator-selected.
 -/
 
 /-- Scalar Euclidean inverse-cube prefactor in the exact force. -/
@@ -551,5 +553,84 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product
           c.displacement := by
   rw [c.exactDifferentialAcceleration_fderiv_zero]
   exact c.accelerationField_fderiv_product c.displacement hcoeff
+
+
+/-!
+## R037 (PROPOSED): off-collision differentiability of the scalar radial factor
+
+R036's scalar-vector product rule assumed differentiability of the
+inverse-cube Euclidean radial coefficient. R037 proposes to discharge
+that assumption at every nonzero Cartesian displacement, by pulling
+back C¹ regularity of the Euclidean norm through the exact
+Cartesian-to-physical continuous linear equivalence and dividing by
+a nonvanishing radius cubed.
+
+This does NOT calculate the explicit Fréchet derivative of the
+scalar radial factor, prove R033's tidal candidate equals the
+actual Newtonian Jacobian, bound a Taylor remainder, or certify any
+astronomical force/observation. This proposal has no green Lean CI yet.
+-/
+
+/-- The scalar Newtonian radial factor is C¹ off collision using the
+actual physical Euclidean L² radius, not the Pi-space sup norm. -/
+theorem NewtonianPointSource.radialCoefficient_contDiffAt
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    ContDiffAt ℝ 1 c.radialCoefficient x := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hphys : e x ≠ 0 := by
+    intro hz
+    apply hx
+    apply e.injective
+    simpa only [map_zero] using hz
+  have hnorm : ContDiffAt ℝ 1 (fun y : Vec3 => ‖e y‖) x := by
+    exact (contDiffAt_norm ℝ hphys).comp x e.contDiff.contDiffAt
+  have hpow : ContDiffAt ℝ 1 (fun y : Vec3 => ‖e y‖ ^ 3) x :=
+    hnorm.pow 3
+  have hpow_ne : ‖e x‖ ^ 3 ≠ 0 :=
+    pow_ne_zero _ (norm_ne_zero_iff.mpr hphys)
+  have hscalar : ContDiffAt ℝ 1
+      (fun y : Vec3 => -(c.gravitationalParameter) / ‖e y‖ ^ 3) x :=
+    contDiffAt_const.div hpow hpow_ne
+  have hrepr : c.radialCoefficient =
+      (fun y : Vec3 => -(c.gravitationalParameter) / ‖e y‖ ^ 3) := by
+    funext y
+    change -(c.gravitationalParameter) / euclideanRadius y ^ 3 =
+      -(c.gravitationalParameter) / ‖e y‖ ^ 3
+    rw [euclideanRadius_eq_physical_norm,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+  rw [hrepr]
+  exact hscalar
+
+/-- R037: R036's radial-prefactor differentiability premise is
+unconditionally available at any noncolliding source separation. -/
+theorem NewtonianPointSource.radialCoefficient_differentiableAt_of_ne_zero
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    DifferentiableAt ℝ c.radialCoefficient x := by
+  exact (c.radialCoefficient_contDiffAt x hx).differentiableAt_one
+
+/-- Eliminate R036's formerly supplied radial regularity premise
+from the product-rule formula, still without evaluating the radial
+Fréchet derivative explicitly. -/
+theorem NewtonianPointSource.accelerationField_fderiv_product_of_ne_zero
+    (c : NewtonianPointSource) (x : Vec3) (hx : x ≠ 0) :
+    fderiv ℝ c.accelerationField x =
+      c.radialCoefficient x • ContinuousLinearMap.id ℝ Vec3 +
+        (fderiv ℝ c.radialCoefficient x).smulRight x := by
+  exact c.accelerationField_fderiv_product x
+    (c.radialCoefficient_differentiableAt_of_ne_zero x hx)
+
+/-- At the point-source reference displacement, R035 and R037
+combine to give the unconditional scalar-product decomposition of
+the exact differential-force derivative at zero relative offset. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product_of_ne_zero
+    (c : NewtonianPointSource) :
+    fderiv ℝ c.exactDifferentialAcceleration 0 =
+      c.radialCoefficient c.displacement • ContinuousLinearMap.id ℝ Vec3 +
+        (fderiv ℝ c.radialCoefficient c.displacement).smulRight
+          c.displacement := by
+  exact c.exactDifferentialAcceleration_fderiv_zero_product
+    (c.radialCoefficient_differentiableAt_of_ne_zero
+      c.displacement c.displacement_ne_zero)
 
 end AsteroidPairs
