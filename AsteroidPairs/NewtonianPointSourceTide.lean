@@ -737,7 +737,8 @@ theorem NewtonianPointSource.radialCoefficient_hasDerivAt_unit_scale
       ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
   have hpow :
       HasDerivAt (fun s : ℝ => s ^ 3) (3 : ℝ) (1 : ℝ) := by
-    convert (hasDerivAt_id (1 : ℝ)).pow 3 using 1 <;> norm_num
+    simpa only [id_eq, one_pow, mul_one] using
+      (hasDerivAt_id (1 : ℝ)).pow 3
   have hquot :
       HasDerivAt (fun s : ℝ => c.radialCoefficient x / s ^ 3)
         ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
@@ -751,7 +752,7 @@ theorem NewtonianPointSource.radialCoefficient_hasDerivAt_unit_scale
     filter_upwards [eventually_gt_nhds
       (by norm_num : (0 : ℝ) < 1)] with s hs
     exact c.radialCoefficient_smul_pos s hs x hx
-  exact hquot.congr_of_eventuallyEq hlocal.symm
+  exact hquot.congr_of_eventuallyEq hlocal
 
 /-- R039: Euler's inverse-cube identity for the *actual* scalar
 Fréchet derivative, evaluated on the nonzero radial vector x.
@@ -763,7 +764,7 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_self
       (-3 : ℝ) * c.radialCoefficient x := by
   have hscale :
       HasDerivAt (fun s : ℝ => s • x) x (1 : ℝ) := by
-    simpa only [one_smul] using
+    simpa only [id_eq, one_smul] using
       (hasDerivAt_id (1 : ℝ)).smul_const x
   have hcoeff :
       HasFDerivAt c.radialCoefficient
@@ -776,8 +777,9 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_self
     simpa only [one_smul] using hcoeff
   have hcomp :
       HasDerivAt (fun s : ℝ => c.radialCoefficient (s • x))
-        ((fderiv ℝ c.radialCoefficient x) x) (1 : ℝ) :=
-    hcoeff_at_one.comp_hasDerivAt (1 : ℝ) hscale
+        ((fderiv ℝ c.radialCoefficient x) x) (1 : ℝ) := by
+    simpa only [Function.comp_def] using
+      (hcoeff_at_one.comp_hasDerivAt (1 : ℝ) hscale)
   exact hcomp.unique (c.radialCoefficient_hasDerivAt_unit_scale x hx)
 
 end AsteroidPairs

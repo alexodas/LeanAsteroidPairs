@@ -407,7 +407,7 @@ This verified supporting step formalizes the physical Euclidean-radius scaling, 
 
 **Lean statement:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_self`  
 **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
-**Verification:** **Not yet established by CI.** Source proof proposed on the working PR #25; its full Lean 4.35 and Comparator workflow is required. R039 is **not** Comparator-selected; `comparator.json` continues selecting R015 alone.
+**Verification:** **Not yet established by CI.** Initial [Actions #125 (43680891552)](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43680891552) passed static/metadata checks but failed Lean elaboration of R039 (power-function normalization, local eventual-equality direction, scalar-ray derivative elaboration and chain-rule composition). The proposed proof is corrected on the working branch; **successful corrected source CI is still required**. R039 is proposed on the working PR #25; its full Lean 4.35 and Comparator workflow is required. R039 is **not** Comparator-selected; `comparator.json` continues selecting R015 alone.
 
 The candidate establishes the evaluated Fréchet derivative `(fderiv ℝ c.radialCoefficient x) x = -3 * c.radialCoefficient x` for `x ≠ 0`. It differentiates R038's exact positive-ray scaling law near scaling parameter one and identifies that one-variable derivative with R037's full Fréchet derivative applied to the radial direction. The **verified baseline stays at 38 results** until CI passes; R039 is appended to the cumulative registry as `pending-ci`. The full derivative on arbitrary directions, R033 candidate-matrix equality, Taylor remainder and observational calibration remain open.
 
