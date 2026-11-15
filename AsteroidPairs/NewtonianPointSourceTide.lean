@@ -33,14 +33,12 @@ identities. It also distinguishes the *exact nonlinear differential
 force*, which is zero at zero relative displacement, from the linearized
 model force.
 
-**Important unresolved analytical step:** this module does NOT yet
-prove a Fréchet-derivative identity `fderiv g_μ R = J_μ(R)`, or a
-Taylor-remainder bound. Consequently its matrix is an *explicit
-Newtonian inverse-cube-law Jacobian candidate* whose algebraic
-properties are machine-checked, not yet a machine-checked identification with the
-actual Jacobian of the physical point-source field. R043 now separately
-computes that full vector derivative in arbitrary directions, without
-proving its equality with this candidate matrix. A positive
+**Historical R033-stage analytical gap, resolved by R044:** this module
+originally constructed only the candidate Jacobian matrix and its
+algebraic properties. R043 subsequently computed the actual full vector
+Fréchet derivative; R044 now proves its equality to this explicit R033
+matrix at the reference displacement (full source Actions #152).
+A quantitative Taylor remainder is not proved. A positive
 source parameter and nonzero source displacement are mathematical
 inputs, not observational ephemeris/uncertainty certificates.
 
@@ -96,9 +94,9 @@ acceleration field at the source/reference separation R:
 
   μ / ‖R‖₂⁵ · (3 R Rᵀ - ‖R‖₂² I).
 
-R is nonzero. This definition follows the analytic inverse-cube
-differentiation formula, but the **actual Fréchet-derivative equality**
-is a separate, currently open proof obligation. -/
+R is nonzero. At the original R033 stage this was an algebraic matrix
+candidate; the **actual Fréchet-derivative equality** was proved later
+by R044 (full source Actions #152). -/
 noncomputable def NewtonianPointSource.tidalMatrix
     (c : NewtonianPointSource) : Matrix (Fin 3) (Fin 3) ℝ :=
   (c.gravitationalParameter / euclideanRadius c.displacement ^ 5) •
@@ -1017,8 +1015,9 @@ at every noncolliding relative offset. Full Lean 4.35, source/metadata/
 proof-hole and independent R015 Comparator checks PASSED in Actions #149
 (43729128830) on source commit aa174f8697f2a14db4c68c5d5697f28bef94770f.
 R043 itself is compiled-only, not independently Comparator-selected.
-Equality with R033's explicit candidate tidal matrix and quantitative
-Taylor/astronomical bounds remain separate, unproved obligations.
+R044 subsequently proves equality with R033's explicit candidate tidal
+matrix at the reference separation (full source Actions #152). Quantitative
+Taylor and astronomical bounds remain separate, unproved obligations.
 -/
 
 /-- R043: actual vector-valued Newtonian acceleration Fréchet derivative,
@@ -1050,5 +1049,87 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_full
           (c.displacement + q) := by
   rw [c.exactDifferentialAcceleration_fderiv q hsep]
   exact c.accelerationField_fderiv_full (c.displacement + q) h hsep
+
+/-!
+## R044: the R033 tidal matrix as the true Newtonian Jacobian (Lean-compiled)
+
+Use R043's actual vector Fréchet derivative, an exact conversion between
+Euclidean physical inner products and Cartesian dot products, and the
+action of R033's explicit symmetric trace-free matrix on each vector.
+The two-position exact nonlinear force has this same derivative at zero
+relative displacement by R035. No Taylor or astronomical calibration claim follows. Complete Lean 4.35,
+source/metadata/proof-hole validation and independent Comparator
+rechecks of sole active R015 PASSED in Actions #152 (43733359787)
+on source SHA 461b0bdc660257a9376c89bf81d8dddda49b3633. R044 is compiled-only,
+not individually Comparator-selected.
+-/
+
+/-- Physical Euclidean L² inner product expressed as a Cartesian dot
+product; this does not identify the Cartesian sup norm with L². -/
+private theorem toPhysicalVec3_inner_eq_dotProduct (x h : Vec3) :
+    ⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ = x ⬝ᵥ h := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp only [ofLp_toPhysicalVec3, dotProduct, Fin.sum_univ_three,
+    Pi.star_apply, star_trivial]
+  ring
+
+/-- The R033 matrix acts on any Cartesian direction by R043's
+explicit rational vector expression, using the physical Euclidean radius. -/
+theorem NewtonianPointSource.tidalMatrix_mulVec
+    (c : NewtonianPointSource) (h : Vec3) :
+    c.tidalMatrix *ᵥ h =
+      (-(c.gravitationalParameter) /
+          euclideanRadius c.displacement ^ 3) • h +
+        ((3 * c.gravitationalParameter /
+              euclideanRadius c.displacement ^ 5) *
+            (c.displacement ⬝ᵥ h)) • c.displacement := by
+  let e : Vec3 ≃L[ℝ] PhysicalVec3 :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm
+  have hphys : e c.displacement ≠ 0 := by
+    intro hz
+    apply c.displacement_ne_zero
+    apply e.injective
+    simpa only [map_zero] using hz
+  have hr : euclideanRadius c.displacement ≠ 0 := by
+    rw [euclideanRadius_eq_physical_norm,
+      toPhysicalVec3_eq_continuousLinearEquiv]
+    exact norm_ne_zero_iff.mpr hphys
+  have houter :
+      (Matrix.vecMulVec c.displacement c.displacement) *ᵥ h =
+        (c.displacement ⬝ᵥ h) • c.displacement := by
+    ext i
+    simp only [Matrix.mulVec, dotProduct, Matrix.vecMulVec_apply,
+      Fin.sum_univ_three, Pi.smul_apply, smul_eq_mul]
+    ring
+  simp only [NewtonianPointSource.tidalMatrix,
+    Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec, houter]
+  ext i
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  field_simp [hr] <;> ring
+
+/-- R044: the true Newtonian acceleration Fréchet derivative at the
+nonzero source/reference displacement is exactly the R033 tidal matrix
+interpreted as a continuous linear map. -/
+theorem NewtonianPointSource.accelerationField_fderiv_eq_tidalMatrix
+    (c : NewtonianPointSource) :
+    fderiv ℝ c.accelerationField c.displacement =
+      c.toTensor.toOperator := by
+  apply ContinuousLinearMap.ext
+  intro h
+  rw [SymmetricTraceFreeTidalTensor.toOperator_apply]
+  change (fderiv ℝ c.accelerationField c.displacement) h =
+    c.tidalMatrix *ᵥ h
+  rw [c.accelerationField_fderiv_full c.displacement h
+    c.displacement_ne_zero]
+  rw [c.tidalMatrix_mulVec h, toPhysicalVec3_inner_eq_dotProduct]
+
+/-- The exact nonlinear differential force has the same R033 matrix
+Fréchet derivative at zero relative offset, without a Taylor bound. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_eq_tidalMatrix
+    (c : NewtonianPointSource) :
+    fderiv ℝ c.exactDifferentialAcceleration 0 =
+      c.toTensor.toOperator := by
+  rw [c.exactDifferentialAcceleration_fderiv_zero]
+  exact c.accelerationField_fderiv_eq_tidalMatrix
 
 end AsteroidPairs
