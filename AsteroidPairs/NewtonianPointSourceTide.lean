@@ -1132,4 +1132,63 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_eq_tidalM
   rw [c.exactDifferentialAcceleration_fderiv_zero]
   exact c.accelerationField_fderiv_eq_tidalMatrix
 
+
+/-!
+## R045: quantified local first-order consistency of the exact Newtonian tide
+(Lean-compiled; corrected source Actions #156)
+
+R044 proves that R033's matrix operator is exactly the derivative of the
+genuine nonlinear two-position point-source acceleration at zero relative
+offset. R045 proves the resulting *little-o* linearization remainder
+and an explicit epsilon/delta neighborhood form, with noncollision built
+into the same local radius (corrected Lean 4.35 source Actions #156).
+R045 is compiled-only; independent Comparator rechecked R015, not R045.
+
+The bound is local and uses the native Cartesian/Pi-space vector norm:
+for every epsilon > 0, there is a positive delta such that the
+difference between exact and linearized force is at most epsilon times
+the displacement norm for all offsets in the delta ball.
+
+This is a rigorous first-order error guarantee, NOT a quadratic
+C * ‖q‖² Taylor estimate, not a common delta across uncertain source
+families, and not observational ephemeris or NG-force calibration.
+These remain important unproved M001/M002 obligations.
+-/
+
+/-- R045: the exact two-position differential point-source force differs
+from the genuine R033/R044 linearization by an infinitesimal first-order
+remainder near zero relative offset (native Cartesian/Pi-space norm). -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_isLittleO
+    (c : NewtonianPointSource) :
+    (fun q : Vec3 =>
+        c.exactDifferentialAcceleration q - c.toTensor.toOperator q)
+      =o[𝓝 (0 : Vec3)] (fun q : Vec3 => q) := by
+  have hsep : c.displacement + (0 : Vec3) ≠ 0 := by
+    simpa only [add_zero] using c.displacement_ne_zero
+  have h :=
+    (c.exactDifferentialAcceleration_hasFDerivAt 0 hsep).isLittleO
+  simp only [add_zero] at h
+  rw [c.accelerationField_fderiv_eq_tidalMatrix] at h
+  simpa only [c.exactDifferentialAcceleration_zero, sub_zero] using h
+
+/-- Epsilon/delta version of R045, simultaneously guaranteeing that all
+nearby displaced source positions remain noncolliding. The admissible
+delta may depend on both epsilon and the selected source parameters;
+no physically calibrated or uniform bound is asserted. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_linearization_bound
+    (c : NewtonianPointSource) (ε : ℝ) (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧
+      ∀ q ∈ Metric.ball (0 : Vec3) δ,
+        c.displacement + q ≠ 0 ∧
+          ‖c.exactDifferentialAcceleration q -
+              c.toTensor.toOperator q‖ ≤ ε * ‖q‖ := by
+  have herror :=
+    (c.exactDifferentialAcceleration_linearization_isLittleO).bound hε
+  have hnoncollision := c.eventually_noncollision_of_relative_zero
+  obtain ⟨δ, hδ, hball⟩ :=
+    Metric.eventually_nhds_iff_ball.1 (herror.and hnoncollision)
+  refine ⟨δ, hδ, ?_⟩
+  intro q hq
+  exact ⟨(hball q hq).2, (hball q hq).1⟩
+
 end AsteroidPairs
