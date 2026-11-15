@@ -556,10 +556,10 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product
 
 
 /-!
-## R037 (PROPOSED): off-collision differentiability of the scalar radial factor
+## R037 (Lean-compiled in #103): off-collision differentiability of the scalar radial factor
 
 R036's scalar-vector product rule assumed differentiability of the
-inverse-cube Euclidean radial coefficient. R037 proposes to discharge
+inverse-cube Euclidean radial coefficient. R037 proves and discharges
 that assumption at every nonzero Cartesian displacement, by pulling
 back C¹ regularity of the Euclidean norm through the exact
 Cartesian-to-physical continuous linear equivalence and dividing by
@@ -568,7 +568,10 @@ a nonvanishing radius cubed.
 This does NOT calculate the explicit Fréchet derivative of the
 scalar radial factor, prove R033's tidal candidate equals the
 actual Newtonian Jacobian, bound a Taylor remainder, or certify any
-astronomical force/observation. This proposal has no green Lean CI yet.
+astronomical force/observation. R037 passed full Lean 4.35 source CI #103 (43624451515), before
+merging as PR #22; subsequent integration with the R015-only Comparator
+passed full branch CI 43657198928 and postmerge main CI 43658501277.
+R037 is compiled-only, not individually Comparator-selected.
 -/
 
 /-- The scalar Newtonian radial factor is C¹ off collision using the
