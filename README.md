@@ -472,3 +472,7 @@ GPT-6 may propose changing the roadmap, ordering, or method **in agreement with 
 **Mandatory documentation freshness review:** for every result-changing PR, and again before merging, reread the **entire** README, `PALOMAR.md`, `formalization.yaml`, and relevant Lean source comments. Correct *all* statements made obsolete by new results: executive summaries, “still open” assertions, current status, totals, recent-run wording, roadmap priorities and cross-references—not just the newly appended result entry. Preserve every earlier mathematical result, retain links to successful verification runs, and label older count snapshots as historical. Report current unverified or pending work accurately; unsuccessful CI attempts are visible in GitHub Actions and do not need a chronology in the README. Static checks protect the cumulative ledger but do not replace semantic editorial review or scientific assessment.
 
 The build-and-Comparator workflow design was adapted, in read-only reference, from [`alexodas/spectral_geometry`](https://github.com/alexodas/spectral_geometry); that repository is independent and has not been modified for this project.
+
+## License
+
+LeanAsteroidPairs is distributed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). See [`LICENSE`](LICENSE) for the full license terms.
