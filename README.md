@@ -517,7 +517,11 @@ An optional **probabilistic layer** may estimate posterior common-origin odds, b
 
 **Roadmap decision, 14 November 2026 (project-lead authorized):** append M006; retain M001/M002 because formal work exists, and retain still-open M003/M004/M005 because universal exclusion, existential evidence and real-pair/review obligations are separate, necessary gates.
 
-## Methodology: a living research and operations document
+## License
+
+LeanAsteroidPairs is distributed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). See [`LICENSE`](LICENSE) for the full license terms.
+
+## Methodology — research workflow and Palomar Registry compatibility
 
 This README is **both project documentation and an operational document for deciding the next research step**. It distinguishes what the Lean kernel has accepted from what remains open, so later work can proceed without confusing objectives with achievements.
 
@@ -529,12 +533,6 @@ GPT-6 may propose changing the roadmap, ordering, or method **in agreement with 
 
 The build-and-Comparator workflow design was adapted, in read-only reference, from [`alexodas/spectral_geometry`](https://github.com/alexodas/spectral_geometry); that repository is independent and has not been modified for this project.
 
-## License
-
-LeanAsteroidPairs is distributed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). See [`LICENSE`](LICENSE) for the full license terms.
-
-## Methodological note — Palomar Registry compatibility
-
-**[`formalization.yaml`](formalization.yaml) and [`PALOMAR.md`](PALOMAR.md) must follow the official [Palomar Registry submission instructions](https://palomar-registry.org/how-to-submit) and the [formalization.yaml standard (v0.4)](https://github.com/mathlib-initiative/formalization.yaml).** Do not invent metadata sections or duplicate commit/build history, which belongs to GitHub. Include only standard metadata fields, with optional fields only when useful for accurate provenance, authorship, automation, sources, fidelity, scope or scientific review. A Lean build is not a peer-reviewed astronomical result.
+**Palomar Registry compatibility.** [`formalization.yaml`](formalization.yaml) and [`PALOMAR.md`](PALOMAR.md) must follow the official [Palomar Registry submission instructions](https://palomar-registry.org/how-to-submit) and the [formalization.yaml standard (v0.4)](https://github.com/mathlib-initiative/formalization.yaml).** Do not invent metadata sections or duplicate commit/build history, which belongs to GitHub. Include only standard metadata fields, with optional fields only when useful for accurate provenance, authorship, automation, sources, fidelity, scope or scientific review. A Lean build is not a peer-reviewed astronomical result.
 
 `PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying its Rxxx explanations or milestone roadmap**. All project-specific R001–R048 and M001–M006 metadata belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.
