@@ -999,7 +999,7 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
       ⟪e x, e h⟫_ℝ
   simp only [Q, two_smul, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
-    innerSL_apply_apply, smul_eq_mul]
+    innerSL_apply_apply, smul_eq_mul, ContinuousLinearEquiv.coe_coe]
   field_simp [hr] <;> ring
 
 end AsteroidPairs
