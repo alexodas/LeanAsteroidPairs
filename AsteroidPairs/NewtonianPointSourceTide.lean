@@ -737,8 +737,9 @@ theorem NewtonianPointSource.radialCoefficient_hasDerivAt_unit_scale
       ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
   have hpow :
       HasDerivAt (fun s : ℝ => s ^ 3) (3 : ℝ) (1 : ℝ) := by
-    simpa only [id_eq, one_pow, mul_one] using
-      (hasDerivAt_id (1 : ℝ)).pow 3
+    convert (hasDerivAt_id (1 : ℝ)).pow 3 using 1 <;> norm_num
+    funext s
+    rfl
   have hquot :
       HasDerivAt (fun s : ℝ => c.radialCoefficient x / s ^ 3)
         ((-3 : ℝ) * c.radialCoefficient x) (1 : ℝ) := by
