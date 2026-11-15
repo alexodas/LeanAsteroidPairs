@@ -40,7 +40,7 @@ An initial angular-momentum margin and a bound on its variation exclude an encou
 
 **Why useful:** Core test for excluding encounter windows. **Limit:** Conditional: no observational input yet.
 
-**Lean:** `AsteroidPairs.no_close_slow_from_angular_budget` · **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.no_close_slow_from_angular_budget` · **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean).
 
 <!-- RESULT:R002 -->
 ### R002 — Uniform exclusion across admissible models
@@ -49,7 +49,7 @@ Extends R001 to every member of an abstract admissible family.
 
 **Why useful:** Supports conclusions valid across uncertain models. **Limit:** The modeled family needs physical justification.
 
-**Lean:** `AsteroidPairs.no_close_slow_for_all_models` · **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.no_close_slow_for_all_models` · **Source:** [`AsteroidPairs/AngularMomentum.lean`](AsteroidPairs/AngularMomentum.lean).
 
 <!-- RESULT:R003 -->
 ### R003 — Containment of event times in candidate windows
@@ -58,7 +58,7 @@ Every non-excluded event time must belong to a remaining candidate window.
 
 **Why useful:** Organizes window searches. **Limit:** Does not prove an event exists there.
 
-**Lean:** `AsteroidPairs.event_times_subset_candidate_windows` · **Source:** [`AsteroidPairs/Windows.lean`](AsteroidPairs/Windows.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.event_times_subset_candidate_windows` · **Source:** [`AsteroidPairs/Windows.lean`](AsteroidPairs/Windows.lean).
 
 <!-- RESULT:R004 -->
 ### R004 — Central Newtonian gravity contributes zero relative torque
@@ -67,7 +67,7 @@ Mutual central gravity contributes exactly zero relative torque.
 
 **Why useful:** Isolates the perturbations that can change angular momentum. **Limit:** Algebraic law, not an orbital prediction.
 
-**Lean:** `AsteroidPairs.central_gravity_torque_zero` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.central_gravity_torque_zero` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean).
 
 <!-- RESULT:R005 -->
 ### R005 — External tidal and NG torque decomposition
@@ -76,7 +76,7 @@ Relative torque separates into external tidal and non-gravitational (NG) terms.
 
 **Why useful:** Enables force-by-force estimates. **Limit:** No force bound is supplied.
 
-**Lean:** `AsteroidPairs.relative_torque_cancels_gravity` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.relative_torque_cancels_gravity` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean).
 
 <!-- RESULT:R006 -->
 ### R006 — Typed 3D relative Newtonian acceleration and torque identity
@@ -85,7 +85,7 @@ Defines a 3D model with masses, Newtonian gravity, tides and vector NG terms.
 
 **Why useful:** Places torque identities in explicit modeled dynamics. **Limit:** Parameters and forces are not calibrated from observations.
 
-**Lean:** `AsteroidPairs.RelativeModel.acceleration_torque` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.acceleration_torque` · **Source:** [`AsteroidPairs/RelativeDynamics.lean`](AsteroidPairs/RelativeDynamics.lean).
 
 <!-- RESULT:R007 -->
 ### R007 — 3D cross-product derivative
@@ -94,7 +94,7 @@ Establishes the usual derivative rule for the cross product of two vector trajec
 
 **Why useful:** Supports angular-momentum differentiation. **Limit:** Standard calculus.
 
-**Lean:** `AsteroidPairs.hasDerivAt_crossProduct` · **Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.hasDerivAt_crossProduct` · **Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean).
 
 <!-- RESULT:R008 -->
 ### R008 — Relative angular momentum derivative under instantaneous dynamics
@@ -103,7 +103,7 @@ Along a modeled noncolliding motion, only tidal and NG torques enter the angular
 
 **Why useful:** Connects perturbations with motion. **Limit:** Pointwise, conditional on the ODE.
 
-**Lean:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt` · **Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_hasDerivAt` · **Source:** [`AsteroidPairs/AngularMomentumEvolution.lean`](AsteroidPairs/AngularMomentumEvolution.lean).
 
 <!-- RESULT:R009 -->
 ### R009 — Vector variation estimate on convex intervals
@@ -112,7 +112,7 @@ A bounded vector derivative limits total variation over a convex time interval.
 
 **Why useful:** Converts torque bounds into time-window estimates. **Limit:** The derivative bound is an input.
 
-**Lean:** `AsteroidPairs.norm_variation_le_of_bounded_derivative` · **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.norm_variation_le_of_bounded_derivative` · **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean).
 
 <!-- RESULT:R010 -->
 ### R010 — Finite-time relative angular momentum budget from bounded torque
@@ -121,7 +121,7 @@ A uniform torque bound controls angular-momentum variation over a finite interva
 
 **Why useful:** Supplies the quantitative margin for exclusion. **Limit:** No astronomical bound yet.
 
-**Lean:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` · **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.relativeAngularMomentum_variation_le` · **Source:** [`AsteroidPairs/AngularMomentumBudget.lean`](AsteroidPairs/AngularMomentumBudget.lean).
 
 <!-- RESULT:R011 -->
 ### R011 — Sharp Euclidean cross-product bound
@@ -130,7 +130,7 @@ Proves the sharp cross-product inequality in the Euclidean physical norm.
 
 **Why useful:** Keeps length, speed and torque units consistent. **Limit:** Geometry, not a numerical certificate.
 
-**Lean:** `AsteroidPairs.euclidean_cross_norm_le` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean) · **Verification:** Lean-compiled; historically individually Comparator-checked.
+**Lean:** `AsteroidPairs.euclidean_cross_norm_le` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
 <!-- RESULT:R012 -->
 ### R012 — Euclidean close-and-slow exclusion without an assumed cross bound
@@ -139,7 +139,7 @@ Derives close-and-slow exclusion using the Euclidean cross-product bound.
 
 **Why useful:** Removes a previously abstract norm hypothesis. **Limit:** Still needs physical parameter bounds.
 
-**Lean:** `AsteroidPairs.euclidean_no_close_slow_from_angular_budget` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.euclidean_no_close_slow_from_angular_budget` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
 <!-- RESULT:R013 -->
 ### R013 — HasDerivAt transport from Cartesian to Euclidean vector
@@ -148,7 +148,7 @@ Transfers derivatives from raw coordinates into physical Euclidean vectors.
 
 **Why useful:** Bridges the formal model and physical norms. **Limit:** Not a propagation procedure.
 
-**Lean:** `AsteroidPairs.hasDerivAt_toPhysicalVec3` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.hasDerivAt_toPhysicalVec3` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
 <!-- RESULT:R014 -->
 ### R014 — Euclidean torque-to-momentum variation
@@ -157,7 +157,7 @@ Bounds angular-momentum variation using Euclidean external torque.
 
 **Why useful:** Builds a physically norm-consistent budget. **Limit:** Requires a proven torque envelope.
 
-**Lean:** `AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.euclideanAngularMomentum_variation_le` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
 <!-- RESULT:R015 -->
 ### R015 — Norm-consistent physical model conditional exclusion
@@ -166,7 +166,7 @@ Combines physical Euclidean inequalities and an angular-momentum margin to exclu
 
 **Why useful:** Main currently Comparator-selected certificate. **Limit:** No real-pair exclusion without verified inputs.
 
-**Lean:** `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean) · **Verification:** Lean-compiled; currently individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
 <!-- RESULT:R016 -->
 ### R016 — State-consistent torque derivative on a noncolliding relative motion
@@ -175,7 +175,7 @@ Establishes coherent angular-momentum differentiation for a noncolliding relativ
 
 **Why useful:** Aligns modeled states and force equations. **Limit:** Assumes a trajectory satisfying the model.
 
-**Lean:** `AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt` · **Source:** [`AsteroidPairs/AdmissibleMotion.lean`](AsteroidPairs/AdmissibleMotion.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeMotion.angularMomentum_hasDerivAt` · **Source:** [`AsteroidPairs/AdmissibleMotion.lean`](AsteroidPairs/AdmissibleMotion.lean).
 
 <!-- RESULT:R017 -->
 ### R017 — Euclidean finite-window noncollision from a speed/separation gap
@@ -184,7 +184,7 @@ Sufficient separation relative to a speed bound guarantees short-window noncolli
 
 **Why useful:** Creates a practical mathematical safety condition. **Limit:** Speed bound must be justified.
 
-**Lean:** `AsteroidPairs.euclidean_noncollision_of_speed_gap` · **Source:** [`AsteroidPairs/Noncollision.lean`](AsteroidPairs/Noncollision.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.euclidean_noncollision_of_speed_gap` · **Source:** [`AsteroidPairs/Noncollision.lean`](AsteroidPairs/Noncollision.lean).
 
 <!-- RESULT:R018 -->
 ### R018 — Local noncolliding relative phase solution under Picard–Lindelöf hypotheses
@@ -193,7 +193,7 @@ Picard–Lindelöf hypotheses yield a local noncolliding solution.
 
 **Why useful:** Grounds the relative-motion initial-value problem. **Limit:** Force regularity is assumed.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard` · **Source:** [`AsteroidPairs/LocalExistence.lean`](AsteroidPairs/LocalExistence.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard` · **Source:** [`AsteroidPairs/LocalExistence.lean`](AsteroidPairs/LocalExistence.lean).
 
 <!-- RESULT:R019 -->
 ### R019 — Local spatial Lipschitz regularity of Euclidean Newtonian central gravity away from collision
@@ -202,7 +202,7 @@ Newtonian attraction is locally Lipschitz away from zero separation.
 
 **Why useful:** Provides essential ODE regularity. **Limit:** Singular at collision.
 
-**Lean:** `AsteroidPairs.physicalNewtonianAcceleration_exists_lipschitzOnWith` · **Source:** [`AsteroidPairs/NewtonianRegularity.lean`](AsteroidPairs/NewtonianRegularity.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.physicalNewtonianAcceleration_exists_lipschitzOnWith` · **Source:** [`AsteroidPairs/NewtonianRegularity.lean`](AsteroidPairs/NewtonianRegularity.lean).
 
 <!-- RESULT:R020 -->
 ### R020 — Cartesian Newtonian local Lipschitz regularity via exact Euclidean norm and acceleration transfer
@@ -211,7 +211,7 @@ Transfers Newtonian regularity into Cartesian coordinates while retaining Euclid
 
 **Why useful:** Connects analysis with the typed model. **Limit:** External forces remain to be handled.
 
-**Lean:** `AsteroidPairs.RelativeModel.cartesianNewtonianField_exists_lipschitzOnWith` · **Source:** [`AsteroidPairs/CartesianRegularity.lean`](AsteroidPairs/CartesianRegularity.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.cartesianNewtonianField_exists_lipschitzOnWith` · **Source:** [`AsteroidPairs/CartesianRegularity.lean`](AsteroidPairs/CartesianRegularity.lean).
 
 <!-- RESULT:R021 -->
 ### R021 — Local phase-space Lipschitz regularity at fixed time under C¹ spatial tidal forcing
@@ -220,7 +220,7 @@ Gives fixed-time spatial Lipschitz regularity of the phase field under tidal reg
 
 **Why useful:** Supports local existence and uniqueness. **Limit:** Tidal regularity is conditional.
 
-**Lean:** `AsteroidPairs.RelativeModel.phaseRHS_exists_lipschitzOnWith_of_tidal` · **Source:** [`AsteroidPairs/PhaseRegularity.lean`](AsteroidPairs/PhaseRegularity.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.phaseRHS_exists_lipschitzOnWith_of_tidal` · **Source:** [`AsteroidPairs/PhaseRegularity.lean`](AsteroidPairs/PhaseRegularity.lean).
 
 <!-- RESULT:R022 -->
 ### R022 — Time-uniform local spatial Lipschitz transfer for the full phase field
@@ -229,7 +229,7 @@ Derives shared spatial phase bounds and temporal continuity from explicit tidal/
 
 **Why useful:** Moves toward Picard–Lindelöf. **Limit:** Still assumes a common tide envelope.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_time_uniform_local_phase_lipschitz` · **Source:** [`AsteroidPairs/TemporalRegularity.lean`](AsteroidPairs/TemporalRegularity.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_time_uniform_local_phase_lipschitz` · **Source:** [`AsteroidPairs/TemporalRegularity.lean`](AsteroidPairs/TemporalRegularity.lean).
 
 <!-- RESULT:R023 -->
 ### R023 — Joint time-phase continuity of the modeled field under common spatial tide and temporal force regularity
@@ -238,7 +238,7 @@ Combines time and state regularity into joint continuity.
 
 **Why useful:** Supplies a local ODE hypothesis. **Limit:** Not validated for real ephemerides.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_joint_phase_continuity_of_forces` · **Source:** [`AsteroidPairs/JointRegularity.lean`](AsteroidPairs/JointRegularity.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_joint_phase_continuity_of_forces` · **Source:** [`AsteroidPairs/JointRegularity.lean`](AsteroidPairs/JointRegularity.lean).
 
 <!-- RESULT:R024 -->
 ### R024 — Collision-free local phase-field norm bound from conditional joint temporal-spatial continuity
@@ -247,7 +247,7 @@ Obtains a finite local phase-field norm bound inside a collision-free cylinder.
 
 **Why useful:** Controls local field magnitude. **Limit:** Relies on conditional regularity.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_phase_rhs_norm_bound_of_forces` · **Source:** [`AsteroidPairs/LocalBoundedness.lean`](AsteroidPairs/LocalBoundedness.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_phase_rhs_norm_bound_of_forces` · **Source:** [`AsteroidPairs/LocalBoundedness.lean`](AsteroidPairs/LocalBoundedness.lean).
 
 <!-- RESULT:R025 -->
 ### R025 — A common collision-free local cylinder with uniform spatial Lipschitzness and finite phase-field norm bound
@@ -256,7 +256,7 @@ Puts safety, boundedness and time-uniform spatial Lipschitzness on one cylinder.
 
 **Why useful:** Packages useful ODE conditions. **Limit:** Force assumptions remain conditional.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_common_local_phase_cylinder_of_forces` · **Source:** [`AsteroidPairs/LocalCylinder.lean`](AsteroidPairs/LocalCylinder.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_common_local_phase_cylinder_of_forces` · **Source:** [`AsteroidPairs/LocalCylinder.lean`](AsteroidPairs/LocalCylinder.lean).
 
 <!-- RESULT:R026 -->
 ### R026 — Full local Picard–Lindelöf certificate for the modeled phase RHS under uniform tidal spatial regularity and global pointwise temporal force continuity
@@ -265,7 +265,7 @@ Builds a full local Picard–Lindelöf certificate for the phase equation.
 
 **Why useful:** Makes standard local-existence theory applicable. **Limit:** Requires tidal and NG regularity assumptions.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_picard_lindelof_of_forces` · **Source:** [`AsteroidPairs/PicardLindelof.lean`](AsteroidPairs/PicardLindelof.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_picard_lindelof_of_forces` · **Source:** [`AsteroidPairs/PicardLindelof.lean`](AsteroidPairs/PicardLindelof.lean).
 
 <!-- RESULT:R027 -->
 ### R027 — Local noncolliding physical phase-trajectory existence from explicit conditional tidal/NG force regularity
@@ -274,7 +274,7 @@ Constructs a local noncolliding trajectory from those force conditions.
 
 **Why useful:** Turns a conditional theorem into model-level existence. **Limit:** No long-term or calibrated propagation.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_forces` · **Source:** [`AsteroidPairs/ForceRegularityExistence.lean`](AsteroidPairs/ForceRegularityExistence.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_forces` · **Source:** [`AsteroidPairs/ForceRegularityExistence.lean`](AsteroidPairs/ForceRegularityExistence.lean).
 
 <!-- RESULT:R028 -->
 ### R028 — Local uniqueness of classical noncolliding physical phase solution germs under a uniform spatial tidal envelope
@@ -283,7 +283,7 @@ Shows local uniqueness of classical motions with identical initial data.
 
 **Why useful:** Gives deterministic local model semantics. **Limit:** Not global or uncertainty-uniform.
 
-**Lean:** `AsteroidPairs.RelativeModel.noncolliding_phase_solutions_eventuallyEq_of_forces` · **Source:** [`AsteroidPairs/LocalUniqueness.lean`](AsteroidPairs/LocalUniqueness.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.noncolliding_phase_solutions_eventuallyEq_of_forces` · **Source:** [`AsteroidPairs/LocalUniqueness.lean`](AsteroidPairs/LocalUniqueness.lean).
 
 <!-- RESULT:R029 -->
 ### R029 — Construct a coherent local RelativeMotion and its external-torque angular-momentum derivative from conditional force regularity
@@ -292,7 +292,7 @@ Packages local motion and proves its external-torque identity.
 
 **Why useful:** Connects the ODE model to exclusion budgets. **Limit:** Requires force hypotheses and numerical bounds.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_angularMomentum_of_forces` · **Source:** [`AsteroidPairs/LocalMotionBridge.lean`](AsteroidPairs/LocalMotionBridge.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_angularMomentum_of_forces` · **Source:** [`AsteroidPairs/LocalMotionBridge.lean`](AsteroidPairs/LocalMotionBridge.lean).
 
 <!-- RESULT:R030 -->
 ### R030 — Local physical motions and exact external torque for an explicit bounded-linear affine tidal benchmark
@@ -301,7 +301,7 @@ Constructs local motion for an explicit affine tidal benchmark.
 
 **Why useful:** Demonstrates that the abstract hypotheses can be satisfied. **Limit:** Not a validated planetary tide.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_affine_tide` · **Source:** [`AsteroidPairs/AffineTidalBenchmark.lean`](AsteroidPairs/AffineTidalBenchmark.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_affine_tide` · **Source:** [`AsteroidPairs/AffineTidalBenchmark.lean`](AsteroidPairs/AffineTidalBenchmark.lean).
 
 <!-- RESULT:R031 -->
 ### R031 — Local coherent motion and external-torque derivative for continuous time-dependent linear differential tides
@@ -310,7 +310,7 @@ Derives a common local bound for continuous time-dependent linear tides.
 
 **Why useful:** Generalizes the benchmark to moving linear forcing. **Limit:** Still linear and uncalibrated.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_continuous_linear_tide` · **Source:** [`AsteroidPairs/TimeDependentLinearTide.lean`](AsteroidPairs/TimeDependentLinearTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_continuous_linear_tide` · **Source:** [`AsteroidPairs/TimeDependentLinearTide.lean`](AsteroidPairs/TimeDependentLinearTide.lean).
 
 <!-- RESULT:R032 -->
 ### R032 — Symmetric trace-free 3D linearized vacuum-tide benchmark with bilinear reciprocity and local motion
@@ -319,7 +319,7 @@ Proves symmetry, zero trace and reciprocity for a restricted linear tidal model.
 
 **Why useful:** Matches structural properties of Newtonian tides. **Limit:** A linearized benchmark.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_symmetric_traceFree_tide` · **Source:** [`AsteroidPairs/SymmetricTraceFreeTide.lean`](AsteroidPairs/SymmetricTraceFreeTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_symmetric_traceFree_tide` · **Source:** [`AsteroidPairs/SymmetricTraceFreeTide.lean`](AsteroidPairs/SymmetricTraceFreeTide.lean).
 
 <!-- RESULT:R033 -->
 ### R033 — Newtonian inverse-cube point-source candidate tidal Jacobian with algebraic symmetry/trace and local torque-bearing motion
@@ -328,7 +328,7 @@ Defines the Newtonian point-source tidal matrix and proves its algebraic propert
 
 **Why useful:** Supplies the matrix later identified with the true derivative. **Limit:** Jacobian equality is established separately in R044.
 
-**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_pointSource_linearization` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.RelativeModel.exists_local_motion_with_torque_of_pointSource_linearization` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R034 -->
 ### R034 — C¹ regularity of exact nonlinear point-source differential acceleration away from source collision
@@ -337,7 +337,7 @@ Proves C¹ regularity of the exact nonlinear differential force away from source
 
 **Why useful:** Supports regularity without replacing the force by a linear tide. **Limit:** Local; singular on collision.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_contDiffAt` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_contDiffAt` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R035 -->
 ### R035 — Exact Fréchet-derivative translation for the nonlinear Newtonian point-source differential tide
@@ -346,7 +346,7 @@ Relates the derivative of a two-position force difference to the acceleration de
 
 **Why useful:** Simplifies exact nonlinear differentiation. **Limit:** Does not give an error estimate.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_fderiv` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_fderiv` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R036 -->
 ### R036 — Conditional scalar-product rule for the actual Newtonian point-source Fréchet derivative
@@ -355,7 +355,7 @@ Applies the scalar-vector product rule to Newtonian acceleration.
 
 **Why useful:** Decomposes the Jacobian calculation. **Limit:** Needs a scalar radial derivative.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_product` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_product` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R037 -->
 ### R037 — Off-collision C¹ and Fréchet differentiability of Newtonian scalar Euclidean radial prefactor
@@ -364,7 +364,7 @@ Proves smooth first-order regularity of the inverse-cube scalar factor away from
 
 **Why useful:** Justifies later explicit derivatives. **Limit:** No result at the singularity.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_differentiableAt_of_ne_zero` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_differentiableAt_of_ne_zero` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R038 -->
 ### R038 — Positive-ray homogeneity of exact Newtonian radial coefficient and acceleration
@@ -373,7 +373,7 @@ Proves positive-distance scaling laws of Newtonian acceleration.
 
 **Why useful:** Supplies exact homogeneity identities. **Limit:** Only safe positive scalings.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_smul_pos` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_smul_pos` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R039 -->
 ### R039 — Radial-direction evaluation of the exact Newtonian scalar Fréchet derivative
@@ -382,7 +382,7 @@ Computes the scalar radial factor's derivative along its radial direction.
 
 **Why useful:** First explicit scalar derivative component. **Limit:** Not yet the full derivative.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R040 -->
 ### R040 — Radial-direction Fréchet derivative of exact Newtonian point-source acceleration
@@ -391,7 +391,7 @@ Computes the vector acceleration derivative in the radial direction.
 
 **Why useful:** Links scaling to real acceleration. **Limit:** Not yet the full Jacobian.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R041 -->
 ### R041 — Radial derivative of exact nonlinear differential force at arbitrary relative offset
@@ -400,7 +400,7 @@ Transfers radial differentiation to the exact differential force at any safe off
 
 **Why useful:** Handles shifted positions. **Limit:** Only the radial direction.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R042 -->
 ### R042 — Full arbitrary-direction Fréchet derivative of the Newtonian inverse-cube scalar radial coefficient
@@ -409,7 +409,7 @@ Computes the inverse-cube scalar derivative in any direction.
 
 **Why useful:** Completes the scalar step for the Jacobian. **Limit:** Excludes collision.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_full` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_full` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R043 -->
 ### R043 — Full Newtonian vector acceleration Fréchet derivative in arbitrary directions
@@ -418,7 +418,7 @@ Computes the full vector acceleration derivative and its differential-force coun
 
 **Why useful:** Supports exact nonlinear linearization. **Limit:** No finite error bound yet.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_full` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_full` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R044 -->
 ### R044 — Actual Newtonian point-source acceleration Jacobian equals the R033 candidate tidal matrix
@@ -427,7 +427,7 @@ Identifies the real Newtonian Jacobian with the earlier symmetric trace-free tid
 
 **Why useful:** Justifies the linearized tidal operator. **Limit:** Not a numerical planetary model.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_eq_tidalMatrix` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_eq_tidalMatrix` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R045 -->
 ### R045 — Local first-order epsilon-delta error bound for exact nonlinear Newtonian differential tide
@@ -436,7 +436,7 @@ Bounds the first-order local error of replacing the nonlinear tide with its Jaco
 
 **Why useful:** Controls the mathematical approximation near a safe point. **Limit:** Not a quadratic or family-uniform bound.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_linearization_bound` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_linearization_bound` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R046 -->
 ### R046 — Time-continuity of the exact differential Newtonian point-source force for a moving noncolliding source
@@ -445,7 +445,7 @@ Proves time continuity of the exact differential force from a moving source at a
 
 **Why useful:** Treats moving perturbations. **Limit:** Only fixed-offset time continuity.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_continuousAt_time` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration_continuousAt_time` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R047 -->
 ### R047 — Common safe time-space cylinder and joint continuity of a moving Newtonian point-source differential force
@@ -454,7 +454,7 @@ Obtains a shared collision-free time–space neighborhood and joint force contin
 
 **Why useful:** Provides a common safe region for further analysis. **Limit:** No uniform spatial Lipschitz bound yet.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exists_safe_spacetime_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exists_safe_spacetime_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 <!-- RESULT:R048 -->
 ### R048 — Time-uniform local spatial Lipschitz bound for the nonlinear moving Newtonian point-source tide
@@ -463,7 +463,7 @@ Obtains one spatial Lipschitz constant valid at every time in a small safe cylin
 
 **Why useful:** Discharges a previously assumed spatial force regularity condition for this class. **Limit:** Local to a single source history; no measured or uncertain-family certificate.
 
-**Lean:** `AsteroidPairs.NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean) · **Verification:** Lean-compiled; not individually Comparator-selected.
+**Lean:** `AsteroidPairs.NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
 ### Verification status and reproducibility
 
