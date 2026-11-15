@@ -636,4 +636,69 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_product_o
     (c.radialCoefficient_differentiableAt_of_ne_zero
       c.displacement c.displacement_ne_zero)
 
+
+/-!
+## R038 (candidate pending CI): positive-ray inverse-cube scaling
+
+The next step toward an explicit radial Fréchet derivative is to check
+the exact homogeneity laws using the physical Euclidean radius. For a
+positive scaling factor, the scalar radial prefactor has degree -3
+and the Newtonian acceleration vector has degree -2. These identities
+are not yet an explicit derivative formula or R033 Jacobian equality.
+They must not be counted as Lean-verified before exact-head CI passes.
+-/
+
+/-- The Cartesian model's physical Euclidean radius is positively
+homogeneous of degree one, independently of the Pi-space norm. -/
+theorem euclideanRadius_smul_nonneg
+    (s : ℝ) (hs : 0 ≤ s) (x : Vec3) :
+    euclideanRadius (s • x) = s * euclideanRadius x := by
+  have hmap : toPhysicalVec3 (s • x) = s • toPhysicalVec3 x := by
+    simp only [toPhysicalVec3_eq_continuousLinearEquiv, map_smul]
+  calc
+    euclideanRadius (s • x) = ‖toPhysicalVec3 (s • x)‖ :=
+      euclideanRadius_eq_physical_norm _
+    _ = ‖s • toPhysicalVec3 x‖ := by rw [hmap]
+    _ = s * euclideanRadius x := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs,
+        euclideanRadius_eq_physical_norm]
+
+/-- Exact inverse-cube scaling of the scalar gravitational prefactor
+on every strictly positive ray away from point-source collision. -/
+theorem NewtonianPointSource.radialCoefficient_smul_pos
+    (c : NewtonianPointSource) (s : ℝ) (hs : 0 < s)
+    (x : Vec3) (hx : x ≠ 0) :
+    c.radialCoefficient (s • x) =
+      c.radialCoefficient x / s ^ 3 := by
+  have hxphys : toPhysicalVec3 x ≠ 0 := by
+    intro hz
+    apply hx
+    have hback := congrArg (fun q : PhysicalVec3 => WithLp.ofLp q) hz
+    simpa only [ofLp_toPhysicalVec3, map_zero] using hback
+  have hr : euclideanRadius x ≠ 0 := by
+    rw [euclideanRadius_eq_physical_norm]
+    exact norm_ne_zero_iff.mpr hxphys
+  simp only [NewtonianPointSource.radialCoefficient]
+  rw [euclideanRadius_smul_nonneg s (le_of_lt hs) x, mul_pow]
+  have hs3 : s ^ 3 ≠ 0 := pow_ne_zero _ (ne_of_gt hs)
+  have hr3 : euclideanRadius x ^ 3 ≠ 0 := pow_ne_zero _ hr
+  field_simp [hs3, hr3] <;> ring
+
+/-- R038 candidate: the exact Newtonian point-source acceleration is
+homogeneous of degree -2 on positive rays away from the singularity.
+No differentiation, physical ephemeris, or linear tidal Jacobian
+identification is implied by this algebraic scaling certificate. -/
+theorem NewtonianPointSource.accelerationField_smul_pos
+    (c : NewtonianPointSource) (s : ℝ) (hs : 0 < s)
+    (x : Vec3) (hx : x ≠ 0) :
+    c.accelerationField (s • x) =
+      (1 / s ^ 2) • c.accelerationField x := by
+  rw [c.accelerationField_eq_radialCoefficient_smul,
+    c.accelerationField_eq_radialCoefficient_smul,
+    c.radialCoefficient_smul_pos s hs x]
+  simp only [smul_smul]
+  have hs0 : s ≠ 0 := ne_of_gt hs
+  congr 1
+  field_simp [hs0] <;> ring
+
 end AsteroidPairs
