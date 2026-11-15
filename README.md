@@ -495,7 +495,7 @@ This is a local topological safety and continuity result, **not** a time-uniform
 
 **Lean statement:** `AsteroidPairs.NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder`  
 **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean)  
-**Verification:** **Proposed, awaiting first full Lean 4.35 compilation, source/metadata/proof-hole checks and independent R015 Comparator recheck.** R048 is **not** among the 47 already source-verified results R001–R047.
+**Verification:** **Proposed; initial [Actions #167](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43765716245) failed in Lean compilation**, on a missing filter-lemma qualifier and an ambiguous pair-membership witness. Source/metadata checks passed; Comparator was skipped. Two proof-only corrections have been submitted for a new complete Lean 4.35/source/metadata/proof-hole and independent R015 Comparator check, whose result is **pending**. R048 is **not** among the 47 already source-verified results R001–R047.
 
 R048 proposes a strictly stronger local *mathematical* regularity certificate than R047: if the gravitational parameter `μ(t)` and source/reference displacement `R(t)` are continuous at `t₀`, and `R(t₀)+q₀≠0`, then **a single finite Lipschitz constant `K : ℝ≥0`** and two positive radii `δt,δq` simultaneously guarantee (i) no collision at any time-offset point in their product cylinder and (ii) `LipschitzOnWith K` in `q` for the **exact nonlinear** two-position differential force, **for every time** in the same time ball. Unlike the conditional R021–R026 spatial regularity premise, the candidate proof attempts to derive `K` from R034's local C¹ point-source force and a local bound on `μ(t)`; no externally supplied tidal Lipschitz constant is assumed.
 
@@ -516,6 +516,8 @@ The estimate uses the native Cartesian/Pi-space distance for the mathematical ph
 ## Roadmap — results **not yet demonstrated**
 
 These are research objectives, not results. Their order and mathematical approach may change after new evidence or discussion with the project lead.
+
+**Modular perturbations and uncertainties (cross-cutting requirement, agreed 15 November 2026):** Make asteroid initial-state uncertainties, planetary ephemeris/mass uncertainties and optional non-gravitational (NG) forces and their uncertainties independently configurable. Allow either all modeled planets or a justified selection. **NG = 0 and nominal planets are explicit conditional model assumptions**, not evidence that their omitted real effects vanish. Where warranted, rigorously bound omitted planetary/NG contributions and their propagation throughout the time window; otherwise label results model-conditional or indeterminate. Preserve known correlations. M001 defines composable forces; M002–M003 derive uncertainty and omitted-force budgets; M005 validates physical assumptions; M006 exposes options and provenance. This is a design requirement, **not an implemented tool or proved theorem**.
 
 <!-- ROADMAP:M001 -->
 ### M001 — Formalize the physical relative-motion model

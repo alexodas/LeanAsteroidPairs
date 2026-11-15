@@ -1472,7 +1472,7 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuousOn_safe_spa
 
 /-!
 ## R048: time-uniform local spatial Lipschitz bound for the exact moving tide
-(proposed; first Lean/Comparator CI pending)
+(proposed; corrected Lean/Comparator CI pending after failed Actions #167)
 
 R047 constructs a common noncolliding time-space cylinder and proves
 joint continuity for the *exact nonlinear* moving Newtonian source tide.
@@ -1568,7 +1568,7 @@ theorem NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder
   obtain ⟨times, htimes, positions, hpositions, hsubset⟩ := hlocal
   have htimes' :
       times ∩ {t : ℝ | (source t).gravitationalParameter ≤ (M : ℝ)}
-        ∈ 𝓝 t₀ := inter_mem htimes hμnear
+        ∈ 𝓝 t₀ := Filter.inter_mem htimes hμnear
   obtain ⟨δt, hδt, htball⟩ := Metric.mem_nhds_iff.mp htimes'
   obtain ⟨δq, hδq, hqball⟩ := Metric.mem_nhds_iff.mp hpositions
   refine ⟨δt, δq, K₀ * M, hδt, hδq, ?_⟩
@@ -1580,7 +1580,9 @@ theorem NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder
   have hins (q : Vec3) (hq : q ∈ Metric.ball q₀ δq) :
       (source t).displacement + q ∈ U ∧
         (source t).displacement + q ≠ 0 := by
-    exact hsubset ⟨htset.1, hqball hq⟩
+    have hpair : (t, q) ∈ times ×ˢ positions :=
+      ⟨htset.1, hqball hq⟩
+    exact hsubset hpair
   constructor
   · intro q hq
     exact (hins q hq).2
