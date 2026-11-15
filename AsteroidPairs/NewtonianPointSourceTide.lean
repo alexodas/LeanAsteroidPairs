@@ -50,7 +50,7 @@ global trajectory, or asteroid-specific historical conclusion follows.
 -/
 
 open Matrix
-open scoped NNReal Topology
+open scoped NNReal Topology InnerProductSpace
 
 namespace AsteroidPairs
 
