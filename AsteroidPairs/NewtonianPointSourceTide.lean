@@ -649,8 +649,9 @@ Full source Lean 4.35 compilation, metadata/proof-hole checks and
 independent Comparator rechecks of the active R015 theorem passed in
 GitHub Actions 43659971507 (source SHA e6923937aa80).
 R038 is compiled-only and is not independently Comparator-selected.
-The explicit radial Fréchet derivative and R033 tidal Jacobian equality
-remain unproved.
+The full scalar Fréchet derivative formula on arbitrary directions and
+R033 tidal Jacobian equality remain unproved; R039 has since proved
+the derivative's value in the radial direction.
 -/
 
 /-- The Cartesian model's physical Euclidean radius is positively
@@ -713,7 +714,7 @@ theorem NewtonianPointSource.accelerationField_smul_pos
 
 
 /-!
-## R039 (proposed; CI pending): a radial component of the scalar Fréchet derivative
+## R039 (Lean-compiled in Actions #127): a radial component of the scalar Fréchet derivative
 
 R038 proved positive-ray homogeneity of the exact Newtonian radial
 coefficient. Combining that equality locally near scale one with the
@@ -725,7 +726,10 @@ yields a *Fréchet derivative evaluated on the radial vector*:
 This is a nontrivial evaluated derivative, not the full formula of the
 Fréchet derivative on arbitrary directions, not R033's candidate
 Jacobian identification, and not a quantified Taylor remainder.
-The proposed proof is not verified until GitHub Actions compiles it.
+Complete Lean 4.35 compilation, metadata/source checks and independent
+Comparator rechecks of the sole selected R015 passed in GitHub Actions
+#127 (43682839119) on source head 78b44d26bb66d90d993376550a45d09350ea2189.
+R039 itself is compiled-only, not individually Comparator-selected.
 -/
 
 /-- The exact inverse-cube scalar coefficient has the expected
