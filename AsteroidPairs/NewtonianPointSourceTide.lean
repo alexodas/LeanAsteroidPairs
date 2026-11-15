@@ -991,8 +991,8 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_full
           ((1 / (2 * ‖e x‖)) • Q) := by
     rw [hrepr]
     simpa only [Function.comp_def] using hchain.fderiv
-  rw [hf, euclideanRadius_eq_physical_norm,
-    toPhysicalVec3_eq_continuousLinearEquiv]
+  rw [hf, euclideanRadius_eq_physical_norm]
+  simp only [toPhysicalVec3_eq_continuousLinearEquiv]
   change (((3 * c.gravitationalParameter / ‖e x‖ ^ 4) •
       ((1 / (2 * ‖e x‖)) • Q)) h) =
     (3 * c.gravitationalParameter / ‖e x‖ ^ 5) *
