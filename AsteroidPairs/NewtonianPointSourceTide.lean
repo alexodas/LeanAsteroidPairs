@@ -789,7 +789,7 @@ theorem NewtonianPointSource.radialCoefficient_fderiv_self
 
 
 /-!
-## R040: radial Fréchet derivative of the exact Newtonian acceleration (awaiting CI)
+## R040: radial Fréchet derivative of the exact Newtonian acceleration (Lean-compiled in Actions #135)
 
 R038 proves degree-minus-two positive-ray homogeneity of the actual
 Newtonian point-source acceleration. Differentiating that local scaling
@@ -803,7 +803,7 @@ R035 transfers this evaluated derivative to the exact two-position
 differential force at zero relative offset. Neither theorem computes
 the full derivative on arbitrary directions, proves equality with
 R033's candidate tidal matrix, supplies a Taylor bound or calibrates
-an astronomical history. The result is pending full Lean/Comparator CI.
+an astronomical history. Full Lean 4.35 source/metadata/proof-hole checks and the independent Comparator recheck of the sole active R015 selection passed in Actions #135 (43697873320) on R040 source commit d86c797da8ee6d0573ccabba34bfc4ae03cedb85. R040 is Lean-compiled-only, not individually Comparator-selected.
 -/
 
 /-- The degree-minus-two scaling law from R038 gives the vector-valued
@@ -875,5 +875,36 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_zero_self
   rw [c.exactDifferentialAcceleration_fderiv_zero]
   exact c.accelerationField_fderiv_self
     c.displacement c.displacement_ne_zero
+
+
+
+/-!
+## R041: radial derivative of the exact nonlinear differential force at any offset (pending CI)
+
+R035 identifies the actual Fréchet derivative of the *nonlinear*
+two-position force difference at any relative displacement q with that
+of the source acceleration at the shifted source position R+q, whenever
+R+q is nonzero. R040 computes that source derivative on its own radial
+direction. This yields an exact radial evaluation for every such q,
+not just q=0 as in the R040 corollary.
+
+This is not the Jacobian as a whole, an arbitrary-direction derivative
+formula, R033's candidate matrix equality, or a Taylor-error bound.
+The R041 source awaits a complete Lean 4.35 and Comparator CI run.
+-/
+
+/-- R041: evaluate the true Fréchet derivative of the exact nonlinear
+two-position Newtonian differential force in the nonzero source-radial
+direction at an arbitrary relative offset q.
+
+The displacement R+q itself is the direction; this does not claim
+the corresponding identity along arbitrary tangent directions. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_fderiv_shift_self
+    (c : NewtonianPointSource) (q : Vec3)
+    (hsep : c.displacement + q ≠ 0) :
+    (fderiv ℝ c.exactDifferentialAcceleration q) (c.displacement + q) =
+      (-2 : ℝ) • c.accelerationField (c.displacement + q) := by
+  rw [c.exactDifferentialAcceleration_fderiv q hsep]
+  exact c.accelerationField_fderiv_self (c.displacement + q) hsep
 
 end AsteroidPairs
