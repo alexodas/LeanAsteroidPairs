@@ -520,9 +520,9 @@
       "lean": "AsteroidPairs.NonGravitationalConfiguration.omitted_relative_and_torque_bounds",
       "module": "AsteroidPairs.ConfigurableNG",
       "file": "AsteroidPairs/ConfigurableNG.lean",
-      "verification": "pending-ci",
-      "status": "pending-verification",
-      "qualification": "Proposed result: independent optional selected NG vector histories for each body, including zero modeled NG, with explicit omitted histories. Per-body Euclidean residual envelopes imply a differential acceleration error bounded by their sum and a torque error bounded by physical separation times that sum. Exact full-vs-selected model acceleration and temporal-continuity bridges are included. Use: transparent M001 NG toggles and omitted-force bookkeeping. Limit: source-dependent assumed envelopes; no measured NG parameters, uncertain-family certificate, numerical propagation, or validation that NG=0 is physically correct. Pending full Lean 4.35/Comparator CI; R050 is not individually Comparator-selected."
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Result: independent optional selected NG vector histories for each body, including zero modeled NG, with explicit omitted histories. Per-body Euclidean residual envelopes imply a differential acceleration error bounded by their sum and a torque error bounded by physical separation times that sum. Exact full-vs-selected model acceleration and temporal-continuity bridges are included. Use: transparent M001 NG toggles and omitted-force bookkeeping. Limit: source-dependent assumed envelopes; no measured NG parameters, uncertain-family certificate, numerical propagation, or validation that NG=0 is physically correct. Lean-compiled in Actions #183 (43824533967), which also independently rechecked R015; R050 is not individually Comparator-selected."
     }
   ],
   "research_roadmap": [
@@ -809,7 +809,7 @@
       {
         "lean": "AsteroidPairs.NonGravitationalConfiguration.omitted_relative_and_torque_bounds",
         "module": "AsteroidPairs.ConfigurableNG",
-        "status": "R050: pending full Lean source CI; not individually Comparator-selected. Selected NG=0 does not certify zero physical omitted acceleration."
+        "status": "R050: Lean-compiled in Actions #183 (43824533967), while R015 was independently Comparator-rechecked. R050 is not individually Comparator-selected. Selected NG=0 does not certify zero physical omitted acceleration."
       }
     ]
   }
