@@ -200,6 +200,14 @@ def NewtonianPointSource.unitAxis : NewtonianPointSource where
     have h0 := congrArg (fun q : Vec3 => q 0) h
     norm_num at h0
 
+/-- Expose the exact unit gravitational parameter across Lean module
+boundaries, where the original illustrative source definition is opaque.
+This is needed to instantiate an independently derived R058
+quantitative Lipschitz coefficient without assuming an external bound. -/
+theorem NewtonianPointSource.unitAxis_gravitationalParameter_eq_one :
+    NewtonianPointSource.unitAxis.gravitationalParameter = 1 := by
+  rfl
+
 /-- The inverse-cube-law tidal tensor at the unit-axis source is
 nonzero, witnessed by its positive longitudinal diagonal entry.
 The example is not an observationally calibrated tidal tensor. -/
