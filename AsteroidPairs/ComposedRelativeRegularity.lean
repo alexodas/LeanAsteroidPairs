@@ -104,9 +104,7 @@ theorem CoupledRelativeScenario.selected_acceleration_spatial_lipschitz
       (s.selectedModel.accelerationAtPosition t) positions := by
   have htidal : LipschitzOnWith Kexternal
       (s.selectedModel.tidal t) positions := by
-    simpa only [CoupledRelativeScenario.selectedModel,
-      NonGravitationalConfiguration.selectedModel,
-      CoupledRelativeScenario.baseModel] using hexternal
+    simpa only [CoupledRelativeScenario.selectedModel_tidal] using hexternal
   exact s.selectedModel.full_acceleration_spatial_lipschitz_of_components
     t positions Kcentral Kexternal hnoncollision hcentral htidal
 
