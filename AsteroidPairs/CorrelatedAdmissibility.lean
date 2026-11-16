@@ -10,7 +10,7 @@ public section
 
 The older `RelativeAdmissibility` stores a separate set for each mass,
 initial state, tidal history and non-gravitational history. Taking the
-Cartesian product of these projections can admit combinations that were
+Cartesian product of these projections can allow combinations that were
 never jointly allowed by the original correlated inputs.
 
 This module instead records a *single coupled scenario*: the gravitational
