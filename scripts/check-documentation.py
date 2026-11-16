@@ -71,7 +71,7 @@ if any(k in meta for k in ("research_program", "research_results", "research_roa
 
 required_sections = {
     "README.md": ["## Executive summary", "## Results acquired", "## Roadmap", "## Methodology"],
-    "PALOMAR.md": ["# LeanAsteroidPairs", "## Submission context", "**Before submission:**"],
+    "PALOMAR.md": ["# LeanAsteroidPairs", "## Submission context", "**Provenance and review:**"],
 }
 for filename, source in [("README.md", readme), ("PALOMAR.md", palomar)]:
     for heading in required_sections[filename]:
