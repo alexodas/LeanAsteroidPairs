@@ -32,6 +32,19 @@ three-dimensional norm conversion, convex-domain mean-value
 control and exact finite-source summation. It does **not assume**
 a supplied unit-field Lipschitz constant.
 
+**Why uniformity matters.** Once the stated common source-clearance,
+finite-anchor enclosure, fixed-source-count and gravitational-parameter
+bounds are certified for a family, the **same** explicit coefficient
+controls spatial variations of the exact differential force at every
+admitted time and for every admitted scenario on its specified position
+ball. The bound depends on `d`, `N` and `M`, **not on the number of
+scenarios**: even an infinite correlated family needs no separate
+scenario-by-scenario choice of a Lipschitz constant. Conversely,
+`d`, `N` and `M` alone are not sufficient to invoke the theorem:
+the shared anchor and all-times enclosure hypotheses must also hold.
+The factor 10 is a conservative, formally verified upper bound, not
+an optimal coefficient or a claim of numerical efficiency.
+
 **Limits.** The gravitational parameter cap, finite-anchor
 separation certificate, source count and time-dependent enclosures
 are hypotheses, not numerically validated ephemerides. Empty
@@ -672,6 +685,16 @@ whole correlated scenarios*. The real coefficient is
 `10*N*M/d³`: `N` is the fixed number of modeled point sources,
 `M` bounds each nonnegative gravitational parameter, and
 `d > 0` is an assumed certified common source-clearance margin.
+
+**Why useful:** Under those *shared* anchor, enclosure and parameter
+premises, **one and the same** `10*N*M/d³` bound holds throughout
+every admitted scenario's stated time and spatial domains, even if
+the correlated scenario set is infinite. No separate constant needs
+to be chosen for each scenario, and the coefficient is independent
+of the number of scenarios. This is the advantage of a uniform
+certificate; the conservative factor 10 is not an optimality or
+mathematical-novelty claim. A positive `d` and caps `N`, `M`
+without the other geometric hypotheses do not suffice.
 
 **Proof mechanism:** A true inverse-cube Fréchet derivative estimate
 and Cauchy--Schwarz, conservative conversion from Cartesian/Pi to
