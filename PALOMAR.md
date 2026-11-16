@@ -67,12 +67,13 @@ Comparator, by itself, does not fulfill this requirement.
 
 ## Provenance and limits
 
-**Alessandro Odasso** proposed and directs the research; **GPT-6**
-formalized this conditional R058 result under that direction. Neither
-Lean compilation nor independent kernel comparison establishes
-mathematical novelty, numerical efficiency, priority or scientific
-publication relevance. The estimate may follow familiar smoothness
-and mean-value bounds away from collision singularities; independent
-specialist review would be necessary to evaluate originality.
+**Provenance and review:** **Alessandro Odasso** proposed and directs
+the research; **GPT-6** formalized this conditional R058 result under
+that direction. Neither Lean compilation nor independent kernel
+comparison establishes mathematical novelty, numerical efficiency,
+priority or scientific publication relevance. The estimate may follow
+familiar smoothness and mean-value bounds away from collision
+singularities; originality and eventual relevance must be assessed
+by the **scientific community** through independent specialist review.
 A validated astronomical input or practical computational improvement
 has not been demonstrated.
