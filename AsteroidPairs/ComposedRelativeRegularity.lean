@@ -57,7 +57,7 @@ theorem RelativeModel.accelerationAtPosition_eq_components
       p.centralAtPosition q + p.tidal t q +
         (p.ngSecond t - p.ngFirst t) := by
   simp only [RelativeModel.accelerationAtPosition,
-    RelativeModel.centralAtPosition, dif_pos hq,
+    RelativeModel.centralAtPosition, dite_eq_left hq,
     RelativeModel.acceleration_eq_components]
 
 /-- R056: sum the central and exact tidal Lipschitz coefficients for
@@ -104,10 +104,9 @@ theorem CoupledRelativeScenario.selected_acceleration_spatial_lipschitz
       (s.selectedModel.accelerationAtPosition t) positions := by
   have htidal : LipschitzOnWith Kexternal
       (s.selectedModel.tidal t) positions := by
-    change LipschitzOnWith Kexternal
-      (NewtonianPointSource.finiteDifferentialAcceleration s.sources t)
-      positions
-    exact hexternal
+    simpa only [CoupledRelativeScenario.selectedModel,
+      NonGravitationalConfiguration.selectedModel,
+      CoupledRelativeScenario.baseModel] using hexternal
   exact s.selectedModel.full_acceleration_spatial_lipschitz_of_components
     t positions Kcentral Kexternal hnoncollision hcentral htidal
 
