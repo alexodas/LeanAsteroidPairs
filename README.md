@@ -719,6 +719,40 @@ R058 is **not** counted in the formal result ledger or selected for
 the independent Palomar Comparator until its intended theorem is
 actually proved and verified.
 
+**R058 is the next Palomar target; PR #44 has a strict no-merge gate.**
+A successful Action compiling the preparatory derivative lemmas alone
+does **not** authorize merging PR #44 or claiming R058 as a result.
+The PR must remain a draft until all of the following are complete:
+
+1. A substantive Lean theorem derives an **explicit** spatial Lipschitz
+   coefficient for the *exact nonlinear finite-source Newtonian differential
+   force* from a positive clearance and a common mass cap, uniformly
+   across the intended correlated scenario family, with the complete
+   norm-conversion/convexity/finite-source arguments actually proved.
+   Neither the Lipschitz constant nor the derivative operator bound may
+   simply be assumed as a replacement for the intended conclusion.
+2. The exact R058 statement and a complete proof are adapted to
+   Palomar's `Challenge.lean` and `Solution.lean`, preserving the
+   single-file Mathlib-only challenge compatibility and independent
+   proof-checking requirements. A change to the imported theorem name
+   without an independently checkable substantive proof does not suffice.
+3. `formalization.yaml` and the active Comparator configuration are
+   updated to select **R058 alone**; `PALOMAR.md`, README and the
+   append-only Rxxx ledger consistently describe its actual scope,
+   assumptions, nonvacuity limits and verification. R053 remains a
+   historical individually verified result but is no longer the active
+   target **only after** this transition succeeds.
+4. The latest exact PR HEAD passes the complete GitHub Action,
+   including library compilation, metadata checks and the independent
+   NanoDa/con-ron Comparator on **R058 itself**. Only then may the
+   maintainer-authorized ready-for-review/merge workflow proceed.
+   No submission to Palomar is to be attempted before that gate passes.
+
+This is the agreed research-and-submission target, not a claim that
+R058 is already proved, novel or applicable to a measured asteroid pair.
+Until these gates are satisfied, retain the currently implemented
+R053-only Palomar artifacts and leave `main` unchanged.
+
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
 
