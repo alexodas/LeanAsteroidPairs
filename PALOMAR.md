@@ -50,19 +50,6 @@ saving is provided. Finite-anchor uniformity may follow from familiar
 local C¹ regularity away from singularities; mathematical novelty and
 publication relevance remain for independent specialists to assess.
 
-## Where information belongs
-
-- [`formalization.yaml`](formalization.yaml): the Palomar v0.4
-  metadata focused **exclusively on R053**, its provenance, the AI role,
-  assumptions, source and fidelity limitations.
-- [`README.md`](README.md): detailed mathematical explanation,
-  reproducibility, background and full research history.
-- [`research-ledger.json`](research-ledger.json): append-only internal
-  theorem and milestone tracking, **not** an extension of the Palomar
-  metadata schema.
-- [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions):
-  exact source commits and their independent verification outcomes.
-
 **Before submission:** confirm the final-head CI of the current
 documentation-only PR, merge it if successful, publish the repository,
 choose the exact **40-character commit SHA**,
