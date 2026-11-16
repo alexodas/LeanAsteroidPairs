@@ -5,24 +5,25 @@ public import AsteroidPairs.ScenarioLocalMotion
 public section
 
 /-!
-# Research toward R058 — explicit inverse-cube derivative bounds
+# R058 analytic foundations — explicit inverse-cube derivative bounds
 
 R054 establishes geometric clearance from finite nominal anchors.
 The intended R058 is a **fully derived**, explicit spatial Lipschitz
 constant for the exact Newtonian differential-force sum, of order
 `N*M/d^3`, with all norm-conversion factors proved in Lean.
 
-This module begins with the nontrivial analytic bridge: the actual
+This module establishes the nontrivial analytic bridge: the actual
 Newtonian inverse-cube field's derivative coefficients are bounded by
 explicit rational expressions in a caller-certified clearance `d>0`
 and parameter cap `M`. Unlike R055, neither of those coefficient
 bounds is assumed as an external Lipschitz certificate.
 
-**Not yet the full R058 theorem:** obtaining an operator-norm bound
-from the inner-product term, converting Euclidean/Pi norms, proving
-convex-domain Lipschitz control and summing over arbitrary correlated
-source families remain to be formalized. A bound on coefficients alone
-must not be advertised as a complete Lipschitz certificate.
+**Scope:** The coefficient inequalities alone are not a Lipschitz
+certificate. This file also proves the needed norm and derivative
+bounds; the later `QuantitativeNewtonianLipschitz.lean` module completes
+the convex-domain mean-value argument and the arbitrary correlated
+finite-source-family R058 theorem. R058 passed independent Comparator
+verification in Actions #293 and #299, before merging via PR #44.
 -/
 
 open scoped NNReal Topology InnerProductSpace
@@ -153,9 +154,9 @@ R054, whereas the Newtonian force depends on the actual Euclidean
 radius; the resulting lower bound is transferred without silently
 identifying the two norms.
 
-The final fully explicit spatial Lipschitz constant still requires
-an operator-norm bound, a convex-domain mean-value estimate and
-a finite-source/scenario-family summation.
+The later R058 theorem uses the operator-norm bound established below,
+then applies a convex-domain mean-value estimate and the finite-source/
+scenario-family summation in `QuantitativeNewtonianLipschitz.lean`.
 -/
 
 /-- A Cartesian/sup-norm separation is no greater than the
