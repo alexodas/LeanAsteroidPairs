@@ -1,17 +1,20 @@
 module
 
-public import AsteroidPairs.UniformAnchoredFamily
+public import AsteroidPairs.QuantitativeNewtonianLipschitz
 
 /-!
-Comparator solution for R053. Import the substantive mathematical
-development and expose the exact proved theorem:
-`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`.
+Comparator solution for R058. Import the substantive mathematical
+development and expose the exact theorem:
+`AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors`.
 
-The theorem is not reconstructed from a substitute model, a duplicated
-shorter proof, or additional assumptions. Its source is
-`AsteroidPairs/UniformAnchoredFamily.lean` and the standard library's
-dependency graph brings in all necessary proofs.
+The proof is developed in
+`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`, using the actual
+Newtonian derivative, a proved conservative Cartesian/Pi operator
+coefficient `10*M/d³`, convex mean-value reasoning and exact finite
+source-sum transport. The proof and theorem are NOT reconstructed from
+a substitute force, additional Lipschitz assumption, duplicated short
+proof or modified scenario model.
 
-R015 remains part of the complete Lean build and its individual
-Comparator checks before this selection are retained in GitHub history.
+Independent NanoDa/con-ron verification of R058 is **pending**.
+Prior R053 selected-Comparator checks remain in Actions history.
 -/
