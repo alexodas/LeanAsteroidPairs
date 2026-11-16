@@ -249,8 +249,13 @@ private theorem finite_source_lipschitz_from_anchors_R053
         funext q
         exact NewtonianPointSource.finiteDifferentialAcceleration_cons
           source tail t q
-      rw [hfun]
-      simpa only [List.length_cons, succ_nsmul] using hsum
+      have hcoeff :
+          (source :: tail).length • (L * M) =
+            (L * M) + tail.length • (L * M) := by
+        rw [List.length_cons, succ_nsmul]
+        exact add_comm _ _
+      rw [hfun, hcoeff]
+      exact hsum
 
 /-- R053: an arbitrary set of *whole correlated scenarios* (with no
 finite-cover or cardinality hypothesis) admits the same nonsingular
