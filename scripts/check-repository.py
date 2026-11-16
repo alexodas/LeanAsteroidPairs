@@ -54,25 +54,25 @@ solution = (root / "Solution.lean").read_text()
 # allowlisted libraries. A candidate-local Challenge.* helper is forbidden
 # even when it has faithful definitions and no substantive proof imports.
 observed_challenge_imports = re.findall(
-    r"^\\s*(?:public\\s+)?import\\s+(\\S+)", challenge, re.M)
+    r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M)
 if observed_challenge_imports != ["Mathlib"]:
     issues.append("Palomar Challenge must import Mathlib only, without local modules")
 if (root / "Challenge").exists():
     issues.append("obsolete local Challenge support directory must be removed")
-if not challenge.startswith("module\\n"):
+if not challenge.startswith("module\n"):
     issues.append("Challenge must begin with the Lean module header")
 if len(challenge.splitlines()) > 1000 or len(challenge.encode("utf-8")) > 100 * 1024:
     issues.append("Palomar Challenge exceeds the 1000-line / 100 KiB cap")
-if len(re.findall(r"(?m)^\\s*sorry\\s*$", challenge)) != 1:
+if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
     issues.append("Challenge must contain exactly one theorem placeholder")
-if re.findall(r"(?m)^\\s*run_cmd\\s+do\\s*$", challenge) != ["run_cmd do"]:
+if re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge) != ["run_cmd do"]:
     issues.append("Challenge must use only the single documented height bridge command")
 if not re.search(
-    r"run_cmd do\\n\\s+modifyEnv fun env =>\\n\\s+Lean\\.setDefHeightOverride env \\x60AsteroidPairs\\.euclideanRadius 0",
+    r"run_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env \x60AsteroidPairs\.euclideanRadius 0",
     challenge,
 ):
     issues.append("missing or altered exact nonlogical reducibility-height bridge")
-if not re.search(r"\\btheorem\\s+CorrelatedRelativeAdmissibility\\.exists_uniform_arbitrary_family_anchored_lipschitz\\b", challenge):
+if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.exists_uniform_arbitrary_family_anchored_lipschitz\b", challenge):
     issues.append("R053 theorem declaration missing from Challenge")
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.UniformAnchoredFamily"]:
     issues.append("Solution must import substantive proof module")
