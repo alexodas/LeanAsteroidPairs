@@ -26,3 +26,4 @@ public import AsteroidPairs.SymmetricTraceFreeTide
 public import AsteroidPairs.NewtonianPointSourceTide
 public import AsteroidPairs.FinitePointSourceTide
 public import AsteroidPairs.ConfigurableNG
+public import AsteroidPairs.CorrelatedAdmissibility
