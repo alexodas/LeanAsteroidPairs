@@ -540,9 +540,9 @@
       "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_finite_cover_safe_lipschitz_cylinder",
       "module": "AsteroidPairs.UniformCorrelatedCylinders",
       "file": "AsteroidPairs/UniformCorrelatedCylinders.lean",
-      "verification": "pending-ci",
-      "status": "pending-verification",
-      "qualification": "Proposed result: for a correlated admissibility set covered by finitely many whole scenarios sharing a reference epoch, with per-source gravitational-parameter and displacement continuity at that epoch and the initial noncollision premises from R051, derives one positive time radius, one positive spatial radius, and one spatial Lipschitz constant for each scenario's exact finite-source nonlinear Newtonian differential tide. The spatial ball is centered on each scenario's own initial position; the bound and radii are common across covered scenarios, respecting correlations. Uses R049 and finite min/max construction. Use: first family-uniform safe-force regularity theorem toward M001. Limit: finite cover of complete scenarios only, not arbitrary uncountable observational families; no calibrated numerical constants, Euclidean conversion, NG-family regularity, uniform ODE lifespan or stability, or real asteroid-pair certificate. Pending Lean/Comparator CI; R052 is not individually Comparator-selected."
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Result: for a correlated admissibility set covered by finitely many whole scenarios sharing a reference epoch, with per-source gravitational-parameter and displacement continuity at that epoch and the initial noncollision premises from R051, derives one positive time radius, one positive spatial radius, and one spatial Lipschitz constant for each scenario's exact finite-source nonlinear Newtonian differential tide. The spatial ball is centered on each scenario's own initial position; the bound and radii are common across covered scenarios, respecting correlations. Uses R049 and finite min/max construction. Use: first family-uniform safe-force regularity theorem toward M001. Limit: finite cover of complete scenarios only, not arbitrary uncountable observational families; no calibrated numerical constants, Euclidean conversion, NG-family regularity, uniform ODE lifespan or stability, or real asteroid-pair certificate. Lean-compiled in Actions #192 (43838830748), where R015 was independently Comparator-rechecked; R052 is not individually Comparator-selected."
     }
   ],
   "research_roadmap": [
@@ -839,7 +839,7 @@
       {
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_finite_cover_safe_lipschitz_cylinder",
         "module": "AsteroidPairs.UniformCorrelatedCylinders",
-        "status": "R052: pending full source CI; not individually Comparator-selected. Exact finite-scenario cover yields a common time/space radius and Pi-norm Lipschitz coefficient but not uniformity on an arbitrary infinite correlated set."
+        "status": "R052: Lean-compiled in Actions #192 (43838830748), with independent R015 Comparator regression; R052 is not individually Comparator-selected. Exact finite-scenario cover yields common time/space radii and a Pi-norm Lipschitz coefficient, not uniformity on arbitrary infinite correlated sets."
       }
     ]
   }
