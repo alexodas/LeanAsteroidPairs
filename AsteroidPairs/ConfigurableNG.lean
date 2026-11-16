@@ -150,11 +150,19 @@ theorem NonGravitationalConfiguration.fullModel_acceleration_eq
     (c.fullModel p).acceleration t s =
       (c.selectedModel p).acceleration t s +
         (c.secondOmitted t - c.firstOmitted t) := by
+  have hcentral :
+      (c.fullModel p).centralAcceleration s =
+        (c.selectedModel p).centralAcceleration s := by
+    rw [RelativeModel.centralAcceleration_eq_formula,
+      RelativeModel.centralAcceleration_eq_formula]
+    rfl
+  simp only [RelativeModel.acceleration_eq_components]
+  rw [hcentral]
   change
-    (p.centralAcceleration s + p.tidal t s.separation +
+    (c.selectedModel p).centralAcceleration s + p.tidal t s.separation +
       ((c.selectedSecond t + c.secondOmitted t) -
-        (c.selectedFirst t + c.firstOmitted t))) =
-    (p.centralAcceleration s + p.tidal t s.separation +
+        (c.selectedFirst t + c.firstOmitted t)) =
+    ((c.selectedModel p).centralAcceleration s + p.tidal t s.separation +
       (c.selectedSecond t - c.selectedFirst t)) +
       (c.secondOmitted t - c.firstOmitted t)
   abel
@@ -235,7 +243,8 @@ theorem NonGravitationalConfiguration.omitted_relative_and_torque_bounds
       (q t ⨯₃ (c.fullRelative t - c.selectedRelative t))‖ ≤
         ‖toPhysicalVec3 (q t)‖ *
           ‖toPhysicalVec3 (c.fullRelative t - c.selectedRelative t)‖ := by
-            simpa only [toPhysicalVec3, ofLp_toLp, Nat.cast_ofNat] using
+            simpa only [ofLp_toPhysicalVec3,
+              toPhysicalVec3_eq_continuousLinearEquiv] using
               (euclidean_cross_norm_le
                 (toPhysicalVec3 (q t))
                 (toPhysicalVec3 (c.fullRelative t - c.selectedRelative t)))
