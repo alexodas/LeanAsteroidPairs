@@ -24,3 +24,4 @@ public import AsteroidPairs.AffineTidalBenchmark
 public import AsteroidPairs.TimeDependentLinearTide
 public import AsteroidPairs.SymmetricTraceFreeTide
 public import AsteroidPairs.NewtonianPointSourceTide
+public import AsteroidPairs.FinitePointSourceTide
