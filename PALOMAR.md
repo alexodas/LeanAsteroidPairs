@@ -1,6 +1,6 @@
 # LeanAsteroidPairs — Palomar Registry notes
 
-This is a **short orientation**, not a second results ledger. For the Lean-compiled mathematical results R001–R051, proposed R052 (pending CI), roadmap M001–M006, modularity requirements, scope and limitations, see the **[README](README.md)**.
+This is a **short orientation**, not a second results ledger. For the Lean-compiled mathematical results R001–R052, roadmap M001–M006, modularity requirements, scope and limitations, see the **[README](README.md)**.
 
 ## Submission context
 
