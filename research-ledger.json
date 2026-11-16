@@ -854,7 +854,7 @@
       {
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz",
         "module": "AsteroidPairs.UniformAnchoredFamily",
-        "status": "R053: Lean-compiled in Action #199; individually checked using independent NanoDa/con-ron kernels in Actions #215 and #220 on a prior source-faithful six-file challenge. The revised single-file Mathlib-only Challenge removes candidate-local imports forbidden by Palomar, reproduces all original source definitions and the full statement with one nonlogical height bridge; new independent Comparator CI is required for this variant. Sole selected theorem, with no definition exemptions, uncalibrated physical enclosures and no observed orbit certification."
+        "status": "R053: Lean-compiled in Action #199; individually checked using independent NanoDa/con-ron kernels in Actions #215 and #220 on a prior source-faithful six-file challenge. The revised single-file Mathlib-only Challenge removes candidate-local imports forbidden by Palomar, reproduces all original source definitions and the full statement with two nonlogical height bridges corresponding to the original source-module boundaries; Action #236 failed the first one-file attempt at finite-force height 28 versus 3; new independent Comparator CI is required for this variant. Sole selected theorem, with no definition exemptions, uncalibrated physical enclosures and no observed orbit certification."
       }
     ]
   }
