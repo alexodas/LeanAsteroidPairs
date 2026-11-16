@@ -112,6 +112,26 @@ noncomputable def NonGravitationalConfiguration.selectedModel
     (c : NonGravitationalConfiguration) (p : RelativeModel) : RelativeModel :=
   { p with ngFirst := c.selectedFirst, ngSecond := c.selectedSecond }
 
+/-- Public projection equation for the selected model's unchanged
+tidal force. Consumers must not depend on unfolding imported model
+definitions across Lean 4 module boundaries. -/
+theorem NonGravitationalConfiguration.selectedModel_tidal
+    (c : NonGravitationalConfiguration) (p : RelativeModel) :
+    (c.selectedModel p).tidal = p.tidal := by
+  rfl
+
+/-- Public projection equation for the selected first NG history. -/
+theorem NonGravitationalConfiguration.selectedModel_ngFirst
+    (c : NonGravitationalConfiguration) (p : RelativeModel) :
+    (c.selectedModel p).ngFirst = c.selectedFirst := by
+  rfl
+
+/-- Public projection equation for the selected second NG history. -/
+theorem NonGravitationalConfiguration.selectedModel_ngSecond
+    (c : NonGravitationalConfiguration) (p : RelativeModel) :
+    (c.selectedModel p).ngSecond = c.selectedSecond := by
+  rfl
+
 /-- Preserve gravity, masses, and tides while including the explicit
 omitted NG histories in the mathematical acceleration model. -/
 noncomputable def NonGravitationalConfiguration.fullModel

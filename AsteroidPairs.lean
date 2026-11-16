@@ -29,3 +29,7 @@ public import AsteroidPairs.ConfigurableNG
 public import AsteroidPairs.CorrelatedAdmissibility
 public import AsteroidPairs.UniformCorrelatedCylinders
 public import AsteroidPairs.UniformAnchoredFamily
+public import AsteroidPairs.QuantitativeAnchors
+public import AsteroidPairs.CertifiedSourceLipschitz
+public import AsteroidPairs.ComposedRelativeRegularity
+public import AsteroidPairs.ScenarioLocalMotion
