@@ -1,9 +1,11 @@
 name: Full Lean 4 build and independent Comparator
 
 on:
-  push:
-    branches: [main]
+  # Verify the proposed merge result on each PR and on updates to its head.
+  # No push/main trigger: a green PR check is not repeated after merge.
   pull_request:
+    branches: [main]
+  # Retain an explicit manual recovery/audit option when requested.
   workflow_dispatch:
 
 permissions:
