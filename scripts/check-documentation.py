@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check README / PALOMAR / formalization registry agreement and cumulative status.
+"""Check the README, short Palomar notes and internal research ledger.
 
 This is a packaging/documentation check, not a substitute for Lean, Comparator,
 scientific assessment or peer review.
@@ -16,15 +16,16 @@ readme = (root / "README.md").read_text(encoding="utf-8")
 palomar = (root / "PALOMAR.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
-results = meta.get("research_results", [])
-roadmap = meta.get("research_roadmap", [])
+ledger = json.loads((root / "research-ledger.json").read_text(encoding="utf-8"))
+results = ledger.get("research_results", [])
+roadmap = ledger.get("research_roadmap", [])
 issues = []
 
 def check_ids(label, registry, marker):
     ids = [r.get("id") for r in registry]
     if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
         issues.append(f"{label}: IDs must be nonempty and unique")
-    for filename, source in [("README.md", readme), ("PALOMAR.md", palomar)]:
+    for filename, source in [("README.md", readme)]:
         found = re.findall(r"<!--\s*" + re.escape(marker) + r":([A-Za-z0-9_-]+)\s*-->", source)
         if found != ids:
             issues.append(f"{filename}: {label} markers mismatch registry/order: {found} != {ids}")
@@ -47,10 +48,16 @@ def check_ids(label, registry, marker):
 
 check_ids("results", results, "RESULT")
 check_ids("roadmap", roadmap, "ROADMAP")
+if "<!-- RESULT:" in palomar or "<!-- ROADMAP:" in palomar:
+    issues.append("PALOMAR.md must not duplicate the Rxxx or milestone ledger")
+if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
+    issues.append("research-ledger.json alignment is incomplete")
+if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
+    issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
 required_sections = {
     "README.md": ["## Executive summary", "## Results acquired", "## Roadmap", "## Methodology"],
-    "PALOMAR.md": ["## Executive summary", "## Acquired results", "## Roadmap", "## Operational/documentation policy"],
+    "PALOMAR.md": ["# LeanAsteroidPairs", "## Submission context", "## Where information belongs"],
 }
 for filename, source in [("README.md", readme), ("PALOMAR.md", palomar)]:
     for heading in required_sections[filename]:
@@ -77,7 +84,7 @@ for r in results:
         issues.append(f"Result {r.get('id')}: unrecognized verification status")
 if [r.get("lean") for r in results if r.get("verification") in ("compiled-and-comparator", "pending-comparator")] != comparator.get("theorem_names", []):
     issues.append("Active Comparator config and result registry disagree")
-aligned = {x.get("lean"): x.get("module") for x in meta.get("alignment", {}).get("statements", [])}
+aligned = {x.get("lean"): x.get("module") for x in ledger.get("alignment", {}).get("statements", [])}
 for r in results:
     if aligned.get(r.get("lean")) != r.get("module"):
         issues.append(f"Result {r.get('id')}: formalization alignment mismatch")
@@ -86,14 +93,16 @@ for r in results:
 # HEAD^ is the previous state. With checkout fetch-depth=2, compare the earlier
 # registry when it exists and forbid silent deletion/reordering of old results.
 previous = None
-try:
-    p = subprocess.run(
-        ["git", "show", "HEAD^1:formalization.yaml"],
-        cwd=root, capture_output=True, text=True, check=True
-    )
-    previous = json.loads(p.stdout)
-except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
-    pass
+for old_path in ("research-ledger.json", "formalization.yaml"):
+    try:
+        p = subprocess.run(
+            ["git", "show", f"HEAD^1:{old_path}"],
+            cwd=root, capture_output=True, text=True, check=True
+        )
+        previous = json.loads(p.stdout)
+        break
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+        continue
 if previous and isinstance(previous.get("research_results"), list):
     old_results = previous["research_results"]
     old_ids = [r.get("id") for r in old_results]
