@@ -5,7 +5,7 @@ public import AsteroidPairs.QuantitativeNewtonianDerivative
 public section
 
 /-!
-# R058 candidate — an explicit uniform nonlinear Newtonian Lipschitz coefficient
+# R058 — explicit uniform nonlinear Newtonian Lipschitz coefficient
 
 This proposed theorem combines the certified Euclidean clearance bridge,
 a nonassumed inverse-cube derivative bound, the mean value inequality
@@ -26,10 +26,15 @@ numeric calibration, source count greater than zero, populated scenario
 family, NG regularity, omitted-force bound, or shared ODE lifetime
 is inferred. In particular, this is a *spatial* force-regularity theorem.
 
-**CI pending:** This module and R058's complete statement must pass
-Lean compilation before they can be called proved. R053 remains the
-sole active independent Comparator/Palomar target until the R058
-single-file Challenge/Solution/formalization transition also passes.
+**Verification:** The complete substantive R058 theorem and proof
+passed Lean compilation in Action #272. The exact R058-selected
+Mathlib-only one-file Challenge/Solution later passed independent
+NanoDa and con-ron Comparator kernels, along with complete library
+and metadata checks, in Action #293 (commit
+60cc27d3e07f5b73004755742c862b14562bd9ee).
+R058 is now the sole selected Comparator target; R053 retains
+historical individual kernel verification. This is not a real
+asteroid-pair observation, numerical certificate or novelty claim.
 -/
 
 open scoped NNReal Topology InnerProductSpace
