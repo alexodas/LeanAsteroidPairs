@@ -143,4 +143,75 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_of_clearance
         exact mul_le_mul_of_nonneg_right hcoeff5 hinner
       exact add_le_add h3 h5
 
+
+/-!
+## Explicit norm and Cauchy--Schwarz bridges
+
+These bridges reduce two obligations left open by the initial
+coefficient estimates. The Pi/sup norm controls the radius used by
+R054, whereas the Newtonian force depends on the actual Euclidean
+radius; the resulting lower bound is transferred without silently
+identifying the two norms.
+
+The final fully explicit spatial Lipschitz constant still requires
+an operator-norm bound, a convex-domain mean-value estimate and
+a finite-source/scenario-family summation.
+-/
+
+/-- A Cartesian/sup-norm separation is no greater than the
+physical Euclidean norm of the same three-coordinate vector. -/
+theorem cartesian_norm_le_euclideanRadius (x : Vec3) :
+    ‖x‖ ≤ euclideanRadius x := by
+  rw [euclideanRadius_eq_physical_norm]
+  apply (pi_norm_le_iff_of_nonneg (norm_nonneg (toPhysicalVec3 x))).2
+  intro i
+  simpa only [toPhysicalVec3_apply] using
+    (PiLp.norm_apply_le (toPhysicalVec3 x) i)
+
+/-- A positive lower distance certificate from R054, stated in
+the Cartesian/Pi norm, implies the *Euclidean* lower radius that is
+actually used in the inverse-cube denominator. -/
+theorem euclideanRadius_ge_of_cartesian_distance
+    (x : Vec3) (d : ℝ)
+    (hclear : d ≤ dist x (0 : Vec3)) :
+    d ≤ euclideanRadius x := by
+  calc
+    d ≤ dist x (0 : Vec3) := hclear
+    _ = ‖x‖ := by simp
+    _ ≤ euclideanRadius x := cartesian_norm_le_euclideanRadius x
+
+/-- Explicit Cauchy--Schwarz upper bound for the actual
+Newtonian acceleration derivative. The unit-field Lipschitz
+coefficient is *not* assumed.
+
+This is a mixed-norm derivative estimate, not yet the desired
+pure Pi-norm operator bound of order M/d^3. -/
+theorem NewtonianPointSource.accelerationField_fderiv_norm_le_cauchy_clearance
+    (c : NewtonianPointSource) (x h : Vec3) (d M : ℝ)
+    (hx : x ≠ 0) (hd : 0 < d)
+    (hclear : d ≤ euclideanRadius x)
+    (hM : c.gravitationalParameter ≤ M) :
+    ‖(fderiv ℝ c.accelerationField x) h‖ ≤
+      (M / d ^ 3) * ‖h‖ +
+        (3 * M / d ^ 5) *
+          (‖toPhysicalVec3 x‖ * ‖toPhysicalVec3 h‖) * ‖x‖ := by
+  have hMnonneg : 0 ≤ M :=
+    le_trans c.gravitationalParameter_nonneg hM
+  have hcoef : 0 ≤ 3 * M / d ^ 5 := by
+    positivity
+  have hCS :
+      abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) ≤
+        ‖toPhysicalVec3 x‖ * ‖toPhysicalVec3 h‖ :=
+    abs_real_inner_le_norm _ _
+  have hterm :
+      (3 * M / d ^ 5) *
+          abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ ≤
+        (3 * M / d ^ 5) *
+          (‖toPhysicalVec3 x‖ * ‖toPhysicalVec3 h‖) * ‖x‖ :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hCS hcoef) (norm_nonneg x)
+  exact
+    (c.accelerationField_fderiv_norm_le_of_clearance x h d M
+      hx hd hclear hM).trans (add_le_add_left hterm _)
+
 end AsteroidPairs
