@@ -51,12 +51,12 @@ initial relative position and different finite source list.
 This explicitly assumes a shared reference time and continuity at
 that epoch for each source's gravitational parameter and displacement. -/
 private theorem exists_uniform_finite_scenario_cylinder
-    (scenarios : List CoupledRelativeScenario) (t₀ : ℝ)
-    (hepoch : ∀ s ∈ scenarios, s.referenceTime = t₀)
-    (hμ : ∀ s ∈ scenarios, ∀ source ∈ s.sources,
-      ContinuousAt (fun t => (source t).gravitationalParameter) t₀)
-    (hR : ∀ s ∈ scenarios, ∀ source ∈ s.sources,
-      ContinuousAt (fun t => (source t).displacement) t₀) :
+    (scenarios : List CoupledRelativeScenario) (t₀ : ℝ) :
+    (∀ s ∈ scenarios, s.referenceTime = t₀) →
+    (∀ s ∈ scenarios, ∀ source ∈ s.sources,
+      ContinuousAt (fun t => (source t).gravitationalParameter) t₀) →
+    (∀ s ∈ scenarios, ∀ source ∈ s.sources,
+      ContinuousAt (fun t => (source t).displacement) t₀) →
     ∃ (δt δq : ℝ) (K : ℝ≥0),
       0 < δt ∧ 0 < δq ∧
         ∀ s ∈ scenarios, ∀ t ∈ Metric.ball t₀ δt,
@@ -68,10 +68,12 @@ private theorem exists_uniform_finite_scenario_cylinder
             (Metric.ball s.initialPhase.1 δq) := by
   induction scenarios with
   | nil =>
+      intro _ _ _
       refine ⟨1, 1, 0, by norm_num, by norm_num, ?_⟩
       intro s hs
       cases hs
   | cons head tail ih =>
+      intro hepoch hμ hR
       have hheadEpoch : head.referenceTime = t₀ :=
         hepoch head (by simp)
       have hheadSep :
