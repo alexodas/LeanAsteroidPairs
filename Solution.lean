@@ -15,6 +15,7 @@ source-sum transport. The proof and theorem are NOT reconstructed from
 a substitute force, additional Lipschitz assumption, duplicated short
 proof or modified scenario model.
 
-Independent NanoDa/con-ron verification of R058 is **pending**.
+R058 passed independent NanoDa/con-ron verification in Actions #293
+and #299; PR #44 subsequently merged into main on 16 November 2026.
 Prior R053 selected-Comparator checks remain in Actions history.
 -/
