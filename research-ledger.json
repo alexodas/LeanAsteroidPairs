@@ -523,6 +523,16 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Result: independent optional selected NG vector histories for each body, including zero modeled NG, with explicit omitted histories. Per-body Euclidean residual envelopes imply a differential acceleration error bounded by their sum and a torque error bounded by physical separation times that sum. Exact full-vs-selected model acceleration and temporal-continuity bridges are included. Use: transparent M001 NG toggles and omitted-force bookkeeping. Limit: source-dependent assumed envelopes; no measured NG parameters, uncertain-family certificate, numerical propagation, or validation that NG=0 is physically correct. Lean-compiled in Actions #183 (43824533967), which also independently rechecked R015; R050 is not individually Comparator-selected."
+    },
+    {
+      "id": "R051",
+      "title": "Exact joint correlated admissibility of coupled physical models and initial states",
+      "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.universal_on_joint_iff",
+      "module": "AsteroidPairs.CorrelatedAdmissibility",
+      "file": "AsteroidPairs/CorrelatedAdmissibility.lean",
+      "verification": "pending-ci",
+      "status": "pending-verification",
+      "qualification": "Proposed result: a coupled scenario packages initial phase, Newtonian mutual masses, a chosen finite list of moving point-source histories, and the R050 selected/omitted vector NG configuration. The universal property over the exact joint model/initial-state relation is equivalent to quantification over admitted whole scenarios; the older component-wise admissibility projections are only a one-way overapproximation and can recombine unrelated witnesses. The module also constructs selected/full relative models with an exact acceleration omission identity, includes explicit noncollision premises and a mathematical singleton benchmark. Use: M001 relation-preserving uncertainty-family interface. Limit: no parsed covariances, probabilistic confidence region, validated ephemerides or NG parameters, family-uniform regularity/time window, or real-pair application. Pending full Lean/source/metadata CI; R051 is not individually Comparator-selected."
     }
   ],
   "research_roadmap": [
@@ -810,6 +820,11 @@
         "lean": "AsteroidPairs.NonGravitationalConfiguration.omitted_relative_and_torque_bounds",
         "module": "AsteroidPairs.ConfigurableNG",
         "status": "R050: Lean-compiled in Actions #183 (43824533967), while R015 was independently Comparator-rechecked. R050 is not individually Comparator-selected. Selected NG=0 does not certify zero physical omitted acceleration."
+      },
+      {
+        "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.universal_on_joint_iff",
+        "module": "AsteroidPairs.CorrelatedAdmissibility",
+        "status": "R051: pending full source CI; not individually Comparator-selected. Exact joint scenarios retain correlations, while the legacy product envelope only overapproximates. No observational covariance validation or family-uniform ODE estimates."
       }
     ]
   }
