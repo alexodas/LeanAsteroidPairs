@@ -5,7 +5,7 @@ public import Mathlib
 public section
 
 /-!
-# R053 — Palomar-compatible independent Comparator statement
+# R058 — Palomar-compatible independent Comparator statement
 
 The entire trusted transitive import closure is Mathlib only. Every
 mathematical structure, definition and theorem signature below is copied
@@ -26,10 +26,12 @@ The resulting theorem and all body expressions remain exactly the
 substantive source terms; Comparator must independently confirm their
 kernel equality. No extra axioms or definition exemptions are allowed.
 
-R053 is a conditional, spatial Pi-norm regularity theorem. The
-source-center geometric enclosures, fixed source count and parameter
-cap must be supplied. Neither ephemeris validation nor any real-pair
-encounter/exclusion follows.
+R058 is a conditional but *quantitative*, spatial Pi-norm regularity
+theorem: its coefficient is computed from the positive clearance d,
+the fixed finite source count N and the common parameter cap M. The
+source-center geometric enclosures, positive clearance and parameter
+cap must be certified separately. No real-pair astronomical
+encounter/exclusion or numerical speedup follows.
 -/
 
 open scoped NNReal Topology
@@ -118,34 +120,51 @@ structure CoupledRelativeScenario where
 structure CorrelatedRelativeAdmissibility where
   scenarios : Set CoupledRelativeScenario
 
-/-- R053: constructs a common safe geometry tolerance and a single spatial Lipschitz coefficient for exact finite-source nonlinear Newtonian differential tides across arbitrary correlated scenario sets, under explicit fixed-source-count, parameter and finite-anchor enclosure hypotheses. -/
-theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz
-    (anchors : List Vec3)
-    (hanchors : ∀ anchor ∈ anchors, anchor ≠ 0)
-    (M : ℝ≥0) (N : ℕ) :
-    ∃ (ρ : ℝ) (L : ℝ≥0), 0 < ρ ∧
-      ∀ (a : CorrelatedRelativeAdmissibility)
-        (t₀ δt δq ε : ℝ),
-        0 < δt → 0 < δq → 0 ≤ ε → ε + δq ≤ ρ →
-        (∀ s ∈ a.scenarios, s.sources.length = N) →
-        (∀ s ∈ a.scenarios,
-          ∀ t ∈ Metric.ball t₀ δt,
-            ∀ source ∈ s.sources,
-              (source t).gravitationalParameter ≤ (M : ℝ)) →
-        (∀ s ∈ a.scenarios,
-          ∀ t ∈ Metric.ball t₀ δt,
-            ∀ source ∈ s.sources,
-              ∃ anchor ∈ anchors,
-                dist ((source t).displacement + s.initialPhase.1)
-                  anchor ≤ ε) →
-        ∀ s ∈ a.scenarios,
-          ∀ t ∈ Metric.ball t₀ δt,
-            (∀ q ∈ Metric.ball s.initialPhase.1 δq,
-              ∀ source ∈ s.sources,
-                (source t).displacement + q ≠ 0) ∧
-            LipschitzOnWith (N • (L * M))
-              (NewtonianPointSource.finiteDifferentialAcceleration s.sources t)
-              (Metric.ball s.initialPhase.1 δq) := by
+/-- Derived nonnegative single-source coefficient, with its exact
+quantitative value determined by the certified clearance d and mass
+cap M. Copied from QuantitativeNewtonianLipschitz.lean; it is NOT an
+assumed unit-field Lipschitz certificate. -/
+noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient
+    (d : ℝ) (M : ℝ≥0) (hd : 0 < d) : ℝ≥0 :=
+  Real.toNNReal (((10 : ℕ) : ℝ) * (M : ℝ) / d ^ 3)
+
+/-- R058 — an explicit quantitative spatial Lipschitz coefficient for
+the exact nonlinear Newtonian finite-source differential force, valid
+over arbitrary whole jointly correlated scenario families. The
+coefficient is derived as 10*N*M/d^3 in the Cartesian/Pi norm, from
+positive finite-anchor clearance, an explicit source count and a
+shared parameter cap; it is NOT a supplied Lipschitz hypothesis.
+
+The source time-window enclosures and parameter caps are assumptions;
+no physical ephemeris validation, numerical speedup, algorithm, common
+ODE existence interval, nonempty scenario family or N>0 is asserted. -/
+theorem CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors
+    (a : CorrelatedRelativeAdmissibility)
+    (anchors : List Vec3) (t₀ δt δq ε d : ℝ)
+    (M : ℝ≥0) (N : ℕ)
+    (hd : 0 < d)
+    (hδq : 0 < δq) (hε : 0 ≤ ε)
+    (hanchor : ∀ anchor ∈ anchors,
+      d + ε + δq ≤ dist anchor (0 : Vec3))
+    (hcount : ∀ s ∈ a.scenarios, s.sources.length = N)
+    (hM : ∀ s ∈ a.scenarios,
+      ∀ t ∈ Metric.ball t₀ δt,
+        ∀ source ∈ s.sources,
+          (source t).gravitationalParameter ≤ (M : ℝ))
+    (hcenters : ∀ s ∈ a.scenarios,
+      ∀ t ∈ Metric.ball t₀ δt,
+        ∀ source ∈ s.sources,
+          ∃ anchor ∈ anchors,
+            dist ((source t).displacement + s.initialPhase.1)
+              anchor ≤ ε) :
+    ∀ s ∈ a.scenarios,
+      ∀ t ∈ Metric.ball t₀ δt,
+        LipschitzOnWith
+          (N • (NewtonianPointSource.clearanceLipschitzCoefficient
+              d (1 : ℝ≥0) hd * M))
+          (NewtonianPointSource.finiteDifferentialAcceleration
+            s.sources t)
+          (Metric.ball s.initialPhase.1 δq) := by
   sorry
 
 end AsteroidPairs

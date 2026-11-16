@@ -28,13 +28,15 @@ if not meta.get("project", {}).get("authors") or not meta.get("sources") or not 
     issues.append("missing required Palomar provenance/automation/review data")
 # The active, singular Comparator selection must agree with the append-only
 # result ledger. Historical checks remain recorded but are not active.
-expected = [
-    row.get("lean")
-    for row in ledger.get("research_results", [])
+active_rows = [
+    row for row in ledger.get("research_results", [])
     if row.get("verification") in ("compiled-and-comparator", "pending-comparator")
 ]
+expected = [row.get("lean") for row in active_rows]
 if len(expected) != 1:
     issues.append("exactly one active Comparator result is required")
+if len(active_rows) == 1 and active_rows[0].get("id") != "R058":
+    issues.append("draft PR #44 must select only R058, not the former R053 target")
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
@@ -100,14 +102,14 @@ if observed_height_bridges != expected_height_bridges:
     issues.append("missing or modified exact imported-definition height boundaries")
 if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
     issues.append("only the two documented nonlogical height commands are allowed")
-if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.exists_uniform_arbitrary_family_anchored_lipschitz\b", challenge):
-    issues.append("R053 theorem declaration missing from Challenge")
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.UniformAnchoredFamily"]:
-    issues.append("Solution must import substantive proof module")
+if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.uniform_force_lipschitz_explicit_of_anchors\b", challenge):
+    issues.append("R058 theorem declaration missing from Challenge")
+if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.QuantitativeNewtonianLipschitz"]:
+    issues.append("Solution must import the actual substantive R058 proof module")
 for theorem in expected:
     if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
-# Guard the exact R053 challenge surface, not just the theorem name:
+# Guard the exact R058 challenge surface, not just the theorem name:
 # no silently pruned source fields, artificial opaque substitutes or
 # weakened hypotheses. Independent kernels still decide proof validity.
 def exact_declaration(path, marker):
@@ -132,6 +134,10 @@ challenge_declarations = [
     ("AsteroidPairs/ConfigurableNG.lean", "structure NonGravitationalConfiguration where"),
     ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CoupledRelativeScenario where"),
     ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CorrelatedRelativeAdmissibility where"),
+    # The explicit coefficient is a *defined* number, not a
+    # postulated unit-field Lipschitz constant or an opaque substitute.
+    ("AsteroidPairs/QuantitativeNewtonianLipschitz.lean",
+     "noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient"),
 ]
 for file_path, marker in challenge_declarations:
     exact = exact_declaration(file_path, marker)
@@ -140,12 +146,18 @@ for file_path, marker in challenge_declarations:
     if exact and challenge.count(exact) != 1:
         issues.append(f"Challenge declaration not unique: {file_path} / {marker}")
 
-r053_source = (root / "AsteroidPairs/UniformAnchoredFamily.lean").read_text(encoding="utf-8")
-r053_marker = "theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz"
-r053_start = r053_source.find(r053_marker)
-r053_end = r053_source.find(" := by", r053_start) if r053_start >= 0 else -1
-if r053_start < 0 or r053_end < 0 or r053_source[r053_start:r053_end] not in challenge:
-    issues.append("R053 Challenge theorem statement differs from substantive source")
+# Verify that the selected R058 theorem's *whole statement*, including
+# every hypothesis and its explicit quantitative coefficient, is copied
+# verbatim from the genuine substantive Lean proof source. Neither an
+# imported fake theorem nor a shorter statement is accepted.
+r058_source = (root / "AsteroidPairs/QuantitativeNewtonianLipschitz.lean").read_text(
+    encoding="utf-8"
+)
+r058_marker = "theorem CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors"
+r058_start = r058_source.find(r058_marker)
+r058_end = r058_source.find(" := by", r058_start) if r058_start >= 0 else -1
+if r058_start < 0 or r058_end < 0 or r058_source[r058_start:r058_end] not in challenge:
+    issues.append("R058 Challenge theorem statement differs from substantive source")
 
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
 imports = re.findall(r"^(?:public\s+)?import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)

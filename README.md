@@ -9,70 +9,49 @@
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.” The downstream M006 target is an uncertainty-aware common-origin decision interface; posterior probabilities, if estimated, require a separately calibrated statistical model and cannot be equated with formal dynamical certificates.
 
 
-## Palomar submission focus — R053
+## Palomar submission focus — R058 (independently verified)
 
-The **single statement proposed for Palomar** is
-`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`
-(R053), proved in `AsteroidPairs/UniformAnchoredFamily.lean`. The repository
-contains the **substantive formalization**, not merely a thin wrapper over
-someone else's proof.
+The **single theorem selected for Palomar** on draft PR #44 is
+`AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors`
+(**R058**), proved in [`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`](AsteroidPairs/QuantitativeNewtonianLipschitz.lean).
+The substantive proof compiled in [Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629).
+**The R058-selected single-file Challenge/Solution passed both independent NanoDa and con-ron kernel checks in [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)**, on exact commit
+`60cc27d3e07f5b73004755742c862b14562bd9ee`.
+All Action #293 jobs/steps, including full Lean build, source/metadata checks and the Comparator, succeeded.
 
-**Plain-language claim.** Consider any set of *whole, jointly correlated*
-relative-motion scenarios, not restricted to a finite number of scenarios.
-Each scenario contains exactly `N` modeled moving Newtonian point sources.
-Suppose their nonnegative gravitational parameters are bounded by a common
-`M` and, throughout a chosen time interval, each source-to-initial-position
-displacement lies within error `ε` of one of finitely many **nonzero**
-nominal geometric anchors. R053 proves **existence** of a strictly positive shared geometric tolerance
-`ρ` and a nonnegative shared Lipschitz factor `L`. If `ε + δq ≤ ρ`,
-every modeled source stays noncolliding on the scenario's spatial ball of
-radius `δq`, and the *exact nonlinear sum* of differential Newtonian
-accelerations has the **symbolic** Lipschitz coefficient `N • (L * M)`
-for every scenario and time in the interval. **This is not a numerical
-formula evaluating `ρ` or `L`: no certified numerical constants are
-computed by the theorem.**
+**Mathematical claim.** For an arbitrary set of complete jointly correlated
+physical scenarios, with fixed finite modeled source count `N`,
+a shared nonnegative gravitational parameter cap `M`, a caller-supplied
+certified positive geometric clearance `d`, and assumed all-times
+source-center enclosures near finitely many nominal anchors,
+the exact nonlinear Newtonian *differential* source-force sum has
+one **explicit** spatial Lipschitz coefficient `10*N*M/d³`
+in the Cartesian/Pi norm. This bound follows from the actual
+inverse-cube field derivative, Cauchy–Schwarz, a conservative
+three-dimensional norm conversion, convex-domain mean-value
+control and exact finite-source summation. It does **not assume**
+a supplied unit-field Lipschitz constant.
 
-**Mathematical contribution and audience.** R053 establishes uniformity
-without requiring a finite cover of the *complete correlated scenario
-family*. Instead, it assumes each modeled source-to-reference displacement
-remains close to one of finitely many nonzero geometric anchors, uniformly
-in time and across scenarios, together with a common source-count and
-parameter bound. This does **not** eliminate finite covering or compactness
-reasoning in general: the anchors themselves impose a finite *geometric*
-enclosure. The meaningful methodological distinction is the choice of
-**shared geometric hypotheses that may be easier to check** than a finite
-cover of all possible scenarios; their actual ease of verification remains
-to be established in a concrete application. C¹ regularity of Newtonian
-inverse-cube acceleration away from singularities is standard background,
-so the presentation makes **no claim of new analysis or priority**.
-Researchers in validated celestial mechanics, dynamical systems and
-formal verification may find this a reusable *conditional local-force
-regularity lemma*, but its scientific significance needs expert assessment.
+**Limits.** The gravitational parameter cap, finite-anchor
+separation certificate, source count and time-dependent enclosures
+are hypotheses, not numerically validated ephemerides. Empty
+scenario families, zero source count and empty time balls are
+allowed. The theorem proves neither a common ODE solution
+lifespan nor complete omitted-source/NG perturbation budgets,
+a real asteroid-pair convergence/exclusion, an efficient
+numerical algorithm or scientific novelty. The factor 10 is
+conservative, not claimed optimal. Astronomical calibration
+and independent scientific assessment remain open.
 
-**Explicit limitations and degenerate cases.** The time-window geometry
-and source-parameter bounds are **hypotheses**, not computed from
-ephemerides, covariance data or a guaranteed observational enclosure.
-The modeled source count and anchor set are finite, despite the potentially
-uncountable scenario family. The theorem does **not** assert that the
-scenario set is inhabited or physically non-vacuous; an empty family, an
-empty source list (`N = 0`) and other vacuous premise combinations remain
-logically allowed. The constants `ρ` and `L` are **existential** and the expression
-`N • (L * M)` is a **symbolic** coefficient: no explicit numerical
-procedure, certified constant or executable interval enclosure follows.
-The potential computational advantage of avoiding a finite cover of
-entire scenarios is **plausible but unmeasured**; there is no complexity
-analysis, runtime comparison or demonstrated reduction in interval
-arithmetic effort. The Lipschitz norm is Cartesian/Pi-space, not a
-calibrated physical Euclidean torque or orbital-error bound. This theorem does not
-establish NG-family regularity, omitted-perturbation control, a common
-nonlinear ODE lifetime, or any observed asteroid-pair encounter or
-exclusion.
-
-**Provenance.** Alessandro Odasso supplied and directs the research
-question; OpenAI GPT-6 formulated and formalized the conditional claims
-and Lean proofs under that direction. The R053 proof is presented here
-as an original *formal proof development* (not an established claim of
-mathematical priority). The published asteroid-pair article cited in this README is observational background, **not** the source of the R053 theorem. The Palomar `formalization.yaml` therefore identifies only the R053 formal proof as its source; the complete history and other results remain in the internal ledger. There has been no external specialist peer review.
+**Provenance.** Alessandro Odasso initiated and directs the
+research; GPT-6 developed this formal theorem and Lean proof.
+The Action #293 independent-kernel result checks consistency
+of the formal proof against its exact one-file Challenge,
+not originality, peer-review acceptance or physical applicability.
+**The PR remains a draft with no merge or Palomar submission.**
+After this documentation synchronization, the updated exact
+head must pass a fresh full Action before any maintainer-directed
+review/merge decision.
 
 ## Audience and scientific relevance
 
@@ -87,20 +66,38 @@ mathematical priority). The published asteroid-pair article cited in this README
 
 **Novelty and relevance are explicitly open questions.** Neither the human author nor GPT-6 claims mathematical priority, a new astronomical discovery, or publication-level significance. Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature.
 
-**Provenance for Palomar:** `formalization.yaml` focuses exclusively on the selected **R053** theorem and identifies its original Lean proof development as `original-proof`/`other`, **not** as a claim of mathematical novelty or priority. Other Lean results and their historical verification remain documented in the README and `research-ledger.json`, not in the registry abstract. The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` was used only as a workflow reference.
+**Provenance for Palomar:** `formalization.yaml` focuses exclusively on the selected **R058** theorem on draft PR #44 (independently verified in Action #293) and identifies its original Lean proof development as `original-proof`/`other`, **not** as a claim of mathematical novelty or priority. Other Lean results and their historical verification remain documented in the README and `research-ledger.json`, not in the registry abstract. The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` was used only as a workflow reference.
 
 ## Comparator selection
 
-**Sole active theorem, independently Comparator-verified in [Action #215](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43869352070):**
-`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz` (**R053**). Its substantive Lean proof compiled in Actions #199 and #215, and its individual independent Comparator check with **both con-ron and NanoDa passed in Action #215** on the exact standalone challenge.
+**Sole active target: R058**, selected in [`comparator.json`](comparator.json):
+`AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors`.
+[`Challenge.lean`](Challenge.lean) is a Mathlib-only single file
+with the actual Newtonian inverse-cube force, finite differential-force
+sum, correlated physical scenario structures, explicitly defined
+clearance coefficient and exact theorem statement. The only Challenge
+`sorry` is the target placeholder. [`Solution.lean`](Solution.lean)
+imports the substantive R058 theorem proof with no proof holes.
+Two previously validated Lean reducibility-height annotations mirror
+import boundaries without changing the physical definitions,
+the theorem or the permitted axioms.
 
-**R015** (`AsteroidPairs.RelativeModel.euclidean_excludes_close_slow`) was independently Comparator-verified in earlier Actions, most recently in #202, and remains in the cumulative research ledger as **historical-comparator**; its proof has not been removed.
+**R058 passed individual NanoDa and con-ron Comparator checking
+in [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)**
+(run `43942971651`), commit `60cc27d3e07f5b73004755742c862b14562bd9ee`.
+The same run passed all full library, Challenge/Solution,
+source-coverage and metadata checks.
 
-**Palomar-compatible Challenge (verified on Action #241):** [`Challenge.lean`](Challenge.lean) is one **152-line, Mathlib-only** module; there are **no local Challenge imports**. It reproduces the actual Cartesian radius, exact Newtonian source/finite-sum forces, NG configuration and whole correlated-scenario definitions, followed by the **unmodified R053 theorem statement** with one challenge-only proof placeholder. The file contains two documented Lean `setDefHeightOverride` commands, after `euclideanRadius` and `NewtonianPointSource.exactDifferentialAcceleration`, to mirror the two original module-import boundaries for later definitional-height computation. They affect only elaboration-time reducibility-height bookkeeping: no type, mathematical value, axiom or physical premise changes. These boundaries matter because the original monolithic candidate generated a height mismatch (33 versus 3); the first override reduced that mismatch to 28 versus 3 in Action #236, which passed Lean compilation and metadata but failed the independent Comparator. **The single-file Mathlib-only Challenge passed the complete Lean build and independent NanoDa/con-ron Comparator verification in [Action #241](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43879553122); PR #41 was subsequently merged into `main`.** [`Solution.lean`](Solution.lean) continues to import only the substantive R053 proof. The source checker verifies the copied definitions, full theorem signature and sole Mathlib import.
+**R053 remains historical:** The earlier selected theorem
+`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`
+passed independent checks in Actions #215/#220 and the previous one-file
+Mathlib-only challenge in [Action #241](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43879553122).
+Its proof is preserved. R015 and other earlier individually checked
+theorems retain their historical verification records;
+Action #293 independently selected **R058 alone**.
 
-**Verification history, carefully distinguished:** Actions [#215](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43869352070) and [#220](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43871517673) independently passed NanoDa and con-ron on the earlier *six-file* Mathlib-rooted challenge. Those runs establish R053's historical individual Comparator success but **do not establish Palomar import compliance** of that challenge or a pass for this new one-file version.
-
-This selection tests formal proof validity relative to the stated geometric bounds; it does not verify observed data, claim novel mathematics or certify an asteroid-pair encounter.
+This formal verification does not validate observed asteroid-pair
+inputs, establish mathematical novelty or constitute Palomar acceptance.
 
 ## Results acquired and under verification — cumulative research ledger
 
@@ -237,7 +234,7 @@ Bounds angular-momentum variation using Euclidean external torque.
 
 Combines physical Euclidean inequalities and an angular-momentum margin to exclude close-and-slow events conditionally.
 
-**Why useful:** Fundamental conditional Euclidean close-and-slow exclusion theorem; independently Comparator-verified historically (through Actions #202). **Limit:** No real-pair exclusion without verified inputs. R053 is now the sole active, independently Comparator-verified target; the R015 proof remains historically Comparator-verified.
+**Why useful:** Fundamental conditional Euclidean close-and-slow exclusion theorem; independently Comparator-verified historically (through Actions #202). **Limit:** No real-pair exclusion without verified inputs. R053 was the most recently independently Comparator-verified selected target; the new R058-only configuration awaits independent CI. The R015 proof remains historically Comparator-verified.
 
 **Lean:** `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](AsteroidPairs/EuclideanGeometry.lean).
 
@@ -599,8 +596,7 @@ The same statement proves actual source noncollision. This is a
 triangle-inequality certificate that can accept numerical premises
 but **does not compute or observationally certify `d`**.
 
-**Verification:** substantive Lean proof drafted, **pending full CI**;
-not individually Comparator-selected.
+**Verification:** **Lean-compiled in [Action #259](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43899057095)** and merged via PR #43. **Not individually NanoDa/con-ron Comparator-verified**; only the selected R053 statement was checked by those kernels in the same CI run.
 
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_positive_source_separation_of_anchors` · **Source:** [`AsteroidPairs/QuantitativeAnchors.lean`](AsteroidPairs/QuantitativeAnchors.lean).
 
@@ -622,8 +618,7 @@ numerical certificate. The result is an input-ready transfer lemma,
 not yet the fully explicit inverse-cube derivative estimate initially
 envisaged.
 
-**Verification:** substantive Lean proof drafted, **pending full CI**;
-not individually Comparator-selected.
+**Verification:** **Lean-compiled in [Action #259](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43899057095)** and merged via PR #43. **Not individually NanoDa/con-ron Comparator-verified**; only the selected R053 statement was checked by those kernels in the same CI run.
 
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_of_certified_unit_anchors` · **Source:** [`AsteroidPairs/CertifiedSourceLipschitz.lean`](AsteroidPairs/CertifiedSourceLipschitz.lean).
 
@@ -643,8 +638,7 @@ so contributes zero to the *spatial* Lipschitz coefficient.
 uniformly across all scenarios; temporal NG regularity, omitted forces,
 observational calibration and trajectory existence are separate.
 
-**Verification:** substantive Lean proof drafted, **pending full CI**;
-not individually Comparator-selected.
+**Verification:** **Lean-compiled in [Action #259](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43899057095)** and merged via PR #43. **Not individually NanoDa/con-ron Comparator-verified**; only the selected R053 statement was checked by those kernels in the same CI run.
 
 **Lean:** `AsteroidPairs.CoupledRelativeScenario.selected_acceleration_spatial_lipschitz` · **Source:** [`AsteroidPairs/ComposedRelativeRegularity.lean`](AsteroidPairs/ComposedRelativeRegularity.lean).
 
@@ -667,19 +661,82 @@ The uniform common-interval R057 originally envisioned is therefore
 **still open**. A mathematically nonempty observed family is also
 not established.
 
-**Verification:** substantive Lean proof drafted, **pending full CI**;
-not individually Comparator-selected.
+**Verification:** **Lean-compiled in [Action #259](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43899057095)** and merged via PR #43. **Not individually NanoDa/con-ron Comparator-verified**; only the selected R053 statement was checked by those kernels in the same CI run.
 
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.exists_selected_local_motion_per_scenario` · **Source:** [`AsteroidPairs/ScenarioLocalMotion.lean`](AsteroidPairs/ScenarioLocalMotion.lean).
 
+<!-- RESULT:R058 -->
+### R058 — Explicit Newtonian force Lipschitz constant from certified separation
+
+R058 supplies one **proved, quantitative** spatial Lipschitz
+coefficient for the exact nonlinear finite-source Newtonian
+differential acceleration, *uniformly across arbitrary sets of
+whole correlated scenarios*. The real coefficient is
+`10*N*M/d³`: `N` is the fixed number of modeled point sources,
+`M` bounds each nonnegative gravitational parameter, and
+`d > 0` is an assumed certified common source-clearance margin.
+
+**Proof mechanism:** A true inverse-cube Fréchet derivative estimate
+and Cauchy--Schwarz, conservative conversion from Cartesian/Pi to
+physical Euclidean norms, a mean-value bound on convex safe anchor
+balls, and exact summation of independently derived unit-source
+certificates by R055. The Lipschitz coefficient itself is *not* an
+additional premise. Whole correlated scenario members, and
+time-varying source-center enclosures, are preserved.
+
+**Important limits:** The finite-anchor geometry, positive clearance,
+all-times enclosures, fixed finite source count and gravitational caps
+are *input hypotheses*, not numerical ephemeris certificates. Empty
+scenario/time families and zero modeled sources remain possible; no
+common ODE lifespan, omitted perturbation/NG bound, asteroid encounter,
+computational speedup or novelty follows. The numerical factor 10 is
+conservative, not sharp.
+
+**Verification:** Substantive Lean proof compiled in
+[Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629);
+the exact R058 one-file Mathlib-only Challenge/Solution passed both
+**NanoDa and con-ron independent Comparator checks in
+[Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)**
+on commit `60cc27d3e07f5b73004755742c862b14562bd9ee`.
+This is formal verification, not observational certification or peer review.
+
+**Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors` ·
+**Source:** [`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`](AsteroidPairs/QuantitativeNewtonianLipschitz.lean).
+
 ### Verification status and reproducibility
 
-**53 Lean-compiled results (R001–R053) plus four proposed results R054–R057 awaiting full Lean CI.** **R053 remains the sole currently selected, independently con-ron/NanoDa Comparator-verified result (Action #241).** R015 and seven earlier theorems retain **historical** individual Comparator verifications; the remaining **44 previously established results are Lean-compiled only**. **R054–R057 are not yet counted as Lean-compiled or independently Comparator-verified.** The earlier six-file Comparator selection passed full repository CI on Actions #215 and #220, and **the one-file Palomar-compatible challenge passed the full independent build and Comparator CI on Action #241** before PR #41 was merged into `main`. Full CI also validates source coverage, metadata and proof holes. The full workflow now runs on PR updates targeting `main` (or by explicit manual dispatch), rather than automatically rerunning after a merge push on `main`. Exact commit hashes, Actions, retry history and failures are preserved in [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions) and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
+**58 substantive Lean-compiled results (R001–R058).** The
+quantitative R058 theorem passed the full library build in
+[Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629)
+and **R058 alone passed independent NanoDa/con-ron Comparator checking**
+in [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)
+(run `43942971651`), on exact commit
+`60cc27d3e07f5b73004755742c862b14562bd9ee`.
+All jobs and steps, including source coverage, metadata and the
+one-file Mathlib-only Challenge, succeeded.
+R053 is now a historically independently checked theorem, as are
+R015 and seven earlier results; other previous results retain
+their recorded compiled-only statuses, not invented Comparator passes.
+For exact SHA/run/failure history see
+[GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions)
+and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
 
-These are conditional mathematical results, **not** a numerical exclusion for any observed asteroid pair. **M001 is in progress.**
+These results are conditional formal mathematical statements,
+**not** numerical real-asteroid encounter or exclusion certificates.
+M001 remains in progress: astronomical input enclosures,
+fully controlled physical perturbations and practical common
+scenario time intervals have not been derived.
 
-**Palomar submission sequence (not yet completed).** PR #41 passed CI and merged into `main`, and the R053-only documentation PR #42 passed Action #246 and merged. The current R054–R057 draft PR does not change the sole R053 Palomar selection. Before an eventual external submission, publish the repository and its pinned manifest/toolchain/licence; select the full immutable 40-character SHA; then the responsible human maintainer uses [Palomar's official submission form](https://submit.palomar-registry.org/) and GitHub sign-in to establish push access. Palomar's own mechanical and editorial checks are separate from this project's CI; no Registry acceptance or novelty assessment is claimed.
-
+**Palomar sequence:** Prior PRs #41–#43 merged after their
+respective checks. The R058-only Challenge, Solution, Comparator,
+metadata and formal theorem are on **draft PR #44, with no merge**.
+Action #293 confirmed their independent check at the previous
+exact head. This documentation synchronization creates a new
+head and must itself pass full CI before a separately
+maintainer-authorized ready-for-review/merge step.
+Any external Palomar submission and Palomar's own mechanical
+or editorial acceptance checks are later, distinct actions.
+No acceptance, scientific priority or efficiency gain is asserted.
 
 ## Euclidean norm consistency for physical certificates
 
@@ -691,12 +748,45 @@ These are conditional mathematical results, **not** a numerical exclusion for an
 
 These are research objectives, not results. Their order and mathematical approach may change after new evidence or discussion with the project lead.
 
-**Modular perturbations and uncertainties (cross-cutting requirement, agreed 15 November 2026):** Make asteroid initial-state uncertainties, planetary ephemeris/mass uncertainties and optional non-gravitational (NG) forces and their uncertainties independently configurable. Allow either all modeled planets or a justified selection. **NG = 0 and nominal planets are explicit conditional model assumptions**, not evidence that their omitted real effects vanish. Where warranted, rigorously bound omitted planetary/NG contributions and their propagation throughout the time window; otherwise label results model-conditional or indeterminate. Preserve known correlations. M001 defines composable forces; M002–M003 derive uncertainty and omitted-force budgets; M005 validates physical assumptions; M006 exposes options and provenance. R050 proves a **partial NG-selection and omitted-force formalization** (Lean-compiled in Actions #183); **R051 is Lean-compiled (Actions #187)** as a coupled scenario-set interface preserving joint input correlations without independent parameter recombination. **R052 is Lean-compiled (Actions #192)** for a uniform safe Lipschitz cylinder over finitely covered correlated scenarios. **R053 is individually Comparator-verified in Action #241** for exact tidal regularity over arbitrary correlated scenario sets with fixed modeled source count and shared finite-anchor geometry envelopes. **R054–R057 are proposed and pending CI**, respectively addressing an explicit input separation margin, transport of a supplied unit-field coefficient, full selected-force spatial composition, and per-scenario local ODE trajectories; none yet supplies a closed-form d⁻³ constant or common scenario-independent solution window. Covariance ingestion, observationally validated correlations, certified numerical enclosures, general uncertainty-family regularity without geometric bounds, common ODE dynamics and a numerical decision tool remain open.
+**Modular perturbations and uncertainties (cross-cutting requirement, agreed 15 November 2026):** Make asteroid initial-state uncertainties, planetary ephemeris/mass uncertainties and optional non-gravitational (NG) forces and their uncertainties independently configurable. Allow either all modeled planets or a justified selection. **NG = 0 and nominal planets are explicit conditional model assumptions**, not evidence that their omitted real effects vanish. Where warranted, rigorously bound omitted planetary/NG contributions and their propagation throughout the time window; otherwise label results model-conditional or indeterminate. Preserve known correlations. M001 defines composable forces; M002–M003 derive uncertainty and omitted-force budgets; M005 validates physical assumptions; M006 exposes options and provenance. R050 proves a **partial NG-selection and omitted-force formalization** (Lean-compiled in Actions #183); **R051 is Lean-compiled (Actions #187)** as a coupled scenario-set interface preserving joint input correlations without independent parameter recombination. **R052 is Lean-compiled (Actions #192)** for a uniform safe Lipschitz cylinder over finitely covered correlated scenarios. **R053 is individually Comparator-verified in Action #241** for exact tidal regularity over arbitrary correlated scenario sets with fixed modeled source count and shared finite-anchor geometry envelopes. **R054–R057 are Lean-compiled in Action #259** and address respectively an explicit input separation margin, transport of a supplied unit-field coefficient, full selected-force spatial composition, and per-scenario local ODE trajectories. R058 has since established a closed-form d⁻³ spatial Lipschitz coefficient in the substantive Lean library (Action #272); a common scenario-independent ODE solution interval and independently checked Palomar R058 transition are still open. Covariance ingestion, observationally validated correlations, certified numerical enclosures, general uncertainty-family regularity without geometric bounds, common ODE dynamics and a numerical decision tool remain open.
 
 <!-- ROADMAP:M001 -->
 ### M001 — Formalize the physical relative-motion model
 
-**In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. **R049 (Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252))** establishes a common local cylinder and spatial Lipschitz constant for a fixed finite list of exact moving-source differential forces. **R050 (Lean-compiled in [Actions #183](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43824533967))** provides per-body selectable NG histories, explicit omitted histories and conditional Euclidean residual-force/torque bounds. **R051 (Lean-compiled in [Actions #187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43829253086))** establishes correlated sets of jointly assigned mass/state/source/NG inputs, the exact joint model/initial-state relation and a one-way bridge to the older product envelope. **R052 (Lean-compiled in [Actions #192](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43838830748))** establishes common noncollision and exact tidal-force Lipschitz cylinders across finitely covered correlated scenarios, with scenario-dependent centers but shared positive radii and a single bound. **R053 (Lean-compiled in [Actions #199](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43846698556))** shows that under shared nominal geometry anchors, parameter caps and time-window center-error envelopes, one spatial regularity coefficient covers even infinite correlated scenario sets. **R054–R057 proposed in draft PR #43, pending CI:** clearance from finite anchors; a supplied unit-field Lipschitz certificate transported to the exact finite force; combination of central, tidal and selected NG spatial regularity; and conditional local trajectories for each complete scenario. The desired closed-form inverse-cube Lipschitz constant and **common uniform ODE lifespan** remain open. Still open: deriving these enclosures from calibrated observations; continuous uncertainty families without the explicit anchor hypotheses; NG-family bounds; a uniform nonlinear existence/stability interval; physically effective torque budgets; and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
+**In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. **R049 (Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252))** establishes a common local cylinder and spatial Lipschitz constant for a fixed finite list of exact moving-source differential forces. **R050 (Lean-compiled in [Actions #183](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43824533967))** provides per-body selectable NG histories, explicit omitted histories and conditional Euclidean residual-force/torque bounds. **R051 (Lean-compiled in [Actions #187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43829253086))** establishes correlated sets of jointly assigned mass/state/source/NG inputs, the exact joint model/initial-state relation and a one-way bridge to the older product envelope. **R052 (Lean-compiled in [Actions #192](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43838830748))** establishes common noncollision and exact tidal-force Lipschitz cylinders across finitely covered correlated scenarios, with scenario-dependent centers but shared positive radii and a single bound. **R053 (Lean-compiled in [Actions #199](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43846698556))** shows that under shared nominal geometry anchors, parameter caps and time-window center-error envelopes, one spatial regularity coefficient covers even infinite correlated scenario sets. **R054–R057 Lean-compiled in Action #259, merged via PR #43:** clearance from finite anchors; a supplied unit-field Lipschitz certificate transported to the exact finite force; combination of central, tidal and selected NG spatial regularity; and conditional local trajectories for each complete scenario. R058 now proves the desired closed-form inverse-cube spatial Lipschitz coefficient in Lean (Action #272), but the **common uniform ODE lifespan** remains open. Still open: deriving these enclosures from calibrated observations; continuous uncertainty families without the explicit anchor hypotheses; NG-family bounds; a uniform nonlinear existence/stability interval; physically effective torque budgets; and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
+
+**M001 quantitative milestone — R058 both Lean-proved and independently Comparator-verified.**
+R058 derives the explicit `10*N*M/d³` Cartesian/Pi spatial
+Lipschitz bound from certified positive source clearance for exact
+nonlinear Newtonian differential force across all admitted correlated
+scenario families. The formal proof and eleven preliminary derivative/
+geometry/norm lemmas compiled; R058 then passed both independent
+NanoDa and con-ron kernels in Action #293.
+A previously discussed sharper `2√3*N*M/d³` is an
+**unproved** candidate; it is not R058's bound.
+
+**Palomar integration:** The one-file Mathlib-only R058 Challenge,
+Solution, sole-target Comparator, R058-only metadata, PALOMAR
+notes, README and 58-result historical ledger are implemented
+on draft PR #44. All were verified on commit
+`60cc27d3e07f5b73004755742c862b14562bd9ee`.
+This current documentation synchronization changes the HEAD, so
+the **full final exact-head CI must also be green** before any
+review/merge. Prior R053 verification remains historical.
+
+**Strict no-merge gate:** keep PR #44 in draft and `main`
+unchanged until the final complete R058 exact-head Action
+passes, including both independent kernels, and the human
+maintainer explicitly authorizes the subsequent merge.
+Any external Palomar submission is a separate later action.
+
+**Beyond R058:** validating observed ephemeris enclosures,
+complete gravitational and NG perturbation budgets,
+a nonempty real astrophysical scenario/time family,
+a shared nonlinear ODE propagation interval and an actual
+excluded or witnessed common-origin epoch remain open.
+No demonstrated runtime advantage, validated real-asteroid
+application or peer-reviewed mathematical novelty is implied.
 
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
@@ -745,4 +835,4 @@ The build-and-Comparator workflow design was adapted, in read-only reference, fr
 
 **Palomar Registry compatibility.** [`formalization.yaml`](formalization.yaml) and [`PALOMAR.md`](PALOMAR.md) must follow the official [Palomar Registry submission instructions](https://palomar-registry.org/how-to-submit) and the [formalization.yaml standard (v0.4)](https://github.com/mathlib-initiative/formalization.yaml). Do not invent metadata sections or duplicate commit/build history, which belongs to GitHub. Include only standard metadata fields, with optional fields only when useful for accurate provenance, authorship, automation, sources, fidelity, scope or scientific review. A Lean build is not a peer-reviewed astronomical result.
 
-`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying the cumulative results or roadmap**. The registry-facing `formalization.yaml` describes **only R053**; project-specific R001–R053 and M001–M006 history belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.
+`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying the cumulative results or roadmap**. The registry-facing `formalization.yaml` on draft PR #44 describes **only R058**, with its individual independent Comparator verification recorded in Action #293; cumulative R001–R058 and M001–M006 history belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.

@@ -36,7 +36,7 @@ else
 fi
 
 echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
-echo "exported Newtonian finite-source definition on each side:" >&2
+echo "exported R058 coefficient and Newtonian finite-source definitions on each side:" >&2
 debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
 trap 'rm -f "$tmp" "$debug_file"' EXIT
 for module in Challenge Solution; do
@@ -47,6 +47,7 @@ for module in Challenge Solution; do
   cat >> "$debug_file" <<'LEAN'
 set_option pp.all true
 #print AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+#print AsteroidPairs.NewtonianPointSource.clearanceLipschitzCoefficient
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
@@ -54,7 +55,8 @@ run_cmd do
     `AsteroidPairs.euclideanRadius,
     `AsteroidPairs.NewtonianPointSource.accelerationField,
     `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration,
-    `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+    `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration,
+    `AsteroidPairs.NewtonianPointSource.clearanceLipschitzCoefficient
   ]
   for target in targets do
     match env.find? target with
@@ -67,9 +69,9 @@ run_cmd do
         | .safe => "safe"
         | .unsafe => "unsafe"
         | .partial => "partial"
-      logInfo m!"R053 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
-    | some _ => logInfo m!"R053 DEBUG {target}: not a definition"
-    | none => throwError "R053 debug: declaration unavailable: {target}"
+      logInfo m!"R058 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+    | some _ => logInfo m!"R058 DEBUG {target}: not a definition"
+    | none => throwError "R058 debug: declaration unavailable: {target}"
 LEAN
   lake env lean "$debug_file" || true
 done
