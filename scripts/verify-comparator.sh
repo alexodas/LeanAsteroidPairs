@@ -50,23 +50,26 @@ set_option pp.all true
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
-  let target : Lean.Name := `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
-  match env.find? target with
-  | some (.defnInfo info) =>
-    let hintsText := match info.hints with
-      | .opaque => "opaque"
-      | .abbrev => "abbrev"
-      | .regular h => s!"regular height={h}"
-    let safetyText := match info.safety with
-      | .safe => "safe"
-      | .unsafe => "unsafe"
-      | .partial => "partial"
-    logInfo m!"R053 DEFINITION HINTS: {hintsText}"
-    logInfo m!"R053 DEFINITION SAFETY: {safetyText}"
-    logInfo m!"R053 DEFINITION UNIVERSES: {repr info.levelParams}"
-    logInfo m!"R053 DEFINITION NAME: {info.name}"
-  | some _ => throwError "R053 debug: unexpected declaration kind"
-  | none => throwError "R053 debug: definition unavailable"
+  let targets : List Lean.Name := [
+    `AsteroidPairs.euclideanRadius,
+    `AsteroidPairs.NewtonianPointSource.accelerationField,
+    `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration,
+    `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+  ]
+  for target in targets do
+    match env.find? target with
+    | some (.defnInfo info) =>
+      let hintsText := match info.hints with
+        | .opaque => "opaque"
+        | .abbrev => "abbrev"
+        | .regular h => s!"regular height={h}"
+      let safetyText := match info.safety with
+        | .safe => "safe"
+        | .unsafe => "unsafe"
+        | .partial => "partial"
+      logInfo m!"R053 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+    | some _ => logInfo m!"R053 DEBUG {target}: not a definition"
+    | none => throwError "R053 debug: declaration unavailable: {target}"
 LEAN
   lake env lean "$debug_file" || true
 done
