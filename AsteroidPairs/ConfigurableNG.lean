@@ -243,11 +243,17 @@ theorem NonGravitationalConfiguration.omitted_relative_and_torque_bounds
       (q t ⨯₃ (c.fullRelative t - c.selectedRelative t))‖ ≤
         ‖toPhysicalVec3 (q t)‖ *
           ‖toPhysicalVec3 (c.fullRelative t - c.selectedRelative t)‖ := by
-            simpa only [ofLp_toPhysicalVec3,
-              toPhysicalVec3_eq_continuousLinearEquiv] using
-              (euclidean_cross_norm_le
+            have hconversion (u : Vec3) :
+                toPhysicalVec3 u = WithLp.toLp 2 u := by
+              rw [toPhysicalVec3_eq_continuousLinearEquiv]
+              rfl
+            have hcross :=
+              euclidean_cross_norm_le
                 (toPhysicalVec3 (q t))
-                (toPhysicalVec3 (c.fullRelative t - c.selectedRelative t)))
+                (toPhysicalVec3 (c.fullRelative t - c.selectedRelative t))
+            simp only [ofLp_toPhysicalVec3] at hcross
+            rw [hconversion]
+            exact hcross
     _ ≤ ‖toPhysicalVec3 (q t)‖ * (Efirst + Esecond) :=
       mul_le_mul_of_nonneg_left hbound (norm_nonneg _)
 
