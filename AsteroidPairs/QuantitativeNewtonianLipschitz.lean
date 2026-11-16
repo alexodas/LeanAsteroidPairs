@@ -44,7 +44,7 @@ The name is a coefficient constructor, not a postulated Lipschitz
 certificate: the substantive Lipschitz property is proved below. -/
 noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient
     (d : ℝ) (M : ℝ≥0) (hd : 0 < d) : ℝ≥0 :=
-  Real.toNNReal (10 * (M : ℝ) / d ^ 3)
+  Real.toNNReal (((10 : ℕ) : ℝ) * (M : ℝ) / d ^ 3)
 
 /-- Public coefficient equation, for use across opaque Lean module
 boundaries. In particular, the bound is *computed* from d and M. -/
