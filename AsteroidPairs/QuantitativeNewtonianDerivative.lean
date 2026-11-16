@@ -214,4 +214,161 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_cauchy_clearance
     (c.accelerationField_fderiv_norm_le_of_clearance x h d M
       hx hd hclear hM).trans (add_le_add (le_refl _) hterm)
 
+
+/-!
+## From mixed norms to an explicit pure Cartesian derivative coefficient
+
+The dimension-three factor 10 below is intentionally conservative.
+Unlike the earlier mixed-norm estimate, it eliminates the actual
+position-radius and the Euclidean norm of the direction vector. It
+depends only on the supplied source-parameter cap and positive
+Euclidean clearance. It is an operator-action bound; conversion to a
+Lipschitz certificate on a convex domain and summation across
+admissible sources are separate obligations.
+-/
+
+/-- The physical Euclidean norm is at most three times the
+Cartesian supremum norm in exactly three coordinates. The factor
+three is deliberately nonoptimal, but explicit and sufficient. -/
+theorem euclideanRadius_le_three_mul_cartesian_norm (x : Vec3) :
+    euclideanRadius x ≤ 3 * ‖x‖ := by
+  have h0 : (x 0) ^ 2 ≤ ‖x‖ ^ 2 := by
+    simpa only [Real.norm_eq_abs, sq_abs] using
+      (pow_le_pow_left₀ (norm_nonneg (x 0))
+        (norm_le_pi_norm x 0) 2)
+  have h1 : (x 1) ^ 2 ≤ ‖x‖ ^ 2 := by
+    simpa only [Real.norm_eq_abs, sq_abs] using
+      (pow_le_pow_left₀ (norm_nonneg (x 1))
+        (norm_le_pi_norm x 1) 2)
+  have h2 : (x 2) ^ 2 ≤ ‖x‖ ^ 2 := by
+    simpa only [Real.norm_eq_abs, sq_abs] using
+      (pow_le_pow_left₀ (norm_nonneg (x 2))
+        (norm_le_pi_norm x 2) 2)
+  rw [euclideanRadius_eq_coordinates]
+  apply (Real.sqrt_le_left (by positivity : 0 ≤ (3 : ℝ) * ‖x‖)).2
+  nlinarith [sq_nonneg (‖x‖)]
+
+/-- A corollary for the true physical vector, expressed in the exact
+norm that appears in the Newtonian derivative. -/
+theorem toPhysicalVec3_norm_le_three_cartesian_norm (x : Vec3) :
+    ‖toPhysicalVec3 x‖ ≤ 3 * ‖x‖ := by
+  rw [← euclideanRadius_eq_physical_norm]
+  exact euclideanRadius_le_three_mul_cartesian_norm x
+
+/-- Main R058 derivative subresult: the exact point-source Newtonian
+field, in the project's Cartesian/Pi norm, has an explicit uniform
+bound on every directional derivative at any noncolliding location
+whose Euclidean separation is at least d>0. No supplied Lipschitz
+certificate, source anchor radius, or derivative bound is assumed.
+The constant 10 is safe but is not claimed sharp. -/
+theorem NewtonianPointSource.accelerationField_fderiv_norm_le_ten_of_clearance
+    (c : NewtonianPointSource) (x h : Vec3) (d M : ℝ)
+    (hx : x ≠ 0) (hd : 0 < d)
+    (hclear : d ≤ euclideanRadius x)
+    (hM : c.gravitationalParameter ≤ M) :
+    ‖(fderiv ℝ c.accelerationField x) h‖ ≤
+      (10 * M / d ^ 3) * ‖h‖ := by
+  let r : ℝ := euclideanRadius x
+  have hr : 0 < r := lt_of_lt_of_le hd hclear
+  have hcoef : 0 ≤ 3 * c.gravitationalParameter / r ^ 5 := by
+    exact div_nonneg
+      (mul_nonneg (by norm_num) c.gravitationalParameter_nonneg)
+      (pow_nonneg (le_of_lt hr) _)
+  have hnormx : ‖x‖ ≤ r := cartesian_norm_le_euclideanRadius x
+  have hnormh : ‖toPhysicalVec3 h‖ ≤ 3 * ‖h‖ :=
+    toPhysicalVec3_norm_le_three_cartesian_norm h
+  have hcauchy :
+      ‖(fderiv ℝ c.accelerationField x) h‖ ≤
+        (c.gravitationalParameter / r ^ 3) * ‖h‖ +
+          (3 * c.gravitationalParameter / r ^ 5) *
+            (‖toPhysicalVec3 x‖ * ‖toPhysicalVec3 h‖) * ‖x‖ := by
+    simpa only [r] using
+      c.accelerationField_fderiv_norm_le_cauchy_clearance
+        x h r c.gravitationalParameter hx hr le_rfl le_rfl
+  have hstep1 :
+      (3 * c.gravitationalParameter / r ^ 5) *
+          (r * ‖toPhysicalVec3 h‖) * ‖x‖ ≤
+        (3 * c.gravitationalParameter / r ^ 5) *
+          (r * (3 * ‖h‖)) * ‖x‖ := by
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg x)
+    apply mul_le_mul_of_nonneg_left _ hcoef
+    exact mul_le_mul_of_nonneg_left hnormh (le_of_lt hr)
+  have hstep2 :
+      (3 * c.gravitationalParameter / r ^ 5) *
+          (r * (3 * ‖h‖)) * ‖x‖ ≤
+        (3 * c.gravitationalParameter / r ^ 5) *
+          (r * (3 * ‖h‖)) * r := by
+    apply mul_le_mul_of_nonneg_left hnormx
+    exact mul_nonneg hcoef
+      (mul_nonneg (le_of_lt hr)
+        (mul_nonneg (by norm_num) (norm_nonneg h)))
+  have hcancel :
+      (3 * c.gravitationalParameter / r ^ 5) *
+          (r * (3 * ‖h‖)) * r =
+        (9 * c.gravitationalParameter / r ^ 3) * ‖h‖ := by
+    field_simp [ne_of_gt hr]
+    ring
+  have hexact :
+      ‖(fderiv ℝ c.accelerationField x) h‖ ≤
+        (10 * c.gravitationalParameter / r ^ 3) * ‖h‖ := by
+    calc
+      _ ≤ (c.gravitationalParameter / r ^ 3) * ‖h‖ +
+          (3 * c.gravitationalParameter / r ^ 5) *
+            (‖toPhysicalVec3 x‖ * ‖toPhysicalVec3 h‖) * ‖x‖ := hcauchy
+      _ = (c.gravitationalParameter / r ^ 3) * ‖h‖ +
+          (3 * c.gravitationalParameter / r ^ 5) *
+            (r * ‖toPhysicalVec3 h‖) * ‖x‖ := by
+          rw [← euclideanRadius_eq_physical_norm]
+      _ ≤ (c.gravitationalParameter / r ^ 3) * ‖h‖ +
+          (3 * c.gravitationalParameter / r ^ 5) *
+            (r * (3 * ‖h‖)) * ‖x‖ :=
+          add_le_add (le_refl _) hstep1
+      _ ≤ (c.gravitationalParameter / r ^ 3) * ‖h‖ +
+          (3 * c.gravitationalParameter / r ^ 5) *
+            (r * (3 * ‖h‖)) * r :=
+          add_le_add (le_refl _) hstep2
+      _ = (10 * c.gravitationalParameter / r ^ 3) * ‖h‖ := by
+          rw [hcancel]
+          ring
+  have hmu :
+      c.gravitationalParameter / r ^ 3 ≤ M / d ^ 3 :=
+    c.inverse_cube_parameter_le_of_clearance x d M hd hclear hM
+  calc
+    ‖(fderiv ℝ c.accelerationField x) h‖ ≤
+        (10 * c.gravitationalParameter / r ^ 3) * ‖h‖ := hexact
+    _ = (10 * (c.gravitationalParameter / r ^ 3)) * ‖h‖ := by ring
+    _ ≤ (10 * (M / d ^ 3)) * ‖h‖ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hmu (by norm_num))
+        (norm_nonneg h)
+    _ = (10 * M / d ^ 3) * ‖h‖ := by ring
+
+/-- The positive distance certificate from R054 directly controls
+the Euclidean inverse-cube denominator for every source of every
+admitted whole correlated scenario, without independently sampling
+or recombining the correlated physical inputs. -/
+theorem CorrelatedRelativeAdmissibility.uniform_euclidean_clearance_of_anchors
+    (a : CorrelatedRelativeAdmissibility)
+    (anchors : List Vec3) (t₀ δt δq ε d : ℝ)
+    (hd : 0 < d)
+    (hanchor : ∀ anchor ∈ anchors,
+      d + ε + δq ≤ dist anchor (0 : Vec3))
+    (hcenters : ∀ s ∈ a.scenarios,
+      ∀ t ∈ Metric.ball t₀ δt,
+        ∀ source ∈ s.sources,
+          ∃ anchor ∈ anchors,
+            dist ((source t).displacement + s.initialPhase.1)
+              anchor ≤ ε) :
+    ∀ s ∈ a.scenarios,
+      ∀ t ∈ Metric.ball t₀ δt,
+        ∀ q ∈ Metric.ball s.initialPhase.1 δq,
+          ∀ source ∈ s.sources,
+            d ≤ euclideanRadius ((source t).displacement + q) := by
+  intro s hs t ht q hq source hsource
+  have hsafe :=
+    a.uniform_positive_source_separation_of_anchors
+      anchors t₀ δt δq ε d hd hanchor hcenters
+      s hs t ht q hq source hsource
+  exact euclideanRadius_ge_of_cartesian_distance _ d hsafe.1
+
 end AsteroidPairs
