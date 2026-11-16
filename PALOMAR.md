@@ -1,7 +1,6 @@
 # LeanAsteroidPairs — Palomar Registry notes
 
-This orientation concerns **R058 alone**, the next proposed Palomar
-submission target. The [README](README.md) explains the mathematics;
+This orientation concerns **R058 alone**, the currently selected theorem for a possible future Palomar submission. The [README](README.md) explains the mathematics;
 the [internal research ledger](research-ledger.json) preserves earlier
 results, including the previously selected and independently verified
 R053, without mixing its claim into the sole-active R058 metadata
@@ -68,11 +67,16 @@ The full Lean compilation and metadata/source coverage steps passed
 in the same Action. Unlike earlier R053-only runs, Action #293
 selected and checked R058 itself.
 
-**Merge control:** PR #44 remains draft, with **no merge or submission**.
-This subsequent documentation synchronization changes the latest
-commit, so the final exact-head full Action must also succeed before
-a separate, explicitly maintainer-authorized ready/merge decision.
-External Palomar submission and acceptance are distinct, later steps.
+**Merge and verification status:** The final PR #44 head, commit
+`565776b00487cb7b746df7a7d722c529542a83c6`, passed all steps,
+including independent NanoDa and con-ron checks, in
+[Action #299](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43946359990).
+PR #44 merged into `main` on 16 November 2026 at 20:19 UTC
+(merge commit `22d12dd902cfb1fabefcc09a3eb52f9481e4998b`).
+The workflow runs on PR heads, not automatically on merge pushes; this
+is not a separate post-merge kernel run. No external Palomar submission
+or acceptance has occurred. Subsequent documentation corrections belong
+in a separately reviewed PR, without altering the verified mathematics.
 
 ## Provenance and limits
 
