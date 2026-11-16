@@ -21,7 +21,7 @@
       }
     ],
     "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
-    "documentation_policy": "Keep stable Rxxx identifiers, exact Lean theorem/source mappings and all six milestone IDs. README: accessible result, purpose and important limitation, with current high-level verification status; GitHub records exact commits, runs and failures. PALOMAR.md: deeper mathematical and audit context. formalization.yaml: concise structured Palomar-compatible provenance, sources and relationships, classification, automation, review, statement alignment, fidelity gaps and useful scope descriptions. On each result change, audit all three consistently; only label a theorem verified after full source CI and preserve the distinction between current individual Comparator selection, historical checks and compilation only. Do not overstate observational or scientific significance."
+    "documentation_policy": "Keep stable Rxxx identifiers, exact Lean theorem/source mappings and all six milestone IDs. README: accessible cumulative results, purpose and important limitations; GitHub Actions: exact commit-level verification and retry history. PALOMAR.md: concise R053-only scientific orientation, not procedural CI details or a second ledger. formalization.yaml: R053-only concise structured Palomar v0.4 metadata, provenance, fidelity and review; do not insert other Rxxx results. Audit all relevant documents for each result-changing PR; use pending-ci until full Lean source CI passes. Only the selected R053 theorem is independently Comparator-verified; compilation of other theorems is not an individual Comparator check."
   },
   "research_results": [
     {
@@ -552,7 +552,47 @@
       "file": "AsteroidPairs/UniformAnchoredFamily.lean",
       "verification": "compiled-and-comparator",
       "status": "verified-conditional",
-      "qualification": "Result: for any correlated (not necessarily finite or finitely covered) set of whole scenarios with a fixed source count N, common gravitational-parameter bound M, and source-center displacements lying within epsilon of a finite list of nonzero geometric anchors on a prescribed time interval, constructs a positive anchor tolerance rho and unit-field Lipschitz bound L from C¹ inverse-cube regularity. Whenever epsilon plus the spatial radius is ≤ rho, deduces source noncollision and a single spatial Lipschitz coefficient N • (L*M) for every exact finite-source Newtonian differential tide in the family. Source geometry and parameter bounds are explicit premises over the complete chosen time window; rho and L are existential and not observationally calibrated numerical constants. This extends R052 beyond finitely covered correlated scenario sets while keeping the finite number of modeled source slots. Limit: not yet an observational validated enclosure, independent numeric bound, physical Euclidean torque certificate, NG-family regularity, common nonlinear ODE lifespan/stability, real-pair encounter/exclusion, originality or peer-reviewed submission. Lean-compiled in Actions #199 (43846698556) and individually Comparator-verified in Action #215 (43869352070), with both NanoDa and con-ron independent kernels on the earlier exact six-file Mathlib-rooted challenge. That challenge did not meet Palomar's stricter transitive-import rule; the new independent single-file Mathlib-only Challenge containing the same source definitions and full theorem statement awaits its own final-head CI before merge or submission. R053 is the sole active Comparator-selected theorem; the source theorem and conditional physical hypotheses are unchanged. This proves no scientific novelty or observationally instantiated exclusion."
+      "qualification": "Result: for any correlated (not necessarily finite or finitely covered) set of whole scenarios with a fixed source count N, common gravitational-parameter bound M, and source-center displacements lying within epsilon of a finite list of nonzero geometric anchors on a prescribed time interval, constructs a positive anchor tolerance rho and unit-field Lipschitz bound L from C¹ inverse-cube regularity. Whenever epsilon plus the spatial radius is ≤ rho, deduces source noncollision and a single spatial Lipschitz coefficient N • (L*M) for every exact finite-source Newtonian differential tide in the family. Source geometry and parameter bounds are explicit premises over the complete chosen time window; rho and L are existential and not observationally calibrated numerical constants. This extends R052 beyond finitely covered correlated scenario sets while keeping the finite number of modeled source slots. Limit: not yet an observational validated enclosure, independent numeric bound, physical Euclidean torque certificate, NG-family regularity, common nonlinear ODE lifespan/stability, real-pair encounter/exclusion, originality or peer-reviewed submission. Lean-compiled in Actions #199 (43846698556) and individually Comparator-verified in Action #215 (43869352070), with both NanoDa and con-ron independent kernels on the earlier exact six-file Mathlib-rooted challenge. That challenge did not meet Palomar's stricter transitive-import rule; the new independent single-file Mathlib-only Challenge containing the same source definitions and full theorem statement passed full independent NanoDa/con-ron Comparator CI in Action #241 before PR #41 merged. R053 is the sole active Comparator-selected theorem; the source theorem and conditional physical hypotheses are unchanged. This proves no scientific novelty or observationally instantiated exclusion."
+    },
+    {
+      "id": "R054",
+      "title": "Uniform positive Newtonian source separation from an explicitly supplied finite-anchor clearance",
+      "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_positive_source_separation_of_anchors",
+      "module": "AsteroidPairs.QuantitativeAnchors",
+      "file": "AsteroidPairs/QuantitativeAnchors.lean",
+      "verification": "pending-ci",
+      "status": "proposed-conditional",
+      "qualification": "Proposed mathematical statement and Lean proof, pending full CI: from a caller-supplied d>0 with dist(anchor,0) ≥ d+epsilon+deltaq for all geometric anchors and a common center-enclosure error epsilon, infer source-to-asteroid distance ≥d and noncollision on every scenario-centered ball across the specified time window. This makes the geometric clearance margin explicit but does NOT compute d from ephemerides, calculate a force bound, prove an inhabited family, or automatically certify the premise."
+    },
+    {
+      "id": "R055",
+      "title": "Fixed symbolic exact Newtonian finite-source Lipschitz coefficient from supplied unit-field certificates",
+      "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_of_certified_unit_anchors",
+      "module": "AsteroidPairs.CertifiedSourceLipschitz",
+      "file": "AsteroidPairs/CertifiedSourceLipschitz.lean",
+      "verification": "pending-ci",
+      "status": "proposed-conditional",
+      "qualification": "Proposed theorem and Lean proof, pending full CI: accepts explicit finite anchor radius rho and a supplied, verified unit-Newtonian-field spatial Lipschitz coefficient L on each anchor ball, common parameter cap M, fixed source count N, and all-times center enclosure; deduces the exact finite-source Lipschitz factor N • (L*M) for every correlated scenario/time. This is an interface for future numeric certification; it does NOT independently derive a closed-form L from d or compute numeric constants. The initially envisioned fully explicit d^-3 constant remains unproved and must not be claimed."
+    },
+    {
+      "id": "R056",
+      "title": "Compositional spatial Lipschitz regularity for full selected relative acceleration",
+      "lean": "AsteroidPairs.CoupledRelativeScenario.selected_acceleration_spatial_lipschitz",
+      "module": "AsteroidPairs.ComposedRelativeRegularity",
+      "file": "AsteroidPairs/ComposedRelativeRegularity.lean",
+      "verification": "pending-ci",
+      "status": "proposed-conditional",
+      "qualification": "Proposed theorem and Lean proof, pending full CI: on a noncolliding position set, add the given central-gravity and exact external tide spatial Lipschitz certificates to bound the full selected relative acceleration of one whole coupled scenario by Kcentral+Kexternal. Its time-only selected NG difference adds no spatial coefficient. The central and external coefficients are premises, not derived family-wide and not numerically calibrated; omitted NG errors remain explicit in the existing model."
+    },
+    {
+      "id": "R057",
+      "title": "Genuine local selected-model trajectory existence for each admitted correlated scenario",
+      "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_selected_local_motion_per_scenario",
+      "module": "AsteroidPairs.ScenarioLocalMotion",
+      "file": "AsteroidPairs/ScenarioLocalMotion.lean",
+      "verification": "pending-ci",
+      "status": "proposed-conditional",
+      "qualification": "Proposed theorem and Lean proof, pending full CI: specialize the established R027 physical Picard–Lindelöf construction to every admitted whole scenario's exact selected Newtonian/NG model, given tidal spatial Lipschitz and time-continuity and selected NG temporal continuity. Produces a real noncolliding local relative phase curve for each scenario, with its own positive time radius. Quantifier order ∀scenario ∃epsilon is NOT ∃epsilon ∀scenario; the originally desired uniform common ODE lifespan and finite physically certified application remain unproved."
     }
   ],
   "research_roadmap": [
@@ -854,7 +894,27 @@
       {
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz",
         "module": "AsteroidPairs.UniformAnchoredFamily",
-        "status": "R053: Lean-compiled in Action #199; individually checked using independent NanoDa/con-ron kernels in Actions #215 and #220 on a prior source-faithful six-file challenge. The revised single-file Mathlib-only Challenge removes candidate-local imports forbidden by Palomar, reproduces all original source definitions and the full statement with two nonlogical height bridges corresponding to the original source-module boundaries; Action #236 failed the first one-file attempt at finite-force height 28 versus 3; new independent Comparator CI is required for this variant. Sole selected theorem, with no definition exemptions, uncalibrated physical enclosures and no observed orbit certification."
+        "status": "R053: substantively Lean-compiled, independently NanoDa/con-ron Comparator-verified in Actions #215/#220 on the earlier six-file challenge, and successfully rechecked on the Mathlib-only one-file Challenge in Action #241 (run 43879553122) before PR #41 merged. Sole active Comparator selection; existential uniform geometry and Pi-norm force regularity, not numeric/astronomical certification."
+      },
+      {
+        "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_positive_source_separation_of_anchors",
+        "module": "AsteroidPairs.QuantitativeAnchors",
+        "status": "R054: proposed new substantive Lean theorem, full source CI pending; Proposed mathematical statement and Lean proof, pending full CI: from a caller-supplied d>0 with dist(anchor,0) ≥ d+epsilon+deltaq for all geometric anchors and a common center-enclosure error epsilon, infer source-to-asteroid distance ≥d and noncollision on every scenario-centered ball across the specified time window. This makes the geometric clearance margin explicit but does NOT compute d from ephemerides, calculate a force bound, prove an inhabited family, or automatically certify the premise."
+      },
+      {
+        "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_of_certified_unit_anchors",
+        "module": "AsteroidPairs.CertifiedSourceLipschitz",
+        "status": "R055: proposed new substantive Lean theorem, full source CI pending; Proposed theorem and Lean proof, pending full CI: accepts explicit finite anchor radius rho and a supplied, verified unit-Newtonian-field spatial Lipschitz coefficient L on each anchor ball, common parameter cap M, fixed source count N, and all-times center enclosure; deduces the exact finite-source Lipschitz factor N • (L*M) for every correlated scenario/time. This is an interface for future numeric certification; it does NOT independently derive a closed-form L from d or compute numeric constants. The initially envisioned fully explicit d^-3 constant remains unproved and must not be claimed."
+      },
+      {
+        "lean": "AsteroidPairs.CoupledRelativeScenario.selected_acceleration_spatial_lipschitz",
+        "module": "AsteroidPairs.ComposedRelativeRegularity",
+        "status": "R056: proposed new substantive Lean theorem, full source CI pending; Proposed theorem and Lean proof, pending full CI: on a noncolliding position set, add the given central-gravity and exact external tide spatial Lipschitz certificates to bound the full selected relative acceleration of one whole coupled scenario by Kcentral+Kexternal. Its time-only selected NG difference adds no spatial coefficient. The central and external coefficients are premises, not derived family-wide and not numerically calibrated; omitted NG errors remain explicit in the existing model."
+      },
+      {
+        "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_selected_local_motion_per_scenario",
+        "module": "AsteroidPairs.ScenarioLocalMotion",
+        "status": "R057: proposed new substantive Lean theorem, full source CI pending; Proposed theorem and Lean proof, pending full CI: specialize the established R027 physical Picard–Lindelöf construction to every admitted whole scenario's exact selected Newtonian/NG model, given tidal spatial Lipschitz and time-continuity and selected NG temporal continuity. Produces a real noncolliding local relative phase curve for each scenario, with its own positive time radius. Quantifier order ∀scenario ∃epsilon is NOT ∃epsilon ∀scenario; the originally desired uniform common ODE lifespan and finite physically certified application remain unproved."
       }
     ]
   }
