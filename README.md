@@ -708,24 +708,34 @@ and sum exact sources across arbitrarily many correlated scenarios.
 The previously suggested sharper `2√3·N·M/d³` value is an
 **illustrative analytic candidate, not a proved Lean constant**.
 
-The first **seven preparatory lemmas are Lean-compiled in
-[Action #266](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43925201181)**:
+**All eleven preparatory derivative and norm lemmas are Lean-compiled**
+in [Action #268](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43928595391).
 [`AsteroidPairs/QuantitativeNewtonianDerivative.lean`](AsteroidPairs/QuantitativeNewtonianDerivative.lean)
-contains bounds for the genuine inverse-cube field and its derivative,
-the Cartesian-to-Euclidean clearance bridge, and a Cauchy--Schwarz
-directionwise estimate. **Not yet a completed R058 Lipschitz theorem.**
+now includes a proved conservative derivative coefficient
+`10*M/d³` in the Cartesian/Pi norm, the Cartesian-to-Euclidean
+radius bridge, Cauchy--Schwarz, and the R054 correlated-family
+separation transfer. This does **not** alone establish a Lipschitz
+constant for the complete force.
 
-A further **CI-pending proof attempt** in the same module derives
-a deliberately conservative explicit **directional-derivative
-coefficient `10*M/d³`** (rather than assuming a Lipschitz constant),
-proves a three-dimensional norm-comparison factor, and lifts R054's
-geometric clearance to the whole correlated scenario set.
-**None of these four newly added lemmas is verified until the next
-Action passes.** Even if they do, the convex-domain mean-value step
-and finite-source family-uniform Lipschitz theorem remain open.
-R058 is **not** counted in the formal result ledger or selected for
-the independent Palomar Comparator until its intended theorem is
-actually proved and verified.
+**New, CI-pending R058 main-theorem proof candidate:**
+[`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`](AsteroidPairs/QuantitativeNewtonianLipschitz.lean)
+proposes to derive the *single-source* Lipschitz certificate on an
+arbitrary convex collision-free set from the actual derivative via
+the mean-value theorem, then construct the unit-field certificate on
+each finite geometric anchor ball and apply the proven exact finite
+source-sum transfer lemma R055. The result's symbolic coefficient is
+`N • ((10/d³) * M)`, valid at every time on the stated interval for
+all admitted whole correlated scenarios under explicit source count,
+parameter cap and enclosure assumptions. The factor 10 is
+conservative, not an asserted sharp constant.
+
+**The new R058 theorem is not yet verified by Lean or the independent
+Comparator.** Even if the next library Action passes, this still
+requires a substantive self-contained R058 `Challenge.lean` and
+`Solution.lean`, sole-target `formalization.yaml` and Comparator
+metadata transition, and a full independent R058 check before merge.
+Until then R058 is **not** counted as an established ledger result
+and R053 remains the sole active Palomar selection.
 
 **R058 is the next Palomar target; PR #44 has a strict no-merge gate.**
 A successful Action compiling the preparatory derivative lemmas alone
