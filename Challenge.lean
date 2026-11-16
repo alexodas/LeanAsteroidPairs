@@ -18,7 +18,7 @@ This is required because Lean's per-module reducibility heights form
 part of the kernel declaration metadata compared by Comparator, even
 when the source text, expanded type and definition body coincide.
 
-The sole `sorry` is the Comparator's requested theorem placeholder.
+The only proof hole is the Comparator's requested theorem placeholder.
 The full proof remains only in `AsteroidPairs/UniformAnchoredFamily.lean`,
 re-exported through `Solution.lean`. No extra axioms or definition
 exceptions are permitted.
