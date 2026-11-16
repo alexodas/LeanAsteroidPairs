@@ -53,7 +53,18 @@ run_cmd do
   let target : Lean.Name := `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
   match env.find? target with
   | some (.defnInfo info) =>
-    logInfo m!"R053 DEFINITION METADATA: {repr info}"
+    let hintsText := match info.hints with
+      | .opaque => "opaque"
+      | .abbrev => "abbrev"
+      | .regular h => s!"regular height={h}"
+    let safetyText := match info.safety with
+      | .safe => "safe"
+      | .unsafe => "unsafe"
+      | .partial => "partial"
+    logInfo m!"R053 DEFINITION HINTS: {hintsText}"
+    logInfo m!"R053 DEFINITION SAFETY: {safetyText}"
+    logInfo m!"R053 DEFINITION UNIVERSES: {repr info.levelParams}"
+    logInfo m!"R053 DEFINITION NAME: {info.name}"
   | some _ => throwError "R053 debug: unexpected declaration kind"
   | none => throwError "R053 debug: definition unavailable"
 LEAN
