@@ -52,9 +52,11 @@ theorem NewtonianPointSource.clearanceLipschitzCoefficient_coe
     (d : ℝ) (M : ℝ≥0) (hd : 0 < d) :
     ((NewtonianPointSource.clearanceLipschitzCoefficient d M hd : ℝ≥0) : ℝ) =
       10 * (M : ℝ) / d ^ 3 := by
-  change (Real.toNNReal (10 * (M : ℝ) / d ^ 3) : ℝ) =
+  change (Real.toNNReal (((10 : ℕ) : ℝ) * (M : ℝ) / d ^ 3) : ℝ) =
     10 * (M : ℝ) / d ^ 3
-  exact Real.coe_toNNReal _ (by positivity)
+  simpa using
+    (Real.coe_toNNReal
+      (((10 : ℕ) : ℝ) * (M : ℝ) / d ^ 3) (by positivity))
 
 /-- A positive Euclidean separation certificate rules out collision
 for every position of a safe domain. -/
