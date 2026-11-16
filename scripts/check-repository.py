@@ -50,8 +50,28 @@ if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.35.0":
     issues.append("wrong toolchain")
 challenge = (root / "Challenge.lean").read_text()
 solution = (root / "Solution.lean").read_text()
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M) != ["Mathlib"]:
-    issues.append("Challenge must import only Mathlib")
+# The 6-file challenge dependency closure is independent of the
+# substantive proof library, with module boundaries matching the
+# origins of its exact source definitions. Only its leaf imports Mathlib.
+challenge_import_chain = {
+    "Challenge/RelativeDynamics.lean": ["Mathlib"],
+    "Challenge/NewtonianPointSourceTide.lean": ["Challenge.RelativeDynamics"],
+    "Challenge/FinitePointSourceTide.lean": ["Challenge.NewtonianPointSourceTide"],
+    "Challenge/ConfigurableNG.lean": ["Challenge.FinitePointSourceTide"],
+    "Challenge/CorrelatedAdmissibility.lean": ["Challenge.ConfigurableNG"],
+    "Challenge.lean": ["Challenge.CorrelatedAdmissibility"],
+}
+challenge_parts = {}
+for challenge_path, allowed_imports in challenge_import_chain.items():
+    part = (root / challenge_path).read_text(encoding="utf-8")
+    challenge_parts[challenge_path] = part
+    observed_imports = re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", part, re.M)
+    if observed_imports != allowed_imports:
+        issues.append(f"{challenge_path}: forbidden or unexpected imports {observed_imports}")
+if sum(len(re.findall(r"\bsorry\b", part)) for part in challenge_parts.values()) != 1:
+    issues.append("challenge hierarchy must contain exactly one theorem placeholder")
+if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.exists_uniform_arbitrary_family_anchored_lipschitz\b", challenge):
+    issues.append("R053 challenge theorem declaration absent from root")
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.UniformAnchoredFamily"]:
     issues.append("Solution must import substantive proof module")
 for theorem in expected:
@@ -83,10 +103,23 @@ challenge_declarations = [
     ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CoupledRelativeScenario where"),
     ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CorrelatedRelativeAdmissibility where"),
 ]
-for file_path, marker in challenge_declarations:
+challenge_placement = [
+    "Challenge/RelativeDynamics.lean",
+    "Challenge/RelativeDynamics.lean",
+    "Challenge/NewtonianPointSourceTide.lean",
+    "Challenge/NewtonianPointSourceTide.lean",
+    "Challenge/NewtonianPointSourceTide.lean",
+    "Challenge/FinitePointSourceTide.lean",
+    "Challenge/ConfigurableNG.lean",
+    "Challenge/CorrelatedAdmissibility.lean",
+    "Challenge/CorrelatedAdmissibility.lean",
+]
+for (file_path, marker), challenge_path in zip(challenge_declarations, challenge_placement):
     exact = exact_declaration(file_path, marker)
-    if exact and exact not in challenge:
+    if exact and exact not in challenge_parts[challenge_path]:
         issues.append(f"Challenge definition differs from source: {file_path} / {marker}")
+    if exact and challenge_parts[challenge_path].count(exact) != 1:
+        issues.append(f"Challenge declaration not unique: {challenge_path} / {marker}")
 
 r053_source = (root / "AsteroidPairs/UniformAnchoredFamily.lean").read_text(encoding="utf-8")
 r053_marker = "theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz"
