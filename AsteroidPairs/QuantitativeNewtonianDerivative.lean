@@ -212,6 +212,6 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_cauchy_clearance
       (mul_le_mul_of_nonneg_left hCS hcoef) (norm_nonneg x)
   exact
     (c.accelerationField_fderiv_norm_le_of_clearance x h d M
-      hx hd hclear hM).trans (add_le_add_left hterm _)
+      hx hd hclear hM).trans (add_le_add (le_refl _) hterm)
 
 end AsteroidPairs
