@@ -7,7 +7,7 @@ public section
 /-!
 # R058 — explicit uniform nonlinear Newtonian Lipschitz coefficient
 
-This proposed theorem combines the certified Euclidean clearance bridge,
+The proved R058 theorem combines the certified Euclidean clearance bridge,
 a nonassumed inverse-cube derivative bound, the mean value inequality
 on a convex noncolliding region, and the exact finite-source addition
 result from R055. The coefficient is explicitly derived as
@@ -31,7 +31,9 @@ passed Lean compilation in Action #272. The exact R058-selected
 Mathlib-only one-file Challenge/Solution later passed independent
 NanoDa and con-ron Comparator kernels, along with complete library
 and metadata checks, in Action #293 (commit
-60cc27d3e07f5b73004755742c862b14562bd9ee).
+60cc27d3e07f5b73004755742c862b14562bd9ee). The final PR #44
+head additionally passed all steps, including independent kernels,
+in Action #299, and PR #44 merged into main on 16 November 2026.
 R058 is now the sole selected Comparator target; R053 retains
 historical individual kernel verification. This is not a real
 asteroid-pair observation, numerical certificate or novelty claim.
@@ -146,7 +148,7 @@ theorem NewtonianPointSource.unitAxis_lipschitzOnWith_anchor_of_clearance
     NewtonianPointSource.unitAxis (Metric.ball anchor ρ)
     (convex_ball _ _) d (1 : ℝ≥0) hd hsafe hunitMass
 
-/-- **R058 candidate main theorem.**
+/-- **R058 main theorem (independently verified).**
 From finite nominal anchors with an explicitly certified positive
 clearance d, uniform all-times displacement enclosures of radius ε,
 a fixed finite modeled source count N, and a shared parameter cap M,
