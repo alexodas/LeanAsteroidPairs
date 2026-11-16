@@ -41,16 +41,13 @@ debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
 trap 'rm -f "$tmp" "$debug_file"' EXIT
 for module in Challenge Solution; do
   echo "------ ${module} ------" >&2
-  cat > "$debug_file" <<EOF
-import ${module}
-open Lean Elab Command
-run_cmd do
-  let some (.defnInfo info) :=
-      (← getEnv).find? `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
-    | throwError "Newtonian finite-source def not found"
-  logInfo m!"R053 DEBUG TYPE: {repr info.type}"
-  logInfo m!"R053 DEBUG BODY: {repr info.value}"
-EOF
+  # The module name is the *only* shell-expanded input. The Lean script
+  # must be literal: a backtick in Lean name syntax is not shell syntax.
+  printf 'import %s\n' "$module" > "$debug_file"
+  cat >> "$debug_file" <<'LEAN'
+set_option pp.all true
+#print AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+LEAN
   lake env lean "$debug_file" || true
 done
 exit "$comparator_status"
