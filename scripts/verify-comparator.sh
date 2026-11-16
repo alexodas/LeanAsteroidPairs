@@ -25,4 +25,52 @@ config["external_kernels"] = {
 }
 pathlib.Path(dst).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
-lake comparator --config "$tmp"
+# Comparator compares exported kernel declarations, not only textual
+# source. If a declaration differs, show its *actual* type and body on
+# each side so we can repair instance elaboration without declaring a
+# mathematically relevant definition to be an unchecked hole.
+if lake comparator --config "$tmp"; then
+  exit 0
+else
+  comparator_status=$?
+fi
+
+echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
+echo "exported Newtonian finite-source definition on each side:" >&2
+debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
+trap 'rm -f "$tmp" "$debug_file"' EXIT
+for module in Challenge Solution; do
+  echo "------ ${module} ------" >&2
+  # The module name is the *only* shell-expanded input. The Lean script
+  # must be literal: a backtick in Lean name syntax is not shell syntax.
+  printf 'import %s\n' "$module" > "$debug_file"
+  cat >> "$debug_file" <<'LEAN'
+set_option pp.all true
+#print AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  let targets : List Lean.Name := [
+    `AsteroidPairs.euclideanRadius,
+    `AsteroidPairs.NewtonianPointSource.accelerationField,
+    `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration,
+    `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+  ]
+  for target in targets do
+    match env.find? target with
+    | some (.defnInfo info) =>
+      let hintsText := match info.hints with
+        | .opaque => "opaque"
+        | .abbrev => "abbrev"
+        | .regular h => s!"regular height={h}"
+      let safetyText := match info.safety with
+        | .safe => "safe"
+        | .unsafe => "unsafe"
+        | .partial => "partial"
+      logInfo m!"R053 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+    | some _ => logInfo m!"R053 DEBUG {target}: not a definition"
+    | none => throwError "R053 debug: declaration unavailable: {target}"
+LEAN
+  lake env lean "$debug_file" || true
+done
+exit "$comparator_status"
