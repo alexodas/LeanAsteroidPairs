@@ -23,6 +23,17 @@ and a time-window source-center enclosure; `N` is the fixed
 number of modeled sources, and `M` is a common nonnegative
 gravitational-parameter upper bound.
 
+**Why this uniformity matters:** Provided the same certified anchor
+geometry, source-center enclosures, source count and gravitational
+parameter cap hold throughout an admissible family, **one numerical
+formula controls the spatial variation of the exact differential
+force for every admitted scenario and time**. Its coefficient does
+not depend on how many correlated scenarios are included, even for
+an infinite family; no scenario-specific Lipschitz constant need
+be selected. Positive `d`, `N` and `M` alone do not establish the
+required enclosure hypotheses. The factor 10 favors a proved,
+explicit uniform bound over optimal sharpness.
+
 Unlike R053, this is **not merely the existence** of a Lipschitz
 constant. Unlike R055, it **does not assume** a unit-field Lipschitz
 certificate: it derives an explicit inverse-cube derivative bound,
