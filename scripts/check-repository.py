@@ -36,7 +36,7 @@ expected = [row.get("lean") for row in active_rows]
 if len(expected) != 1:
     issues.append("exactly one active Comparator result is required")
 if len(active_rows) == 1 and active_rows[0].get("id") != "R058":
-    issues.append("draft PR #44 must select only R058, not the former R053 target")
+    issues.append("the sole active Comparator result must be R058, not the former R053 target")
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
