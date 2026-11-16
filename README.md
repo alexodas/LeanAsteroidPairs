@@ -465,9 +465,18 @@ Obtains one spatial Lipschitz constant valid at every time in a small safe cylin
 
 **Lean:** `AsteroidPairs.NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
+<!-- RESULT:R049 -->
+### R049 — Common time-uniform local spatial Lipschitz bound for a finite sum of moving Newtonian point-source tides
+
+For any **fixed finite list** of continuous moving Newtonian point-source histories, with every source noncolliding at the chosen epoch and offset, a common positive time/space cylinder exists on which all source separations stay nonzero and the **sum of exact nonlinear differential accelerations** has one spatial Lipschitz constant valid for every time in the cylinder. The construction includes the empty source list.
+
+**Why useful:** Extends R048 to finite multisource gravitational perturbations without linearizing the forces; a step toward compositional M001 physics. **Limit:** This is for a fixed finite set of source histories, not a uniform estimate over uncertain ephemeris/mass families, not calibrated to observed planets, and not a real-pair certificate. **Verification:** Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252); not individually Comparator-selected. The same run independently rechecked the selected R015 theorem.
+
+**Lean:** `AsteroidPairs.NewtonianPointSource.exists_finite_time_uniform_spatial_lipschitz_safe_cylinder` · **Source:** [`AsteroidPairs/FinitePointSourceTide.lean`](AsteroidPairs/FinitePointSourceTide.lean).
+
 ### Verification status and reproducibility
 
-**48 Lean-compiled results (R001–R048).** R015 alone is currently selected for individual independent con-ron/NanoDa Comparator verification; seven other theorems were independently checked historically; the other **40 are Lean-compiled only**. Full CI also validates source coverage, metadata and proof holes. Exact commit hashes, Actions, retry history and failures are preserved in [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions) and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
+**49 Lean-compiled results (R001–R049).** R015 alone is currently selected for individual independent con-ron/NanoDa Comparator verification; seven other theorems were independently checked historically; the other **41 are Lean-compiled only**. Full CI also validates source coverage, metadata and proof holes. Exact commit hashes, Actions, retry history and failures are preserved in [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions) and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
 
 These are conditional mathematical results, **not** a numerical exclusion for any observed asteroid pair. **M001 is in progress.**
 
@@ -486,7 +495,7 @@ These are research objectives, not results. Their order and mathematical approac
 <!-- ROADMAP:M001 -->
 ### M001 — Formalize the physical relative-motion model
 
-**In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. Still open: shared bounds over observationally uncertain source families, calibrated planetary/NG forces and admissible state sets, complete physically justified regularity assumptions and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
+**In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. **R049 (Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252))** establishes a common local cylinder and spatial Lipschitz constant for a fixed finite list of exact moving-source differential forces. Still open: shared bounds over observationally uncertain source families, calibrated planetary/NG forces and admissible state sets, complete physically justified regularity assumptions and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
 
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
@@ -535,4 +544,4 @@ The build-and-Comparator workflow design was adapted, in read-only reference, fr
 
 **Palomar Registry compatibility.** [`formalization.yaml`](formalization.yaml) and [`PALOMAR.md`](PALOMAR.md) must follow the official [Palomar Registry submission instructions](https://palomar-registry.org/how-to-submit) and the [formalization.yaml standard (v0.4)](https://github.com/mathlib-initiative/formalization.yaml). Do not invent metadata sections or duplicate commit/build history, which belongs to GitHub. Include only standard metadata fields, with optional fields only when useful for accurate provenance, authorship, automation, sources, fidelity, scope or scientific review. A Lean build is not a peer-reviewed astronomical result.
 
-`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying its Rxxx explanations or milestone roadmap**. All project-specific R001–R048 and M001–M006 metadata belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.
+`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying its Rxxx explanations or milestone roadmap**. All project-specific R001–R049 and M001–M006 metadata belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.

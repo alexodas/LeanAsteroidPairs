@@ -503,6 +503,16 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Result: Obtains one spatial Lipschitz constant valid at every time in a small safe cylinder for the exact nonlinear moving-source tide. Use: Discharges a previously assumed spatial force regularity condition for this class. Scope/limitation: Local to a single source history; no measured or uncertain-family certificate."
+    },
+    {
+      "id": "R049",
+      "title": "Common time-uniform spatial Lipschitz bound for a finite sum of exact moving Newtonian point-source tides",
+      "lean": "AsteroidPairs.NewtonianPointSource.exists_finite_time_uniform_spatial_lipschitz_safe_cylinder",
+      "module": "AsteroidPairs.FinitePointSourceTide",
+      "file": "AsteroidPairs/FinitePointSourceTide.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Result: finitely many continuous moving Newtonian point-source histories with noncolliding reference offset yield one local time-space cylinder, noncollision against every source, and a single spatial Lipschitz constant for their summed exact differential force; includes the empty list. Use: compositional M001 multi-source force regularity. Limit: fixed source histories only; no uncertain ephemeris family, calibrated force bounds, common global interval, or observed asteroid-pair claim. Lean-compiled in Actions #177 (43781856252); R015 independently Comparator-rechecked in the same run. R049 is not individually Comparator-selected."
     }
   ],
   "research_roadmap": [
@@ -780,6 +790,11 @@
         "lean": "AsteroidPairs.NewtonianPointSource.exists_time_uniform_spatial_lipschitz_safe_cylinder",
         "module": "AsteroidPairs.NewtonianPointSourceTide",
         "status": "R048: Lean-compiled; not individually Comparator-selected. Local to a single source history; no measured or uncertain-family certificate."
+      },
+      {
+        "lean": "AsteroidPairs.NewtonianPointSource.exists_finite_time_uniform_spatial_lipschitz_safe_cylinder",
+        "module": "AsteroidPairs.FinitePointSourceTide",
+        "status": "R049: Lean-compiled in Actions #177; not individually Comparator-selected. Finite source histories only, not uncertainty-family uniformity."
       }
     ]
   }
