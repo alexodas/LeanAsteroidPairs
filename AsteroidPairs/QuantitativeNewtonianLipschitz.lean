@@ -107,8 +107,7 @@ theorem NewtonianPointSource.accelerationField_lipschitzOnWith_of_clearance
   have hmean :=
     hconvex.norm_image_sub_le_of_norm_fderiv_le
       hdiff hbound hx hy
-  change dist (c.accelerationField x) (c.accelerationField y) ≤
-    (10 * (M : ℝ) / d ^ 3) * dist x y
+  rw [NewtonianPointSource.clearanceLipschitzCoefficient_coe d M hd]
   simpa only [dist_eq_norm, norm_sub_rev] using hmean
 
 /-- A finite-anchor noncollision margin yields an *explicit* unit
