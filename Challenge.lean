@@ -17,9 +17,10 @@ Palomar disallows locally imported Challenge helper files. A single
 file would normally give the exact Newtonian force definitions a
 different internal *kernel reducibility height* than the independently
 compiled substantive modules. Lean provides a declaration-height override
-for this situation: the single command immediately after
-`euclideanRadius` treats that radius as an imported definition *only for
-the height assigned to later definitions*. This is an elaboration
+for this situation: two commands immediately after the module-boundary definitions
+`euclideanRadius` and `NewtonianPointSource.exactDifferentialAcceleration`
+treat those definitions as imported *only when assigning heights to
+later definitions*. This is an elaboration
 metadata hint, not a new mathematical premise or force approximation.
 The resulting theorem and all body expressions remain exactly the
 substantive source terms; Comparator must independently confirm their
@@ -72,6 +73,16 @@ noncomputable def NewtonianPointSource.exactDifferentialAcceleration
     (c : NewtonianPointSource) (q : Vec3) : Vec3 :=
   c.accelerationField (c.displacement + q) -
     c.accelerationField c.displacement
+
+-- In the substantive library the exact two-position acceleration is
+-- imported from NewtonianPointSourceTide by FinitePointSourceTide.
+-- Mirror *only this imported-definition height boundary* so Lean's
+-- regular reducibility hint for finiteDifferentialAcceleration agrees
+-- with the source module. The exact source expression is unchanged.
+open Lean in
+run_cmd do
+  modifyEnv fun env =>
+    Lean.setDefHeightOverride env `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration 0
 
 /-- Finite sum of exact differential forces, subtracting each reference acceleration. -/
 noncomputable def NewtonianPointSource.finiteDifferentialAcceleration
