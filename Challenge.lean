@@ -126,10 +126,7 @@ cap M. Copied from QuantitativeNewtonianLipschitz.lean; it is NOT an
 assumed unit-field Lipschitz certificate. -/
 noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient
     (d : ℝ) (M : ℝ≥0) (hd : 0 < d) : ℝ≥0 :=
-  ⟨10 * (M : ℝ) / d ^ 3, by
-    exact div_nonneg
-      (mul_nonneg (by norm_num) M.coe_nonneg)
-      (pow_nonneg (le_of_lt hd) 3)⟩
+  Real.toNNReal (10 * (M : ℝ) / d ^ 3)
 
 /-- R058 — an explicit quantitative spatial Lipschitz coefficient for
 the exact nonlinear Newtonian finite-source differential force, valid
