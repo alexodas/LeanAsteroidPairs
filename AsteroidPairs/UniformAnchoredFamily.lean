@@ -125,12 +125,7 @@ private theorem acceleration_eq_parameter_smul_unit_R053
     c.accelerationField x =
       c.gravitationalParameter •
         NewtonianPointSource.unitAxis.accelerationField x := by
-  change (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • x =
-    c.gravitationalParameter •
-      ((-(1 : ℝ) / euclideanRadius x ^ 3) • x)
-  rw [smul_smul]
-  congr 1
-  ring
+  exact NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048 c x
 
 /-- The exact differential acceleration of one source inherits a
 uniform Lipschitz coefficient from the nominal unit-field anchor
@@ -169,7 +164,7 @@ private theorem source_lipschitz_of_anchor_R053
             (c.displacement + q₁))
           (NewtonianPointSource.unitAxis.accelerationField
             (c.displacement + q₂)) := by
-    unfold NewtonianPointSource.exactDifferentialAcceleration
+    simp only [NewtonianPointSource.exactDifferentialAcceleration_eq_sub]
     rw [dist_sub_right]
     rw [acceleration_eq_parameter_smul_unit_R053 c (c.displacement + q₁)]
     rw [acceleration_eq_parameter_smul_unit_R053 c (c.displacement + q₂)]
@@ -245,9 +240,17 @@ private theorem finite_source_lipschitz_from_anchors_R053
         exact hnear source' (by simp [hs])
       have htailLip := ih htailM htailNear
       have hsum := hsingle.add htailLip
-      simpa only [List.length_cons, succ_nsmul,
-        NewtonianPointSource.finiteDifferentialAcceleration_cons,
-        add_comm] using hsum
+      have hfun :
+          NewtonianPointSource.finiteDifferentialAcceleration
+            (source :: tail) t =
+          (fun q : Vec3 =>
+            (source t).exactDifferentialAcceleration q +
+              NewtonianPointSource.finiteDifferentialAcceleration tail t q) := by
+        funext q
+        exact NewtonianPointSource.finiteDifferentialAcceleration_cons
+          source tail t q
+      rw [hfun]
+      simpa only [List.length_cons, succ_nsmul] using hsum
 
 /-- R053: an arbitrary set of *whole correlated scenarios* (with no
 finite-cover or cardinality hypothesis) admits the same nonsingular
