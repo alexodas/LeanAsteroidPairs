@@ -9,7 +9,7 @@ R053, without mixing its claim into the sole-active R058 metadata
 
 ## Submission context
 
-**Selected theorem (new, independent Comparator check pending):**
+**Selected theorem (independently checked by NanoDa and con-ron in Action #293):**
 `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors`.
 
 R058 is a **quantitative but conditional** spatial Lipschitz result for
@@ -42,10 +42,10 @@ estimate, trajectory propagation, real-pair encounter or exclusion.
 ## Independent checking and merge gate
 
 The substantive R058 library theorem, including eleven preparatory
-derivative/norm lemmas, compiled in
+derivative/norm lemmas, first compiled in
 [Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629)
 on commit `caea5bf6984e75304b675e50d190895109629523`.
-**The independent Comparator in that Action still selected R053.**
+**The independent Comparator in that earlier Action selected R053; Action #293 later verified R058 itself.**
 
 The new Palomar-compatible one-file
 [`Challenge.lean`](Challenge.lean) imports only Mathlib and declares
@@ -59,11 +59,20 @@ solution theorem. The `Lean.setDefHeightOverride` annotations
 model the same module-boundary definition heights already used for
 R053; they do not change mathematical definitions or the theorem.
 
-**R058 independent NanoDa/con-ron checking is pending.**
-PR #44 must remain in draft; do **not merge or submit** unless the
-exact latest head passes all jobs and all steps, including independent
-R058 kernel comparison and metadata checks. A green R053-only
-Comparator, by itself, does not fulfill this requirement.
+**R058 independently checked:** The complete R058-only
+Mathlib-rooted Challenge/Solution passed both **NanoDa and con-ron**
+in [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)
+(run `43942971651`), exact commit
+`60cc27d3e07f5b73004755742c862b14562bd9ee`.
+The full Lean compilation and metadata/source coverage steps passed
+in the same Action. Unlike earlier R053-only runs, Action #293
+selected and checked R058 itself.
+
+**Merge control:** PR #44 remains draft, with **no merge or submission**.
+This subsequent documentation synchronization changes the latest
+commit, so the final exact-head full Action must also succeed before
+a separate, explicitly maintainer-authorized ready/merge decision.
+External Palomar submission and acceptance are distinct, later steps.
 
 ## Provenance and limits
 
