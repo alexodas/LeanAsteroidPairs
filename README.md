@@ -60,9 +60,7 @@ exclusion.
 question; OpenAI GPT-6 formulated and formalized the conditional claims
 and Lean proofs under that direction. The R053 proof is presented here
 as an original *formal proof development* (not an established claim of
-mathematical priority). The published asteroid-pair article listed in
-`formalization.yaml` is observational background, **not** the source of
-the R053 theorem. There has been no external specialist peer review.
+mathematical priority). The published asteroid-pair article cited in this README is observational background, **not** the source of the R053 theorem. The Palomar `formalization.yaml` therefore identifies only the R053 formal proof as its source; the complete history and other results remain in the internal ledger. There has been no external specialist peer review.
 
 ## Audience and scientific relevance
 
@@ -77,7 +75,7 @@ the R053 theorem. There has been no external specialist peer review.
 
 **Novelty and relevance are explicitly open questions.** Neither the human author nor GPT-6 claims mathematical priority, a new astronomical discovery, or publication-level significance. Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature.
 
-**Provenance for Palomar:** R015's conditional Euclidean exclusion theorem and the new R053 conditional source-family regularity theorem were developed in this repository under human-directed, GPT-6-assisted research. `formalization.yaml` records these original formal proofs as `original-proof`/`other` for provenance, **not** as a claim of mathematical novelty or priority. The published UM26/RN221 study supplies observational background; Mathlib is a software library dependency, and `spectral_geometry` was used only as a workflow reference.
+**Provenance for Palomar:** `formalization.yaml` focuses exclusively on the selected **R053** theorem and identifies its original Lean proof development as `original-proof`/`other`, **not** as a claim of mathematical novelty or priority. Other Lean results and their historical verification remain documented in the README and `research-ledger.json`, not in the registry abstract. The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` was used only as a workflow reference.
 
 ## Comparator selection
 
@@ -650,4 +648,4 @@ The build-and-Comparator workflow design was adapted, in read-only reference, fr
 
 **Palomar Registry compatibility.** [`formalization.yaml`](formalization.yaml) and [`PALOMAR.md`](PALOMAR.md) must follow the official [Palomar Registry submission instructions](https://palomar-registry.org/how-to-submit) and the [formalization.yaml standard (v0.4)](https://github.com/mathlib-initiative/formalization.yaml). Do not invent metadata sections or duplicate commit/build history, which belongs to GitHub. Include only standard metadata fields, with optional fields only when useful for accurate provenance, authorship, automation, sources, fidelity, scope or scientific review. A Lean build is not a peer-reviewed astronomical result.
 
-`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying its Rxxx explanations or milestone roadmap**. All project-specific R001–R053 and M001–M006 metadata belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.
+`PALOMAR.md` must remain a short submission-oriented introduction, **pointing to this README rather than copying the cumulative results or roadmap**. The registry-facing `formalization.yaml` describes **only R053**; project-specific R001–R053 and M001–M006 history belongs in the separate internal [`research-ledger.json`](research-ledger.json), used by CI but **not** part of the Palomar metadata schema. Preserve every proof's identity and the distinction between compilation, individual independent Comparator checks, conditional physical assumptions and validated astronomical applications.
