@@ -5,7 +5,7 @@ public import Challenge.CorrelatedAdmissibility
 public section
 
 /-!
-# R053 — independent Comparator challenge (pending CI)
+# R053 — independent Comparator challenge (passed Action #215)
 
 R053's unmodified theorem statement is placed here. Its nine exact
 dependency declarations are copied *verbatim* into five independent
