@@ -50,6 +50,7 @@ noncomputable def euclideanRadius (q : Vec3) : ℝ :=
 -- Lean.setDefHeightOverride changes no declaration's type, value or axiom
 -- dependencies. The independent Comparator verifies the entire kernel
 -- declaration graph; this is not a proof shortcut.
+open Lean in
 run_cmd do
   modifyEnv fun env =>
     Lean.setDefHeightOverride env `AsteroidPairs.euclideanRadius 0
