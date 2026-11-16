@@ -21,7 +21,7 @@
       }
     ],
     "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
-    "documentation_policy": "Keep stable Rxxx identifiers, exact Lean theorem/source mappings and all six milestone IDs. README: accessible cumulative results, purpose and important limitations; GitHub Actions: exact commit-level verification and retry history. PALOMAR.md: concise R053-only scientific orientation, not procedural CI details or a second ledger. formalization.yaml: R053-only concise structured Palomar v0.4 metadata, provenance, fidelity and review; do not insert other Rxxx results. Audit all relevant documents for each result-changing PR; use pending-ci until full Lean source CI passes. Only the selected R053 theorem is independently Comparator-verified; compilation of other theorems is not an individual Comparator check."
+    "documentation_policy": "Keep stable Rxxx identifiers, exact Lean theorem/source mappings and all six milestone IDs. README: accessible cumulative results and limitations; GitHub Actions: exact commit-level verification and retry history. PALOMAR.md and formalization.yaml: metadata for the sole newly selected R058 theorem, with independent NanoDa/con-ron checking marked PENDING until verified on the new one-file Mathlib-only challenge. Retain R053 and the other earlier research results as historical entries in this ledger. The substantive R058 theorem has Lean-compiled in Action #272, but the independent Comparator at that Action still selected R053. Do not advertise an R058 independent-kernel pass until a new Action checks R058 specifically. Do not merge PR #44 or attempt Palomar submission before full exact-head CI, independent R058 verification, and required documentation consistency."
   },
   "research_results": [
     {
@@ -593,6 +593,16 @@
       "verification": "compiled-only",
       "status": "verified-conditional",
       "qualification": "Lean-compiled conditional theorem in Action #259 (run 43899057095), merged via PR #43; not individually NanoDa/con-ron Comparator-verified. Result: specialize the established R027 physical Picard–Lindelöf construction to every admitted whole scenario's exact selected Newtonian/NG model, given tidal spatial Lipschitz and time-continuity and selected NG temporal continuity. Produces a real noncolliding local relative phase curve for each scenario, with its own positive time radius. Quantifier order ∀scenario ∃epsilon is NOT ∃epsilon ∀scenario; the originally desired uniform common ODE lifespan and finite physically certified application remain unproved."
+    },
+    {
+      "id": "R058",
+      "title": "Explicit clearance-derived Newtonian Lipschitz coefficient for arbitrary correlated scenario families",
+      "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors",
+      "module": "AsteroidPairs.QuantitativeNewtonianLipschitz",
+      "file": "AsteroidPairs/QuantitativeNewtonianLipschitz.lean",
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "R058: substantive Lean-compiled quantitative theorem and proof in successful Action #272 (run 43932517629) at commit caea5bf6984e75304b675e50d190895109629523, after eleven derivative/norm lemmas were checked in Action #268. The explicit spatial Cartesian/Pi-norm coefficient is N • ((10/d^3) * M), deduced from true inverse-cube differentiation, Cauchy--Schwarz, a conservative dimension-three norm factor, a convex-domain mean-value theorem and exact finite-source sum transport. Applies uniformly across any set of complete jointly correlated scenarios given supplied positive geometric anchor clearance d, fixed modeled finite source count N, common nonnegative gravitational-parameter cap M and all-times center-enclosure hypotheses. These inputs are not computed ephemerides. Empty scenario family, N=0 or empty time ball are permitted; no common ODE lifetime, NG/omitted-source uncertainty, numerical algorithm, speedup, observational certificate or originality is proved. On this branch Challenge.lean, Solution.lean, comparator.json and formalization.yaml newly select R058, but R058 itself has NOT yet passed independent NanoDa/con-ron Comparator; the green #272 Comparator was for R053. NO MERGE until independent R058 checks succeed."
     }
   ],
   "research_roadmap": [
@@ -894,7 +904,7 @@
       {
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz",
         "module": "AsteroidPairs.UniformAnchoredFamily",
-        "status": "R053: substantively Lean-compiled, independently NanoDa/con-ron Comparator-verified in Actions #215/#220 on the earlier six-file challenge, and successfully rechecked on the Mathlib-only one-file Challenge in Action #241 (run 43879553122) before PR #41 merged. Sole active Comparator selection; existential uniform geometry and Pi-norm force regularity, not numeric/astronomical certification."
+        "status": "R053: substantively Lean-compiled, independently NanoDa/con-ron Comparator-verified in Actions #215/#220 on the earlier six-file challenge, and successfully rechecked on the Mathlib-only one-file Challenge in Action #241 (run 43879553122) before PR #41 merged. Historically selected sole Comparator target through Action #272; R058-only draft configuration awaits its independent check.  existential uniform geometry and Pi-norm force regularity, not numeric/astronomical certification."
       },
       {
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_positive_source_separation_of_anchors",
@@ -915,6 +925,11 @@
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_selected_local_motion_per_scenario",
         "module": "AsteroidPairs.ScenarioLocalMotion",
         "status": "R057: Lean-compiled in successful Action #259 (run 43899057095), merged in PR #43 at 5ca7cdf9a25fdd6a6b404f7cb2cf96fe557cc2e7. Not individually selected for NanoDa/con-ron Comparator. Lean-compiled conditional theorem in Action #259 (run 43899057095), merged via PR #43; not individually NanoDa/con-ron Comparator-verified. Result: specialize the established R027 physical Picard–Lindelöf construction to every admitted whole scenario's exact selected Newtonian/NG model, given tidal spatial Lipschitz and time-continuity and selected NG temporal continuity. Produces a real noncolliding local relative phase curve for each scenario, with its own positive time radius. Quantifier order ∀scenario ∃epsilon is NOT ∃epsilon ∀scenario; the originally desired uniform common ODE lifespan and finite physically certified application remain unproved."
+      },
+      {
+        "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors",
+        "module": "AsteroidPairs.QuantitativeNewtonianLipschitz",
+        "status": "R058: R058: substantive Lean-compiled quantitative theorem and proof in successful Action #272 (run 43932517629) at commit caea5bf6984e75304b675e50d190895109629523, after eleven derivative/norm lemmas were checked in Action #268. The explicit spatial Cartesian/Pi-norm coefficient is N • ((10/d^3) * M), deduced from true inverse-cube differentiation, Cauchy--Schwarz, a conservative dimension-three norm factor, a convex-domain mean-value theorem and exact finite-source sum transport. Applies uniformly across any set of complete jointly correlated scenarios given supplied positive geometric anchor clearance d, fixed modeled finite source count N, common nonnegative gravitational-parameter cap M and all-times center-enclosure hypotheses. These inputs are not computed ephemerides. Empty scenario family, N=0 or empty time ball are permitted; no common ODE lifetime, NG/omitted-source uncertainty, numerical algorithm, speedup, observational certificate or originality is proved. On this branch Challenge.lean, Solution.lean, comparator.json and formalization.yaml newly select R058, but R058 itself has NOT yet passed independent NanoDa/con-ron Comparator; the green #272 Comparator was for R053. NO MERGE until independent R058 checks succeed."
       }
     ]
   }
