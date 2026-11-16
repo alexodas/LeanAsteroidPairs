@@ -17,6 +17,19 @@ palomar = (root / "PALOMAR.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
 ledger = json.loads((root / "research-ledger.json").read_text(encoding="utf-8"))
+# The Registry metadata presents the one currently selected theorem,
+# not the cumulative Rxxx research programme. Keep history in README
+# and the internal ledger, never in the public Palomar abstract.
+metadata_ids = set(re.findall(r"\bR\d{3}\b", json.dumps(meta, ensure_ascii=False)))
+if metadata_ids != {"R053"}:
+    issues.append(f"formalization.yaml must discuss only R053: {sorted(metadata_ids)}")
+if [src.get("title", "") for src in meta.get("sources", []) if "R053" in src.get("title", "")] != [
+    src.get("title", "") for src in meta.get("sources", [])
+]:
+    issues.append("formalization.yaml should cite only the selected R053 proof as a source")
+if len(meta.get("project", {}).get("description", "")) > 1200:
+    issues.append("formalization.yaml public abstract should be concise (<= 1200 characters)")
+
 results = ledger.get("research_results", [])
 roadmap = ledger.get("research_roadmap", [])
 issues = []
