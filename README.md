@@ -694,6 +694,31 @@ These are research objectives, not results. Their order and mathematical approac
 
 **In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. **R049 (Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252))** establishes a common local cylinder and spatial Lipschitz constant for a fixed finite list of exact moving-source differential forces. **R050 (Lean-compiled in [Actions #183](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43824533967))** provides per-body selectable NG histories, explicit omitted histories and conditional Euclidean residual-force/torque bounds. **R051 (Lean-compiled in [Actions #187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43829253086))** establishes correlated sets of jointly assigned mass/state/source/NG inputs, the exact joint model/initial-state relation and a one-way bridge to the older product envelope. **R052 (Lean-compiled in [Actions #192](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43838830748))** establishes common noncollision and exact tidal-force Lipschitz cylinders across finitely covered correlated scenarios, with scenario-dependent centers but shared positive radii and a single bound. **R053 (Lean-compiled in [Actions #199](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43846698556))** shows that under shared nominal geometry anchors, parameter caps and time-window center-error envelopes, one spatial regularity coefficient covers even infinite correlated scenario sets. **R054–R057 Lean-compiled in Action #259, merged via PR #43:** clearance from finite anchors; a supplied unit-field Lipschitz certificate transported to the exact finite force; combination of central, tidal and selected NG spatial regularity; and conditional local trajectories for each complete scenario. The desired closed-form inverse-cube Lipschitz constant and **common uniform ODE lifespan** remain open. Still open: deriving these enclosures from calibrated observations; continuous uncertainty families without the explicit anchor hypotheses; NG-family bounds; a uniform nonlinear existence/stability interval; physically effective torque budgets; and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
 
+**Next target — R058, not yet a completed theorem.** The intended
+quantitative result is a fully **derived** family-uniform spatial
+Lipschitz coefficient for the exact nonlinear Newtonian force, of the
+form `C₃ · N · M / d³` where `C₃` is a proved fixed
+three-dimensional norm-conversion factor and `d > 0` is a certified
+source-separation lower bound. The future proof must connect R054's
+finite-anchor geometric clearance to a **Euclidean** lower radius,
+derive a bound on the actual unit inverse-cube field's derivative
+without assuming a Lipschitz constant, convert the derivative estimate
+to the Cartesian/Pi norm on **convex collision-free** spatial regions,
+and sum exact sources across arbitrarily many correlated scenarios.
+The previously suggested sharper `2√3·N·M/d³` value is an
+**illustrative analytic candidate, not a proved Lean constant**.
+
+An initial, **CI-pending preparatory module**
+[`AsteroidPairs/QuantitativeNewtonianDerivative.lean`](AsteroidPairs/QuantitativeNewtonianDerivative.lean)
+now develops explicit radial coefficient inequalities of order
+`M/d³` and `3M/d⁵` and a directionwise bound for the genuine
+Newtonian field derivative. This is not yet the R058 Lipschitz theorem;
+in particular the inner-product/norm estimates, convex-domain
+mean-value step and full correlated-family force sum remain open.
+R058 is **not** counted in the formal result ledger or selected for
+the independent Palomar Comparator until its intended theorem is
+actually proved and verified.
+
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
 
