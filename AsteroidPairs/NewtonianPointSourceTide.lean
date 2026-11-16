@@ -80,6 +80,16 @@ noncomputable def NewtonianPointSource.exactDifferentialAcceleration
   c.accelerationField (c.displacement + q) -
     c.accelerationField c.displacement
 
+/-- Public unfolding identity for the exact nonlinear two-position
+differential force. Later modules can use this equality without
+unfolding the imported definition. -/
+theorem NewtonianPointSource.exactDifferentialAcceleration_eq_sub
+    (c : NewtonianPointSource) (q : Vec3) :
+    c.exactDifferentialAcceleration q =
+      c.accelerationField (c.displacement + q) -
+        c.accelerationField c.displacement := by
+  rfl
+
 /-- Every exact differential force, including this Newtonian one,
 vanishes at coincident positions. This is an exact identity, not
 a linearization claim. -/
@@ -1498,7 +1508,7 @@ M001 remains in progress.
 /-- For all source parameters the inverse-cube acceleration is a scalar
 multiple of the same unit-gravitational-parameter acceleration field.
 The unit source's reference displacement does not enter this field. -/
-private theorem NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048
+theorem NewtonianPointSource.accelerationField_eq_mu_smul_unit_R048
     (c : NewtonianPointSource) (x : Vec3) :
     c.accelerationField x =
       c.gravitationalParameter •
