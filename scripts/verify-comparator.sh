@@ -25,4 +25,32 @@ config["external_kernels"] = {
 }
 pathlib.Path(dst).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
-lake comparator --config "$tmp"
+# Comparator compares exported kernel declarations, not only textual
+# source. If a declaration differs, show its *actual* type and body on
+# each side so we can repair instance elaboration without declaring a
+# mathematically relevant definition to be an unchecked hole.
+if lake comparator --config "$tmp"; then
+  exit 0
+else
+  comparator_status=$?
+fi
+
+echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
+echo "exported Newtonian finite-source definition on each side:" >&2
+debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
+trap 'rm -f "$tmp" "$debug_file"' EXIT
+for module in Challenge Solution; do
+  echo "------ ${module} ------" >&2
+  cat > "$debug_file" <<EOF
+import ${module}
+open Lean Elab Command
+run_cmd do
+  let some (.defnInfo info) :=
+      (← getEnv).find? `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
+    | throwError "Newtonian finite-source def not found"
+  logInfo m!"R053 DEBUG TYPE: {repr info.type}"
+  logInfo m!"R053 DEBUG BODY: {repr info.value}"
+EOF
+  lake env lean "$debug_file" || true
+done
+exit "$comparator_status"
