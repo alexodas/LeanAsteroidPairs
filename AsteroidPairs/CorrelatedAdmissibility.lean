@@ -222,6 +222,6 @@ for any real astronomical measurements. -/
 theorem CorrelatedRelativeAdmissibility.zeroExternalBenchmark_nonempty :
     ({CoupledRelativeScenario.zeroExternalBenchmark} :
       Set CoupledRelativeScenario).Nonempty := by
-  exact ⟨CoupledRelativeScenario.zeroExternalBenchmark, Set.mem_singleton _⟩
+  exact ⟨CoupledRelativeScenario.zeroExternalBenchmark, by simp⟩
 
 end AsteroidPairs
