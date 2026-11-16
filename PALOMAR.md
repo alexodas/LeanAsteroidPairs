@@ -1,20 +1,64 @@
 # LeanAsteroidPairs — Palomar Registry notes
 
-This is a **short orientation**, not a second results ledger. For the Lean-compiled mathematical results R001–R053, roadmap M001–M006, modularity requirements, scope and limitations, see the **[README](README.md)**.
+This short orientation concerns **R053 alone**, the theorem proposed for
+Palomar. The [README](README.md) explains the mathematics and the
+[internal research ledger](research-ledger.json) preserves the history
+of the larger project without mixing that history into the registry
+metadata.
 
 ## Submission context
 
-This repository contains the substantive Lean development. **R053** (`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`) is the **sole active Comparator-selected theorem**, with the individual independent NanoDa/con-ron verification **passed in [Action #215](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43869352070)** using the earlier source-faithful modular challenge. **For Palomar's stricter allowed-import rule**, the current PR instead proposes a single-file `Challenge.lean` importing only Mathlib; **that revised challenge must pass its own independent CI before submission**. See [`Challenge.lean`](Challenge.lean), [`Solution.lean`](Solution.lean) and [`comparator.json`](comparator.json). **R015** and seven earlier results retain their historical individual Comparator checks. The remaining 44 theorems are Lean-compiled only. This selection change does not establish a new astronomical certificate or independent scientific novelty. The candidate's geometry and parameter envelopes are assumed rather than observed; family nonemptiness, nonzero source count, numerical force bounds and a shared ODE solution window are not established.
+**Selected theorem:** `AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`.
 
-**Alessandro Odasso** proposed and directs the research, with Lean formalizations developed by **GPT-6**. M001 remains in progress. No observed asteroid-pair encounter, scientific novelty, approval by the Palomar Registry or independent review by the **scientific community** is claimed.
+R053 proves **conditional, uniform spatial noncollision and Lipschitz
+regularity for exact nonlinear finite-source Newtonian differential
+acceleration** across arbitrary sets of whole correlated scenarios.
+It assumes a fixed finite modeled-source count, a uniform upper bound
+on source gravitational parameters, and source-center displacement
+enclosures relative to finitely many nonzero nominal geometry anchors
+over the chosen time interval. Its positive safety tolerance and
+Lipschitz coefficient are existential, not calibrated numbers.
+An empty scenario family or zero source count remains logically possible.
+The spatial norm is the Cartesian/Pi norm, not a physical Euclidean
+torque or validated orbital-error certificate.
+
+**Verification:** the substantive Lean proof compiled and R053 passed
+independent NanoDa/con-ron Comparator checks in Actions
+[#215](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43869352070)
+and [#220](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43871517673)
+on an earlier, source-faithful challenge. The current
+[`Challenge.lean`](Challenge.lean) is instead a *single, Mathlib-only*
+statement module designed for Palomar's allowed-import restriction,
+with no local helper imports. This revised challenge **requires its own
+successful final-head CI check** before integration and submission;
+the former green runs cannot certify this version.
+[`Solution.lean`](Solution.lean) imports the substantive proof and
+[`comparator.json`](comparator.json) selects R053 alone.
+
+**Provenance and review:** **Alessandro Odasso** initiated and directs
+the research; **GPT-6** formulated and proved the conditional Lean
+theorem under that direction. Compilation and independent kernel
+checking do not establish mathematical priority, astronomical
+validation or peer-reviewed scientific significance. Assessment of
+originality and relevance belongs to the **scientific community**.
+No real asteroid-pair encounter or exclusion has been established.
 
 ## Where information belongs
 
-- [`README.md`](README.md): authoritative scientific explanation, results and roadmap; do not duplicate it here.
-- [`formalization.yaml`](formalization.yaml): compact structured metadata following the official [formalization.yaml v0.4 standard](https://github.com/mathlib-initiative/formalization.yaml) and [Palomar submission instructions](https://palomar-registry.org/how-to-submit).
-- [`research-ledger.json`](research-ledger.json): internal Rxxx statement/source alignment and milestone registry used by CI, **not** a Palomar metadata extension.
-- [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions): exact commits, build results, failures and corrections. The full CI is PR-triggered or manually dispatched, not duplicated automatically on merge pushes to `main`.
+- [`formalization.yaml`](formalization.yaml): the Palomar v0.4
+  metadata focused **exclusively on R053**, its provenance, the AI role,
+  assumptions, source and fidelity limitations.
+- [`README.md`](README.md): detailed mathematical explanation,
+  reproducibility, background and full research history.
+- [`research-ledger.json`](research-ledger.json): append-only internal
+  theorem and milestone tracking, **not** an extension of the Palomar
+  metadata schema.
+- [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions):
+  exact source commits and their independent verification outcomes.
 
-**Submission gate:** final-head independent Comparator CI for the Mathlib-only one-file Challenge, merge to `main`, publication of the repository, and selection of the exact full commit SHA. The responsible human maintainer then submits through the [official Palomar form](https://submit.palomar-registry.org/) and undergoes Palomar's own mechanical and editorial review. R053's scientific novelty is not established.
-
-Before any submission, check the latest official Palomar requirements and the exact source commit. Mathematical verification and scientific significance are separate matters.
+**Before submission:** confirm the final-head CI, merge the approved PR,
+publish the repository, choose the exact **40-character commit SHA**,
+and let the responsible maintainer submit using
+[Palomar's official form](https://submit.palomar-registry.org/).
+Palomar's mechanical and editorial checks are separate from our CI;
+Registry acceptance is not claimed.
