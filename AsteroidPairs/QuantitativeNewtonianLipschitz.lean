@@ -44,10 +44,7 @@ The name is a coefficient constructor, not a postulated Lipschitz
 certificate: the substantive Lipschitz property is proved below. -/
 noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient
     (d : ℝ) (M : ℝ≥0) (hd : 0 < d) : ℝ≥0 :=
-  ⟨10 * (M : ℝ) / d ^ 3, by
-    exact div_nonneg
-      (mul_nonneg (by norm_num) M.coe_nonneg)
-      (pow_nonneg (le_of_lt hd) 3)⟩
+  Real.toNNReal (10 * (M : ℝ) / d ^ 3)
 
 /-- Public coefficient equation, for use across opaque Lean module
 boundaries. In particular, the bound is *computed* from d and M. -/
@@ -55,7 +52,9 @@ theorem NewtonianPointSource.clearanceLipschitzCoefficient_coe
     (d : ℝ) (M : ℝ≥0) (hd : 0 < d) :
     ((NewtonianPointSource.clearanceLipschitzCoefficient d M hd : ℝ≥0) : ℝ) =
       10 * (M : ℝ) / d ^ 3 := by
-  rfl
+  change (Real.toNNReal (10 * (M : ℝ) / d ^ 3) : ℝ) =
+    10 * (M : ℝ) / d ^ 3
+  exact Real.coe_toNNReal _ (by positivity)
 
 /-- A positive Euclidean separation certificate rules out collision
 for every position of a safe domain. -/
