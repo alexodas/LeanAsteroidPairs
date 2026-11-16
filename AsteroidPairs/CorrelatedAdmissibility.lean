@@ -84,6 +84,42 @@ noncomputable def CoupledRelativeScenario.selectedModel
     (s : CoupledRelativeScenario) : RelativeModel :=
   s.nongravitational.selectedModel s.baseModel
 
+/-- The exact external tide in a coupled scenario's base model
+is its finite Newtonian point-source sum. This explicit public
+equation avoids unfolding source-module definitions downstream. -/
+theorem CoupledRelativeScenario.baseModel_tidal
+    (s : CoupledRelativeScenario) :
+    s.baseModel.tidal =
+      NewtonianPointSource.finiteDifferentialAcceleration s.sources := by
+  rfl
+
+/-- The selected NG configuration preserves the scenario's exact
+external Newtonian tidal field. -/
+theorem CoupledRelativeScenario.selectedModel_tidal
+    (s : CoupledRelativeScenario) :
+    s.selectedModel.tidal =
+      NewtonianPointSource.finiteDifferentialAcceleration s.sources := by
+  change (s.nongravitational.selectedModel s.baseModel).tidal =
+    NewtonianPointSource.finiteDifferentialAcceleration s.sources
+  rw [NonGravitationalConfiguration.selectedModel_tidal]
+  exact s.baseModel_tidal
+
+/-- The selected model uses exactly the first chosen NG history. -/
+theorem CoupledRelativeScenario.selectedModel_ngFirst
+    (s : CoupledRelativeScenario) :
+    s.selectedModel.ngFirst = s.nongravitational.selectedFirst := by
+  change (s.nongravitational.selectedModel s.baseModel).ngFirst =
+    s.nongravitational.selectedFirst
+  exact s.nongravitational.selectedModel_ngFirst s.baseModel
+
+/-- The selected model uses exactly the second chosen NG history. -/
+theorem CoupledRelativeScenario.selectedModel_ngSecond
+    (s : CoupledRelativeScenario) :
+    s.selectedModel.ngSecond = s.nongravitational.selectedSecond := by
+  change (s.nongravitational.selectedModel s.baseModel).ngSecond =
+    s.nongravitational.selectedSecond
+  exact s.nongravitational.selectedModel_ngSecond s.baseModel
+
 /-- Model including all declared omitted NG residuals as symbolic
 forces. No bound or physical calibration is implied by this definition. -/
 noncomputable def CoupledRelativeScenario.fullModel
