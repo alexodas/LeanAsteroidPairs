@@ -81,20 +81,14 @@ theorem CorrelatedRelativeAdmissibility.exists_selected_local_motion_per_scenari
   have htidalModel :
       ∀ t ∈ times,
         LipschitzOnWith Kt (s.selectedModel.tidal t) positions := by
-    simpa only [CoupledRelativeScenario.selectedModel,
-      NonGravitationalConfiguration.selectedModel,
-      CoupledRelativeScenario.baseModel] using htidal
+    simpa only [CoupledRelativeScenario.selectedModel_tidal] using htidal
   have htimeModel :
       ∀ q : Vec3, Continuous (fun t : ℝ => s.selectedModel.tidal t q) := by
-    simpa only [CoupledRelativeScenario.selectedModel,
-      NonGravitationalConfiguration.selectedModel,
-      CoupledRelativeScenario.baseModel] using htime
+    simpa only [CoupledRelativeScenario.selectedModel_tidal] using htime
   have hfirstModel : Continuous s.selectedModel.ngFirst := by
-    simpa only [CoupledRelativeScenario.selectedModel,
-      NonGravitationalConfiguration.selectedModel] using hfirst
+    simpa only [CoupledRelativeScenario.selectedModel_ngFirst] using hfirst
   have hsecondModel : Continuous s.selectedModel.ngSecond := by
-    simpa only [CoupledRelativeScenario.selectedModel,
-      NonGravitationalConfiguration.selectedModel] using hsecond
+    simpa only [CoupledRelativeScenario.selectedModel_ngSecond] using hsecond
   exact hcertificate t₀ times Kt htimes htidalModel
     htimeModel hfirstModel hsecondModel
 
