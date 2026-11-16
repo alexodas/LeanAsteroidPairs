@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import sys
+import subprocess
 
 root = Path(__file__).resolve().parent.parent
 config = json.loads((root / "comparator.json").read_text())
@@ -44,6 +45,25 @@ if meta.get("status", {}).get("axioms") != config.get("permitted_axioms"):
     issues.append("axioms mismatch metadata / Comparator")
 if [x.get("lean") for x in ledger.get("alignment", {}).get("statements", [])] != [r.get("lean") for r in ledger.get("research_results", [])]:
     issues.append("internal registry alignment must cover the complete cumulative result ledger")
+# Palomar checks every tracked regular .lean file, not just the
+# theorem sources used by Comparator. Keep header and size guards here.
+tracked = subprocess.check_output(
+    ["git", "ls-files", "-z", "--", "*.lean"], cwd=root
+).decode("utf-8").split("\0")
+for rel in (name for name in tracked if name):
+    lean_file = root / rel
+    if lean_file.is_symlink():
+        issues.append(f"Palomar forbids Lean source symlinks: {rel}")
+        continue
+    if not lean_file.is_file():
+        issues.append(f"Palomar requires a regular source file: {rel}")
+        continue
+    lean_text = lean_file.read_text(encoding="utf-8")
+    if rel != "lakefile.lean" and not lean_text.startswith("module\n"):
+        issues.append(f"Palomar Lean module header missing: {rel}")
+    if len(lean_text.splitlines()) > 10000:
+        issues.append(f"Palomar 10000-line source limit exceeded: {rel}")
+
 if "external_kernels" in config:
     issues.append("external_kernels must be registered in temporary config only")
 if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.35.0":
