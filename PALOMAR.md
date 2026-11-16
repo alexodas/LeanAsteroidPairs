@@ -4,7 +4,7 @@ This is a **short orientation**, not a second results ledger. For the Lean-compi
 
 ## Submission context
 
-This repository contains the substantive Lean development. The only currently Comparator-selected theorem is `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` (R015). See [`Challenge.lean`](Challenge.lean), [`Solution.lean`](Solution.lean) and [`comparator.json`](comparator.json). The other results are Lean-compiled; seven earlier results have historical individual Comparator checks.
+This repository contains the substantive Lean development. **R053** (`AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz`) is the **proposed sole active Comparator target**, pending CI; it is already Lean-compiled but has **not** yet passed its individual independent-kernel verification. See [`Challenge.lean`](Challenge.lean), [`Solution.lean`](Solution.lean) and [`comparator.json`](comparator.json). **R015** and seven earlier results retain their historical individual Comparator checks. The remaining 44 theorems are Lean-compiled only. This selection change does not establish a new astronomical certificate or independent scientific novelty.
 
 **Alessandro Odasso** proposed and directs the research, with Lean formalizations developed by **GPT-6**. M001 remains in progress. No observed asteroid-pair encounter, scientific novelty, approval by the Palomar Registry or independent review by the **scientific community** is claimed.
 
