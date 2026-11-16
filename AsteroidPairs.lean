@@ -34,3 +34,4 @@ public import AsteroidPairs.CertifiedSourceLipschitz
 public import AsteroidPairs.ComposedRelativeRegularity
 public import AsteroidPairs.ScenarioLocalMotion
 public import AsteroidPairs.QuantitativeNewtonianDerivative
+public import AsteroidPairs.QuantitativeNewtonianLipschitz
