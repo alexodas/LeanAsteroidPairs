@@ -38,14 +38,15 @@ originally constructed only the candidate Jacobian matrix and its
 algebraic properties. R043 subsequently computed the actual full vector
 Fréchet derivative; R044 now proves its equality to this explicit R033
 matrix at the reference displacement (full source Actions #152).
-A quantitative Taylor remainder is not proved. A positive
+R045 later proves a local first-order epsilon/delta remainder bound;
+a uniform quadratic Taylor remainder is not established. A positive
 source parameter and nonzero source displacement are mathematical
 inputs, not observational ephemeris/uncertainty certificates.
 
 All tensor and bounded-operator norms are inherited Cartesian/Pi-space
 norms unless separately transported to Euclidean L². No calibrated
-force history, physical Hessian/Jacobian identification, model-family-
-uniform existence interval, quantitative tidal or torque envelope,
+force history, ephemeris-calibrated gravitational tensor or model-family-
+uniform existence interval, quantitative observational tidal or torque envelope,
 global trajectory, or asteroid-specific historical conclusion follows.
 -/
 
@@ -669,7 +670,8 @@ GitHub Actions 43659971507 (source SHA e6923937aa80).
 R038 is compiled-only and is not independently Comparator-selected.
 R039 subsequently proved the derivative's radial-direction value, and R042
 now proves its full scalar formula in arbitrary directions (Actions #146).
-R033's vector tidal Jacobian equality remains unproved.
+At the R038 stage R033's vector tidal Jacobian equality was still
+unproved; R044 subsequently established it.
 -/
 
 /-- The Cartesian model's physical Euclidean radius is positively
@@ -1490,11 +1492,11 @@ theorem NewtonianPointSource.exactDifferentialAcceleration_continuousOn_safe_spa
 
 /-!
 ## R048: time-uniform local spatial Lipschitz bound for the exact moving tide
-(proposed; corrected Lean/Comparator CI pending after failed Actions #167)
+(Lean-compiled; original Action #167 failure is historical)
 
 R047 constructs a common noncolliding time-space cylinder and proves
 joint continuity for the *exact nonlinear* moving Newtonian source tide.
-R048 proposes a stronger quantitative regularity certificate: after
+R048 proves a stronger quantitative regularity certificate: after
 possibly shrinking that cylinder, a *single* Lipschitz constant K
 works for all its times and all pairs of relative offsets in the
 same spatial ball.
