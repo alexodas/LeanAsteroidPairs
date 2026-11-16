@@ -1,86 +1,37 @@
 module
 
-public import Mathlib
+public import Challenge.CorrelatedAdmissibility
 
 public section
 
 /-!
-# R053 — Independent Comparator challenge (proposed; pending CI)
+# R053 — independent Comparator challenge (pending CI)
 
-All declarations below are copied verbatim from their substantive
-Lean source files. No type is replaced with an axiom or surrogate.
-The challenge imports only Mathlib and cannot access the R053 proof.
+R053's unmodified theorem statement is placed here. Its nine exact
+dependency declarations are copied *verbatim* into five independent
+Challenge submodules, each importing only the preceding Challenge
+submodule (the first imports Mathlib). The challenge dependency closure
+cannot import the substantive proof library or its R053 theorem.
 
-The declaration dependencies are Vec3 and the true Euclidean radius;
-the Newtonian source and exact nonlinear differential force; the finite
-sum of such forces; the complete selected/omitted NG configuration; and
-the full coupled scenario and correlated-family structures.
+The modular layout mirrors the original physical source hierarchy.
+This is required because Lean's per-module reducibility heights form
+part of the kernel declaration metadata compared by Comparator, even
+when the source text, expanded type and definition body coincide.
 
-The sole proof hole is deliberately in the challenge, not in the
-substantive library. Solution imports the real R053 proof.
+The sole `sorry` is the Comparator's requested theorem placeholder.
+The full proof remains only in `AsteroidPairs/UniformAnchoredFamily.lean`,
+re-exported through `Solution.lean`. No extra axioms or definition
+exceptions are permitted.
 
-This theorem remains conditional on common source-parameter and
-all-times geometric enclosures, not validated observed ephemerides.
+All uniform physical source-geometry and parameter bounds remain
+conditional mathematical premises, not observational certificates.
 -/
 
 open scoped NNReal Topology
 
 namespace AsteroidPairs
 
-abbrev Vec3 := Fin 3 → ℝ
-
-noncomputable def euclideanRadius (q : Vec3) : ℝ :=
-  Real.sqrt (q (Fin.castSucc (Fin.castSucc (Fin.last 0))) ^ 2 +
-    q (Fin.castSucc (Fin.last 1)) ^ 2 +
-    q (Fin.last 2) ^ 2)
-
-structure NewtonianPointSource where
-  gravitationalParameter : ℝ
-  gravitationalParameter_nonneg : 0 ≤ gravitationalParameter
-  displacement : Vec3
-  displacement_ne_zero : displacement ≠ 0
-
-noncomputable def NewtonianPointSource.accelerationField
-    (c : NewtonianPointSource) (x : Vec3) : Vec3 :=
-  (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • x
-
-noncomputable def NewtonianPointSource.exactDifferentialAcceleration
-    (c : NewtonianPointSource) (q : Vec3) : Vec3 :=
-  c.accelerationField (c.displacement + q) -
-    c.accelerationField c.displacement
-
-noncomputable def NewtonianPointSource.finiteDifferentialAcceleration
-    (sources : List (ℝ → NewtonianPointSource)) (t : ℝ) (q : Vec3) : Vec3 :=
-  (sources.map (fun source =>
-    (source t).exactDifferentialAcceleration q)).sum
-
-structure NonGravitationalConfiguration where
-  firstSelected : Option (ℝ → Vec3)
-  secondSelected : Option (ℝ → Vec3)
-  firstOmitted : ℝ → Vec3
-  secondOmitted : ℝ → Vec3
-
-structure CoupledRelativeScenario where
-  gravitationalConstant : ℝ
-  firstMass : ℝ
-  secondMass : ℝ
-  gravitationalConstant_nonneg : 0 ≤ gravitationalConstant
-  firstMass_nonneg : 0 ≤ firstMass
-  secondMass_nonneg : 0 ≤ secondMass
-  referenceTime : ℝ
-  initialPhase : Vec3 × Vec3
-  initialPosition_ne_zero : initialPhase.1 ≠ 0
-  sources : List (ℝ → NewtonianPointSource)
-  initialSourceNoncollision :
-    ∀ source ∈ sources,
-      (source referenceTime).displacement + initialPhase.1 ≠ 0
-  nongravitational : NonGravitationalConfiguration
-
-structure CorrelatedRelativeAdmissibility where
-  scenarios : Set CoupledRelativeScenario
-
-/-- Comparator-selected candidate: statement copied exactly from R053.
-The formal hypotheses are not weakened or strengthened. -/
+/-- The complete R053 statement, reproduced without weakening. -/
 theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz
     (anchors : List Vec3)
     (hanchors : ∀ anchor ∈ anchors, anchor ≠ 0)
