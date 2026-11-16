@@ -510,9 +510,9 @@
       "lean": "AsteroidPairs.NewtonianPointSource.exists_finite_time_uniform_spatial_lipschitz_safe_cylinder",
       "module": "AsteroidPairs.FinitePointSourceTide",
       "file": "AsteroidPairs/FinitePointSourceTide.lean",
-      "verification": "pending-ci",
-      "status": "pending-verification",
-      "qualification": "Proposed result: finitely many continuous moving Newtonian point-source histories with noncolliding reference offset yield one local time-space cylinder, noncollision against every source, and a single spatial Lipschitz constant for their summed exact differential force; includes the empty list. Use: compositional M001 multi-source force regularity. Limit: fixed source histories only; no uncertain ephemeris family, calibrated force bounds, common global interval, or observed asteroid-pair claim. Pending complete Lean/Comparator CI."
+      "verification": "compiled-only",
+      "status": "verified-conditional",
+      "qualification": "Result: finitely many continuous moving Newtonian point-source histories with noncolliding reference offset yield one local time-space cylinder, noncollision against every source, and a single spatial Lipschitz constant for their summed exact differential force; includes the empty list. Use: compositional M001 multi-source force regularity. Limit: fixed source histories only; no uncertain ephemeris family, calibrated force bounds, common global interval, or observed asteroid-pair claim. Lean-compiled in Actions #177 (43781856252); R015 independently Comparator-rechecked in the same run. R049 is not individually Comparator-selected."
     }
   ],
   "research_roadmap": [
@@ -794,7 +794,7 @@
       {
         "lean": "AsteroidPairs.NewtonianPointSource.exists_finite_time_uniform_spatial_lipschitz_safe_cylinder",
         "module": "AsteroidPairs.FinitePointSourceTide",
-        "status": "R049: pending full source CI; not individually Comparator-selected. Finite source histories only, not uncertainty-family uniformity."
+        "status": "R049: Lean-compiled in Actions #177; not individually Comparator-selected. Finite source histories only, not uncertainty-family uniformity."
       }
     ]
   }
