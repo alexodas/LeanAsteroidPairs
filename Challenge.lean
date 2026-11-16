@@ -5,92 +5,109 @@ public import Mathlib
 public section
 
 /-!
-# R015 — Independent Comparator statement
+# R053 — Independent Comparator challenge (proposed; pending CI)
 
-Exact model definitions are reproduced below with Mathlib-only imports.
-They are not axioms, uninterpreted surrogates or weakened stand-ins.
-The theorem is conditional: the physical ODE, a bounded external torque,
-a finite window and a strict initial angular-momentum gap are hypotheses.
-No observational force bounds or real-pair exclusion are established.
+All declarations below are copied verbatim from their substantive
+Lean source files. No type is replaced with an axiom or surrogate.
+The challenge imports only Mathlib and cannot access the R053 proof.
+
+The declaration dependencies are Vec3 and the true Euclidean radius;
+the Newtonian source and exact nonlinear differential force; the finite
+sum of such forces; the complete selected/omitted NG configuration; and
+the full coupled scenario and correlated-family structures.
+
+The sole proof hole is deliberately in the challenge, not in the
+substantive library. Solution imports the real R053 proof.
+
+This theorem remains conditional on common source-parameter and
+all-times geometric enclosures, not validated observed ephemerides.
 -/
 
-open Matrix WithLp InnerProductGeometry
-open scoped RealInnerProductSpace
+open scoped NNReal Topology
 
 namespace AsteroidPairs
 
-/-- Three Cartesian coordinates, represented as real functions on Fin 3. -/
 abbrev Vec3 := Fin 3 → ℝ
 
-/-- The Euclidean radius of a displacement vector (NOT the Pi/sup norm). -/
 noncomputable def euclideanRadius (q : Vec3) : ℝ :=
   Real.sqrt (q (Fin.castSucc (Fin.castSucc (Fin.last 0))) ^ 2 +
     q (Fin.castSucc (Fin.last 1)) ^ 2 +
     q (Fin.last 2) ^ 2)
 
-/-- A noncolliding relative state, with relative position and velocity. -/
-structure RelativeState where
-  separation : Vec3
-  velocity : Vec3
-  separation_ne_zero : separation ≠ 0
+structure NewtonianPointSource where
+  gravitationalParameter : ℝ
+  gravitationalParameter_nonneg : 0 ≤ gravitationalParameter
+  displacement : Vec3
+  displacement_ne_zero : displacement ≠ 0
 
-/-- Physical parameters and external differential accelerations.
-The tidal field can depend on time and relative position.
-The NG terms are arbitrary time-dependent vectors at this stage. -/
-structure RelativeModel where
+noncomputable def NewtonianPointSource.accelerationField
+    (c : NewtonianPointSource) (x : Vec3) : Vec3 :=
+  (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • x
+
+noncomputable def NewtonianPointSource.exactDifferentialAcceleration
+    (c : NewtonianPointSource) (q : Vec3) : Vec3 :=
+  c.accelerationField (c.displacement + q) -
+    c.accelerationField c.displacement
+
+noncomputable def NewtonianPointSource.finiteDifferentialAcceleration
+    (sources : List (ℝ → NewtonianPointSource)) (t : ℝ) (q : Vec3) : Vec3 :=
+  (sources.map (fun source =>
+    (source t).exactDifferentialAcceleration q)).sum
+
+structure NonGravitationalConfiguration where
+  firstSelected : Option (ℝ → Vec3)
+  secondSelected : Option (ℝ → Vec3)
+  firstOmitted : ℝ → Vec3
+  secondOmitted : ℝ → Vec3
+
+structure CoupledRelativeScenario where
   gravitationalConstant : ℝ
   firstMass : ℝ
   secondMass : ℝ
   gravitationalConstant_nonneg : 0 ≤ gravitationalConstant
   firstMass_nonneg : 0 ≤ firstMass
   secondMass_nonneg : 0 ≤ secondMass
-  tidal : ℝ → Vec3 → Vec3
-  ngFirst : ℝ → Vec3
-  ngSecond : ℝ → Vec3
+  referenceTime : ℝ
+  initialPhase : Vec3 × Vec3
+  initialPosition_ne_zero : initialPhase.1 ≠ 0
+  sources : List (ℝ → NewtonianPointSource)
+  initialSourceNoncollision :
+    ∀ source ∈ sources,
+      (source referenceTime).displacement + initialPhase.1 ≠ 0
+  nongravitational : NonGravitationalConfiguration
 
-/-- Mutual Newtonian relative acceleration, in the nonsingular
-domain used by RelativeState. -/
-noncomputable def RelativeModel.centralAcceleration
-    (p : RelativeModel) (s : RelativeState) : Vec3 :=
-  (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
-      (euclideanRadius s.separation) ^ 3) • s.separation
+structure CorrelatedRelativeAdmissibility where
+  scenarios : Set CoupledRelativeScenario
 
-/-- Relative equation's right-hand side:
-central mutual gravity + external differential gravity + differential NG force. -/
-noncomputable def RelativeModel.acceleration
-    (p : RelativeModel) (t : ℝ) (s : RelativeState) : Vec3 :=
-  p.centralAcceleration s + p.tidal t s.separation +
-    (p.ngSecond t - p.ngFirst t)
-
-/-- A genuine L² / Euclidean physical 3-vector. -/
-abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
-
-/-- Interpret Cartesian coordinates as a Euclidean-normed physical vector. -/
-def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal) q
-
-/-- Conditional end-to-end Euclidean exclusion of close-and-slow events
-for relative Newtonian, tidal and vector-NG dynamics. -/
-theorem RelativeModel.euclidean_excludes_close_slow
-    (p : RelativeModel)
-    (q v : ℝ → Vec3) (states : ℝ → RelativeState)
-    (window : Set ℝ) (t₀ : ℝ)
-    (d speedLimit hmin K T : ℝ)
-    (hd : 0 ≤ d) (hspeed : 0 ≤ speedLimit) (hK : 0 ≤ K)
-    (ht₀ : t₀ ∈ window)
-    (hconvex : Convex ℝ window)
-    (hsep : ∀ t ∈ window, (states t).separation = q t)
-    (hq : ∀ t ∈ window, HasDerivAt q (v t) t)
-    (hv : ∀ t ∈ window, HasDerivAt v (p.acceleration t (states t)) t)
-    (hbound : ∀ t ∈ window,
-      ‖toPhysicalVec3 (q t ⨯₃ p.tidal t (q t) +
-          q t ⨯₃ (p.ngSecond t - p.ngFirst t))‖ ≤ K)
-    (htime : ∀ t ∈ window, ‖t - t₀‖ ≤ T)
-    (hinit : hmin ≤ ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀)‖)
-    (hgap : d * speedLimit + K * T < hmin) :
-    ∀ t ∈ window,
-      ¬(‖toPhysicalVec3 (q t)‖ ≤ d ∧
-        ‖toPhysicalVec3 (v t)‖ ≤ speedLimit)
- := by
+/-- Comparator-selected candidate: statement copied exactly from R053.
+The formal hypotheses are not weakened or strengthened. -/
+theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz
+    (anchors : List Vec3)
+    (hanchors : ∀ anchor ∈ anchors, anchor ≠ 0)
+    (M : ℝ≥0) (N : ℕ) :
+    ∃ (ρ : ℝ) (L : ℝ≥0), 0 < ρ ∧
+      ∀ (a : CorrelatedRelativeAdmissibility)
+        (t₀ δt δq ε : ℝ),
+        0 < δt → 0 < δq → 0 ≤ ε → ε + δq ≤ ρ →
+        (∀ s ∈ a.scenarios, s.sources.length = N) →
+        (∀ s ∈ a.scenarios,
+          ∀ t ∈ Metric.ball t₀ δt,
+            ∀ source ∈ s.sources,
+              (source t).gravitationalParameter ≤ (M : ℝ)) →
+        (∀ s ∈ a.scenarios,
+          ∀ t ∈ Metric.ball t₀ δt,
+            ∀ source ∈ s.sources,
+              ∃ anchor ∈ anchors,
+                dist ((source t).displacement + s.initialPhase.1)
+                  anchor ≤ ε) →
+        ∀ s ∈ a.scenarios,
+          ∀ t ∈ Metric.ball t₀ δt,
+            (∀ q ∈ Metric.ball s.initialPhase.1 δq,
+              ∀ source ∈ s.sources,
+                (source t).displacement + q ≠ 0) ∧
+            LipschitzOnWith (N • (L * M))
+              (NewtonianPointSource.finiteDifferentialAcceleration s.sources t)
+              (Metric.ball s.initialPhase.1 δq) := by
   sorry
 
 end AsteroidPairs
