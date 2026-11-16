@@ -3,8 +3,8 @@
 This short orientation concerns **R053 alone**, the theorem proposed for
 Palomar. The [README](README.md) explains the mathematics and the
 [internal research ledger](research-ledger.json) preserves the history
-of the larger project without mixing that history into the registry
-metadata.
+of the larger project without mixing that history into the
+[registry metadata](formalization.yaml).
 
 ## Submission context
 
@@ -26,16 +26,6 @@ An empty scenario family or zero source count remains logically possible.
 The spatial norm is the Cartesian/Pi norm, not a physical Euclidean
 torque or validated orbital-error certificate.
 
-**Verification:** the substantive Lean proof and the *single-file,
-Mathlib-only* [`Challenge.lean`](Challenge.lean) passed full Lean
-compilation and independent NanoDa/con-ron Comparator checks in
-[Action #241](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43879553122)
-before [PR #41](https://github.com/alexodas/LeanAsteroidPairs/pull/41)
-was merged into `main`. This establishes the formal theorem relative to
-its premises, not a numerical method or its performance.
-[`Solution.lean`](Solution.lean) imports the substantive proof and
-[`comparator.json`](comparator.json) selects R053 alone.
-
 **Provenance and review:** **Alessandro Odasso** initiated and directs
 the research; **GPT-6** formulated and proved the conditional Lean
 theorem under that direction. Compilation and independent kernel
@@ -50,10 +40,3 @@ saving is provided. Finite-anchor uniformity may follow from familiar
 local C¹ regularity away from singularities; mathematical novelty and
 publication relevance remain for independent specialists to assess.
 
-**Before submission:** confirm the final-head CI of the current
-documentation-only PR, merge it if successful, publish the repository,
-choose the exact **40-character commit SHA**,
-and let the responsible maintainer submit using
-[Palomar's official form](https://submit.palomar-registry.org/).
-Palomar's mechanical and editorial checks are separate from our CI;
-Registry acceptance is not claimed.
