@@ -96,7 +96,7 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_of_clearance
     ‖(fderiv ℝ c.accelerationField x) h‖ ≤
       (M / d ^ 3) * ‖h‖ +
         (3 * M / d ^ 5) *
-          |⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ| * ‖x‖ := by
+          abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
   have hr : 0 < euclideanRadius x := lt_of_lt_of_le hd hclear
   have hmu5 : 0 ≤ 3 * c.gravitationalParameter /
       euclideanRadius x ^ 5 :=
@@ -123,13 +123,13 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_of_clearance
           ⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) • x‖ := norm_add_le _ _
     _ = (c.gravitationalParameter / euclideanRadius x ^ 3) * ‖h‖ +
         (3 * c.gravitationalParameter / euclideanRadius x ^ 5) *
-          |⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ| * ‖x‖ := by
+          abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
       simp only [norm_smul, Real.norm_eq_abs,
         habs3, abs_mul, abs_of_nonneg hmu5]
       ring
     _ ≤ (M / d ^ 3) * ‖h‖ +
           (3 * M / d ^ 5) *
-            |⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ| * ‖x‖ := by
+            abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
       have h3 :=
         mul_le_mul_of_nonneg_right hcoeff3 (norm_nonneg h)
       have h5 :=
