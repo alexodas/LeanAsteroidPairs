@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "LeanAsteroidPairs — formal verification of asteroid-pair convergence and exclusion windows",
-    "description": "Lean 4 formalization of conditional close-and-slow exclusion for pairs of Solar System small bodies. Forty-eight Lean-compiled results establish Euclidean angular-momentum and torque inequalities, conditional noncolliding local relative-motion existence/uniqueness, and exact Newtonian point-source tidal regularity. R048 provides a local uniform-in-time spatial Lipschitz bound for one continuously moving source. R015 is the only currently Comparator-selected theorem. No observationally calibrated encounter certificate or independently reviewed claim of originality follows.",
+    "description": "Lean 4 formalization of conditional close-and-slow exclusion for pairs of Solar System small bodies. Forty-eight Lean-compiled results establish Euclidean angular-momentum and torque inequalities, conditional noncolliding local relative-motion existence/uniqueness, and exact Newtonian point-source tidal regularity. R048 provides a local uniform-in-time spatial Lipschitz bound for one continuously moving source. R015 is the only currently Comparator-selected theorem. No observationally calibrated encounter certificate or independently reviewed claim of originality follows. R049 finite-source composition is proposed and pending verification, with no new observational certificate.",
     "authors": [
       "Alessandro Odasso (research direction and responsible project lead)"
     ],
@@ -38,7 +38,7 @@
     }
   ],
   "status": {
-    "scope": "R001–R048 prove conditional Euclidean close-and-slow exclusion and local noncolliding relative dynamics, including ODE existence/uniqueness under force-regularity premises and exact nonlinear Newtonian point-source calculus. R048 derives one local spatial Lipschitz constant valid across nearby times for a single source history; it does not cover uncertain families of planetary ephemerides. Calibrated observational/NG inputs, robust finite-window bounds and real-pair certificates remain open. M001 is in progress.",
+    "scope": "R001–R048 prove conditional Euclidean close-and-slow exclusion and local noncolliding relative dynamics, including ODE existence/uniqueness under force-regularity premises and exact nonlinear Newtonian point-source calculus. R048 derives one local spatial Lipschitz constant valid across nearby times for a single source history; it does not cover uncertain families of planetary ephemerides. Calibrated observational/NG inputs, robust finite-window bounds and real-pair certificates remain open. M001 is in progress. Proposed R049 would extend R048 to a finite fixed list of moving point-source histories; this contribution is pending full CI and is not selected for individual Comparator checking.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
