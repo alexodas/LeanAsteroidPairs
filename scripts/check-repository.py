@@ -85,13 +85,21 @@ if len(challenge.splitlines()) > 1000 or len(challenge.encode("utf-8")) > 100 * 
     issues.append("Palomar Challenge exceeds the 1000-line / 100 KiB cap")
 if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
     issues.append("Challenge must contain exactly one theorem placeholder")
-if re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge) != ["run_cmd do"]:
-    issues.append("Challenge must use only the single documented height bridge command")
-if not re.search(
-    r"run_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env \x60AsteroidPairs\.euclideanRadius 0",
+# Two imported-definition boundaries from the original substantive
+# source hierarchy. These hints affect only elaboration-time reducer
+# metadata; the independent Comparator checks all resulting declarations.
+expected_height_bridges = [
+    ("AsteroidPairs.euclideanRadius", "0"),
+    ("AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration", "0"),
+]
+observed_height_bridges = re.findall(
+    r"open Lean in\nrun_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env `([A-Za-z0-9_.]+) (\d+)",
     challenge,
-):
-    issues.append("missing or altered exact nonlogical reducibility-height bridge")
+)
+if observed_height_bridges != expected_height_bridges:
+    issues.append("missing or modified exact imported-definition height boundaries")
+if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
+    issues.append("only the two documented nonlogical height commands are allowed")
 if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.exists_uniform_arbitrary_family_anchored_lipschitz\b", challenge):
     issues.append("R053 theorem declaration missing from Challenge")
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.UniformAnchoredFamily"]:
