@@ -126,16 +126,21 @@ theorem NewtonianPointSource.accelerationField_fderiv_norm_le_of_clearance
           abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
       simp only [norm_smul, Real.norm_eq_abs,
         habs3, abs_mul, abs_of_nonneg hmu5]
-      ring
     _ ≤ (M / d ^ 3) * ‖h‖ +
           (3 * M / d ^ 5) *
             abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
       have h3 :=
         mul_le_mul_of_nonneg_right hcoeff3 (norm_nonneg h)
-      have h5 :=
-        mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right hcoeff5 (abs_nonneg _))
-          (norm_nonneg x)
+      have hinner :
+          0 ≤ abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) :=
+        abs_nonneg _
+      have h5 :
+          (3 * c.gravitationalParameter / euclideanRadius x ^ 5) *
+              abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ ≤
+            (3 * M / d ^ 5) *
+              abs (⟪toPhysicalVec3 x, toPhysicalVec3 h⟫_ℝ) * ‖x‖ := by
+        apply mul_le_mul_of_nonneg_right _ (norm_nonneg x)
+        exact mul_le_mul_of_nonneg_right hcoeff5 hinner
       exact add_le_add h3 h5
 
 end AsteroidPairs
