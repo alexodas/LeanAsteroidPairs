@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "AsteroidPairs.RelativeModel.euclidean_excludes_close_slow"
+    "AsteroidPairs.CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz"
   ],
   "definition_names": [],
   "permitted_axioms": [
