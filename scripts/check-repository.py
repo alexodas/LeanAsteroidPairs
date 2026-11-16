@@ -25,7 +25,15 @@ if "verification" in meta.get("status", {}):
     issues.append("status.verification is not part of the official standard")
 if not meta.get("project", {}).get("authors") or not meta.get("sources") or not meta.get("automation", {}).get("methods") or not meta.get("review", {}).get("status"):
     issues.append("missing required Palomar provenance/automation/review data")
-expected = ["AsteroidPairs.RelativeModel.euclidean_excludes_close_slow"]
+# The active, singular Comparator selection must agree with the append-only
+# result ledger. Historical checks remain recorded but are not active.
+expected = [
+    row.get("lean")
+    for row in ledger.get("research_results", [])
+    if row.get("verification") in ("compiled-and-comparator", "pending-comparator")
+]
+if len(expected) != 1:
+    issues.append("exactly one active Comparator result is required")
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
@@ -44,11 +52,49 @@ challenge = (root / "Challenge.lean").read_text()
 solution = (root / "Solution.lean").read_text()
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M) != ["Mathlib"]:
     issues.append("Challenge must import only Mathlib")
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.AngularMomentum", "AsteroidPairs.RelativeDynamics", "AsteroidPairs.AngularMomentumEvolution", "AsteroidPairs.AngularMomentumBudget", "AsteroidPairs.EuclideanGeometry"]:
+if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.UniformAnchoredFamily"]:
     issues.append("Solution must import substantive proof module")
 for theorem in expected:
     if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
+# Guard the exact R053 challenge surface, not just the theorem name:
+# no silently pruned source fields, artificial opaque substitutes or
+# weakened hypotheses. Independent kernels still decide proof validity.
+def exact_declaration(path, marker):
+    source = (root / path).read_text(encoding="utf-8")
+    start = source.find(marker)
+    if start < 0:
+        issues.append(f"source declaration not found in {path}: {marker}")
+        return ""
+    end = source.find("\n\n", start)
+    if end < 0:
+        issues.append(f"source declaration boundary not found in {path}: {marker}")
+        return ""
+    return source[start:end].strip()
+
+challenge_declarations = [
+    ("AsteroidPairs/RelativeDynamics.lean", "abbrev Vec3 := Fin 3 → ℝ"),
+    ("AsteroidPairs/RelativeDynamics.lean", "noncomputable def euclideanRadius"),
+    ("AsteroidPairs/NewtonianPointSourceTide.lean", "structure NewtonianPointSource where"),
+    ("AsteroidPairs/NewtonianPointSourceTide.lean", "noncomputable def NewtonianPointSource.accelerationField"),
+    ("AsteroidPairs/NewtonianPointSourceTide.lean", "noncomputable def NewtonianPointSource.exactDifferentialAcceleration"),
+    ("AsteroidPairs/FinitePointSourceTide.lean", "noncomputable def NewtonianPointSource.finiteDifferentialAcceleration"),
+    ("AsteroidPairs/ConfigurableNG.lean", "structure NonGravitationalConfiguration where"),
+    ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CoupledRelativeScenario where"),
+    ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CorrelatedRelativeAdmissibility where"),
+]
+for file_path, marker in challenge_declarations:
+    exact = exact_declaration(file_path, marker)
+    if exact and exact not in challenge:
+        issues.append(f"Challenge definition differs from source: {file_path} / {marker}")
+
+r053_source = (root / "AsteroidPairs/UniformAnchoredFamily.lean").read_text(encoding="utf-8")
+r053_marker = "theorem CorrelatedRelativeAdmissibility.exists_uniform_arbitrary_family_anchored_lipschitz"
+r053_start = r053_source.find(r053_marker)
+r053_end = r053_source.find(" := by", r053_start) if r053_start >= 0 else -1
+if r053_start < 0 or r053_end < 0 or r053_source[r053_start:r053_end] not in challenge:
+    issues.append("R053 Challenge theorem statement differs from substantive source")
+
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
 imports = re.findall(r"^(?:public\s+)?import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)
 expectedImports = ["AsteroidPairs." + str(p.relative_to(root / "AsteroidPairs").with_suffix("")).replace("/", ".") for p in modules]
