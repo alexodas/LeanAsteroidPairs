@@ -25,7 +25,7 @@ source families remain to be formalized. A bound on coefficients alone
 must not be advertised as a complete Lipschitz certificate.
 -/
 
-open scoped NNReal Topology
+open scoped NNReal Topology InnerProductSpace
 
 namespace AsteroidPairs
 
