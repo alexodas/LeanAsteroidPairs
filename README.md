@@ -833,8 +833,11 @@ nonlinear Newtonian differential force across all admitted correlated
 scenario families. The formal proof and eleven preliminary derivative/
 geometry/norm lemmas compiled; R058 then passed both independent
 NanoDa and con-ron kernels in Action #293.
-A previously discussed sharper `2√3*N*M/d³` is an
-**unproved** candidate; it is not R058's bound.
+Future results may instead keep the unit-field coefficient `L`
+abstract via R055, without fixing a numerical value in advance.
+The separately proved sharp universal constant `C₃` is an optional
+later instantiation, as documented in the parametric-continuation
+section above; it does not change R058's verified factor 10.
 
 **Palomar integration:** The one-file Mathlib-only R058 Challenge, Solution, sole-target Comparator, R058-only metadata, PALOMAR notes, README and 58-result historical ledger were incorporated by merged PR #44. The R058 theorem passed independent checks at commit `60cc27d3e07f5b73004755742c862b14562bd9ee` in Action #293, and its final PR head `565776b00487cb7b746df7a7d722c529542a83c6` passed the complete workflow in Action #299, before merging on 16 November 2026 at 20:19 UTC. R053's separate independent verification remains historical.
 
