@@ -7,35 +7,34 @@
 **LeanAsteroidPairs is an AI-developed mathematical formalization project led by a human research question.** Alessandro Odasso proposed the research direction and guides the project to investigate what large language models (LLMs) can contribute to scientific research. **OpenAI GPT-6** formulated and formalized the current conditional theorems in Lean 4, and prepared the initial verification infrastructure in response to that direction. Odasso remains the human project lead and is responsible for deciding how the research proceeds.
 
 The scientific goal is to make **rigorous, explicitly model-conditional
-decisions about possible encounters of two asteroids** on specified
-past or future time windows, including windows disjoint from a common
-observational epoch `t₀`. Two event questions must remain distinct:
+decisions about asteroid-pair encounters** on specified past or future
+time windows, including windows disjoint from the common observational
+epoch `t₀`. The following table distinguishes the **event being
+tested** from the two possible *positive certificates*. Each statement
+is relative to a specified physical model and its admitted scenarios:
 
-- **Close-and-slow encounter (especially in the past):** did the
-  modeled pair ever reach both a small relative separation `≤ R`
-  and a small relative speed `≤ V`? Such an encounter may be
-  compatible with a common progenitor, but by itself **does not
-  establish a shared origin or a fragmentation history**.
-- **Geometric collision (especially in the future):** did the pair
-  reach relative separation `≤ R` **regardless of relative speed**?
-  Excluding close-and-slow encounters alone does not exclude
-  high-speed collisions. The corresponding questions may also be
-  asked in the opposite time direction.
+| Window / event | Event to test at some time in the window | **Exclusion certified** | **Existence certified** |
+| --- | --- | --- | --- |
+| **Past — close and slow** | Separation `‖q‖₂ ≤ R_enc` **and** relative speed `‖v‖₂ ≤ V` | No admitted scenario has such an encounter in that window; this rules out **only** a common-origin hypothesis requiring that event there | At least one admitted scenario has a close-and-slow encounter; **common ancestry is not proved** |
+| **Future — close encounter** | Separation `‖q‖₂ ≤ R_enc`, at **any** speed | Every admitted scenario stays farther than `R_enc` throughout that window | At least one admitted scenario approaches within `R_enc`; occurrence in the real system is **not guaranteed** |
+| **Future — collision** | Separation `‖q‖₂ ≤ R_coll`, at **any** speed, for a specified geometric body model | Every admitted scenario avoids geometric collision throughout that window | At least one admitted scenario reaches the modeled collision condition; this is **not a certain real-world impact** |
 
-For **each explicitly defined event, time window and admissible
-physical/uncertainty model**, the intended theorem-backed interface
-has three logically different outcomes:
+Here `q` and `v` are relative position and velocity measured with
+the physical Euclidean norm; `R_enc` is a caller-chosen encounter
+threshold. For spherical bodies, `R_coll` can be the sum of their
+physical radii; non-spherical bodies require a more accurate geometric
+model. If `R_enc ≥ R_coll`, excluding close encounters implies
+collision exclusion, **not conversely**. Either kind of event can also
+be studied in the opposite time direction.
 
-1. **Excluded:** a proven universal bound rules out the event
-   for **every** admitted scenario throughout that window.
-2. **Existential event certified:** a separate existence proof
-   establishes the event for **at least one** admitted scenario
-   at a time inside the window. This is not a prediction for every
-   scenario, a proof of actual common ancestry, or a calibrated
-   probability.
-3. **Indeterminate:** neither exclusion nor existence has been
-   certified. Failure to exclude must **not** be described as
-   proof that an encounter occurred or is physically possible.
+**Three possible answers:** An **exclusion** is universal over
+*every* admitted scenario and *every* time in the window.
+An **existence certificate** proves an event for *at least one*
+admitted scenario at *some* time in the window and needs a separate
+existence theorem. **Indeterminate** means neither claim has been
+certified; failure of an exclusion test is **not** evidence of
+existence. A modeled past close-and-slow encounter is compatible with
+but never by itself proves a common progenitor.
 
 The motivating real-world pair is
 [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589).
@@ -903,29 +902,46 @@ interval, or the theorem must explicitly assume an appropriate
 existence and safety certificate. Noncollision and valid force
 enclosures are not consequences of choosing `T₁,T₂`.
 
-There are **two distinct questions**, with different proof obligations:
+### Exclusion/encounter certificate matrix
 
-1. **Past-window common-origin encounter exclusion:** Prove that no
-   admitted scenario reaches *both* Euclidean separation `≤ R` and
-   relative speed `≤ V` within a specified past window. This can
-   refute a **specific common-origin hypothesis that necessarily
-   requires such an encounter in that window**; it cannot by itself
-   rule out a shared origin at another epoch or under a different
-   physical event model. R001/R002 and Euclidean torque bounds are
-   the natural starting point.
-2. **Future-window close-approach exclusion:** Prove separation
-   `> R` throughout a specified future window **regardless of
-   relative speed**. The caller chooses `R` as a close-approach
-   threshold; choosing an appropriate physical collision radius
-   would specialize this to collision exclusion. Close-and-slow
-   exclusion alone is insufficient for this goal.
+The following matrix states the distinct future proof obligations
+for a window `W` and the whole admitted scenario set `S`. Write
+`q_s(t)` for relative position and `v_s(t)` for relative velocity.
+All norms below are physical Euclidean norms.
 
-Both event definitions may also be considered in the opposite time
-direction. The two proof obligations are deliberately different.
+| Priority / direction | Event `E(s,t)` | **Universal exclusion** to establish first | **Existential event certificate** (later M004) |
+| --- | --- | --- | --- |
+| **1. Past: close-and-slow** | `‖q_s(t)‖₂ ≤ R_enc ∧ ‖v_s(t)‖₂ ≤ V` | `∀ s ∈ S, ∀ t ∈ W₋, ¬E(s,t)` | `∃ s ∈ S, ∃ t ∈ W₋, E(s,t)` |
+| **2. Future: close encounter** | `‖q_s(t)‖₂ ≤ R_enc` (no speed limit) | `∀ s ∈ S, ∀ t ∈ W₊, ¬E(s,t)` | `∃ s ∈ S, ∃ t ∈ W₊, E(s,t)` |
+| **3. Future: collision** | `‖q_s(t)‖₂ ≤ R_coll` (geometry-dependent) | `∀ s ∈ S, ∀ t ∈ W₊, ¬E(s,t)` | `∃ s ∈ S, ∃ t ∈ W₊, E(s,t)` |
 
-An inconclusive test means **indeterminate**, not that an encounter
-exists or that a common progenitor has been demonstrated. Conversely,
-an encounter certificate requires a distinct existence proof (M004).
+The **third output is indeterminate**, whenever neither column has
+a valid proof. A single nominal state or a sampled clone is a
+singleton scenario case; all-pass finite clones do not prove
+universal exclusion over an unsampled continuous uncertainty set.
+When the modeled source family is empty, universal statements may
+be vacuous: useful exclusion certificates must include
+non-vacuity/observational admissibility checks.
+
+**Past interpretation:** Excluding close-and-slow encounters in
+`W₋` refutes a *specified* common-origin hypothesis only when
+that hypothesis requires such an encounter in `W₋`. An existential
+close-and-slow certificate does not prove fragmentation or
+actual shared ancestry. **Future interpretation:** Close encounter
+and collision are different event predicates. With
+`R_enc ≥ R_coll`, close-encounter exclusion is stronger than
+collision exclusion. For spherical bodies the geometric collision
+threshold may be their summed radii; physical impact claims for
+irregular bodies or more detailed physics need a suitable model.
+Both tests may also be formulated with the opposite time direction.
+
+These are **proposed research targets, not currently proved
+end-to-end certificates**. Priority is on the two Exclusion
+Windows tests, with collision as the more specific future
+threshold and positive existential results deferred to M004.
+The connecting interval from `t₀` to a disjoint `W` must
+have justified trajectory existence, safety and force bounds.
+An insufficient bound yields `indeterminate`, not an event.
 
 ### Data and proof strategy — from nominal to correlated uncertainty
 
@@ -1032,10 +1048,12 @@ initial-state families:
   requires the specified encounter during that window**. The
   R001/R002 exclusion chain plus M002's initial `H_min` and
   angular-momentum variation `B_W` provide a starting point.
-- **Future:** exclude any close approach (`‖q‖₂ ≤ R`) during the
-  chosen future window, **without a speed restriction**.
-  This requires its own separation criterion; the angular-momentum
-  close-and-slow test does not suffice.
+- **Future:** exclude any close approach (`‖q‖₂ ≤ R_enc`)
+  during the chosen future window, **without a speed restriction**.
+  A collision exclusion uses a separate modeled geometric threshold
+  `R_coll`, possibly smaller than `R_enc`; both are specializations
+  of a distance-only event, not of the close-and-slow test.
+  A separate separation criterion is required.
 
 For either direction, ensure solutions and force bounds connect
 `t₀` to the possibly disjoint target window. Seek useful analytic
@@ -1052,8 +1070,10 @@ exclusion theorems take priority over M004's existential objective.
 
 **Separate mathematical obligation:** develop an *existential*
 certificate of an admitted trajectory and an event time inside
-a chosen window, possibly via verified analytic comparison/enclosure
-methods that avoid full numerical propagation when feasible.
+a chosen window, for each explicitly chosen event predicate
+(past close-and-slow, future close encounter, or modeled collision),
+possibly via verified analytic comparison/enclosure methods that
+avoid full numerical propagation when feasible.
 Failure to exclude, a clone's inconclusive bound, or closeness
 alone is **not** an existence proof. A certified close-and-slow
 encounter is not automatically proof of a common progenitor:
