@@ -6,9 +6,60 @@
 
 **LeanAsteroidPairs is an AI-developed mathematical formalization project led by a human research question.** Alessandro Odasso proposed the research direction and guides the project to investigate what large language models (LLMs) can contribute to scientific research. **OpenAI GPT-6** formulated and formalized the current conditional theorems in Lean 4, and prepared the initial verification infrastructure in response to that direction. Odasso remains the human project lead and is responsible for deciding how the research proceeds.
 
-The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.” The downstream M006 target is an uncertainty-aware common-origin decision interface; posterior probabilities, if estimated, require a separately calibrated statistical model and cannot be equated with formal dynamical certificates.
+The scientific goal is to make **rigorous, explicitly model-conditional
+decisions about possible encounters of two asteroids** on specified
+past or future time windows, including windows disjoint from a common
+observational epoch `t₀`. Two event questions must remain distinct:
 
-**Near-term research direction (not yet achieved):** derive analytic, theorem-backed exclusion certificates on prescribed past or future time windows, including windows disjoint from the observational epoch, from nominal orbital states and, where possible, certified covariance-aware initial-state sets. A later program could apply the same criteria to individual orbital clones without integrating their trajectories whenever the required force bounds can be certified. The updated [roadmap](#roadmap--next-research-theorems-and-applications-not-yet-demonstrated) distinguishes close-and-slow encounter exclusion, geometric collision exclusion and genuine existential encounter certificates.
+- **Close-and-slow encounter (especially in the past):** did the
+  modeled pair ever reach both a small relative separation `≤ R`
+  and a small relative speed `≤ V`? Such an encounter may be
+  compatible with a common progenitor, but by itself **does not
+  establish a shared origin or a fragmentation history**.
+- **Geometric collision (especially in the future):** did the pair
+  reach relative separation `≤ R` **regardless of relative speed**?
+  Excluding close-and-slow encounters alone does not exclude
+  high-speed collisions. The corresponding questions may also be
+  asked in the opposite time direction.
+
+For **each explicitly defined event, time window and admissible
+physical/uncertainty model**, the intended theorem-backed interface
+has three logically different outcomes:
+
+1. **Excluded:** a proven universal bound rules out the event
+   for **every** admitted scenario throughout that window.
+2. **Existential event certified:** a separate existence proof
+   establishes the event for **at least one** admitted scenario
+   at a time inside the window. This is not a prediction for every
+   scenario, a proof of actual common ancestry, or a calibrated
+   probability.
+3. **Indeterminate:** neither exclusion nor existence has been
+   certified. Failure to exclude must **not** be described as
+   proof that an encounter occurred or is physically possible.
+
+The motivating real-world pair is
+[(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589).
+The research seeks analytic sufficient conditions from nominal orbital
+states at a common epoch and, where possible, rigorous correlated
+uncertainty regions informed by full observational covariance.
+A later evaluator may apply the same criteria to orbital clones
+without numerical orbit-by-orbit integration **when the required
+dynamical and force bounds can be certified**; passing a finite
+sample of clones is not universal certification of a continuous
+uncertainty family. The statistical meaning of covariance and any
+posterior probability of common ancestry require separately
+justified observational and probabilistic assumptions.
+
+**Current status:** The R001–R058 results supply formal conditional
+dynamical foundations, including exclusion and Lipschitz tools,
+but **no actual asteroid-pair encounter, collision, common progenitor
+or nontrivial time-window exclusion has yet been certified from
+observations**. The immediate goal is to develop useful
+simulation-independent criteria for prescribed past/future windows;
+then extend them from nominal data to covariance-aware scenario
+families and eventually a reusable decision program.
+See the [roadmap](#roadmap--next-research-theorems-and-applications-not-yet-demonstrated)
+for the separate proof obligations and open physical inputs.
 
 
 ## Palomar submission focus — R058 (independently verified)
