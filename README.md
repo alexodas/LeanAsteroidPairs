@@ -169,7 +169,7 @@ inputs, establish mathematical novelty or constitute Palomar acceptance.
 
 ## Results acquired and under verification — cumulative research ledger
 
-This section preserves all 58 compiled results, their exact Lean sources and individual verification histories. **Keep prior entries when adding future results**, distinguishing a mathematical implication, a compiled lemma, an independently checked statement, and a physically instantiated certificate.
+This section catalogs all 58 Lean-compiled results (R001–R058), with their exact theorem names, source files and relevant verification status. Earlier detailed run histories are retained where recorded here, in `research-ledger.json` and in GitHub Actions; the list is **not** a complete per-theorem CI chronology. **Keep prior entries when adding future results**, distinguishing a conditional mathematical implication, a compiled lemma, an individually Comparator-checked statement and an observationally instantiated certificate.
 
 <!-- RESULT:R001 -->
 ### R001 — Conditional angular-momentum exclusion
@@ -318,9 +318,9 @@ Establishes coherent angular-momentum differentiation for a noncolliding relativ
 <!-- RESULT:R017 -->
 ### R017 — Euclidean finite-window noncollision from a speed/separation gap
 
-Sufficient separation relative to a speed bound guarantees short-window noncollision.
+A sufficient initial separation margin combined with a uniform Euclidean speed bound excludes **coincidence of the asteroid centers** on any convex time window containing `t₀` and satisfying the stated time-radius bound. The estimate uses `|t - t₀|`, so it applies to the **past, future, or both**.
 
-**Why useful:** Creates a practical mathematical safety condition. **Limit:** Speed bound must be justified.
+**Why useful:** R017 supplies an existing conditional, bidirectional separation tool. Its preparatory theorem `euclidean_separation_lower_bound` also supports a future close-approach threshold `R_enc > 0`, but R017's selected theorem itself proves only `q(t) ≠ 0`. **Limit:** A valid speed envelope over the complete connecting interval, a trajectory meeting the derivative hypotheses and an initial margin remain assumptions; no bound is extracted from observed orbital elements or covariance, and no physical-radius collision exclusion follows from `q(t) ≠ 0` alone.
 
 **Lean:** `AsteroidPairs.euclidean_noncollision_of_speed_gap` · **Source:** [`AsteroidPairs/Noncollision.lean`](AsteroidPairs/Noncollision.lean).
 
@@ -518,7 +518,7 @@ Proves positive-distance scaling laws of Newtonian acceleration.
 
 Computes the scalar radial factor's derivative along its radial direction.
 
-**Why useful:** First explicit scalar derivative component. **Limit:** Not yet the full derivative.
+**Why useful:** First explicit scalar derivative component. **Limit:** This result covers only the radial direction; the full scalar derivative is established later in R042.
 
 **Lean:** `AsteroidPairs.NewtonianPointSource.radialCoefficient_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
@@ -527,7 +527,7 @@ Computes the scalar radial factor's derivative along its radial direction.
 
 Computes the vector acceleration derivative in the radial direction.
 
-**Why useful:** Links scaling to real acceleration. **Limit:** Not yet the full Jacobian.
+**Why useful:** Links scaling to real acceleration. **Limit:** This result covers only the radial direction; the full vector derivative and Jacobian identification follow in R043–R044.
 
 **Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_self` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
@@ -554,7 +554,7 @@ Computes the inverse-cube scalar derivative in any direction.
 
 Computes the full vector acceleration derivative and its differential-force counterpart.
 
-**Why useful:** Supports exact nonlinear linearization. **Limit:** No finite error bound yet.
+**Why useful:** Supports exact nonlinear linearization. **Limit:** R043 alone does not establish a finite first-order error estimate; the subsequent local epsilon–delta error bound is R045.
 
 **Lean:** `AsteroidPairs.NewtonianPointSource.accelerationField_fderiv_full` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
@@ -590,7 +590,7 @@ Proves time continuity of the exact differential force from a moving source at a
 
 Obtains a shared collision-free time–space neighborhood and joint force continuity.
 
-**Why useful:** Provides a common safe region for further analysis. **Limit:** No uniform spatial Lipschitz bound yet.
+**Why useful:** Provides a common safe region for further analysis. **Limit:** R047 itself establishes joint continuity, not a spatial Lipschitz estimate; the local time-uniform single-source estimate is proved subsequently in R048.
 
 **Lean:** `AsteroidPairs.NewtonianPointSource.exists_safe_spacetime_cylinder` · **Source:** [`AsteroidPairs/NewtonianPointSourceTide.lean`](AsteroidPairs/NewtonianPointSourceTide.lean).
 
@@ -880,8 +880,9 @@ milestones M001–M006 and the full R001–R058 result history. The **primary
 research priority is Exclusion Windows (M002–M003)**: proof-based
 decisions on specified past or future time windows from orbital data at a
 reference epoch. Positive existential encounter certificates (M004)
-remain a distinct, subsequent line of research. The aim is to obtain mathematically checkable sufficient
-conditions without integrating large ensembles of numerical trajectories.
+remain a distinct, subsequent line of research. The aim is to obtain
+mathematically checkable sufficient conditions without integrating
+large ensembles of numerical trajectories.
 This is a research objective, not an achieved simulation-free asteroid
 certificate. Some windows will inevitably remain undecided; rigorous
 force bounds or verified computations may still be necessary.
@@ -991,7 +992,10 @@ guarantee for the actual Solar System.
 
 **In progress; substantial mathematical infrastructure exists.**
 R006–R049 develop relative dynamics, torque identities, Euclidean
-geometry, local ODE analysis and exact Newtonian tidal differentiation;
+geometry, local ODE analysis and exact Newtonian tidal differentiation.
+In particular, **R017** already proves a conditional, bidirectional
+center-noncoincidence test from a Euclidean speed bound, but it does
+not derive the speed bound from orbital data;
 R050–R057 develop configurable/omitted NG forces, jointly correlated
 scenarios, safe geometric domains, generic Lipschitz transfer and
 per-scenario local solutions. **R058** derives the explicit
@@ -1040,7 +1044,12 @@ conditional omitted-NG bounds; missing planetary/NG effects are not zero.
 **Highest-priority downstream objective: Exclusion Windows.** Develop
 two complementary, non-vacuous and checkable sufficient criteria
 from common-epoch nominal data, later generalized to correlated
-initial-state families:
+initial-state families. **Reuse existing conditional tools:** R001/R002
+and R015 for close-and-slow exclusion; R017 and its
+`euclidean_separation_lower_bound` lemma for a basic past/future
+distance estimate. The new work must supply *usable* certified
+initial-data/force/speed margins, not rebrand those assumptions as
+derived observational results.
 
 - **Past:** exclude every close-and-slow event (`‖q‖₂ ≤ R` and
   `‖v‖₂ ≤ V`) during the chosen past window. Interpret this as
@@ -1053,7 +1062,12 @@ initial-state families:
   A collision exclusion uses a separate modeled geometric threshold
   `R_coll`, possibly smaller than `R_enc`; both are specializations
   of a distance-only event, not of the close-and-slow test.
-  A separate separation criterion is required.
+  R017's preparatory estimate suggests the conditional threshold
+  `‖q(t₀)‖₂ > R_enc + V_max*T₁` if a speed limit `V_max`
+  is certified **on the complete connecting convex interval**
+  (including `t₀`); R017 itself establishes only `q ≠ 0`.
+  A reusable, threshold-aware theorem and, crucially, a way to
+  certify a useful speed bound from initial/model data remain open.
 
 For either direction, ensure solutions and force bounds connect
 `t₀` to the possibly disjoint target window. Seek useful analytic
@@ -1100,12 +1114,12 @@ desired **primary proof mechanism**. Neither a new astronomical
 discovery nor a runtime advantage has been established.
 
 <!-- ROADMAP:M006 -->
-### M006 — Deliver an uncertainty-aware common-origin decision interface
+### M006 — Deliver an uncertainty-aware asteroid-encounter and common-origin decision interface
 
 **Open downstream software objective; not a current Lean theorem or
 implemented decision tool.** Aim for **one theorem-backed evaluator**
 that takes common-epoch orbital/state data, reference frame, time
-direction and `T₁,T₂`, event thresholds `R,V`, selected gravity
+direction and `T₁,T₂`, event thresholds `R_enc,R_coll,V`, selected gravity
 and NG parameters, their enclosures, and any certified force or
 Lipschitz constants required by the particular theorem.
 
