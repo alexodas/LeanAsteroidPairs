@@ -54,10 +54,16 @@ justified observational and probabilistic assumptions.
 dynamical foundations, including exclusion and Lipschitz tools,
 but **no actual asteroid-pair encounter, collision, common progenitor
 or nontrivial time-window exclusion has yet been certified from
-observations**. The immediate goal is to develop useful
-simulation-independent criteria for prescribed past/future windows;
-then extend them from nominal data to covariance-aware scenario
-families and eventually a reusable decision program.
+observations**. **The first research priority is Exclusion Windows:** seek certified
+conditions ruling out a required close-and-slow common-origin encounter
+within a specified past window, or ruling out any close approach below
+a specified separation threshold within a future window, regardless
+of speed. A past-window exclusion is incompatible only with a
+common-origin hypothesis that actually requires such an encounter
+inside that window; it is not a global proof of unrelated origins.
+Whether the criteria will decide many real windows remains an
+open empirical and mathematical question. Begin with nominal data,
+then seek covariance-aware guarantees and a reusable evaluator.
 See the [roadmap](#roadmap--next-research-theorems-and-applications-not-yet-demonstrated)
 for the separate proof obligations and open physical inputs.
 
@@ -871,9 +877,11 @@ scenario time intervals have not been derived.
 ## Roadmap — next research theorems and applications (not yet demonstrated)
 
 **Research direction, updated 20 November 2026:** Retain the six existing
-milestones M001–M006 and the full R001–R058 result history, but prioritize
-**proof-based decisions on specified time windows from orbital data at a
-reference epoch**. The aim is to obtain mathematically checkable sufficient
+milestones M001–M006 and the full R001–R058 result history. The **primary
+research priority is Exclusion Windows (M002–M003)**: proof-based
+decisions on specified past or future time windows from orbital data at a
+reference epoch. Positive existential encounter certificates (M004)
+remain a distinct, subsequent line of research. The aim is to obtain mathematically checkable sufficient
 conditions without integrating large ensembles of numerical trajectories.
 This is a research objective, not an achieved simulation-free asteroid
 certificate. Some windows will inevitably remain undecided; rigorous
@@ -897,16 +905,23 @@ enclosures are not consequences of choosing `T₁,T₂`.
 
 There are **two distinct questions**, with different proof obligations:
 
-1. **Close-and-slow encounter exclusion (past or future):** Prove that no
-   admissible scenario has *both* Euclidean separation `≤ R` and
-   relative speed `≤ V` at any time in the chosen window. This
-   targets an encounter compatible with, but not sufficient to prove,
-   a possible common-origin history. Existing R001/R002 and the
-   Euclidean torque framework are the starting point.
-2. **Geometric collision exclusion (especially future):** Prove
-   separation `> R` throughout the window **at any relative speed**.
-   A close-and-slow exclusion alone cannot establish this stronger
-   assertion; a separate criterion must be developed.
+1. **Past-window common-origin encounter exclusion:** Prove that no
+   admitted scenario reaches *both* Euclidean separation `≤ R` and
+   relative speed `≤ V` within a specified past window. This can
+   refute a **specific common-origin hypothesis that necessarily
+   requires such an encounter in that window**; it cannot by itself
+   rule out a shared origin at another epoch or under a different
+   physical event model. R001/R002 and Euclidean torque bounds are
+   the natural starting point.
+2. **Future-window close-approach exclusion:** Prove separation
+   `> R` throughout a specified future window **regardless of
+   relative speed**. The caller chooses `R` as a close-approach
+   threshold; choosing an appropriate physical collision radius
+   would specialize this to collision exclusion. Close-and-slow
+   exclusion alone is insufficient for this goal.
+
+Both event definitions may also be considered in the opposite time
+direction. The two proof obligations are deliberately different.
 
 An inconclusive test means **indeterminate**, not that an encounter
 exists or that a common progenitor has been demonstrated. Conversely,
@@ -1006,24 +1021,31 @@ conditional omitted-NG bounds; missing planetary/NG effects are not zero.
 <!-- ROADMAP:M003 -->
 ### M003 — Certify nontrivial excluded windows
 
-**First proposed downstream theorem target:** for an arbitrary
-prescribed past or future window, establish sufficient, checkable
-conditions on the nominal initial state (then on a general admitted
-state family) ensuring **no close-and-slow encounter** throughout
-that window. Use M002's `H_min` and `B_W` and the existing R001/R002
-exclusion chain; do not merely restate their assumed budget as a
-new observational certificate. Favor analytic inequalities and
-rigorous enclosures over numerical orbit propagation wherever
-possible; evaluate whether they remain useful for windows remote
-from `t₀` rather than just for adjacent time intervals.
+**Highest-priority downstream objective: Exclusion Windows.** Develop
+two complementary, non-vacuous and checkable sufficient criteria
+from common-epoch nominal data, later generalized to correlated
+initial-state families:
 
-Pursue **separately** a criterion excluding geometric collision
-regardless of speed. Only label a window `excluded` when its exact
-hypotheses, event definition, time connection and full uncertainty
-quantifiers are satisfied. A failed or overly conservative estimate
-returns `indeterminate`, not `possible` or `collision`.
-A nontrivial, non-vacuous window is required before claiming progress
-toward a physical exclusion.
+- **Past:** exclude every close-and-slow event (`‖q‖₂ ≤ R` and
+  `‖v‖₂ ≤ V`) during the chosen past window. Interpret this as
+  incompatible with a common-origin model **only if that model
+  requires the specified encounter during that window**. The
+  R001/R002 exclusion chain plus M002's initial `H_min` and
+  angular-momentum variation `B_W` provide a starting point.
+- **Future:** exclude any close approach (`‖q‖₂ ≤ R`) during the
+  chosen future window, **without a speed restriction**.
+  This requires its own separation criterion; the angular-momentum
+  close-and-slow test does not suffice.
+
+For either direction, ensure solutions and force bounds connect
+`t₀` to the possibly disjoint target window. Seek useful analytic
+inequalities and rigorous enclosures without orbit-by-orbit
+numerical integration, but allow the result `indeterminate` when
+the certified margins are insufficient. Test actual decisiveness
+on non-vacuous, physically meaningful scenarios before claiming
+that exclusions will be frequent. Do not relabel an assumed torque
+budget as an observationally derived certificate. These two
+exclusion theorems take priority over M004's existential objective.
 
 <!-- ROADMAP:M004 -->
 ### M004 — Certify genuinely possible windows
