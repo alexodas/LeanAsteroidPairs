@@ -723,6 +723,49 @@ This is formal verification, not observational certification or peer review.
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors` ·
 **Source:** [`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`](AsteroidPairs/QuantitativeNewtonianLipschitz.lean).
 
+### Proposed R058 follow-up — sharp Cartesian coefficient from Palomar (not yet formalized here)
+
+A separate Lean 4 development,
+[NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
+([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
+[Palomar Registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
+proves the sharp **universal** dimensionless Cartesian maximum-norm
+coefficient `C₃ ≈ 2.5775644212` for Newtonian point-source gravity.
+The exact constant is characterized by a scalar maximization, rather
+than by its decimal approximation. Its global theorem allows arbitrary
+source locations and requires Cartesian clearance `d > 0` at both
+evaluation points for every source; the connecting segment need not
+avoid the excluded cubes.
+
+**Candidate continuation of R058:** The existing R058 result uses
+`10*N*M/d³`, where `M` caps each source's nonnegative gravitational
+parameter (and therefore already includes `G`). Its anchor and
+enclosure premises provide Cartesian/Pi clearance on the relevant
+source-relative position balls. This motivates a new proof target
+with the tighter coefficient
+
+```math
+L_{\mathrm{candidate}} = \frac{C_3\,N\,M}{d^3}
+```
+
+uniformly over the same admitted times and complete correlated
+scenarios. The universal numerical factor would be about
+`10/C₃ ≈ 3.88` times smaller than the present conservative factor.
+The word *optimal* refers to the external theorem's **universal
+single-source coefficient**, not to the best coefficient for each
+specific source configuration or correlated scenario family.
+
+**Proof and verification status:** This is a **proposed next step**,
+not an additional compiled result, not an R059 theorem, and not a
+strengthening already verified in this repository. A Lean bridge must
+still match the exact Cartesian norms, clearance hypotheses, source
+translations, differential-force definitions and scenario quantifiers,
+then prove the proposed R058-level bound. The original R058 statement,
+its factor 10, its independent verification and the current Comparator
+selection remain unchanged. No observational input, validated asteroid
+encounter or computational performance improvement follows from this
+proposal.
+
 ### Verification status and reproducibility
 
 **58 substantive Lean-compiled results (R001–R058).** The
