@@ -723,48 +723,63 @@ This is formal verification, not observational certification or peer review.
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors` ·
 **Source:** [`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`](AsteroidPairs/QuantitativeNewtonianLipschitz.lean).
 
-### Proposed R058 follow-up — sharp Cartesian coefficient from Palomar (not yet formalized here)
+### Parametric continuation — optional sharp coefficient from Palomar (documentation only)
 
-A separate Lean 4 development,
-[NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
-([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
-[Palomar Registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
-proves the sharp **universal** dimensionless Cartesian maximum-norm
-coefficient `C₃ ≈ 2.5775644212` for Newtonian point-source gravity.
-The exact constant is characterized by a scalar maximization, rather
-than by its decimal approximation. Its global theorem allows arbitrary
-source locations and requires Cartesian clearance `d > 0` at both
-evaluation points for every source; the connecting segment need not
-avoid the excluded cubes.
+**Design for future theorems:** Keep the unit Newtonian field's spatial
+Lipschitz coefficient `L` **abstract**, rather than hard-coding `10` or
+`C₃` into new asteroid-dynamics results. State the necessary
+Lipschitz property explicitly on the relevant domain, using the same
+norm and hypotheses as the downstream statement. The existing
+**R055** theorem already provides this interface: it accepts a
+nonnegative coefficient `L` **and** a `LipschitzOnWith L` certificate
+for the unit field on each designated anchor ball. Subject to R055's
+remaining scenario and geometric premises, it yields the finite-source
+differential-acceleration bound `N*(L*M)`, where `M` caps the
+nonnegative source gravitational parameter (already including `G`).
 
-**Candidate continuation of R058:** The existing R058 result uses
-`10*N*M/d³`, where `M` caps each source's nonnegative gravitational
-parameter (and therefore already includes `G`). Its anchor and
-enclosure premises provide Cartesian/Pi clearance on the relevant
-source-relative position balls. This motivates a new proof target
-with the tighter coefficient
+**Existence first; thresholds only if needed:** A future theorem may
+assume that *some* such `L` and its domain-specific certificate exist,
+and prove a consequence without choosing its numerical value.
+A bare existence claim without the associated Lipschitz property is
+not sufficient. If a later conclusion requires a quantitative
+restriction (for example `L < L_critical`), state that restriction
+separately and then test whether an available certified coefficient
+meets it. Neither existence alone nor the optimality of an external
+constant implies that every future threshold will be satisfied.
 
-```math
-L_{\mathrm{candidate}} = \frac{C_3\,N\,M}{d^3}
-```
+**Two available mathematical sources, not two mandatory dependencies:**
 
-uniformly over the same admitted times and complete correlated
-scenarios. The universal numerical factor would be about
-`10/C₃ ≈ 3.88` times smaller than the present conservative factor.
-The word *optimal* refers to the external theorem's **universal
-single-source coefficient**, not to the best coefficient for each
-specific source configuration or correlated scenario family.
+- **Internal R058:** Independently kernel-checked in this repository,
+  it derives the conservative unit-field coefficient `L = 10/d³`
+  from its certified clearance and anchor hypotheses. The original
+  R058 statement and proof remain unchanged.
+- **External sharp theorem:**
+  [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
+  ([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
+  [Palomar Registry, PALOMAR-2026-11-19-000007 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
+  formally proves the sharp **universal** dimensionless coefficient
+  `C₃ ≈ 2.5775644212` for the exact Newtonian field, with Euclidean
+  source radii and Cartesian maximum-norm clearance/variation.
+  The exact constant is mathematically defined by a proved scalar
+  maximum; the decimal is only an approximation. Where the domains,
+  norms, translated source positions and clearance assumptions match,
+  the external result can supply the candidate unit-field certificate
+  `L = C₃/d³`. This is an **optional later instantiation**, not a
+  required premise in general new asteroid-dynamics theorems.
+  Universal optimality does not imply that this is the best bound
+  for each fixed multi-source configuration.
 
-**Proof and verification status:** This is a **proposed next step**,
-not an additional compiled result, not an R059 theorem, and not a
-strengthening already verified in this repository. A Lean bridge must
-still match the exact Cartesian norms, clearance hypotheses, source
-translations, differential-force definitions and scenario quantifiers,
-then prove the proposed R058-level bound. The original R058 statement,
-its factor 10, its independent verification and the current Comparator
-selection remain unchanged. No observational input, validated asteroid
-encounter or computational performance improvement follows from this
-proposal.
+**Formal verification boundary:** Future Lean and Comparator targets
+should carry the generic coefficient and the exact certificate as
+**explicit theorem hypotheses**, not introduce a global `axiom`
+asserting `C₃`. Lean/Comparator can then check the *conditional
+consequence* without importing or reproving the external sharp
+theorem; they do not thereby certify the external premise. An
+unconditional use of `C₃/d³` inside this repository would require a
+separate verified bridge matching definitions and hypotheses.
+This section announces no new compiled result or R059, changes no
+existing Comparator selection and claims no observational or
+numerical asteroid certificate.
 
 ### Verification status and reproducibility
 
