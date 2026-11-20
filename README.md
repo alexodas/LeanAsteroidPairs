@@ -320,7 +320,7 @@ Establishes coherent angular-momentum differentiation for a noncolliding relativ
 
 A sufficient initial separation margin combined with a uniform Euclidean speed bound excludes **coincidence of the asteroid centers** on any convex time window containing `t₀` and satisfying the stated time-radius bound. The estimate uses `|t - t₀|`, so it applies to the **past, future, or both**.
 
-**Why useful:** R017 supplies an existing conditional, bidirectional separation tool. Its preparatory theorem `euclidean_separation_lower_bound` also supports a future close-approach threshold `R_enc > 0`, but R017's selected theorem itself proves only `q(t) ≠ 0`. **Limit:** A valid speed envelope over the complete connecting interval, a trajectory meeting the derivative hypotheses and an initial margin remain assumptions; no bound is extracted from observed orbital elements or covariance, and no physical-radius collision exclusion follows from `q(t) ≠ 0` alone.
+**Why useful:** R017 supplies an existing conditional, bidirectional separation tool. Its preparatory theorem `euclidean_separation_lower_bound` also supports a future close-approach threshold `R_enc > 0`, but the theorem indexed as R017 itself proves only `q(t) ≠ 0`. **Limit:** A valid speed envelope over the complete connecting interval, a trajectory meeting the derivative hypotheses and an initial margin remain assumptions; no bound is extracted from observed orbital elements or covariance, and no physical-radius collision exclusion follows from `q(t) ≠ 0` alone.
 
 **Lean:** `AsteroidPairs.euclidean_noncollision_of_speed_gap` · **Source:** [`AsteroidPairs/Noncollision.lean`](AsteroidPairs/Noncollision.lean).
 
@@ -884,7 +884,7 @@ remain a distinct, subsequent line of research. The aim is to obtain
 mathematically checkable sufficient conditions without integrating
 large ensembles of numerical trajectories.
 This is a research objective, not an achieved simulation-free asteroid
-certificate. Some windows will inevitably remain undecided; rigorous
+certificate. Some windows may remain undecided; rigorous
 force bounds or verified computations may still be necessary.
 
 ### Immediate target — windows disjoint from the reference epoch
@@ -995,7 +995,7 @@ R006–R049 develop relative dynamics, torque identities, Euclidean
 geometry, local ODE analysis and exact Newtonian tidal differentiation.
 In particular, **R017** already proves a conditional, bidirectional
 center-noncoincidence test from a Euclidean speed bound, but it does
-not derive the speed bound from orbital data;
+not derive the speed bound from orbital data.
 R050–R057 develop configurable/omitted NG forces, jointly correlated
 scenarios, safe geometric domains, generic Lipschitz transfer and
 per-scenario local solutions. **R058** derives the explicit
