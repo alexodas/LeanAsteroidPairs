@@ -1,6 +1,6 @@
 {
   "research_program": {
-    "scientific_question": "Can possible or excluded convergence epochs for asteroid pairs be rigorously certified for all admissible masses, initial states and vector non-gravitational accelerations without relying solely on sampled orbital clones?",
+    "scientific_question": "Can exclusion windows for close-and-slow past asteroid-pair encounters and for future close approaches or modeled collisions be certified from common-epoch nominal states and, when possible, correlated uncertainty/covariance sets, without relying solely on numerical orbit-by-orbit propagation? Distinct positive existential encounter certificates and indeterminate cases remain part of the wider research question.",
     "origin_and_responsibility": "Alessandro Odasso proposed and directs the research direction to test LLM capabilities in scientific work. GPT-6 generated the current conditional theorem formulations, proofs and formalization.",
     "target_audiences": [
       {
@@ -192,7 +192,7 @@
       "file": "AsteroidPairs/Noncollision.lean",
       "verification": "compiled-only",
       "status": "verified-conditional",
-      "qualification": "Result: Sufficient separation relative to a speed bound guarantees short-window noncollision. Use: Creates a practical mathematical safety condition. Scope/limitation: Speed bound must be justified."
+      "qualification": "Result: On a convex interval containing the reference epoch, a uniform Euclidean speed bound and strict initial separation-minus-speed-times-duration margin imply q(t) != 0 throughout. The bound uses |t-t0| and applies toward the past, the future or both. Use: Existing conditional bidirectional center-noncoincidence certificate; the preparatory euclidean_separation_lower_bound lemma also supports a future, separately formulated close-approach threshold estimate. Scope/limitation: The selected R017 theorem does not exclude all positive-physical-radius collisions or certify a distance threshold R_enc, and does not derive a speed envelope, trajectory existence or observational validity from orbital inputs."
     },
     {
       "id": "R018",
@@ -633,9 +633,9 @@
     },
     {
       "id": "M006",
-      "title": "Uncertainty-aware common-origin decision interface",
+      "title": "Uncertainty-aware asteroid-encounter and common-origin decision interface",
       "status": "open",
-      "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies. Modularity (agreed 2026-11-15): independently selectable asteroid, planetary (ephemeris/mass) and NG uncertainties, including nominal planet and NG=0 options and all/selected gravitating bodies. Such omissions are conditional assumptions unless their propagated effects are rigorously bounded. Preserve correlations and list inputs/assumptions in the output. Not implemented."
+      "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies. Modularity (agreed 2026-11-15): independently selectable asteroid, planetary (ephemeris/mass) and NG uncertainties, including nominal planet and NG=0 options and all/selected gravitating bodies. Such omissions are conditional assumptions unless their propagated effects are rigorously bounded. Preserve correlations and list inputs/assumptions in the output. Not implemented. Strategy update 2026-11-20: prioritize Exclusion Windows M002-M003, including close-and-slow past encounters, future speed-independent close approaches and geometric collisions on windows potentially disjoint from the reference epoch; retain the distinct existential target M004 and explicit indeterminate outcomes. Start from nominal orbital inputs, then seek covariance-certified sets and reuse the same theorem-backed evaluator per clone without treating finite samples as universal certificates. The past close-and-slow exclusion refutes a common-origin hypothesis only where the specified encounter is a necessary premise. R017 already proves a conditional bidirectional center-noncoincidence margin given a speed bound; deriving useful speed and force envelopes from inputs remains open."
     }
   ],
   "alignment": {
@@ -724,7 +724,7 @@
       {
         "lean": "AsteroidPairs.euclidean_noncollision_of_speed_gap",
         "module": "AsteroidPairs.Noncollision",
-        "status": "R017: Lean-compiled; not individually Comparator-selected. Speed bound must be justified."
+        "status": "R017: Lean-compiled; not individually Comparator-selected. Bidirectional center-noncoincidence over a convex interval containing t0 under an assumed common speed bound and initial gap; not yet a covariance- or ephemeris-derived distance-threshold certificate."
       },
       {
         "lean": "AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard",
