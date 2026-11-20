@@ -725,11 +725,13 @@ This is formal verification, not observational certification or peer review.
 
 ### Parametric continuation — optional sharp coefficient from Palomar (documentation only)
 
-**Design for future theorems:** Keep the unit Newtonian field's spatial
-Lipschitz coefficient `L` **abstract**, rather than hard-coding `10` or
-`C₃` into new asteroid-dynamics results. State the necessary
-Lipschitz property explicitly on the relevant domain, using the same
-norm and hypotheses as the downstream statement. The existing
+**Design for future theorems:** Use an **abstract parameter `L`** for
+the unit Newtonian field's spatial Lipschitz coefficient in future
+asteroid-dynamics results, without selecting a numerical value in
+advance. State the required Lipschitz property explicitly on the
+relevant domain, with the same norm and hypotheses as the downstream
+statement. Concrete coefficients and their provenance are discussed
+below as possible later instantiations. The existing
 **R055** theorem already provides this interface: it accepts a
 nonnegative coefficient `L` **and** a `LipschitzOnWith L` certificate
 for the unit field on each designated anchor ball. Subject to R055's
