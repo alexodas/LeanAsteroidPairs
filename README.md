@@ -8,6 +8,8 @@
 
 The scientific goal is to determine when two asteroids **could** have approached at sufficiently small separation and relative speed, and when such convergence can be **rigorously excluded**, given uncertainties in the observed states, mutual masses, planetary gravity, and non-gravitational (NG) vector accelerations. The motivating example is the very young asteroid pair [(458271) 2010 UM26 / 2010 RN221](https://doi.org/10.1051/0004-6361/202244589). The proposed approach seeks universal certificates for sets of admissible trajectories rather than inferences drawn only from sampled numerical “clones.” The downstream M006 target is an uncertainty-aware common-origin decision interface; posterior probabilities, if estimated, require a separately calibrated statistical model and cannot be equated with formal dynamical certificates.
 
+**Near-term research direction (not yet achieved):** derive analytic, theorem-backed exclusion certificates on prescribed past or future time windows, including windows disjoint from the observational epoch, from nominal orbital states and, where possible, certified covariance-aware initial-state sets. A later program could apply the same criteria to individual orbital clones without integrating their trajectories whenever the required force bounds can be certified. The updated [roadmap](#roadmap--next-research-theorems-and-applications-not-yet-demonstrated) distinguishes close-and-slow encounter exclusion, geometric collision exclusion and genuine existential encounter certificates.
+
 
 ## Palomar submission focus — R058 (independently verified)
 
@@ -815,70 +817,233 @@ scenario time intervals have not been derived.
 
 **Outstanding physical work:** establish admissible observational state/mass/NG-force sets and produce a certified, non-vacuous numerical upper bound for the Euclidean torque and a positive initial angular-momentum margin. Nothing here establishes a specific historical encounter or a new astronomical result.
 
-## Roadmap — results **not yet demonstrated**
+## Roadmap — next research theorems and applications (not yet demonstrated)
 
-These are research objectives, not results. Their order and mathematical approach may change after new evidence or discussion with the project lead.
+**Research direction, updated 20 November 2026:** Retain the six existing
+milestones M001–M006 and the full R001–R058 result history, but prioritize
+**proof-based decisions on specified time windows from orbital data at a
+reference epoch**. The aim is to obtain mathematically checkable sufficient
+conditions without integrating large ensembles of numerical trajectories.
+This is a research objective, not an achieved simulation-free asteroid
+certificate. Some windows will inevitably remain undecided; rigorous
+force bounds or verified computations may still be necessary.
 
-**Modular perturbations and uncertainties (cross-cutting requirement, agreed 15 November 2026):** Make asteroid initial-state uncertainties, planetary ephemeris/mass uncertainties and optional non-gravitational (NG) forces and their uncertainties independently configurable. Allow either all modeled planets or a justified selection. **NG = 0 and nominal planets are explicit conditional model assumptions**, not evidence that their omitted real effects vanish. Where warranted, rigorously bound omitted planetary/NG contributions and their propagation throughout the time window; otherwise label results model-conditional or indeterminate. Preserve known correlations. M001 defines composable forces; M002–M003 derive uncertainty and omitted-force budgets; M005 validates physical assumptions; M006 exposes options and provenance. R050 proves a **partial NG-selection and omitted-force formalization** (Lean-compiled in Actions #183); **R051 is Lean-compiled (Actions #187)** as a coupled scenario-set interface preserving joint input correlations without independent parameter recombination. **R052 is Lean-compiled (Actions #192)** for a uniform safe Lipschitz cylinder over finitely covered correlated scenarios. **R053 was historically individually Comparator-verified in Action #241** for exact tidal regularity over arbitrary correlated scenario sets with fixed modeled source count and shared finite-anchor geometry envelopes. **R054–R057 are Lean-compiled in Action #259** and address respectively an explicit input separation margin, transport of a supplied unit-field coefficient, full selected-force spatial composition, and per-scenario local ODE trajectories. R058 has since established a closed-form d⁻³ spatial Lipschitz coefficient in the substantive Lean library (Action #272); a common scenario-independent ODE solution interval remains open; the R058 Comparator transition passed Actions #293 and #299 and was merged through PR #44. Covariance ingestion, observationally validated correlations, certified numerical enclosures, general uncertainty-family regularity without geometric bounds, common ODE dynamics and a numerical decision tool remain open.
+### Immediate target — windows disjoint from the reference epoch
+
+For a common reference epoch `t₀` and `0 < T₂ < T₁`, study either
+
+- **Past:** `W₋ = [t₀ - T₁, t₀ - T₂]`, for candidate historical encounters;
+- **Future:** `W₊ = [t₀ + T₂, t₀ + T₁]`, for possible future encounters.
+
+Allow ordinary intervals containing `t₀` as special cases, but **do not
+restrict the theory to such intervals**. A bound at times in a disjoint
+window must be derived from the initial epoch across the **connecting
+time interval**, not postulated solely within the remote window.
+The relevant dynamical solutions must exist on that connecting
+interval, or the theorem must explicitly assume an appropriate
+existence and safety certificate. Noncollision and valid force
+enclosures are not consequences of choosing `T₁,T₂`.
+
+There are **two distinct questions**, with different proof obligations:
+
+1. **Close-and-slow encounter exclusion (past or future):** Prove that no
+   admissible scenario has *both* Euclidean separation `≤ R` and
+   relative speed `≤ V` at any time in the chosen window. This
+   targets an encounter compatible with, but not sufficient to prove,
+   a possible common-origin history. Existing R001/R002 and the
+   Euclidean torque framework are the starting point.
+2. **Geometric collision exclusion (especially future):** Prove
+   separation `> R` throughout the window **at any relative speed**.
+   A close-and-slow exclusion alone cannot establish this stronger
+   assertion; a separate criterion must be developed.
+
+An inconclusive test means **indeterminate**, not that an encounter
+exists or that a common progenitor has been demonstrated. Conversely,
+an encounter certificate requires a distinct existence proof (M004).
+
+### Data and proof strategy — from nominal to correlated uncertainty
+
+Design reusable theorems around an **abstract admissible set of complete
+initial states and physical scenarios**. A single nominal orbit is the
+singleton case. Seek, in increasing order of difficulty:
+
+- **Nominal epoch data:** common-epoch, common-frame orbital elements
+  converted into relative Cartesian position and velocity, with units,
+  gravitational parameters, chosen physical model and event thresholds.
+- **Certified initial-state sets:** prove conclusions uniformly over
+  a supplied set, preserving joint correlations with source masses,
+  orbital parameters, planet models and NG assumptions (R051).
+- **Covariance-aware sets:** when available, use full covariance,
+  preferably joint across the two objects. A relative Cartesian
+  position–velocity covariance or a rigorously transformed orbital-
+  element region may define an ellipsoid or other enclosure. Do **not**
+  treat a statistical confidence ellipsoid as guaranteed truth, infer
+  missing cross-object correlations, or use an uncertified linearized
+  orbital-to-Cartesian covariance transformation as an exact enclosure.
+- **Finite clones:** reuse the *same* nominal-state checker on every
+  selected clone. A passing result certifies that clone under its
+  stated physical hypotheses; even an all-pass finite sample does
+  **not** certify every state in a continuous covariance region without
+  an independent rigorous covering argument.
+
+Future mathematical statements should retain the relevant Newtonian
+unit-field Lipschitz constant **as an abstract `L` with an explicit
+domain-specific certificate**, as in R055. A specific value is selected
+only if a later quantitative threshold requires checking it. R058
+supplies a conservative internal bound; the separate Palomar-registered
+sharp coefficient `C₃` is an optional external instantiation, with
+precise provenance and verification boundaries explained above. No
+future result should require `C₃` merely because it is available.
+
+**Cross-cutting physical-model requirement (retained from 15 November
+2026):** Modularly handle initial-state, planetary ephemeris/mass and
+NG-force uncertainties, including correlations and separately stated
+omitted-force bounds. Setting selected `NG = 0` or using nominal
+planetary trajectories is a **conditional model choice**, not evidence
+that the omitted real forces vanish. The objective is transparent,
+non-vacuous hypotheses and certified margins, not an unqualified
+guarantee for the actual Solar System.
 
 <!-- ROADMAP:M001 -->
 ### M001 — Formalize the physical relative-motion model
 
-**In progress:** R006–R029 prove conditional 3D motion, local existence/uniqueness, safe domains and torque identities; R030–R032 provide linear tidal benchmarks. R033–R048 establish exact Newtonian point-source differentiation, the justified linear tidal matrix, first-order approximation error, moving-source continuity and a **single spatial Lipschitz constant across nearby times**. **R049 (Lean-compiled in [Actions #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252))** establishes a common local cylinder and spatial Lipschitz constant for a fixed finite list of exact moving-source differential forces. **R050 (Lean-compiled in [Actions #183](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43824533967))** provides per-body selectable NG histories, explicit omitted histories and conditional Euclidean residual-force/torque bounds. **R051 (Lean-compiled in [Actions #187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43829253086))** establishes correlated sets of jointly assigned mass/state/source/NG inputs, the exact joint model/initial-state relation and a one-way bridge to the older product envelope. **R052 (Lean-compiled in [Actions #192](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43838830748))** establishes common noncollision and exact tidal-force Lipschitz cylinders across finitely covered correlated scenarios, with scenario-dependent centers but shared positive radii and a single bound. **R053 (Lean-compiled in [Actions #199](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43846698556))** shows that under shared nominal geometry anchors, parameter caps and time-window center-error envelopes, one spatial regularity coefficient covers even infinite correlated scenario sets. **R054–R057 Lean-compiled in Action #259, merged via PR #43:** clearance from finite anchors; a supplied unit-field Lipschitz certificate transported to the exact finite force; combination of central, tidal and selected NG spatial regularity; and conditional local trajectories for each complete scenario. R058 now proves the desired closed-form inverse-cube spatial Lipschitz coefficient in Lean (Action #272), but the **common uniform ODE lifespan** remains open. Still open: deriving these enclosures from calibrated observations; continuous uncertainty families without the explicit anchor hypotheses; NG-family bounds; a uniform nonlinear existence/stability interval; physically effective torque budgets; and real-pair validation. The cross-milestone modularity requirement remains a design goal, not an implemented numerical tool.
+**In progress; substantial mathematical infrastructure exists.**
+R006–R049 develop relative dynamics, torque identities, Euclidean
+geometry, local ODE analysis and exact Newtonian tidal differentiation;
+R050–R057 develop configurable/omitted NG forces, jointly correlated
+scenarios, safe geometric domains, generic Lipschitz transfer and
+per-scenario local solutions. **R058** derives the explicit
+`10*N*M/d³` Cartesian/Pi spatial bound and passed independent
+NanoDa/con-ron checks (Actions #293 and #299, merged via PR #44).
+The exact result statements and verification records are retained
+in the cumulative Results section and the Palomar submission focus.
 
-**M001 quantitative milestone — R058 both Lean-proved and independently Comparator-verified.**
-R058 derives the explicit `10*N*M/d³` Cartesian/Pi spatial
-Lipschitz bound from certified positive source clearance for exact
-nonlinear Newtonian differential force across all admitted correlated
-scenario families. The formal proof and eleven preliminary derivative/
-geometry/norm lemmas compiled; R058 then passed both independent
-NanoDa and con-ron kernels in Action #293.
-Future results may instead keep the unit-field coefficient `L`
-abstract via R055, without fixing a numerical value in advance.
-The separately proved sharp universal constant `C₃` is an optional
-later instantiation, as documented in the parametric-continuation
-section above; it does not change R058's verified factor 10.
-
-**Palomar integration:** The one-file Mathlib-only R058 Challenge, Solution, sole-target Comparator, R058-only metadata, PALOMAR notes, README and 58-result historical ledger were incorporated by merged PR #44. The R058 theorem passed independent checks at commit `60cc27d3e07f5b73004755742c862b14562bd9ee` in Action #293, and its final PR head `565776b00487cb7b746df7a7d722c529542a83c6` passed the complete workflow in Action #299, before merging on 16 November 2026 at 20:19 UTC. R053's separate independent verification remains historical.
-
-**Post-merge status:** A passing PR-head check is not a post-merge `main` check; the workflow does not run automatically on merge pushes. The present documentation-only correction is proposed separately and must pass CI before its own merge. Any external Palomar submission requires an independent human decision.
-
-**Beyond R058:** validating observed ephemeris enclosures,
-complete gravitational and NG perturbation budgets,
-a nonempty real astrophysical scenario/time family,
-a shared nonlinear ODE propagation interval and an actual
-excluded or witnessed common-origin epoch remain open.
-No demonstrated runtime advantage, validated real-asteroid
-application or peer-reviewed mathematical novelty is implied.
+**Next modeling work:** Specify a common-epoch Cartesian state
+interface, window-direction semantics and event definitions for the
+new exclusion and existence theorems. Identify exactly which
+solution-existence, source-clearance and force-regularity hypotheses
+are needed over the whole time interval linking `t₀` to the target
+window. A scenario-independent nonlinear ODE lifespan, observational
+input enclosures and validated omitted-force bounds remain open.
+Do not reproduce the external proof of `C₃` or hard-code it into
+general new theorems; retain the R055-style abstract `L` interface.
 
 <!-- ROADMAP:M002 -->
 ### M002 — Derive uniform angular-momentum budgets
 
-**Formal proof chain established:** R004–R006 cancel the gravitational torque, R007–R008 differentiate the relative angular momentum along trajectories satisfying the ODE, R009–R010 bound the variation over intervals, and R011–R015 do so using physically appropriate Euclidean norms and link the result to R001. **Still open:** computable, robust torque envelopes and initial angular-momentum lower bounds over certified observational, mass and NG uncertainty sets. The Lean-compiled R050 NG omission inequality supplies a conditional algebraic component, not a measured or numerically validated torque envelope. No asteroid-specific exclusion has been obtained.
+**Immediate mathematical priority.** Use the R001–R015 torque and
+Euclidean momenta framework to turn initial data and quantified force
+hypotheses into reusable bounds for a specified window. In particular,
+seek a certified uniform lower bound `H_min` for initial
+`‖q₀ × v₀‖₂` over the chosen nominal or uncertain initial states,
+and a rigorous bound `B_W` for the total change in angular momentum
+between `t₀` and any time in the target window. The candidate
+exclusion condition is `H_min > R*V + B_W`, conditional on all its
+dynamical premises.
+
+First investigate analytic `H_min` bounds for a nominal state;
+then attempt a theorem for covariance-described ellipsoids that
+retains position–velocity correlations. The hard unresolved part is
+a useful `B_W` derived from physical data/analytic comparison bounds
+**without trajectory-by-trajectory numerical integration**.
+An abstract assumed torque envelope is a valid *conditional* theorem
+but not yet an observationally evaluable certificate. The bridge
+from `t₀` to a disjoint window and the possible singularity of
+mutual gravity must be accounted for. Where available, R050 supplies
+conditional omitted-NG bounds; missing planetary/NG effects are not zero.
 
 <!-- ROADMAP:M003 -->
 ### M003 — Certify nontrivial excluded windows
 
-Develop checkable certificates for a whole time interval, including the bounds needed to apply R001/R002; address interval overestimation and difficult close-encounter histories. Demonstrate at least one nontrivial excluded window before claiming an astronomical advance.
+**First proposed downstream theorem target:** for an arbitrary
+prescribed past or future window, establish sufficient, checkable
+conditions on the nominal initial state (then on a general admitted
+state family) ensuring **no close-and-slow encounter** throughout
+that window. Use M002's `H_min` and `B_W` and the existing R001/R002
+exclusion chain; do not merely restate their assumed budget as a
+new observational certificate. Favor analytic inequalities and
+rigorous enclosures over numerical orbit propagation wherever
+possible; evaluate whether they remain useful for windows remote
+from `t₀` rather than just for adjacent time intervals.
+
+Pursue **separately** a criterion excluding geometric collision
+regardless of speed. Only label a window `excluded` when its exact
+hypotheses, event definition, time connection and full uncertainty
+quantifiers are satisfied. A failed or overly conservative estimate
+returns `indeterminate`, not `possible` or `collision`.
+A nontrivial, non-vacuous window is required before claiming progress
+toward a physical exclusion.
 
 <!-- ROADMAP:M004 -->
 ### M004 — Certify genuinely possible windows
 
-Develop separate **existential** certificates of encounter (a validated witness or other rigorous existence argument). “Not excluded” must never be reported as “possible, proved.”
+**Separate mathematical obligation:** develop an *existential*
+certificate of an admitted trajectory and an event time inside
+a chosen window, possibly via verified analytic comparison/enclosure
+methods that avoid full numerical propagation when feasible.
+Failure to exclude, a clone's inconclusive bound, or closeness
+alone is **not** an existence proof. A certified close-and-slow
+encounter is not automatically proof of a common progenitor:
+that stronger physical interpretation also needs a justified
+common-origin or fragmentation model. Explicitly distinguish
+"some scenario" from "every scenario" in theorem statements.
 
 <!-- ROADMAP:M005 -->
 ### M005 — Assess a real pair and scientific contribution
 
-Use published orbital data, mass/NG assumptions and dynamical models to test candidate windows (initial motivating case: UM26/RN221); compare with prior validated-orbit literature, invite expert criticism, and document unresolved assumptions. A scientific significance claim requires independent assessment.
+**Validation and scientific assessment, not yet achieved.**
+Start from two nominal orbital solutions at a consistent epoch and
+reference frame (the motivating UM26/RN221 pair is a possible test).
+Check units, gravitational parameters, planet/NG choices and the
+required time-window force margins. If the nominal test is informative,
+extend to correctly modeled joint uncertainties and observational
+covariance, with rigorous orbital-element-to-Cartesian enclosures.
+Separate confidence-region assumptions from deterministic guarantees
+and never infer cross-object independence without justification.
+Compare results with established celestial-mechanics work and invite
+independent scientific criticism. Numerical integrations may remain
+useful as independent validation or a fallback, but are not the
+desired **primary proof mechanism**. Neither a new astronomical
+discovery nor a runtime advantage has been established.
 
 <!-- ROADMAP:M006 -->
 ### M006 — Deliver an uncertainty-aware common-origin decision interface
 
-**Open: downstream application target, not an implemented tool or verified theorem.** Input two sets of osculating elements at a common epoch and coordinate frame, their complete observational covariance matrices, admissible mass and non-gravitational-force uncertainties, and a specified time window. Convert observations to well-defined Cartesian initial-state and force families, explicitly distinguishing statistical confidence regions from guaranteed admissibility enclosures. Return **certifiably excluded / existential convergence witnessed / indeterminate** together with candidate separation epochs, assumptions, coverage and failure/abstention diagnostics. Rigorous universal exclusion depends on M001–M003 and a validated witness or existence theorem on M004: not excluded does not mean demonstrated possible.
+**Open downstream software objective; not a current Lean theorem or
+implemented decision tool.** Aim for **one theorem-backed evaluator**
+that takes common-epoch orbital/state data, reference frame, time
+direction and `T₁,T₂`, event thresholds `R,V`, selected gravity
+and NG parameters, their enclosures, and any certified force or
+Lipschitz constants required by the particular theorem.
 
-An optional **probabilistic layer** may estimate posterior common-origin odds, but only with an explicit observation likelihood, priors and unrelated-pair population/null model. A clone-convergence frequency alone is **not** a posterior probability of common origin. Guard against uncalibrated NG dynamics, chaotic information loss and chance orbital coincidences; abstain when warranted. Reproducible real-pair validation and scientific review belong to M005. None of this interface or its statistical calibration is yet implemented.
+- **Nominal mode:** evaluate the same deterministic inequalities for
+  one initial state.
+- **Clone mode:** run that evaluator independently for each supplied
+  or covariance-generated clone; report per-clone certification,
+  failures/indeterminate cases, assumptions and sampling coverage.
+  Finite clone success is **not** universal exclusion of an
+  uncertainty region.
+- **Uncertainty-set mode (harder):** evaluate a theorem uniformly on
+  a certified joint state enclosure, potentially covariance-derived,
+  or on a rigorously verified covering by smaller regions.
 
-**Roadmap decision, 14 November 2026 (project-lead authorized):** append M006; retain M001/M002 because formal work exists, and retain still-open M003/M004/M005 because universal exclusion, existential evidence and real-pair/review obligations are separate, necessary gates.
+A numerical implementation must evaluate the hypotheses using
+mathematically justified bounds (for example, validated outward-
+rounded arithmetic where needed) before issuing a **certified**
+result; a theorem about real numbers alone does not certify
+uncontrolled floating-point calculations. Report **excluded**,
+**existential encounter certified** (only when M004 applies), or
+**indeterminate**, with exact event semantics and provenance.
+A separate probabilistic layer may be considered only with an
+explicit likelihood, priors and unrelated-pair null model;
+clone frequencies are not posterior common-origin probabilities.
+
+**Roadmap-history note:** M006 was added on 14 November 2026.
+This 20 November update changes the priorities and implementation
+strategy while preserving M001–M006 and all 58 existing result
+entries. Completing any of these goals, proving a new R059, changing
+the sole active Comparator target or claiming Palomar acceptance
+requires separate proof, verification and review.
 
 ## License
 
