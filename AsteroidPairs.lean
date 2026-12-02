@@ -13,6 +13,7 @@ public import AsteroidPairs.EffectivePotentialGuard
 public import AsteroidPairs.AngularSpeedWindow
 public import AsteroidPairs.CertifiedForceWindow
 public import AsteroidPairs.GuardedFirstExit
+public import AsteroidPairs.CertifiedInitialWindow
 public import AsteroidPairs.LocalExistence
 public import AsteroidPairs.NewtonianRegularity
 public import AsteroidPairs.CartesianRegularity
