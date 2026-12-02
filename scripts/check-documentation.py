@@ -25,12 +25,12 @@ issues = []
 # not the cumulative Rxxx research programme. Keep history in README
 # and the internal ledger, never in the public Palomar abstract.
 metadata_ids = set(re.findall(r"\bR\d{3}\b", json.dumps(meta, ensure_ascii=False)))
-if metadata_ids != {"R058"}:
-    issues.append(f"formalization.yaml must discuss only the selected R058 theorem: {sorted(metadata_ids)}")
-if [src.get("title", "") for src in meta.get("sources", []) if "R058" in src.get("title", "")] != [
+if metadata_ids != {"R059"}:
+    issues.append(f"formalization.yaml must discuss only the selected R059 theorem: {sorted(metadata_ids)}")
+if [src.get("title", "") for src in meta.get("sources", []) if "R059" in src.get("title", "")] != [
     src.get("title", "") for src in meta.get("sources", [])
 ]:
-    issues.append("formalization.yaml should cite only the selected R058 proof as a source")
+    issues.append("formalization.yaml should cite only the selected R059 proof as a source")
 if len(meta.get("project", {}).get("description", "")) > 1200:
     issues.append("formalization.yaml public abstract should be concise (<= 1200 characters)")
 
