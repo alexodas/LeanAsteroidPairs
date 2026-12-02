@@ -676,18 +676,18 @@ constant implies that every future threshold will be satisfied.
 
 [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
 ([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
-  [Palomar Registry, PALOMAR-2026-11-19-000007 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
-  formally proves the sharp **universal** dimensionless coefficient
-  `C₃ ≈ 2.5775644212` for the exact Newtonian field, with Euclidean
-  source radii and Cartesian maximum-norm clearance/variation.
-  The exact constant is mathematically defined by a proved scalar
-  maximum; the decimal is only an approximation. Where the domains,
-  norms, translated source positions and clearance assumptions match,
-  the external result can supply the candidate unit-field certificate
-  `L = C₃/d³`. This is an **optional later instantiation**, not a
-  required premise in general new asteroid-dynamics theorems.
-  Universal optimality does not imply that this is the best bound
-  for each fixed multi-source configuration.
+[Palomar Registry, PALOMAR-2026-11-19-000007 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
+formally proves the sharp **universal** dimensionless coefficient
+`C₃ ≈ 2.5775644212` for the exact Newtonian field, with Euclidean
+source radii and Cartesian maximum-norm clearance/variation.
+The exact constant is mathematically defined by a proved scalar
+maximum; the decimal is only an approximation. Where the domains,
+norms, translated source positions and clearance assumptions match,
+the external result can supply the candidate unit-field certificate
+`L = C₃/d³`. This is an **optional later instantiation**, not a
+required premise in general new asteroid-dynamics theorems.
+Universal optimality does not imply that this is the best bound
+for each fixed multi-source configuration.
 
 **Formal verification boundary:** Future Lean and Comparator targets
 should carry the generic coefficient and the exact certificate as
