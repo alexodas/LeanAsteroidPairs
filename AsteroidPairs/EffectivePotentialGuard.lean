@@ -63,7 +63,8 @@ theorem effective_potential_lower_at_guard
         (add_nonneg (norm_nonneg v) hratio_nonneg)
     nlinarith only [hprod]
   have heq : hmin ^ 2 / (2 * ρ ^ 2) = (hmin / ρ) ^ 2 / 2 := by
-    field_simp
+    have hρne : ρ ≠ 0 := ne_of_gt hρ
+    field_simp [hρne]
     <;> ring
   calc
     hmin ^ 2 / (2 * ρ ^ 2) - μ / ρ =
