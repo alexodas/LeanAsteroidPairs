@@ -1,21 +1,12 @@
 module
 
-public import AsteroidPairs.QuantitativeNewtonianLipschitz
+public import AsteroidPairs.NewtonianGuardedWindow
 
 /-!
-Comparator solution for R058. Import the substantive mathematical
-development and expose the exact theorem:
-`AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors`.
-
-The proof is developed in
-`AsteroidPairs/QuantitativeNewtonianLipschitz.lean`, using the actual
-Newtonian derivative, a proved conservative Cartesian/Pi operator
-coefficient `10*M/d³`, convex mean-value reasoning and exact finite
-source-sum transport. The proof and theorem are NOT reconstructed from
-a substitute force, additional Lipschitz assumption, duplicated short
-proof or modified scenario model.
-
-R058 passed independent NanoDa/con-ron verification in Actions #293
-and #299; PR #44 subsequently merged into main on 16 November 2026.
-Prior R053 selected-Comparator checks remain in Actions history.
+R059 Comparator Solution imports the substantive verified proof of
+`AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate`.
+The theorem is not restated, assumed or replaced here. It was first
+Lean-compiled in successful GitHub Action #328 at commit
+`b288e55ad530f6cde3aa1219ce7c216e25cb128a`.
+Independent NanoDa/con-ron Comparator checking is a separate step.
 -/
