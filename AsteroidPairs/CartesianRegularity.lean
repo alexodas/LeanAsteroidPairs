@@ -63,8 +63,8 @@ theorem RelativeModel.toPhysicalVec3_cartesianNewtonianField
       physicalNewtonianAcceleration
         (p.gravitationalConstant * (p.firstMass + p.secondMass))
         (toPhysicalVec3 q) := by
-  rw [RelativeModel.cartesianNewtonianField]
-  rfl
+  rw [p.cartesianNewtonianField_eq_formula, toPhysicalVec3_smul,
+    euclideanRadius_eq_physical_norm, physicalNewtonianAcceleration_eq_smul]
 
 /-- The transported physical Newtonian field agrees exactly with the
 central-acceleration term already used in the project's relative ODE,
