@@ -14,8 +14,8 @@ bound yields exclusion of an entire target time-window, potentially
 disjoint from the initial epoch.
 
 Unlike a statement about RelativeState, the theorem below does not
-assume q(t) ≠ 0 on the target or connecting interval. The derivative
-hypotheses refer directly to Cartesian paths and their cross product.
+assume q(t) ≠ 0 on the target or connecting interval. The differential and torque
+hypotheses refer directly to Cartesian paths and the identity q × a = torque.
 They must ultimately be discharged from a physical trajectory model.
 
 It is deliberately conditional: both the acceleration and torque
@@ -52,8 +52,7 @@ theorem euclidean_excludes_close_from_acceleration_and_torque
     (hq : ∀ t ∈ connecting, HasDerivAt q (v t) t)
     (hv : ∀ t ∈ connecting, HasDerivAt v (a t) t)
     (ha : ∀ t ∈ connecting, ‖toPhysicalVec3 (a t)‖ ≤ A)
-    (hangular : ∀ t ∈ connecting,
-      HasDerivAt (fun s => q s ⨯₃ v s) (torque t) t)
+    (hcross : ∀ t ∈ connecting, q t ⨯₃ a t = torque t)
     (htorque : ∀ t ∈ connecting,
       ‖toPhysicalVec3 (torque t)‖ ≤ K)
     (ht₀ : t₀ ∈ connecting)
@@ -76,6 +75,13 @@ theorem euclidean_excludes_close_from_acceleration_and_torque
       mul_le_mul_of_nonneg_left (htime s hs) hA
     dsimp [V]
     linarith only [hsbound, hbudget]
+  have hangular : ∀ t ∈ connecting,
+      HasDerivAt (fun s => q s ⨯₃ v s) (torque t) t := by
+    intro t ht
+    have hder :=
+      hasDerivAt_crossProduct q v (v t) (a t) t
+        (hq t ht) (hv t ht)
+    simpa only [cross_self, zero_add, hcross t ht] using hder
   have hvariation : ∀ s ∈ connecting,
       ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀) -
         toPhysicalVec3 (q s ⨯₃ v s)‖ ≤ K * T := by
