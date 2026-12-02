@@ -39,6 +39,11 @@ def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal
     toPhysicalVec3 (q + v) = toPhysicalVec3 q + toPhysicalVec3 v := by
   rfl
 
+/-- Physical L² representation commutes with real scalar action. -/
+@[simp] theorem toPhysicalVec3_smul (c : ℝ) (q : Vec3) :
+    toPhysicalVec3 (c • q) = c • toPhysicalVec3 q := by
+  rfl
+
 /-- The Cartesian-to-physical Euclidean map preserves the zero vector.
 This also makes the property available to downstream modules, where
 the body of `toPhysicalVec3` is deliberately opaque. -/
