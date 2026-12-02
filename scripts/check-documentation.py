@@ -13,6 +13,8 @@ import sys
 
 root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
+results_page = (root / "docs/results-catalogue.md").read_text(encoding="utf-8")
+roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
 palomar = (root / "PALOMAR.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
@@ -39,7 +41,7 @@ def check_ids(label, registry, marker):
     ids = [r.get("id") for r in registry]
     if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
         issues.append(f"{label}: IDs must be nonempty and unique")
-    for filename, source in [("README.md", readme)]:
+    for filename, source in ([("docs/results-catalogue.md", results_page)] if label == "results" else [("docs/research-roadmap.md", roadmap_page)]):
         found = re.findall(r"<!--\s*" + re.escape(marker) + r":([A-Za-z0-9_-]+)\s*-->", source)
         if found != ids:
             issues.append(f"{filename}: {label} markers mismatch registry/order: {found} != {ids}")
@@ -70,7 +72,7 @@ if any(k in meta for k in ("research_program", "research_results", "research_roa
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
 required_sections = {
-    "README.md": ["## Executive summary", "## Results acquired", "## Roadmap", "## Methodology"],
+    "README.md": ["## Table of contents", "## 1. Research overview and main result", "### 1.1. R059", "#### 1.1.1. Visual summary", "## 7. References"],
     "PALOMAR.md": ["# LeanAsteroidPairs", "## Submission context", "**Provenance and review:**"],
 }
 for filename, source in [("README.md", readme), ("PALOMAR.md", palomar)]:
@@ -132,6 +134,28 @@ if previous and isinstance(previous.get("research_roadmap"), list):
     new_ids = [r.get("id") for r in roadmap]
     if not set(old_ids).issubset(set(new_ids)):
         issues.append("Roadmap entries must be preserved (mark completed/superseded instead of deleting)")
+
+
+# README is a brief scientific entrypoint; the cumulative Rxxx/Mxxx
+# records are kept in dedicated documentation and must not disappear.
+docs_required = [
+    "docs/results-catalogue.md", "docs/research-roadmap.md",
+    "docs/scientific-audience.md", "docs/building-and-verification.md",
+    "docs/work-in-progress.md", "docs/maintenance-rules.md",
+    "docs/figures/r059-exclusion-window.svg",
+]
+for rel in docs_required:
+    if not (root / rel).is_file():
+        issues.append(f"Missing documentation chapter or R059 figure: {rel}")
+if "R059" not in readme or "Action #339" not in readme:
+    issues.append("README must feature the selected independently verified R059 theorem")
+if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:
+    issues.append("README must link to the separate cumulative result/roadmap catalogues")
+# Every repository-local documentation target in the table of contents
+# must point to a real file. GitHub heading anchors are editorially reviewed.
+for destination in re.findall(r"\]\((docs/[^)#]+)(?:#[^)]*)?\)", readme):
+    if not (root / destination).is_file():
+        issues.append(f"README links to missing chapter: {destination}")
 
 if issues:
     for issue in issues:
