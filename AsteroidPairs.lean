@@ -9,6 +9,7 @@ public import AsteroidPairs.EuclideanGeometry
 public import AsteroidPairs.AdmissibleMotion
 public import AsteroidPairs.Noncollision
 public import AsteroidPairs.ExclusionWindowPrelude
+public import AsteroidPairs.EffectivePotentialGuard
 public import AsteroidPairs.LocalExistence
 public import AsteroidPairs.NewtonianRegularity
 public import AsteroidPairs.CartesianRegularity
