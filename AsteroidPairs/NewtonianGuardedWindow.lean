@@ -59,7 +59,6 @@ theorem physicalNewtonianAcceleration_norm_le_of_clearance
     rw [abs_div, abs_neg, abs_of_nonneg hμ,
       abs_of_nonneg (pow_nonneg (norm_nonneg x) 3)]
     field_simp [ne_of_gt hr]
-    <;> ring
   have hsq : ρ ^ 2 ≤ ‖x‖ ^ 2 :=
     pow_le_pow_left₀ (le_of_lt hρ) hclear 2
   rw [hnorm]
@@ -217,11 +216,14 @@ theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate
     have he := hF t ht hdist
     dsimp [B]
     linarith only [hmodelnorm, hc, he]
+  have htubeGap' :
+      (‖toPhysicalVec3 (v t₀)‖ + B * T) * T < D := by
+    simpa only [B, E, μ, T, add_assoc] using htubeGap
   have hstay : ∀ t ∈ Set.Icc t₀ t₁,
       dist (toPhysicalVec3 (q t)) (toPhysicalVec3 (q t₀)) < D :=
     euclidean_tube_invariant_of_guarded_acceleration
       q v a t₀ t₁ D B
-      htimes hB hcont hq hv hguarded htubeGap
+      htimes hB hcont hq hv hguarded htubeGap'
   have hacc : ∀ t ∈ Set.Icc t₀ t₁,
       ‖toPhysicalVec3 (a t)‖ ≤ B := by
     intro t ht
@@ -281,7 +283,7 @@ theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate
   have hangularGap' :
       R * (‖toPhysicalVec3 (v t₀)‖ + B * T) +
         (Q * E) * T < ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀)‖ := by
-    exact hangularGap
+    simpa only [B, E, Q, μ, T, add_assoc] using hangularGap
   exact euclidean_excludes_close_from_acceleration_and_torque
     q v a (fun t => q t ⨯₃ ext t (q t))
     (Set.Icc t₀ t₁) target t₀ R B (Q * E) T
