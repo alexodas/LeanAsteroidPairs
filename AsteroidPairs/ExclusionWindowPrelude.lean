@@ -34,7 +34,7 @@ of L is deliberately not instantiated; its Lipschitz certificate is a
 real hypothesis and must not be inferred from the existence of L alone. -/
 theorem physical_force_norm_le_of_lipschitz
     (F : PhysicalVec3 → PhysicalVec3) (x₀ x : PhysicalVec3)
-    (D A₀ : ℝ) (L : ℝ≥0)
+    (D A₀ : ℝ) (L : NNReal)
     (hD : 0 ≤ D)
     (hF₀ : ‖F x₀‖ ≤ A₀)
     (hL : LipschitzOnWith L F (Metric.closedBall x₀ D))
