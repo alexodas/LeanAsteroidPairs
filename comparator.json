@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors"
+    "AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"
   ],
   "definition_names": [],
   "permitted_axioms": [
