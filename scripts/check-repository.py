@@ -35,8 +35,8 @@ active_rows = [
 expected = [row.get("lean") for row in active_rows]
 if len(expected) != 1:
     issues.append("exactly one active Comparator result is required")
-if len(active_rows) == 1 and active_rows[0].get("id") != "R058":
-    issues.append("the sole active Comparator result must be R058, not the former R053 target")
+if len(active_rows) == 1 and active_rows[0].get("id") != "R059":
+    issues.append("the sole active Comparator result must be R059; earlier targets are historical")
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
@@ -87,77 +87,55 @@ if len(challenge.splitlines()) > 1000 or len(challenge.encode("utf-8")) > 100 * 
     issues.append("Palomar Challenge exceeds the 1000-line / 100 KiB cap")
 if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
     issues.append("Challenge must contain exactly one theorem placeholder")
-# Two imported-definition boundaries from the original substantive
-# source hierarchy. These hints affect only elaboration-time reducer
-# metadata; the independent Comparator checks all resulting declarations.
-expected_height_bridges = [
-    ("AsteroidPairs.euclideanRadius", "0"),
-    ("AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration", "0"),
-]
-observed_height_bridges = re.findall(
-    r"open Lean in\nrun_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env `([A-Za-z0-9_.]+) (\d+)",
-    challenge,
-)
-if observed_height_bridges != expected_height_bridges:
-    issues.append("missing or modified exact imported-definition height boundaries")
-if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
-    issues.append("only the two documented nonlogical height commands are allowed")
-if not re.search(r"\btheorem\s+CorrelatedRelativeAdmissibility\.uniform_force_lipschitz_explicit_of_anchors\b", challenge):
-    issues.append("R058 theorem declaration missing from Challenge")
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.QuantitativeNewtonianLipschitz"]:
-    issues.append("Solution must import the actual substantive R058 proof module")
+# R059's challenge contains only actual source definitions and the
+# exact substantive theorem signature. A single theorem placeholder is
+# allowed only in Challenge; any substitute field/definition is rejected.
+# No R058-specific reducer-height annotations are carried to R059.
+if re.search(r"(?m)^\\s*run_cmd\\s+do\\s*$", challenge):
+    issues.append("R059 Challenge must not run metaprogramming commands")
+if not re.search(r"\\btheorem\\s+RelativeModel\\.euclidean_excludes_close_of_newtonian_initial_certificate\\b", challenge):
+    issues.append("R059 theorem declaration missing from Challenge")
+if re.findall(r"^\\s*(?:public\\s+)?import\\s+(\\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
+    issues.append("Solution must import the actual substantive R059 proof module")
 for theorem in expected:
-    if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
+    if not re.search(r"\\btheorem\\s+(?:[A-Za-z_][A-Za-z0-9_]*\\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
-# Guard the exact R058 challenge surface, not just the theorem name:
-# no silently pruned source fields, artificial opaque substitutes or
-# weakened hypotheses. Independent kernels still decide proof validity.
+
 def exact_declaration(path, marker):
     source = (root / path).read_text(encoding="utf-8")
     start = source.find(marker)
     if start < 0:
         issues.append(f"source declaration not found in {path}: {marker}")
         return ""
-    end = source.find("\n\n", start)
+    end = source.find("\\n\\n", start)
     if end < 0:
         issues.append(f"source declaration boundary not found in {path}: {marker}")
         return ""
     return source[start:end].strip()
 
-challenge_declarations = [
+r059_definitions = [
     ("AsteroidPairs/RelativeDynamics.lean", "abbrev Vec3 := Fin 3 → ℝ"),
-    ("AsteroidPairs/RelativeDynamics.lean", "noncomputable def euclideanRadius"),
-    ("AsteroidPairs/NewtonianPointSourceTide.lean", "structure NewtonianPointSource where"),
-    ("AsteroidPairs/NewtonianPointSourceTide.lean", "noncomputable def NewtonianPointSource.accelerationField"),
-    ("AsteroidPairs/NewtonianPointSourceTide.lean", "noncomputable def NewtonianPointSource.exactDifferentialAcceleration"),
-    ("AsteroidPairs/FinitePointSourceTide.lean", "noncomputable def NewtonianPointSource.finiteDifferentialAcceleration"),
-    ("AsteroidPairs/ConfigurableNG.lean", "structure NonGravitationalConfiguration where"),
-    ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CoupledRelativeScenario where"),
-    ("AsteroidPairs/CorrelatedAdmissibility.lean", "structure CorrelatedRelativeAdmissibility where"),
-    # The explicit coefficient is a *defined* number, not a
-    # postulated unit-field Lipschitz constant or an opaque substitute.
-    ("AsteroidPairs/QuantitativeNewtonianLipschitz.lean",
-     "noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient"),
+    ("AsteroidPairs/RelativeDynamics.lean", "structure RelativeModel where"),
+    ("AsteroidPairs/EuclideanGeometry.lean", "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"),
+    ("AsteroidPairs/EuclideanGeometry.lean", "def toPhysicalVec3 (q : Vec3)"),
+    ("AsteroidPairs/NewtonianRegularity.lean", "noncomputable def physicalNewtonianAcceleration"),
+    ("AsteroidPairs/CartesianRegularity.lean", "noncomputable def RelativeModel.cartesianNewtonianField"),
 ]
-for file_path, marker in challenge_declarations:
+for file_path, marker in r059_definitions:
     exact = exact_declaration(file_path, marker)
     if exact and exact not in challenge:
-        issues.append(f"Challenge definition differs from source: {file_path} / {marker}")
+        issues.append(f"R059 Challenge definition differs from source: {file_path} / {marker}")
     if exact and challenge.count(exact) != 1:
-        issues.append(f"Challenge declaration not unique: {file_path} / {marker}")
+        issues.append(f"R059 Challenge definition not unique: {file_path} / {marker}")
 
-# Verify that the selected R058 theorem's *whole statement*, including
-# every hypothesis and its explicit quantitative coefficient, is copied
-# verbatim from the genuine substantive Lean proof source. Neither an
-# imported fake theorem nor a shorter statement is accepted.
-r058_source = (root / "AsteroidPairs/QuantitativeNewtonianLipschitz.lean").read_text(
+source = (root / "AsteroidPairs/NewtonianGuardedWindow.lean").read_text(
     encoding="utf-8"
 )
-r058_marker = "theorem CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors"
-r058_start = r058_source.find(r058_marker)
-r058_end = r058_source.find(" := by", r058_start) if r058_start >= 0 else -1
-if r058_start < 0 or r058_end < 0 or r058_source[r058_start:r058_end] not in challenge:
-    issues.append("R058 Challenge theorem statement differs from substantive source")
+target = "theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"
+i = source.find(target)
+j = source.find(" := by", i) if i >= 0 else -1
+if i < 0 or j < 0 or source[i:j] not in challenge:
+    issues.append("R059 Challenge theorem signature differs from substantive source")
 
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
 imports = re.findall(r"^(?:public\s+)?import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)
