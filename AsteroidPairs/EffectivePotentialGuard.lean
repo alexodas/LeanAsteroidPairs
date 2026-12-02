@@ -41,15 +41,19 @@ theorem effective_potential_lower_at_guard
     (hangular : hmin ≤ ‖physicalCross q v‖) :
     hmin ^ 2 / (2 * ρ ^ 2) - μ / ρ ≤
       ‖v‖ ^ 2 / 2 - μ / ‖q‖ := by
-  have hcross : ‖physicalCross q v‖ ≤ ‖q‖ * ‖v‖ := by
-    simpa only [physicalCross] using euclidean_cross_norm_le q v
+  have hcross : ‖physicalCross q v‖ ≤ ‖q‖ * ‖v‖ :=
+    physicalCross_norm_le q v
   have hangular' : hmin ≤ ρ * ‖v‖ := by
     calc
       hmin ≤ ‖physicalCross q v‖ := hangular
       _ ≤ ‖q‖ * ‖v‖ := hcross
       _ = ρ * ‖v‖ := by rw [hguard]
+  have hangular'' : hmin ≤ ‖v‖ * ρ := by
+    calc
+      hmin ≤ ρ * ‖v‖ := hangular'
+      _ = ‖v‖ * ρ := mul_comm _ _
   have hratio : hmin / ρ ≤ ‖v‖ :=
-    (div_le_iff₀ hρ).2 hangular'
+    (div_le_iff₀ hρ).2 hangular''
   have hratio_nonneg : 0 ≤ hmin / ρ :=
     div_nonneg hhmin (le_of_lt hρ)
   have hsq : (hmin / ρ) ^ 2 ≤ ‖v‖ ^ 2 := by
@@ -59,11 +63,8 @@ theorem effective_potential_lower_at_guard
         (add_nonneg (norm_nonneg v) hratio_nonneg)
     nlinarith only [hprod]
   have heq : hmin ^ 2 / (2 * ρ ^ 2) = (hmin / ρ) ^ 2 / 2 := by
-    calc
-      hmin ^ 2 / (2 * ρ ^ 2) =
-          hmin ^ 2 / (ρ ^ 2 * 2) := by rw [mul_comm 2 (ρ ^ 2)]
-      _ = (hmin ^ 2 / ρ ^ 2) / 2 := by rw [div_div_eq_div_mul]
-      _ = (hmin / ρ) ^ 2 / 2 := by rw [div_pow]
+    field_simp
+    <;> ring
   calc
     hmin ^ 2 / (2 * ρ ^ 2) - μ / ρ =
         (hmin / ρ) ^ 2 / 2 - μ / ρ := by rw [heq]
