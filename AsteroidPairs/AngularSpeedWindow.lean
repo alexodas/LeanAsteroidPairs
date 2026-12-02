@@ -27,6 +27,8 @@ research result, an observational application, or a use of Palomar's
 optional sharp coefficient.
 -/
 
+open Matrix
+
 namespace AsteroidPairs
 
 /-- A non-circular, path-level Euclidean exclusion window derived from
