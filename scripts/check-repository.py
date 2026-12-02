@@ -91,14 +91,14 @@ if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
 # exact substantive theorem signature. A single theorem placeholder is
 # allowed only in Challenge; any substitute field/definition is rejected.
 # No R058-specific reducer-height annotations are carried to R059.
-if re.search(r"(?m)^\\s*run_cmd\\s+do\\s*$", challenge):
+if re.search(r"(?m)^\s*run_cmd\s+do\s*$", challenge):
     issues.append("R059 Challenge must not run metaprogramming commands")
-if not re.search(r"\\btheorem\\s+RelativeModel\\.euclidean_excludes_close_of_newtonian_initial_certificate\\b", challenge):
+if not re.search(r"\btheorem\s+RelativeModel\.euclidean_excludes_close_of_newtonian_initial_certificate\b", challenge):
     issues.append("R059 theorem declaration missing from Challenge")
-if re.findall(r"^\\s*(?:public\\s+)?import\\s+(\\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
+if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
     issues.append("Solution must import the actual substantive R059 proof module")
 for theorem in expected:
-    if not re.search(r"\\btheorem\\s+(?:[A-Za-z_][A-Za-z0-9_]*\\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\\b", challenge):
+    if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
         issues.append("missing Challenge declaration: " + theorem)
 
 def exact_declaration(path, marker):
@@ -107,7 +107,7 @@ def exact_declaration(path, marker):
     if start < 0:
         issues.append(f"source declaration not found in {path}: {marker}")
         return ""
-    end = source.find("\\n\\n", start)
+    end = source.find("\n\n", start)
     if end < 0:
         issues.append(f"source declaration boundary not found in {path}: {marker}")
         return ""
