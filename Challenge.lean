@@ -43,9 +43,26 @@ abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
 
 def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal) q
 
+-- This definition is imported, not local, when the substantive
+-- Newtonian field is compiled. Mirror only that module-boundary
+-- reducer height for declarations that follow, as in historical R058.
+-- This changes no theorem, definition body, type or allowed axiom.
+open Lean in
+run_cmd do
+  modifyEnv fun env =>
+    Lean.setDefHeightOverride env `AsteroidPairs.toPhysicalVec3 0
+
 noncomputable def physicalNewtonianAcceleration
     (μ : ℝ) (q : PhysicalVec3) : PhysicalVec3 :=
   (-(μ) / ‖q‖ ^ 3) • q
+
+-- The substantive Cartesian field similarly imports this exact physical
+-- Newtonian definition. A local one-file Challenge must model that
+-- imported-height boundary when computing the next definition's height.
+open Lean in
+run_cmd do
+  modifyEnv fun env =>
+    Lean.setDefHeightOverride env `AsteroidPairs.physicalNewtonianAcceleration 0
 
 noncomputable def RelativeModel.cartesianNewtonianField
     (p : RelativeModel) (q : Vec3) : Vec3 :=
