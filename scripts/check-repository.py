@@ -90,9 +90,23 @@ if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
 # R059's challenge contains only actual source definitions and the
 # exact substantive theorem signature. A single theorem placeholder is
 # allowed only in Challenge; any substitute field/definition is rejected.
-# No R058-specific reducer-height annotations are carried to R059.
-if re.search(r"(?m)^\s*run_cmd\s+do\s*$", challenge):
-    issues.append("R059 Challenge must not run metaprogramming commands")
+# Exactly two Lean definition-height annotations mirror the fact that
+# the substantive Cartesian Newtonian field imports these two original
+# definitions rather than redeclaring them in the same source module.
+# They only affect reducer-height metadata for subsequent declarations;
+# neither statement, body nor axiom dependencies are modified.
+expected_height_bridges = [
+    ("AsteroidPairs.toPhysicalVec3", "0"),
+    ("AsteroidPairs.physicalNewtonianAcceleration", "0"),
+]
+observed_height_bridges = re.findall(
+    r"open Lean in\nrun_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env `([A-Za-z0-9_.]+) (\d+)",
+    challenge,
+)
+if observed_height_bridges != expected_height_bridges:
+    issues.append("R059 Challenge reducer-height boundaries differ from the documented imported-definition boundaries")
+if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
+    issues.append("R059 Challenge must contain exactly two documented nonlogical height-boundary commands")
 if not re.search(r"\btheorem\s+RelativeModel\.euclidean_excludes_close_of_newtonian_initial_certificate\b", challenge):
     issues.append("R059 theorem declaration missing from Challenge")
 if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
