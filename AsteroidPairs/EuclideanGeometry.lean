@@ -74,6 +74,14 @@ theorem euclidean_cross_norm_le
         (mul_nonneg (norm_nonneg q) (norm_nonneg v))
     _ = ‖q‖ * ‖v‖ := mul_one _
 
+/-- Export the sharp physical cross-product inequality through the opaque
+\`physicalCross\` definition, so downstream modules can use it without
+unfolding the originating module. -/
+theorem physicalCross_norm_le (q v : PhysicalVec3) :
+    ‖physicalCross q v‖ ≤ ‖q‖ * ‖v‖ := by
+  change ‖WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)‖ ≤ ‖q‖ * ‖v‖
+  exact euclidean_cross_norm_le q v
+
 /-- A physical Euclidean event-exclusion certificate automatically
 discharges the cross-product norm hypothesis of R001. -/
 theorem euclidean_no_close_slow_from_angular_budget
