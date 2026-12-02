@@ -82,6 +82,15 @@ theorem physicalCross_norm_le (q v : PhysicalVec3) :
   change ‖WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)‖ ≤ ‖q‖ * ‖v‖
   exact euclidean_cross_norm_le q v
 
+/-- The sharp Euclidean cross-product norm bound in the Cartesian
+interface. The two norms on the right are both physical L² norms, not
+the ambient Pi/sup norm of the Cartesian representation. -/
+theorem euclidean_cross_norm_le_cartesian (q v : Vec3) :
+    ‖toPhysicalVec3 (q ⨯₃ v)‖ ≤
+      ‖toPhysicalVec3 q‖ * ‖toPhysicalVec3 v‖ := by
+  simpa only [toPhysicalVec3, ofLp_toLp, Nat.cast_ofNat] using
+    (euclidean_cross_norm_le (toPhysicalVec3 q) (toPhysicalVec3 v))
+
 /-- A physical Euclidean event-exclusion certificate automatically
 discharges the cross-product norm hypothesis of R001. -/
 theorem euclidean_no_close_slow_from_angular_budget
