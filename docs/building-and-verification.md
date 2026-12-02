@@ -72,7 +72,6 @@ The sole target in [`comparator.json`](../comparator.json) is `AsteroidPairs.Rel
 
 - **R059 substantive source:** [Action #328](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46980285681), full Lean compile passed.
 - **R059 independent Comparator:** [Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560), NanoDa and con-ron passed on exact commit `c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0`.
-- **Historical R058:** [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651) and [#299](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43946359990) independently checked its former target; this remains valid but is no longer the active selection.
 
 An independently checked theorem establishes only its mathematical conclusion **under its explicitly stated premises**; it does not certify real ephemerides, an observed asteroid exclusion, mathematical novelty or Palomar registration.
 

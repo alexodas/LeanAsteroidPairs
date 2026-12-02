@@ -135,7 +135,7 @@ Bounds angular-momentum variation using Euclidean external torque.
 
 Combines physical Euclidean inequalities and an angular-momentum margin to exclude close-and-slow events conditionally.
 
-**Why useful:** Fundamental conditional Euclidean close-and-slow exclusion theorem; independently Comparator-verified historically (through Actions #202). **Limit:** No real-pair exclusion without verified inputs. R053 was the previous active Comparator target; R058 has since passed independent NanoDa/con-ron verification in Actions #293 and #299. The R015 proof remains historically Comparator-verified.
+**Why useful:** Fundamental conditional Euclidean close-and-slow exclusion theorem; independently Comparator-verified through Actions #202. **Limit:** No real-pair exclusion without verified inputs.
 
 **Lean:** `AsteroidPairs.RelativeModel.euclidean_excludes_close_slow` · **Source:** [`AsteroidPairs/EuclideanGeometry.lean`](../AsteroidPairs/EuclideanGeometry.lean).
 
@@ -516,8 +516,7 @@ formula such as `C*N*M/d³` from R054's clearance `d`. Providing a
 **validated** unit-field `L` remains an independent analytic/numerical
 obligation; merely declaring it as a hypothesis is not a validated
 numerical certificate. The result is an input-ready transfer lemma,
-not itself the fully explicit inverse-cube derivative estimate; that
-later result is proved separately in R058.
+not itself the fully explicit inverse-cube derivative estimate.
 
 **Verification:** **Lean-compiled in [Action #259](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43899057095)** and merged via PR #43. **Not individually NanoDa/con-ron Comparator-verified**; only the selected R053 statement was checked by those kernels in the same CI run.
 
@@ -609,6 +608,9 @@ the exact R058 one-file Mathlib-only Challenge/Solution passed both
 **NanoDa and con-ron independent Comparator checks in
 [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)**
 on commit `60cc27d3e07f5b73004755742c862b14562bd9ee`.
+The final premerge head also passed NanoDa and con-ron in
+[Action #299](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43946359990);
+PR #44 merged to `main` on 16 November 2026 after successful verification.
 This is formal verification, not observational certification or peer review.
 
 **Lean:** `AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors` ·
@@ -670,15 +672,10 @@ separately and then test whether an available certified coefficient
 meets it. Neither existence alone nor the optimality of an external
 constant implies that every future threshold will be satisfied.
 
-**Two available mathematical sources, not two mandatory dependencies:**
+**External sharp theorem (optional future certificate source):**
 
-- **Internal R058:** Independently kernel-checked in this repository,
-  it derives the conservative unit-field coefficient `L = 10/d³`
-  from its certified clearance and anchor hypotheses. The original
-  R058 statement and proof remain unchanged.
-- **External sharp theorem:**
-  [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
-  ([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
+[NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
+([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md);
   [Palomar Registry, PALOMAR-2026-11-19-000007 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1))
   formally proves the sharp **universal** dimensionless coefficient
   `C₃ ≈ 2.5775644212` for the exact Newtonian field, with Euclidean
@@ -704,18 +701,12 @@ This historical design note does not integrate the external sharp coefficient in
 
 ### Verification status and reproducibility
 
-**59 substantive Lean-compiled results (R001–R059).** The
-quantitative R058 theorem passed the full library build in
-[Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629)
-and **R058 was independently NanoDa/con-ron Comparator checked historically**
-in [Action #293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651)
-(run `43942971651`), on exact commit
-`60cc27d3e07f5b73004755742c862b14562bd9ee`.
-All jobs and steps, including source coverage, metadata and the
-one-file Mathlib-only Challenge, succeeded.
-R059 passed independent Comparator in Action #339. R053 is a historically independently checked theorem, as are
-R015 and seven earlier results; other previous results retain
-their recorded compiled-only statuses, not invented Comparator passes.
+**59 substantive Lean-compiled results (R001–R059).** R059 passed
+independent Comparator verification in
+[Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560).
+Other previously checked theorems retain their verification records
+in the individual result entries and the machine-readable ledger;
+compilation alone is not represented as an independent Comparator pass.
 For exact SHA/run/failure history see
 [GitHub Actions](https://github.com/alexodas/LeanAsteroidPairs/actions)
 and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
@@ -726,7 +717,9 @@ M001 remains in progress: astronomical input enclosures,
 fully controlled physical perturbations and practical common
 scenario time intervals have not been derived.
 
-**Palomar sequence:** PRs #41–#43 merged after their respective checks. PR #44, which selected R058 in the one-file Challenge, Solution, Comparator and Palomar metadata, **merged into `main` on 16 November 2026 (20:19 UTC)**. Action #293 established independent R058 verification on commit `60cc27d3e07f5b73004755742c862b14562bd9ee`; the updated final PR head `565776b00487cb7b746df7a7d722c529542a83c6` passed the full workflow, including both independent kernels, in [Action #299](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43946359990) before merge. The workflow is PR-triggered and does not automatically rerun on a merge push to `main`. Any external Palomar submission and its own mechanical/editorial acceptance remain separate future decisions. No acceptance, mathematical priority or efficiency gain is asserted.
+**Palomar status:** Formal compilation and independent Comparator verification
+are distinct from external submission and Registry acceptance.
+No acceptance, mathematical priority or efficiency gain is asserted.
 
 
 ### A.1. Euclidean norm consistency for physical certificates

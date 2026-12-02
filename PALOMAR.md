@@ -10,7 +10,7 @@ It conditionally excludes a close approach below radius `R` for an existing diff
 
 **Verified mathematics:** R059's full substantive Lean proof compiled in [Action #328](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46980285681). Its exact Mathlib-only Challenge and imported Solution passed the independent NanoDa/con-ron Comparator in [Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560) at commit `c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0`.
 
-R058's previous independent checks in Actions #293/#299 remain valid **historical** results in the [cumulative catalogue](docs/results-catalogue.md), but R058 is no longer the selected Comparator target. The separate sharp Cartesian coefficient `C₃` has not been silently substituted for the Euclidean external Lipschitz hypothesis of R059.
+The separate sharp Cartesian coefficient `C₃` has not been silently substituted for the Euclidean external Lipschitz hypothesis of R059. The cumulative scientific and verification records are preserved in [Appendix A](docs/results-catalogue.md).
 
 No validated ephemerides, covariance-region certificate, common ODE continuation theorem for a selected full interval, past-window exclusion or observed asteroid-pair impact/exclusion are claimed. No Palomar submission or acceptance is claimed.
 

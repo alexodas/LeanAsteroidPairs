@@ -27,7 +27,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for a specified future window, distance threshold and physical model, using initial orbital states and rigorous analytic force estimates. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The important result currently selected for independent statement verification is **R059**. Earlier R001–R058 results, including the historically verified R058 Lipschitz estimate, remain in [Appendix A](docs/results-catalogue.md) and [`research-ledger.json`](research-ledger.json). The [roadmap](docs/research-roadmap.md) preserves M001–M006.
+The principal result is **R059**. The complete cumulative record (R001–R059), with theorem sources and verification history, remains available in [Appendix A](docs/results-catalogue.md) and [`research-ledger.json`](research-ledger.json). The [roadmap](docs/research-roadmap.md) preserves M001–M006.
 
 ### 1.1. R059 — Newtonian close-approach exclusion
 

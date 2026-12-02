@@ -99,11 +99,11 @@ singleton case. Seek, in increasing order of difficulty:
 Future mathematical statements should retain the relevant Newtonian
 unit-field Lipschitz constant **as an abstract `L` with an explicit
 domain-specific certificate**, as in R055. A specific value is selected
-only if a later quantitative threshold requires checking it. R058
-supplies a conservative internal bound; the separate Palomar-registered
-sharp coefficient `C₃` is an optional external instantiation, with
-precise provenance and verification boundaries explained above. No
-future result should require `C₃` merely because it is available.
+only if a later quantitative threshold requires checking it. The
+separate Palomar-registered sharp coefficient `C₃` is an optional
+source of a certificate in the **appropriate norm and domain**;
+using it in R059 requires a formally justified norm-correct bridge.
+No future result should require `C₃` merely because it is available.
 
 **Cross-cutting physical-model requirement (retained from 15 November
 2026):** Modularly handle initial-state, planetary ephemeris/mass and
@@ -125,11 +125,11 @@ center-noncoincidence test from a Euclidean speed bound, but it does
 not derive the speed bound from orbital data.
 R050–R057 develop configurable/omitted NG forces, jointly correlated
 scenarios, safe geometric domains, generic Lipschitz transfer and
-per-scenario local solutions. **R058** derives the explicit
-`10*N*M/d³` Cartesian/Pi spatial bound and passed independent
-NanoDa/con-ron checks (Actions #293 and #299, merged via PR #44).
+per-scenario local solutions. **R059** supplies a conditional
+Newtonian exclusion theorem for a future target window, given an
+existing differentiable solution and verified force certificates.
 The exact result statements and verification records are retained
-in the cumulative Results section and the Palomar submission focus.
+in the [cumulative result catalogue](results-catalogue.md).
 
 **Next modeling work:** Specify a common-epoch Cartesian state
 interface, window-direction semantics and event definitions for the
