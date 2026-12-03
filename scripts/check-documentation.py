@@ -13,7 +13,7 @@ import sys
 
 root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
-results_page = (root / "docs/results-catalogue.md").read_text(encoding="utf-8")
+results_page = (root / "docs/main-result-details.md").read_text(encoding="utf-8")
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
 verification_page = (root / "docs/building-and-verification.md").read_text(encoding="utf-8")
 wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
@@ -87,7 +87,7 @@ def check_ids(label, registry, marker):
     ids = [r.get("id") for r in registry]
     if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
         issues.append(f"{label}: IDs must be nonempty and unique")
-    for filename, source in ([("docs/results-catalogue.md", results_page)] if label == "results" else [("docs/research-roadmap.md", roadmap_page)]):
+    for filename, source in ([("docs/main-result-details.md", results_page)] if label == "results" else [("docs/research-roadmap.md", roadmap_page)]):
         found = re.findall(r"<!--\s*" + re.escape(marker) + r":([A-Za-z0-9_-]+)\s*-->", source)
         if found != ids:
             issues.append(f"{filename}: {label} markers mismatch registry/order: {found} != {ids}")
@@ -217,11 +217,10 @@ if previous and isinstance(previous.get("research_roadmap"), list):
         issues.append("Roadmap entries must be preserved (mark completed/superseded instead of deleting)")
 
 
-# README is a brief scientific entrypoint; the cumulative Rxxx/Mxxx
-# records are kept in dedicated documentation and must not disappear.
+# README is a brief scientific entrypoint; cumulative Rxxx results live
+# in the permanent scientific detail chapter, Mxxx objectives in the roadmap.
 docs_required = [
-    "docs/results-catalogue.md", "docs/research-roadmap.md",
-    "docs/main-result-details.md",
+    "docs/main-result-details.md", "docs/research-roadmap.md",
     "docs/scientific-audience.md", "docs/building-and-verification.md",
     "docs/work-in-progress.md", "docs/maintenance-rules.md",
     "docs/figures/r059-exclusion-window.svg",
@@ -244,9 +243,11 @@ if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:
     issues.append("README must not duplicate historical result or roadmap markers")
 toc = readme.split("## Table of contents", 1)[-1].split("## 1. Research overview and main result", 1)[0]
 if "Appendix A" in toc or "results-catalogue.md" in toc:
-    issues.append("The cumulative historical catalogue must not appear in the main README table of contents")
+    issues.append("The removed duplicate scientific appendix must not appear in the README table of contents")
 if "results-catalogue.md" in readme:
-    issues.append("The historical result catalogue should be discoverable through methodology, not promoted in README")
+    issues.append("The removed duplicate scientific appendix must not be linked from README")
+if (root / "docs/results-catalogue.md").exists():
+    issues.append("Duplicate scientific appendix must not be retained; integrate acquired mathematics in Chapter 1.2")
 if "docs/main-result-details.md#12-scientific-details-and-supporting-lemmas" not in toc:
     issues.append("README TOC must link the permanent scientific detail chapter")
 
