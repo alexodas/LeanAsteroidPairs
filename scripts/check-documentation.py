@@ -138,6 +138,21 @@ if any(k in meta for k in ("research_program", "research_results", "research_roa
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
 required_sections = ["## Table of contents", "## 1. Research overview and main result", "### 1.1. Newtonian close-approach exclusion", "#### 1.1.1. Visual summary", "## 7. References"]
+verification_chapter = verification_page
+for section in ("### 4.2. Lean toolchain and build commands",
+                "### 4.3. Palomar and independent statement verification",
+                "#### 4.3.1. Newtonian close-approach exclusion on a guarded future window",
+                "### 4.4. Human direction and AI-generated mathematics",
+                "### 4.5. Running independent verification"):
+    if section not in verification_chapter:
+        issues.append(f"Chapter 4 missing required verification section: {section}")
+for artifact in ("docs/building-and-verification.md#42-lean-toolchain-and-build-commands",
+                 "docs/building-and-verification.md#43-palomar-and-independent-statement-verification",
+                 "docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics",
+                 "docs/building-and-verification.md#45-running-independent-verification"):
+    if artifact not in readme:
+        issues.append(f"README table of contents omits Chapter 4 section: {artifact}")
+
 for heading in required_sections:
     if heading not in readme:
         issues.append(f"README.md: missing required section {heading!r}")

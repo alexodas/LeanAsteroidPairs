@@ -16,7 +16,11 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 - [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
 - [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
   - [4.1. Canonical Lean module catalogue](docs/building-and-verification.md#41-canonical-lean-module-catalogue)
-  - [4.3. Workflows and independent statement verification](docs/building-and-verification.md#43-workflows-and-independent-statement-verification)
+  - [4.2. Lean toolchain and build commands](docs/building-and-verification.md#42-lean-toolchain-and-build-commands)
+  - [4.3. Palomar and independent statement verification](docs/building-and-verification.md#43-palomar-and-independent-statement-verification)
+    - [4.3.1. Newtonian close-approach exclusion on a guarded future window](docs/building-and-verification.md#431-newtonian-close-approach-exclusion-on-a-guarded-future-window)
+  - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
+  - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
 - [6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
 - [7. References](#7-references)
@@ -54,7 +58,7 @@ Define the uniform external-force budget E=A₀+LD, total acceleration budget B=
 **Limits and verification.** The theorem **assumes**, but does not construct, a differentiable solution over the whole connecting interval. It does not derive rigorous ephemeris, mass or non-gravitational force enclosures; establish nonemptiness of W; cover every state in a correlated observational uncertainty region; or certify any actual asteroid encounter or exclusion. Setting a non-gravitational contribution to zero is a model choice, not proof it is absent in nature. The proof covers forward connecting intervals; a backward-time extension needs additional justification. Its Lean/Mathlib proof has compiled, and the selected statement has passed independent NanoDa and con-ron comparison. **Machine verification does not establish mathematical originality, independent human peer review, observational fidelity or Palomar Registry acceptance.**
 <!-- MAIN_RESULT_DESCRIPTION_END -->
 
-The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) provide the exact formal statement. The same scientific account is reproduced verbatim as `project.description` in the [Palomar metadata](formalization.yaml), with a byte-identical [candidate package copy](palomar/r059-newtonian-exclusion/formalization.yaml). Technical [Lean and independent Comparator evidence](docs/building-and-verification.md#43-workflows-and-independent-statement-verification) is documented separately.
+The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) provide the exact formal statement. The same scientific account is reproduced verbatim as `project.description` in the [Palomar metadata](formalization.yaml), with a byte-identical [candidate package copy](palomar/r059-newtonian-exclusion/formalization.yaml). Technical [Lean and independent Comparator evidence](docs/building-and-verification.md#43-palomar-and-independent-statement-verification) is documented separately.
 
 [↑ Back to table of contents](#table-of-contents)
 
