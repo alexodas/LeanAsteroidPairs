@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. Below are the **45 canonical/root Lean files** (the root import module, 42 `AsteroidPairs/` sources, plus the active Challenge and Solution). The two additional **byte-identical Palomar package snapshots** listed after them make **47 tracked Lean files** in total. The 45 canonical/source files are not moved, renamed, deleted or edited.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. Below are the **45 canonical/root Lean files** (the root import module, 42 `AsteroidPairs/` sources, plus the active Challenge and Solution). The two additional **byte-identical Palomar package snapshots** listed after them make **47 tracked Lean files** in total. The two copied Palomar Lean files are package snapshots, not additional mathematical modules or independently selected proofs.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)

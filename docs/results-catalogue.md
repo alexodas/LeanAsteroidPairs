@@ -713,9 +713,9 @@ and [pull requests](https://github.com/alexodas/LeanAsteroidPairs/pulls).
 
 These results are conditional formal mathematical statements,
 **not** numerical real-asteroid encounter or exclusion certificates.
-M001 remains in progress: astronomical input enclosures,
-fully controlled physical perturbations and practical common
-scenario time intervals have not been derived.
+The M001 objective remains **open but not designated for active development**:
+astronomical input enclosures, controlled physical perturbations and
+whole-window modeled solution certificates have not yet been established.
 
 **Palomar status:** Formal compilation and independent Comparator verification
 are distinct from external submission and Registry acceptance.
