@@ -139,6 +139,30 @@ class MainResultTests(unittest.TestCase):
         changed = {**self.rows, name: {**self.rows[name], "description": "Replaced"}}
         self.assertTrue(main_result_issues(self.rows, changed, [name], "Replaced", self.names))
 
+    def test_selected_description_revision_with_archive_allowed(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "description": "Revised"}}
+        archive = {(name, self.rows[name]["description"])}
+        self.assertFalse(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_description_revision_with_wrong_archive_rejected(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "description": "Revised"}}
+        archive = {(name, "Different historical account")}
+        self.assertTrue(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_archived_description_does_not_allow_renumbering(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "number": "999", "description": "Revised"}}
+        archive = {(name, self.rows[name]["description"])}
+        self.assertTrue(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_unselected_description_revision_rejected_even_with_archive(self):
+        name, rows = self.with_second()
+        changed = {**rows, name: {**rows[name], "description": "Revised"}}
+        archive = {(name, rows[name]["description"])}
+        self.assertTrue(main_result_issues(rows, changed, self.selected, self.description, self.names, archive))
+
     def test_selected_description_must_match(self):
         name, rows = self.with_second()
         self.assertTrue(main_result_issues(self.rows, rows, [name], self.description, self.names))
