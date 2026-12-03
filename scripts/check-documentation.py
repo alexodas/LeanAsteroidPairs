@@ -11,6 +11,7 @@ import subprocess
 import sys
 from package_history import (
     previous_package_entries, current_package_entries, authorized_draft_retirements, package_name,
+    active_package_dir, active_package_path,
 )
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
@@ -23,8 +24,9 @@ results_page = (root / "docs/main-result-details.md").read_text(encoding="utf-8"
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
 verification_page = (root / "docs/building-and-verification.md").read_text(encoding="utf-8")
 wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
-meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
-comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
+active = active_package_dir(root, current_package_entries(root))
+meta = json.loads((active / "formalization.yaml").read_text(encoding="utf-8"))
+comparator = json.loads((active / "comparator.json").read_text(encoding="utf-8"))
 issues = []
 
 # The scientific chapter already contains stable IDs, exact Lean names and
@@ -181,14 +183,19 @@ else:
 issues.extend(mapping_issues(old_results, results))
 
 old_readme = previous_text("README.md")
+# The previous accepted revision may predate the no-duplicates layout.
 old_meta = previous_text("formalization.yaml")
+if old_meta is None:
+    old_lakefile = previous_text("lakefile.toml")
+    if old_lakefile is not None:
+        old_meta = previous_text(active_package_path(old_lakefile) + "/formalization.yaml")
 if old_readme is not None:
     old_selected = [row["lean"] for row in json.loads(old_meta or "{}").get("alignment", {}).get("statements", [])]
     previous_principal = main_result_rows(old_readme, issues, old_selected[0] if len(old_selected) == 1 else None)
     # Accept an editorial revision only when the exact old description for
     # the same theorem survives in an unchanged archive, or in the Git
     # parent of an explicitly authorized exact unpublished-draft retirement.
-    # Package integrity and unique active matching are checked separately.
+    # Package integrity and the unique active selection are checked separately.
     archived_descriptions = set()
     previous_packages = previous_package_entries(root)
     retired_drafts = authorized_draft_retirements(previous_packages, current_package_entries(root))

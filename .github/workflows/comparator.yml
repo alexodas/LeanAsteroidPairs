@@ -120,7 +120,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake
-          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'Challenge.lean', 'Solution.lean') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'palomar/**/*.lean') }}
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
 
@@ -143,7 +143,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lake
-          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'Challenge.lean', 'Solution.lean') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'palomar/**/*.lean') }}
 
       - name: Install Comparator sandbox
         if: steps.scope.outputs.comparator == 'true'

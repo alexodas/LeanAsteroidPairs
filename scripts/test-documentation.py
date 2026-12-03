@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
+from package_history import active_package_dir
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
     historical_run_links, verification_issues, main_result_rows, main_result_issues,
@@ -94,7 +95,7 @@ class MainResultTests(unittest.TestCase):
     def setUp(self):
         import json
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.meta = json.loads((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
+        self.meta = json.loads((active_package_dir(ROOT) / "formalization.yaml").read_text(encoding="utf-8"))
         self.selected = [r["lean"] for r in self.meta["alignment"]["statements"]]
         self.description = self.meta["project"]["description"]
         errors = []

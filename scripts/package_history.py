@@ -1,7 +1,9 @@
 """Immutable candidate-package snapshots and active-package discovery."""
 from pathlib import Path, PurePosixPath
 import json
+import re
 import subprocess
+import tomllib
 
 REQUIRED = ("Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml")
 
@@ -102,15 +104,41 @@ def package_layout_issues(entries):
     return issues
 
 
-def active_package_matches(root, entries):
-    names = {package_name(path) for path in entries}
-    return sorted(
-        name for name in names if name is not None and
-        all(f"palomar/{name}/{file}" in entries and
-            (root / file).is_file() and not (root / file).is_symlink() and
-            (root / "palomar" / name / file).read_bytes() == (root / file).read_bytes()
-            for file in REQUIRED)
-    )
+def active_package_path(lakefile_text):
+    """The two Lake source directories are the single active-candidate selector."""
+    data = tomllib.loads(lakefile_text)
+    if data.get("srcDir", ".") not in (".", ""):
+        raise ValueError("The package-level Lake source directory must remain the project root")
+    paths = []
+    for module in ("Challenge", "Solution"):
+        libraries = [lib for lib in data.get("lean_lib", []) if lib.get("name") == module]
+        if len(libraries) != 1 or libraries[0].get("roots") != [module]:
+            raise ValueError(f"Expected one Lake library rooted at {module}")
+        path = libraries[0].get("srcDir", "")
+        if not isinstance(path, str) or not re.fullmatch(r"palomar/[A-Za-z0-9][A-Za-z0-9_-]*", path):
+            raise ValueError(f"{module} must use a named palomar/ candidate source directory")
+        paths.append(path)
+    if paths[0] != paths[1]:
+        raise ValueError("Challenge and Solution must use the same active candidate directory")
+    return paths[0]
+
+
+def active_package_dir(root, entries=None):
+    """Resolve and validate the sole authoritative candidate without root copies."""
+    path = active_package_path((root / "lakefile.toml").read_text(encoding="utf-8"))
+    candidate = root / path
+    if candidate.is_symlink() or not candidate.is_dir():
+        raise ValueError(f"Missing or nonregular active candidate: {path}")
+    for file in REQUIRED:
+        duplicate = root / file
+        if duplicate.exists() or duplicate.is_symlink():
+            raise ValueError(f"Duplicate root Palomar artifact is forbidden: {file}")
+        artifact = candidate / file
+        if artifact.is_symlink() or not artifact.is_file():
+            raise ValueError(f"Missing or nonregular active artifact: {path}/{file}")
+        if entries is not None and f"{path}/{file}" not in entries:
+            raise ValueError(f"Active artifact must be tracked: {path}/{file}")
+    return candidate
 
 
 def candidate_metadata_issues(root, entries):
@@ -129,3 +157,8 @@ def candidate_metadata_issues(root, entries):
         except (OSError, ValueError, TypeError, KeyError) as exc:
             issues.append(f"Cannot read candidate metadata: {name}: {exc}")
     return issues
+
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parent.parent
+    print(active_package_dir(root, current_package_entries(root)).relative_to(root).as_posix())

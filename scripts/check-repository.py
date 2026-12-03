@@ -7,14 +7,12 @@ import sys
 import subprocess
 from package_history import (
     previous_package_entries, current_package_entries, archive_issues,
-    package_layout_issues, active_package_matches, candidate_metadata_issues,
+    package_layout_issues, active_package_dir, candidate_metadata_issues,
 )
 
 root = Path(__file__).resolve().parent.parent
-config = json.loads((root / "comparator.json").read_text())
-meta = json.loads((root / "formalization.yaml").read_text())
 issues = []
-# Find the active package by content, not by a fixed candidate directory.
+# Lake selects the active package directly; never maintain duplicate root inputs.
 # Preserve ALL tracked artifacts of every previously finalized package.
 try:
     previous_packages = previous_package_entries(root)
@@ -22,11 +20,11 @@ try:
     issues.extend(archive_issues(previous_packages, current_packages))
     issues.extend(package_layout_issues(current_packages))
     issues.extend(candidate_metadata_issues(root, current_packages))
-    matches = active_package_matches(root, current_packages)
-    if len(matches) != 1:
-        issues.append(f"Expected exactly one complete active package snapshot, found: {matches}")
+    active = active_package_dir(root, current_packages)
+    config = json.loads((active / "comparator.json").read_text(encoding="utf-8"))
+    meta = json.loads((active / "formalization.yaml").read_text(encoding="utf-8"))
 except (OSError, ValueError, subprocess.CalledProcessError) as exc:
-    issues.append(f"Cannot validate candidate package history: {exc}")
+    raise SystemExit(f"Cannot validate candidate package history or selection: {exc}")
 if (root / "PALOMAR.md").exists():
     issues.append("obsolete PALOMAR.md must be absent; description now lives in metadata")
 # Palomar standard v0.4: scientific result history is separate from this metadata.
@@ -81,8 +79,8 @@ if "external_kernels" in config:
     issues.append("external_kernels must be registered in temporary config only")
 if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.35.0":
     issues.append("wrong toolchain")
-challenge = (root / "Challenge.lean").read_text()
-solution = (root / "Solution.lean").read_text()
+challenge = (active / "Challenge.lean").read_text(encoding="utf-8")
+solution = (active / "Solution.lean").read_text(encoding="utf-8")
 # Palomar's trusted Challenge source closure must import only pinned
 # allowlisted libraries. A candidate-local Challenge.* helper is forbidden
 # even when it has faithful definitions and no substantive proof imports.
@@ -90,7 +88,7 @@ observed_challenge_imports = re.findall(
     r"^\s*(?:public\s+)?import\s+(\S+)", challenge, re.M)
 if observed_challenge_imports != ["Mathlib"]:
     issues.append("Palomar Challenge must import Mathlib only, without local modules")
-if (root / "Challenge").exists():
+if (root / "Challenge").exists() or (active / "Challenge").exists():
     issues.append("obsolete local Challenge support directory must be removed")
 if not challenge.startswith("module\n"):
     issues.append("Challenge must begin with the Lean module header")

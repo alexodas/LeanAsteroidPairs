@@ -94,7 +94,7 @@ Choose a nonnegative encounter radius R. An encounter at a target time would imp
 
 *Figure — Logical structure of the exclusion proof. The first inequality establishes ball containment, so the acceleration and torque bounds become valid over the whole connecting interval. The second inequality then excludes a close approach at every target time.*
 
-The [exact Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) and [supporting mathematics in §1.2](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas) provide the formal references. For the precise Newtonian coefficient estimates, their domains, individual-source bounds and norm distinctions, see [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates). The scientific description above is identical to `project.description` in the [active metadata](formalization.yaml) and [revised candidate snapshot](palomar/r059-newtonian-exclusion-description-v2/formalization.yaml). This is an editorial revision of the same selected theorem, not a new proof, result or registered entry. Technical verification evidence is recorded in [Chapter 4](docs/building-and-verification.md#43-palomar-and-independent-statement-verification).
+The [exact Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) and [supporting mathematics in §1.2](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas) provide the formal references. For the precise Newtonian coefficient estimates, their domains, individual-source bounds and norm distinctions, see [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates). The scientific description above is identical to `project.description` in the [active Palomar metadata](palomar/r059-newtonian-exclusion-description-v2/formalization.yaml). This is an editorial revision of the same selected theorem, not a new proof, result or registered entry. Technical verification evidence is recorded in [Chapter 4](docs/building-and-verification.md#43-palomar-and-independent-statement-verification).
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -106,8 +106,8 @@ The [exact Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) an
 
 ## 7. References
 
-- [Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [verified standalone Comparator](comparator.json)
-- [Mathematical description and Palomar metadata](formalization.yaml), with a byte-identical [active candidate copy](palomar/r059-newtonian-exclusion-description-v2/formalization.yaml); no external acceptance is claimed
+- [Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [active Comparator configuration](palomar/r059-newtonian-exclusion-description-v2/comparator.json)
+- [Mathematical description and Palomar metadata](palomar/r059-newtonian-exclusion-description-v2/formalization.yaml); no external acceptance is claimed
 - [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for the theorem's Euclidean external `L`
 - [Published observational study motivating asteroid-pair research](https://doi.org/10.1051/0004-6361/202244589)
 - [Apache License 2.0](LICENSE)
