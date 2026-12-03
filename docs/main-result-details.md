@@ -165,40 +165,68 @@ R057 applies the local-motion construction to each admitted scenario's actual se
 
 R058 then derives the explicit conservative **Cartesian/Pi-norm** coefficient `10*N*M/d³` on the open scenario-centered spatial balls at every time in the open time ball, under the shared finite-anchor geometry, all-times enclosure, positive clearance, finite source count and parameter cap. The proof uses the true inverse-cube Fréchet derivative, Cauchy–Schwarz, norm conversion, convex-domain mean-value estimates and finite-source summation. The coefficient is not an extra assumption, but the geometric inputs still are; empty scenario/time families and zero sources are permitted. Neither a common ODE lifespan, omitted-force bounds, a real-pair exclusion, optimality nor a computational advantage follows. In particular this Cartesian coefficient is not automatically a valid physical Euclidean external coefficient for the main theorem.
 
-**Comparison of the sharp Newtonian coefficients in the two norms.** The dimensionless coefficient 10 used in R058 is conservative. For the physical inverse-square point-source field, let $x,a\in\mathbb R^3$ be an observation position and a source center, respectively, and let $\mu_s=Gm_s\ge0$ be the source gravitational parameter, with $m_s$ its nonnegative mass. The acceleration is
+**Comparison of the sharp Newtonian coefficients in the two norms**
 
-$$
-g_a(x)=-\mu_s\,\frac{x-a}{\|x-a\|_2^3}.
-$$
+The dimensionless coefficient 10 used in R058 is conservative. The exact physical Newtonian acceleration due to one point source at position a, evaluated at an observation position x, is
 
-The Euclidean norm is defined in §1.2.1; the Cartesian norm $\|\cdot\|_\infty$ is the maximum absolute coordinate. The physical radial denominator always uses the Euclidean norm, even when measuring sensitivity in the Cartesian norm. Write $d>0$ for the clearance in the norm relevant to the particular estimate.
+**gₐ(x) = −μₛ (x − a) / ‖x − a‖₂³.**
 
-- **Euclidean coefficient 2 (classical analytic estimate).** At a nonzero separation vector $r=x-a$, the derivative of the field with respect to position is the linear map with matrix
+Here x and a are three-dimensional real vectors, x ≠ a, and μₛ = G mₛ is the gravitational parameter of a source of nonnegative mass mₛ. G is the nonnegative gravitational constant. The denominator always uses the physical Euclidean distance, even when sensitivity is measured in the Cartesian maximum norm. Both norms are defined in §1.2.1.
 
-  $$
-  Dg_a(x)=\frac{\mu_s}{\|r\|_2^3}
-  \left(3\frac{rr^{\mathsf T}}{\|r\|_2^2}-I\right).
-  $$
+**Euclidean coefficient: 2**
 
-  Here $Dg_a$ is the spatial derivative (not the ball radius $D$ of the principal theorem), $r^{\mathsf T}$ is the transpose of the column vector $r$, $rr^{\mathsf T}$ its outer-product matrix, and $I$ the three-dimensional identity matrix. Its radial eigenvalue is $2\mu_s/\|r\|_2^3$ and both tangential eigenvalues are $-\mu_s/\|r\|_2^3$, so the induced Euclidean operator norm is $2\mu_s/\|r\|_2^3$. Consequently on any convex position domain with Euclidean source clearance at least $d$ (or for a pair whose joining segment has that clearance), the mean-value estimate gives
+Let r = x − a be the nonzero source separation vector. The spatial derivative of the Newtonian acceleration is the linear map with matrix
 
-  $$
-  \|g_a(x)-g_a(y)\|_2\le
-  \frac{2\mu_s}{d^3}\|x-y\|_2,
-  $$
+    Dgₐ(x) = (μₛ / ‖r‖₂³) · [3 rrᵀ / ‖r‖₂² − I].
 
-  where $y$ is a second observation point. The normalized coefficient 2 is sharp universally, as seen by radial secants approaching the clearance boundary of a positive unit source. This explains the classical coefficient; it is not asserted here as a new Lean theorem or as a completed Euclidean certificate for the main result.
+The notation Dgₐ means the spatial derivative, not the certification-ball radius D. The column vector r has transpose rᵀ; rrᵀ is their outer-product matrix, and I is the three-dimensional identity matrix.
 
-- **Cartesian coefficient $C_3\approx2.5775644212$ (separate formal result).** The registered [Sharp Cartesian Lipschitz bounds for three-dimensional Newtonian point-source fields — Palomar entry PALOMAR-2026-11-19-000007, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1) ([mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md)) proves the exact sharp universal coefficient. Define the dimensionless scalar parameter $u\in[0,1]$ and function $f(u)=(2+6u-2u^2)/(1+2u^2)^{5/2}$. The exact $C_3=f(u_*)$ is the maximum of $f$ on that interval, where $u_*$ is the unique root of $2u_*^3-8u_*^2-4u_*+1=0$ in $[9/50,1/5]$. The decimal is illustrative, not a Lean-certified decimal enclosure. For the exact summed acceleration $g$ of $n$ point sources at centers $a_i$, with masses $0\le m_i\le M_{\rm mass}$ ($i=1,\ldots,n$), gravitational constant $G\ge0$, and two observation positions $x,y$ satisfying $\|x-a_i\|_\infty,\|y-a_i\|_\infty\ge d$ for every source, the registered result gives
+The radial eigenvalue is 2 μₛ / ‖r‖₂³. Both tangential eigenvalues are −μₛ / ‖r‖₂³. The derivative is symmetric, so its Euclidean operator norm is exactly 2 μₛ / ‖r‖₂³.
 
-  $$
-  \|g(x)-g(y)\|_\infty\le
-  \frac{nGM_{\rm mass}C_3}{d^3}\|x-y\|_\infty.
-  $$
+Choose a positive Euclidean clearance d. For observation points x and y whose entire joining segment remains at Euclidean distance at least d from a, the mean-value estimate gives
 
-  Here $g=\sum_{i=1}^n g_{a_i}$, with each source term using $\mu_i=Gm_i$; $\sum$ denotes finite summation. The joining segment need not avoid the excluded Cartesian cubes. $M_{\rm mass}$ is a mass cap, unlike the gravitational-parameter cap $M$ in R053–R058, which already includes $G$. No smaller dimensionless coefficient is universally valid, even for one unit source. Optimality is not asserted for each fixed multisource arrangement.
+**‖gₐ(x) − gₐ(y)‖₂ ≤ (2 μₛ / d³) · ‖x − y‖₂.**
 
-**Use in this project.** With $N$ sources, gravitational-parameter cap $M$ and matching certified clearance $d$, the corresponding finite-source upper bounds have the form $2NM/d^3$ (Euclidean, on a domain satisfying the above segment-clearance condition) or $C_3 NM/d^3$ (Cartesian, under the registered clearance conditions). Both have units of inverse time squared. For a differential tide, a term evaluated at a position fixed with respect to the spatial variable cancels from the difference; selected time-only NG histories likewise cancel. Applying either estimate still requires the correct source geometry, uniform bounds at every relevant time, and matching model, norm and domain. In particular the external registered Cartesian theorem does not automatically supply the physical Euclidean $L$ of R059. The current Lean proof assumes that full external Lipschitz premise; a verified bridge or a separate Euclidean certificate remains to be established. Retain the general abstract nonnegative $L$ together with its explicit Lipschitz property, not an unconditional axiom for a numerical constant.
+This includes convex domains with the required clearance. The dimensionless coefficient 2 is universally sharp: radial secants of a positive unit source approaching the clearance boundary approach this bound. This is the classical analytic estimate, not a new Lean theorem claimed by this project.
+
+**Cartesian coefficient: C₃ ≈ 2.5775644212**
+
+The separate [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1) and its [mathematical account](https://github.com/alexodas/NewtonianLipschitzOptimality/blob/main/PALOMAR.md) establish the exact sharp universal coefficient.
+
+Its algebraic definition is as follows. Let u be a dimensionless real parameter between 0 and 1, and define
+
+    f(u) = (2 + 6u − 2u²) / (1 + 2u²)^(5/2).
+
+The function attains its maximum at u*, the unique root of
+
+    2u³ − 8u² − 4u + 1 = 0
+
+in the interval from 9/50 to 1/5. The exact coefficient is C₃ = f(u*). The displayed decimal is an approximation, not a Lean-certified decimal enclosure.
+
+For n point sources, indexed by i = 1, …, n, write aᵢ for the center of source i and mᵢ for its nonnegative mass. Let M_mass be a common mass cap, so 0 ≤ mᵢ ≤ M_mass. The total acceleration g is the sum of the individual source fields gₐᵢ, each with gravitational parameter μᵢ = G mᵢ.
+
+Choose a Cartesian clearance d > 0. For two observation points x and y, assume that their Cartesian distances from each source are at least d:
+
+    ‖x − aᵢ‖∞ ≥ d   and   ‖y − aᵢ‖∞ ≥ d   for every i.
+
+The registered global estimate is
+
+**‖g(x) − g(y)‖∞ ≤ (n G M_mass C₃ / d³) · ‖x − y‖∞.**
+
+The connecting segment may cross an excluded safety cube. No smaller dimensionless coefficient is universally valid, even for one unit source. Optimality is not asserted for each fixed multisource arrangement.
+
+**Use in this project**
+
+In R053–R058, N denotes the source count and M denotes a gravitational-parameter cap (already including G), rather than a mass cap. Under the respective certified clearance and domain hypotheses, the finite-source upper bounds therefore take the following form:
+
+| Norm | Spatial Lipschitz upper bound |
+| --- | --- |
+| Euclidean | 2 N M / d³ |
+| Cartesian | C₃ N M / d³ |
+
+Both have units of inverse time squared. The Euclidean estimate above requires certified segment clearance; the registered Cartesian estimate requires certified endpoint clearance in its own norm.
+
+For a differential tide, a source-field term evaluated at a position fixed with respect to the spatial variable cancels from the difference. Selected time-only NG histories likewise cancel. Applying either estimate still requires the correct source geometry, uniform bounds at every relevant time, and matching model, norm and domain. The external registered Cartesian theorem does not automatically supply the physical Euclidean L of R059. The current Lean proof assumes that full external Lipschitz premise; a verified bridge or a separate Euclidean certificate remains to be established. Retain the general abstract nonnegative L with its explicit Lipschitz property, not an unconditional axiom for a numerical constant.
 
 **Formal references:**
 

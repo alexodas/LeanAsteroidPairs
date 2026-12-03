@@ -66,34 +66,68 @@ Define the uniform external-force budget E=A₀+LD, total acceleration budget B=
 
 The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) provide the exact formal statement. This result's scientific account is reproduced verbatim as `project.description` in its [candidate package metadata](palomar/r059-newtonian-exclusion/formalization.yaml). It is also the currently selected statement in the [active Palomar metadata](formalization.yaml). The active selection can change without altering this subsection or its historical package. Technical [Lean and independent Comparator evidence](docs/building-and-verification.md#43-palomar-and-independent-statement-verification) is documented separately.
 
-**Notation and physical interpretation.** The following clarifications supplement the preserved candidate description above. All positions are in three-dimensional real space. The relative position is the second body's position minus the first body's position in a common frame. The symbols $t$, $t_0$ and $t_1$ denote time, the initial epoch and the final epoch, with $t_1\ge t_0$; $T=t_1-t_0$ is elapsed time, and $W$ is the target subset of that connecting interval.
+**Notation and physical interpretation**
 
-| Symbols | Meaning | Example SI units |
+The relative position is the second body's position minus the first body's position in a common frame. Time t runs from the initial epoch t₀ to the final epoch t₁, with t₁ ≥ t₀. The elapsed time is T = t₁ − t₀, and W is the target subset of this interval.
+
+| Symbol | Meaning | Example SI unit |
 | --- | --- | --- |
-| $q(t),q_0$ | Relative position and its initial value | m |
-| $v(t)=q'(t),v_0=v(t_0)$ | Relative velocity and initial velocity; prime denotes time derivative | m/s |
-| $q''(t)$ | Relative acceleration, the second time derivative of position | m/s² |
-| $G,m_1,m_2,\mu=G(m_1+m_2)$ | Gravitational constant, nonnegative masses of bodies 1 and 2, and mutual gravitational parameter | m³/(kg·s²), kg, kg, m³/s² |
-| $\|\cdot\|_2,\times$ | Euclidean vector norm (square root of the sum of squared coordinates), and vector cross product | Norm retains the vector's units; cross product has product units |
-| $V_0,H_0$ | Initial speed and magnitude of **specific** relative angular momentum (angular momentum per unit reduced mass when the reduced mass is positive), not the mass-weighted total angular momentum | m/s, m²/s |
-| $R,D,\rho,Q$ | Encounter radius, certification-ball radius, guaranteed lower bound on distance from zero separation, and upper bound on distance from zero separation | m |
-| $\mathrm{Tidal},\mathrm{NG}_1,\mathrm{NG}_2,F_{\mathrm{ext}}$ | Differential external gravitational acceleration, selected non-gravitational acceleration histories of bodies 1 and 2, and their combined external relative acceleration field | m/s² |
-| $A_0,E,B$ | Uniform acceleration bound at the fixed initial position, uniform external acceleration bound on the ball, and uniform total acceleration bound | m/s² |
-| $L$ | Common spatial Euclidean Lipschitz bound for the full external relative acceleration | s⁻² |
-| $K$ | Upper bound on the magnitude of the external specific torque, i.e. the rate of change of specific relative angular momentum | m²/s² |
+| q(t), q₀ | Relative position and its initial value | m |
+| v(t), v₀ | Relative velocity and its initial value | m/s |
+| q″(t) | Relative acceleration | m/s² |
+| G | Universal gravitational constant | m³/(kg·s²) |
+| m₁, m₂ | Nonnegative masses of the two bodies | kg |
+| μ | Mutual gravitational parameter, G(m₁ + m₂) | m³/s² |
+| V₀ | Initial relative speed | m/s |
+| H₀ | Initial specific angular momentum magnitude | m²/s |
+| R | Encounter radius | m |
+| D | Certification-ball radius | m |
+| ρ | Guaranteed minimum distance from zero separation | m |
+| Q | Upper bound on distance from zero separation | m |
+| Tidal(t, q) | External differential gravitational acceleration | m/s² |
+| NG₁(t), NG₂(t) | Selected non-gravitational acceleration histories | m/s² |
+| F_ext(t, q) | Full external relative acceleration | m/s² |
+| A₀ | Uniform external acceleration bound at q₀ | m/s² |
+| E | Uniform external acceleration bound on the ball | m/s² |
+| B | Total acceleration bound | m/s² |
+| L | Spatial Euclidean Lipschitz bound | s⁻² |
+| K | External specific torque bound | m²/s² |
 
-Time quantities use one consistent time unit (seconds in SI). The SI column illustrates dimensional consistency; no particular unit system or astronomical data set is imposed by the formal theorem. $G\ge 0$, and $m_1,m_2\ge 0$. The norm and the cross product are the ordinary physical Euclidean operations, not the Cartesian supremum norm used by some supporting Lean results.
+A prime denotes differentiation with respect to time: v = q′ and q″ is the second derivative of q. The symbol ‖·‖₂ denotes the Euclidean norm, the square root of the sum of squared coordinates. The symbol × denotes the vector cross product. Specific relative angular momentum is q × v; when the reduced mass is positive, it is the relative angular momentum divided by that mass. It is not the mass-weighted total angular momentum. Specific torque is its time derivative. G is nonnegative. All quantities use consistent units; the table gives SI examples, not a required unit system.
 
-**Meaning of the Lipschitz premise.** For every $t\in[t_0,t_1]$ and any positions $x,y$ in the closed ball $\mathcal B=\{z\in\mathbb R^3:\|z-q_0\|_2\le D\}$, require
+**Meaning of the Lipschitz premise**
 
-$$
-\|F_{\mathrm{ext}}(t,x)-F_{\mathrm{ext}}(t,y)\|_2
-\le L\|x-y\|_2.
-$$
+At every time t between t₀ and t₁, consider any two relative positions x and y in the closed ball of radius D centered at q₀. Thus both distances ‖x − q₀‖₂ and ‖y − q₀‖₂ are at most D.
 
-Here $x,y,z$ denote relative position vectors; the letter $z$ is the variable defining the ball. Also require $\|F_{\mathrm{ext}}(t,q_0)\|_2\le A_0$ throughout the same interval. These are uniform bounds, not values estimated only at the initial instant.
+The full external acceleration must satisfy:
 
-**Newtonian Lipschitz coefficients in the two norms.** For the exact point-source Newtonian acceleration, the classical sharp dimensionless Euclidean coefficient is $2$, while the sharp Cartesian supremum-norm coefficient is $C_3\approx 2.5775644212$. The latter, including the global two-point result outside Cartesian safety cubes, is formally established in the separate [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1). These numbers are normalized coefficients, **not** the dimensional Lipschitz constant $L$ for an arbitrary external field. For a source with gravitational parameter $\mu_s=Gm_s$, where $m_s$ is its mass, and a certified clearance $d>0$, the corresponding bounds scale as $2\mu_s/d^3$ (Euclidean) and $C_3\mu_s/d^3$ (Cartesian), on their respective certified domains. See [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates) for the exact norm definitions, clearance conditions, finite-source formula, and distinction between the external registered proof and the present theorem's assumed Euclidean $L$.
+**‖F_ext(t, x) − F_ext(t, y)‖₂ ≤ L · ‖x − y‖₂**
+
+The same nonnegative L must work for every such time and pair of positions. In physical terms, L limits how much the external acceleration can change when the relative position changes.
+
+The external acceleration at the fixed initial position must also satisfy:
+
+**‖F_ext(t, q₀)‖₂ ≤ A₀**
+
+Both bounds must hold throughout the connecting interval, not just at the initial instant.
+
+**Newtonian Lipschitz coefficients in the two norms**
+
+For the exact Newtonian point-source acceleration, distinguish two sharp dimensionless coefficients:
+
+| Norm used for clearance and sensitivity | Sharp coefficient |
+| --- | --- |
+| Euclidean norm ‖·‖₂ | 2 (classical analytic estimate) |
+| Cartesian maximum norm ‖·‖∞ | C₃ ≈ 2.5775644212 (separately formalized result) |
+
+The Cartesian result, including global two-point estimates outside Cartesian safety cubes, is established in the separate [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1).
+
+These coefficients are not the dimensional bound L for an arbitrary external field. For a source with gravitational parameter μₛ = G mₛ, where mₛ is its mass, and certified clearance d > 0, the corresponding bounds are:
+
+- Euclidean: 2 μₛ / d³, provided the connecting segment has Euclidean clearance at least d.
+- Cartesian: C₃ μₛ / d³, provided both endpoints have Cartesian clearance at least d; the joining segment need not be safe.
+
+See [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates) for the exact definitions, finite-source bounds and their applicability. Neither coefficient alone supplies the full external Euclidean Lipschitz premise of this theorem.
 
 [↑ Back to table of contents](#table-of-contents)
 
