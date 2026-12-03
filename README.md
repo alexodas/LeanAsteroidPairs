@@ -41,6 +41,158 @@ This section is cumulative: each formally established result promoted by the pro
 
 #### 1.1.1. Newtonian close-approach exclusion on a guarded future window
 
+Can we exclude a close approach between two gravitating bodies over a future time window, using only their initial relative state and rigorous bounds on the modeled forces, without numerically propagating every candidate orbit?
+
+The theorem answers this question conditionally, for both asteroid–asteroid and asteroid–planet systems. It assumes that a modeled solution exists over the entire connecting interval and establishes two sufficient inequalities that guarantee exclusion.
+
+**The relative motion**
+
+Let t₀ be the initial epoch and t₁ the final epoch, with t₁ ≥ t₀. Write T = t₁ − t₀ for the elapsed time. The target set W contains the times at which an encounter is to be excluded; it must lie within the connecting interval from t₀ to t₁.
+
+At time t, let q(t) be the relative position, defined as the position of body 2 minus that of body 1 in a common frame. The first time derivative q′(t), denoted by v(t), is the relative velocity. The second derivative q″(t) is the relative acceleration, the difference between the two bodies' accelerations.
+
+The initial position is q₀ = q(t₀) and the initial velocity is v₀ = v(t₀). We use the Euclidean norm ‖·‖₂, the square root of the sum of squared coordinates, to measure physical lengths and speeds. The initial speed is V₀ = ‖v₀‖₂.
+
+The relative acceleration has two components: mutual Newtonian gravity and all modeled external accelerations. Write G for the nonnegative universal gravitational constant, m₁ and m₂ for the nonnegative masses, and μ = G(m₁ + m₂) for their mutual gravitational parameter.
+
+The external relative acceleration F_ext(t, q) includes the external differential gravitational field Tidal(t, q) and two separately selected non-gravitational acceleration histories, NG₁(t) and NG₂(t), for the first and second body. Thus
+
+    F_ext(t, q) = Tidal(t, q) + NG₂(t) − NG₁(t).
+
+In this model the selected NG histories depend only on time. The equation of relative motion away from zero separation is
+
+    q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t)).
+
+The first term always points along the line of relative separation; the external term need not. The exact Lean statement uses a totalized Cartesian force field and requires the position and velocity derivatives throughout the connecting interval. The certified region below keeps the trajectory away from zero separation, so the Newtonian expression is valid there.
+
+**Bounding the relative acceleration**
+
+Choose a closed certification ball of radius D ≥ 0 centered at the initial relative position q₀. Choose a positive clearance ρ from zero separation such that
+
+    ρ + D ≤ ‖q₀‖₂.
+
+Every point inside this ball is at least ρ from zero separation. This is a geometric property of the ball; it is not an assumption that the orbit remains inside it.
+
+To bound the external acceleration, introduce two nonnegative quantities. The first, A₀, bounds its magnitude at the fixed initial position at every time:
+
+    ‖F_ext(t, q₀)‖₂ ≤ A₀.
+
+The second, L, is a common spatial Lipschitz bound: it limits how much the external acceleration can change with relative position. For any two relative positions x and y inside the closed ball, at every time from t₀ to t₁, require
+
+    ‖F_ext(t, x) − F_ext(t, y)‖₂ ≤ L · ‖x − y‖₂.
+
+These premises concern the full external field, including the selected NG contributions. The time-only NG terms affect A₀, but cancel from the spatial difference and add nothing to L.
+
+Since every point in the ball is at most D from q₀, the entire external acceleration is bounded there by E, defined as
+
+    E = A₀ + LD.
+
+Mutual gravity has magnitude μ / ‖q(t)‖₂², which is at most μ / ρ² whenever the trajectory stays inside the ball. Adding both contributions gives a total acceleration bound B:
+
+    B = μ / ρ² + E.
+
+Consequently, as long as the trajectory is inside the ball,
+
+    ‖q″(t)‖₂ ≤ B.
+
+All quantities use consistent units. For example, in SI, q₀, D and ρ are in metres, T is in seconds, V₀ is in metres per second, G is in m³/(kg·s²), the masses are in kilograms, μ is in m³/s², A₀, E and B are in m/s², and L is in s⁻². No particular system of units is imposed by the theorem.
+
+**First inequality: the trajectory cannot leave the certification ball**
+
+Starting with speed V₀, an acceleration of magnitude at most B can increase the speed by at most BT during the elapsed time T. Thus, on any initial portion of the interval that remains inside the ball, the speed and displacement from the starting position satisfy
+
+    ‖v(t)‖₂ ≤ V₀ + BT,
+    ‖q(t) − q₀‖₂ ≤ (V₀ + BT)T.
+
+To leave the ball, the continuous trajectory would first have to reach its boundary at distance D from q₀. This is impossible if the maximum displacement is strictly smaller than D.
+
+The first sufficient condition is therefore
+
+**(V₀ + BT)T &lt; D.**
+
+This proves that the trajectory remains inside the ball throughout the connecting interval. The acceleration and speed bounds now hold throughout it, not just conditionally on remaining inside.
+
+**Second inequality: angular momentum forbids a close approach**
+
+Let h(t) = q(t) × v(t) be the specific relative angular momentum vector, where × is the ordinary three-dimensional vector cross product. Define H₀ as its initial magnitude:
+
+    H₀ = ‖q₀ × v₀‖₂.
+
+The quantity h is angular momentum per unit reduced mass when that mass is positive; it is not the mass-weighted total angular momentum. Its derivative h′(t) is the specific torque. Differentiating the cross product gives
+
+    h′(t) = q(t) × q″(t).
+
+The mutual gravitational acceleration is parallel to q(t), so it contributes zero to this cross product. Only the external acceleration changes the specific angular momentum:
+
+    h′(t) = q(t) × F_ext(t, q(t)).
+
+By the first inequality, the trajectory stays inside the ball. Its distance from zero separation is therefore at most Q = ‖q₀‖₂ + D. The external acceleration has magnitude at most E. The Euclidean cross-product inequality gives a specific torque bound K, defined as
+
+    K = QE,
+    ‖h′(t)‖₂ ≤ K.
+
+Over the elapsed time T, the angular momentum magnitude can decrease by at most KT. Thus
+
+    ‖h(t)‖₂ ≥ H₀ − KT.
+
+In SI, Q is a length in metres, h and H₀ are measured in m²/s, and K is measured in m²/s².
+
+Now choose a nonnegative encounter radius R, measured in the same length units. If a close approach occurred at a target time, the separation would be at most R. Since the relative speed is at most V₀ + BT, the cross-product inequality would imply
+
+    ‖h(t)‖₂ ≤ R(V₀ + BT).
+
+This is incompatible with the guaranteed lower bound H₀ − KT whenever the second sufficient condition holds:
+
+**R(V₀ + BT) + KT &lt; H₀.**
+
+**Conclusion.** If the stated hypotheses and both strict inequalities hold, then
+
+**‖q(t)‖₂ > R for every t in W.**
+
+No separate encounter-speed threshold is required. If R is at least a justified physical collision threshold, the result also excludes modeled geometric collision. The relative acceleration is central to the proof, but the certificate uses rigorous force bounds instead of evaluating q″(t) along a numerically propagated relative orbit.
+
+![Proof flow: relative acceleration, first-exit guard, angular-momentum gap, and conditional exclusion](docs/figures/r059-proof-flow.svg)
+
+*Figure — Logical structure of the exclusion proof. The first inequality establishes ball containment, so the acceleration and torque bounds become valid over the whole connecting interval. The second inequality then excludes a close approach at every target time.*
+
+**Obtaining the Lipschitz bound from Newtonian sources**
+
+For the exact Newtonian point-source field, the dimensional Lipschitz bound can be obtained by multiplying a sharp dimensionless coefficient C by a physical and geometric factor. Let N be the number of external point sources, M a common upper bound on their gravitational parameters (G times source mass), and d a certified positive minimum source clearance in the relevant norm. Here d concerns the external sources, whereas ρ above concerns mutual separation of the two bodies.
+
+Under the corresponding clearance conditions, an admissible bound is
+
+**L = C · N M / d³.**
+
+The factor N M / d³ has units of inverse time squared, and C depends on the norm used to measure clearance and sensitivity.
+
+| Norm | Coefficient C | Admissible Lipschitz bound L |
+| --- | --- | --- |
+| Euclidean ‖·‖₂ | 2 | 2 N M / d³ |
+| Cartesian maximum norm ‖·‖∞ | C₃ ≈ 2.5775644212 | C₃ N M / d³ |
+
+The Cartesian norm of a vector is its largest absolute coordinate. In both cases the gravitational field itself uses physical Euclidean distance.
+
+The classical Euclidean estimate stated here requires the joining segment between the observation points to have Euclidean clearance at least d from every source. The separately formalized Cartesian result allows any two points with Cartesian clearance at least d, even if their connecting segment crosses an excluded safety cube. Its exact coefficient is established in the [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1); the decimal is an approximation to that exact coefficient.
+
+For one source of mass mₛ, the bound is L = C · G mₛ / d³. For different known source parameters and clearances, the individual bounds can be added, as explained in [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates). These are valid upper bounds under their respective hypotheses, not necessarily the smallest bound for a particular configuration.
+
+The main theorem needs a Euclidean L for the full external acceleration over the whole certification ball and interval. A Newtonian source estimate can supply such a bound if the model and uniform clearance conditions are independently certified. The registered Cartesian coefficient is not automatically a Euclidean coefficient, and a formal bridge or separate Euclidean certificate remains open. Time-only selected NG acceleration adds no spatial variation.
+
+**Scientific scope and verification**
+
+The result may provide a conservative screening method in celestial mechanics and validated dynamical systems. It is of potential interest to researchers studying asteroid-pair dynamics, rigorous force enclosures and formal proof certificates. Its usefulness and computational advantage are not established by proof checking alone.
+
+The theorem requires, but does not construct, a differentiable solution satisfying the modeled equation over the complete forward connecting interval, including global continuity of the physical position function as specified in Lean. It does not derive astronomical ephemeris, mass or omitted-force enclosures, establish nonemptiness of W, or certify every state in a correlated uncertainty region. Backward-time windows require additional justification. Setting both selected NG histories to zero is a valid nominal model choice, not proof that the real physical NG accelerations vanish.
+
+A failed sufficient condition means **Not Established**, not that an encounter occurs. No observed pair or real impact has been ruled out. Formal verification establishes the conditional mathematical implication; it does not establish mathematical originality, independent human peer review, observational fidelity, an actual speedup, or Palomar Registry acceptance of this candidate.
+
+The [exact Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) and the [supporting results in §1.2](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas) are the formal and mathematical references. Lean/Mathlib compilation and independent NanoDa and con-ron comparison are documented in [Chapter 4](docs/building-and-verification.md#43-palomar-and-independent-statement-verification).
+
+<details>
+<summary>Preserved scientific description associated with the original verification candidate</summary>
+
+This historical description is retained verbatim to match `project.description` in the [candidate package metadata](palomar/r059-newtonian-exclusion/formalization.yaml) and the [currently active metadata](formalization.yaml). The active selection can change without altering this subsection or its historical package.
+
 <!-- MAIN_RESULT_DESCRIPTION_BEGIN:AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate -->
 Can a close encounter between two bodies governed by mutual Newtonian gravity be **excluded on an entire future time window** from initial relative position and velocity and rigorous bounds on external forces, without numerically propagating every candidate orbit? This theorem establishes a conditional sufficient certificate for both asteroid–asteroid and asteroid–planet relative models.
 
@@ -64,130 +216,7 @@ Define the uniform external-force budget E=A₀+LD, total acceleration budget B=
 **Limits and verification.** The theorem **assumes**, but does not construct, a differentiable solution over the whole connecting interval. It does not derive rigorous ephemeris, mass or non-gravitational force enclosures; establish nonemptiness of W; cover every state in a correlated observational uncertainty region; or certify any actual asteroid encounter or exclusion. For a first nominal test one may set **NG₁(t)=NG₂(t)=0** throughout the interval, thereby specializing the **same theorem** to a model without selected NG acceleration. This is a modeling assumption, **not** a proof that physical NG forces are absent or that omitted-force errors have been certified. The proof covers forward connecting intervals; a backward-time extension needs additional justification. Its Lean/Mathlib proof has compiled, and the selected statement has passed independent NanoDa and con-ron comparison. **Machine verification does not establish mathematical originality, independent human peer review, observational fidelity or Palomar Registry acceptance.**
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate -->
 
-The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) provide the exact formal statement. This result's scientific account is reproduced verbatim as `project.description` in its [candidate package metadata](palomar/r059-newtonian-exclusion/formalization.yaml). It is also the currently selected statement in the [active Palomar metadata](formalization.yaml). The active selection can change without altering this subsection or its historical package. Technical [Lean and independent Comparator evidence](docs/building-and-verification.md#43-palomar-and-independent-statement-verification) is documented separately.
-
-**Notation and physical interpretation**
-
-The relative position is the second body's position minus the first body's position in a common frame. Time t runs from the initial epoch t₀ to the final epoch t₁, with t₁ ≥ t₀. The elapsed time is T = t₁ − t₀, and W is the target subset of this interval.
-
-| Symbol | Meaning | Example SI unit |
-| --- | --- | --- |
-| q(t), q₀ | Relative position and its initial value | m |
-| v(t), v₀ | Relative velocity and its initial value | m/s |
-| q″(t) | Relative acceleration | m/s² |
-| G | Universal gravitational constant | m³/(kg·s²) |
-| m₁, m₂ | Nonnegative masses of the two bodies | kg |
-| μ | Mutual gravitational parameter, G(m₁ + m₂) | m³/s² |
-| V₀ | Initial relative speed | m/s |
-| H₀ | Initial specific angular momentum magnitude | m²/s |
-| R | Encounter radius | m |
-| D | Certification-ball radius | m |
-| ρ | Guaranteed minimum distance from zero separation | m |
-| Q | Upper bound on distance from zero separation | m |
-| Tidal(t, q) | External differential gravitational acceleration | m/s² |
-| NG₁(t), NG₂(t) | Selected non-gravitational acceleration histories | m/s² |
-| F_ext(t, q) | Full external relative acceleration | m/s² |
-| A₀ | Uniform external acceleration bound at q₀ | m/s² |
-| E | Uniform external acceleration bound on the ball | m/s² |
-| B | Total acceleration bound | m/s² |
-| L | Spatial Euclidean Lipschitz bound | s⁻² |
-| K | External specific torque bound | m²/s² |
-
-A prime denotes differentiation with respect to time: v = q′ and q″ is the second derivative of q. The symbol ‖·‖₂ denotes the Euclidean norm, the square root of the sum of squared coordinates. The symbol × denotes the vector cross product. Specific relative angular momentum is q × v; when the reduced mass is positive, it is the relative angular momentum divided by that mass. It is not the mass-weighted total angular momentum. Specific torque is its time derivative. G is nonnegative. All quantities use consistent units; the table gives SI examples, not a required unit system.
-
-**Meaning of the Lipschitz premise**
-
-At every time t between t₀ and t₁, consider any two relative positions x and y in the closed ball of radius D centered at q₀. Thus both distances ‖x − q₀‖₂ and ‖y − q₀‖₂ are at most D.
-
-The full external acceleration must satisfy:
-
-**‖F_ext(t, x) − F_ext(t, y)‖₂ ≤ L · ‖x − y‖₂**
-
-The same nonnegative L must work for every such time and pair of positions. In physical terms, L limits how much the external acceleration can change when the relative position changes.
-
-The external acceleration at the fixed initial position must also satisfy:
-
-**‖F_ext(t, q₀)‖₂ ≤ A₀**
-
-Both bounds must hold throughout the connecting interval, not just at the initial instant.
-
-**From relative acceleration to the two exclusion inequalities**
-
-![Proof flow: relative acceleration, first-exit guard, angular-momentum gap, and conditional exclusion](docs/figures/r059-proof-flow.svg)
-
-*Figure — Logical structure of the exclusion proof. The first inequality establishes ball containment, so the acceleration and torque bounds become valid over the whole connecting interval. The second inequality then excludes a close approach at every target time.*
-
-The relative acceleration q″(t) is the difference between the accelerations of body 2 and body 1. The modeled equation of motion is
-
-    q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t)).
-
-The first term is mutual Newtonian gravity; the second is the full external relative acceleration, including the selected non-gravitational contributions.
-
-While the trajectory stays inside the certification ball, the clearance ρ and the external acceleration bounds give
-
-    E = A₀ + LD,
-    B = μ / ρ² + E,
-    ‖q″(t)‖₂ ≤ B.
-
-Thus B bounds the total relative acceleration without requiring its actual time history. The speed is bounded by V₀ + BT on any initial portion of the interval that stays inside the ball. The corresponding displacement from q₀ is at most (V₀ + BT)T.
-
-The first strict condition,
-
-**(V₀ + BT)T < D,**
-
-rules out a first exit from the ball: reaching its boundary would require displacement D. Consequently the acceleration and speed bounds hold throughout the connecting interval.
-
-For the second condition, write h(t) = q(t) × v(t) for the specific relative angular momentum vector. Its time derivative h′(t) is the specific torque:
-
-    h′(t) = q(t) × q″(t)
-          = q(t) × F_ext(t, q(t)).
-
-Mutual gravity is parallel to q(t), so its cross product with q(t) vanishes. Only the external acceleration contributes to this torque. Since Q = ‖q₀‖₂ + D bounds the separation, we obtain
-
-    ‖h′(t)‖₂ ≤ K = QE,
-    ‖h(t)‖₂ ≥ H₀ − KT.
-
-If an encounter occurred at a target time, the separation would be at most R and the speed at most V₀ + BT. The Euclidean cross-product inequality would therefore imply
-
-    ‖h(t)‖₂ ≤ R(V₀ + BT).
-
-The second strict condition,
-
-**R(V₀ + BT) + KT < H₀,**
-
-makes these upper and lower bounds incompatible. It excludes every such encounter in W.
-
-The relative acceleration is therefore essential to the proof, but the certificate does not require evaluating q″(t) along a numerically propagated trajectory. It requires rigorous bounds on the modeled acceleration, a solution existing over the full connecting interval, and both strict inequalities.
-
-**Newtonian Lipschitz coefficients in the two norms**
-
-For the exact Newtonian point-source acceleration, distinguish two sharp dimensionless coefficients:
-
-| Norm used for clearance and sensitivity | Sharp coefficient |
-| --- | --- |
-| Euclidean norm ‖·‖₂ | 2 (classical analytic estimate) |
-| Cartesian maximum norm ‖·‖∞ | C₃ ≈ 2.5775644212 (separately formalized result) |
-
-The Cartesian result, including global two-point estimates outside Cartesian safety cubes, is established in the separate [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1).
-
-**From the dimensionless coefficient to the physical Lipschitz bound**
-
-For N Newtonian point sources, the dimensional Lipschitz bound is obtained by multiplying the dimensionless coefficient C by the physical and geometric factor N M / d³:
-
-**L = C · N M / d³**
-
-Here N is the number of sources, M is a common upper bound on their gravitational parameters (G times source mass), and d > 0 is a certified minimum source clearance in the relevant norm. The coefficient C depends on the norm; N M / d³ has units of inverse time squared.
-
-| Norm | Coefficient C | Admissible Lipschitz bound L |
-| --- | --- | --- |
-| Euclidean | 2 | 2 N M / d³ |
-| Cartesian maximum norm | C₃ ≈ 2.5775644212 | C₃ N M / d³ |
-
-For one source of mass mₛ, the formula specializes to L = C · G mₛ / d³. For several sources with different known gravitational parameters, their individual bounds can be added; N M is a convenient upper bound on their sum.
-
-The Euclidean estimate stated here requires the joining segment to have Euclidean clearance at least d. The registered Cartesian estimate requires only that both endpoints have Cartesian clearance at least d from every source. These formulas supply valid upper bounds, not necessarily the smallest Lipschitz constant for a particular source arrangement.
-
-For the main theorem, L must bound the full external acceleration in the Euclidean norm throughout the certification ball and time interval. The Euclidean formula can supply such a bound when the external field consists of these Newtonian contributions (and spatially constant terms) and the required uniform clearance is certified. The corresponding formal bridge is still open; the present theorem retains L as an explicit premise. See [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates).
+</details>
 
 [↑ Back to table of contents](#table-of-contents)
 
