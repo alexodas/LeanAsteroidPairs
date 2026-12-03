@@ -77,7 +77,7 @@ for token in ("<!-- RESULT:", "### R059", "### R058", "**Verification:**"):
         issues.append(f"Active roadmap includes completed-result content: {token}")
 if "This chapter contains **only unresolved scientific objectives**" not in roadmap_page:
     issues.append("Active roadmap must explicitly follow remaining-work-only policy")
-if re.search(r"\\bR059\\b", roadmap_page):
+if re.search(r"\bR059\b", roadmap_page):
     issues.append("Roadmap must contain future work only, without referring to the consolidated main theorem")
 
 # Chapter 2 contains the designated target and achieved intermediate
