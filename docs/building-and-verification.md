@@ -66,6 +66,7 @@ From the repository root with `lake`, Lean and Python 3 available:
 lake exe cache get
 python3 scripts/check-repository.py
 python3 scripts/check-documentation.py
+python3 scripts/test-documentation.py
 python3 scripts/check-no-proof-holes.py
 lake build AsteroidPairs Challenge Solution
 ```
@@ -94,7 +95,11 @@ The conditional theorem assumes a full-interval differentiable Newtonian relativ
 
 #### 4.3.2. Historical verification record
 
-The cumulative scientific references in §1.2 are the canonical result-to-source mappings. At the present consolidation all R001–R059 have recorded Lean compilation. The previous technical record identifies **R001, R002, R004, R005, R007, R009, R011, R015, R053, R058** as historically individually Comparator-checked; 48 other results have compilation records but were not individually selected for Comparator. R059 alone is the currently selected independently checked statement. Historical checks do not imply a fresh pass on the current head.
+The cumulative scientific references in §1.2 are the canonical result-to-source mappings. At the present consolidation all R001–R059 have recorded Lean compilation. The independently checked statements are distinguished from results with compilation records only. R059 alone is the currently selected independently checked statement. Historical checks do not imply a fresh pass on the current head.
+
+**Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059.
+
+At this consolidation the remaining 48 indexed results have compilation records but were not individually selected for Comparator. The cumulative list records completed individual checks only; update it only after successful verification.
 
 - R011–R015: Euclidean norm-consistency build [run 43282656741](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43282656741); R015 individually compared through Action #202.
 - R049–R052: Lean compilation in [Action #177](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43781856252), [#183](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43824533967), [#187](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43829253086) and [#192](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43838830748), respectively; the same runs rechecked R015 rather than individually selecting those four results.
@@ -103,7 +108,7 @@ The cumulative scientific references in §1.2 are the canonical result-to-source
 - R058: Lean compilation in [Action #272](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43932517629), independent NanoDa/con-ron checks in [#293](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43942971651) and [#299](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/43946359990) before PR #44 merged. R058 is now historical.
 - R059: see §4.3.1 for Actions #328 and #339.
 
-The [pre-migration technical record](https://github.com/alexodas/LeanAsteroidPairs/blob/d5b968c72f5989dba6b1fed8c5bd1bbd6f76eec7/research-ledger.json) remains available at its immutable Git commit, preserving the original per-result verification qualifications, exact run/commit history and milestone metadata without a duplicate active ledger. For new results, record specific evidence here and in GitHub Actions; a compiled lemma is not automatically an independently compared theorem.
+The [pre-migration technical record](https://github.com/alexodas/LeanAsteroidPairs/blob/d5b968c72f5989dba6b1fed8c5bd1bbd6f76eec7/research-ledger.json) remains available at its immutable Git commit, preserving the original per-result verification qualifications, exact run/commit history and milestone metadata without a duplicate active ledger. For new results, record specific evidence here and in GitHub Actions; a compiled lemma is not automatically an independently compared theorem. The documentation validator preserves prior result mappings, individually Comparator-checked IDs and recorded Actions run links by comparison with Git history; its regression tests deliberately remove or alter such entries to check that the validator detects the loss. These are consistency checks, not new kernel verification.
 
 ### 4.4. Human direction and AI-generated mathematics
 
@@ -125,7 +130,7 @@ bash scripts/verify-comparator.sh
 
 [`scripts/verify-comparator.sh`](../scripts/verify-comparator.sh) checks that `bwrap`, `lake`, `lean`, `leanexport`, `leanchecker`, `nanoda_bin` and `con-ron` are available. It then generates a **temporary Comparator configuration**, adding the external NanoDa and con-ron checkers without editing the tracked `comparator.json`, and invokes `lake comparator`. An exported-declaration diagnostic is printed if comparison fails; **a failure is not a successful verification**, irrespective of whether the substantive Lean code compiles.
 
-The [GitHub Actions workflow](../.github/workflows/comparator.yml) performs the three static repository/documentation/proof-hole checks on **every PR run**. It compares the PR head to its merge base with `main`; if **any** proof-relevant input changes in the full PR (including Lean files, metadata, scripts or workflow), it compiles `AsteroidPairs`, `Challenge` and `Solution`, installs the sandbox and runs the independent Comparator. Documentation-only PRs may perform only static checks. A manual workflow run can request the complete build and optionally omit the independent comparison; such a manual omission must not be reported as a Comparator pass.
+The [GitHub Actions workflow](../.github/workflows/comparator.yml) performs the static repository/documentation/proof-hole checks and documentation regression tests on **every PR run**. It compares the PR head to its merge base with `main`; if **any** proof-relevant input changes in the full PR (including Lean files, metadata, scripts or workflow), it compiles `AsteroidPairs`, `Challenge` and `Solution`, installs the sandbox and runs the independent Comparator. Documentation-only PRs may perform only static checks. A manual workflow run can request the complete build and optionally omit the independent comparison; such a manual omission must not be reported as a Comparator pass.
 
 The workflow restores cached **pinned** Lake/Mathlib artifacts when available and otherwise fetches the official Mathlib cache. Reuse of compiled dependency files reduces repeated downloads but does **not replace** the requested source build, the checked source closure, or the independent statement comparison. The current head's completed [GitHub Actions results](https://github.com/alexodas/LeanAsteroidPairs/actions) and the historical verification record in §4.3.2 are the appropriate evidence for specific claims, not the general existence of a green badge on an unrelated commit.
 

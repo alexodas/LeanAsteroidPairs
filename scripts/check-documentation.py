@@ -9,6 +9,10 @@ import json
 import re
 import subprocess
 import sys
+from documentation_history import (
+    result_rows, mapping_issues, comparator_checked_ids,
+    historical_run_links, verification_issues,
+)
 
 root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
@@ -22,26 +26,10 @@ issues = []
 
 # The scientific chapter already contains stable IDs, exact Lean names and
 # source links. Parse those references directly; do not maintain a second registry.
-def result_rows(document):
-    markers = re.findall(r"(?m)^<!-- RESULT:(R\d{3,}) -->\s*$", document)
-    pattern = r"(?m)^<!-- RESULT:(R\d{3,}) -->[ \t]*\n- \*\*(R\d{3,}) — [^\n]+?:\*\* \x60([A-Za-z0-9_.]+)\x60 · \[source\]\(\.\./(AsteroidPairs/[A-Za-z0-9_/]+\.lean)\)\.[ \t]*$"
-    rows = []
-    for identifier, label, lean, file in re.findall(pattern, document):
-        if identifier != label:
-            issues.append(f"{identifier}: displayed result ID differs from marker")
-        rows.append({"id": identifier, "lean": lean, "file": file,
-                     "module": file.removesuffix(".lean").replace("/", ".")})
-    ids = [row["id"] for row in rows]
-    if markers != ids or len(ids) != len(set(ids)) or not ids:
-        issues.append("Scientific result markers must be unique and each have one exact theorem/source reference")
-    if len({r["lean"] for r in rows}) != len(rows):
-        issues.append("Duplicate indexed Lean theorem")
-    return rows
-
 def milestone_ids(document):
     return re.findall(r"(?m)^<!-- ROADMAP:(M\d{3,}) -->[ \t]*$", document)
 
-results = result_rows(results_page)
+results = result_rows(results_page, issues)
 roadmap = milestone_ids(roadmap_page)
 archive_page = (root / "docs/research-roadmap-history.md").read_text(encoding="utf-8")
 archived_roadmap = milestone_ids(archive_page)
@@ -142,12 +130,14 @@ verification_chapter = verification_page
 for section in ("### 4.2. Lean toolchain and build commands",
                 "### 4.3. Palomar and independent statement verification",
                 "#### 4.3.1. Newtonian close-approach exclusion on a guarded future window",
+                "#### 4.3.2. Historical verification record",
                 "### 4.4. Human direction and AI-generated mathematics",
                 "### 4.5. Running independent verification"):
     if section not in verification_chapter:
         issues.append(f"Chapter 4 missing required verification section: {section}")
 for artifact in ("docs/building-and-verification.md#42-lean-toolchain-and-build-commands",
                  "docs/building-and-verification.md#43-palomar-and-independent-statement-verification",
+                 "docs/building-and-verification.md#432-historical-verification-record",
                  "docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics",
                  "docs/building-and-verification.md#45-running-independent-verification"):
     if artifact not in readme:
@@ -182,16 +172,42 @@ def previous_text(path):
 old_science = previous_text("docs/main-result-details.md")
 old_ledger = previous_text("research-ledger.json")
 if old_science and "<!-- RESULT:" in old_science:
-    old_results = result_rows(old_science)
+    old_results = result_rows(old_science, issues)
 elif old_ledger:
     old_results = json.loads(old_ledger).get("research_results", [])
 else:
     old_results = []
 
-current = {row["id"]: (row["lean"], row["file"]) for row in results}
-for old in old_results:
-    if current.get(old["id"]) != (old["lean"], old["file"]):
-        issues.append(f"Result {old['id']}: previous theorem/file mapping removed or changed")
+issues.extend(mapping_issues(old_results, results))
+
+# Preserve actual completed individual checks, not pending selections.
+# The historical ledger is used only when migrating from a pre-Markdown parent.
+checked = comparator_checked_ids(verification_page, issues)
+old_verification = previous_text("docs/building-and-verification.md") or ""
+old_catalogue = previous_text("docs/results-catalogue.md") or ""
+if old_ledger:
+    old_checked = {
+        row["id"] for row in json.loads(old_ledger).get("research_results", [])
+        if row.get("verification") in ("historical-comparator", "compiled-and-comparator")
+    }
+elif "**Individually Comparator-checked results (cumulative):**" in old_verification:
+    old_checked = comparator_checked_ids(old_verification, issues)
+else:
+    # Parent of this migration's editorial-fix commit may already have the
+    # earlier prose-only Chapter 4 record (with no working-tree ledger).
+    legacy = re.search(r"identifies \*\*((?:R\d{3,})(?:, R\d{3,})*)\*\* as historically individually Comparator-checked", old_verification)
+    old_checked = set(legacy.group(1).split(", ")) if legacy else set()
+    selected = re.search(r"\b(R\d{3,}) alone is the currently selected independently checked statement", old_verification)
+    if selected:
+        old_checked.add(selected.group(1))
+    if not old_checked:
+        issues.append("Unable to recover previous completed individual Comparator checks from Git history")
+
+issues.extend(verification_issues(
+    old_checked, checked, {row["id"] for row in results},
+    historical_run_links(old_verification) | historical_run_links(old_catalogue),
+    historical_run_links(verification_page),
+))
 
 old_active = milestone_ids(previous_text("docs/research-roadmap.md") or "")
 old_archived = milestone_ids(previous_text("docs/research-roadmap-history.md") or "")
