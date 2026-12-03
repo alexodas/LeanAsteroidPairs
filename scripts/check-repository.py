@@ -9,7 +9,6 @@ import subprocess
 root = Path(__file__).resolve().parent.parent
 config = json.loads((root / "comparator.json").read_text())
 meta = json.loads((root / "formalization.yaml").read_text())
-ledger = json.loads((root / "research-ledger.json").read_text())
 issues = []
 # The complete selected Palomar package mirrors all four root inputs.
 # Its copied Lean files are package snapshots, not separately selected
@@ -24,7 +23,7 @@ for filename in ("Challenge.lean", "Solution.lean", "comparator.json", "formaliz
         issues.append(f"Palomar package drift: {filename} differs from root copy")
 if (root / "PALOMAR.md").exists():
     issues.append("obsolete PALOMAR.md must be absent; description now lives in metadata")
-# Palomar standard v0.4: the Rxxx research ledger is separate from this metadata.
+# Palomar standard v0.4: scientific result history is separate from this metadata.
 official_fields = {
     "version", "project", "repository", "classification", "sources",
     "related_formalizations", "status", "automation", "fidelity",
@@ -39,17 +38,11 @@ if "verification" in meta.get("status", {}):
     issues.append("status.verification is not part of the official standard")
 if not meta.get("project", {}).get("authors") or not meta.get("sources") or not meta.get("automation", {}).get("methods") or not meta.get("review", {}).get("status"):
     issues.append("missing required Palomar provenance/automation/review data")
-# The active, singular Comparator selection must agree with the append-only
-# result ledger. Historical checks remain recorded but are not active.
-active_rows = [
-    row for row in ledger.get("research_results", [])
-    if row.get("verification") in ("compiled-and-comparator", "pending-comparator")
-]
-expected = [row.get("lean") for row in active_rows]
-if len(expected) != 1:
-    issues.append("exactly one active Comparator result is required")
-if len(active_rows) == 1 and active_rows[0].get("id") != "R059":
-    issues.append("the sole active Comparator result must be R059; earlier targets are historical")
+# The sole active Comparator selection is the substantive R059 declaration.
+# Historical verification is documented in Chapter 4 and Git history.
+expected = ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]
+if [row.get("lean") for row in meta.get("alignment", {}).get("statements", [])] != expected:
+    issues.append("Palomar alignment must select exactly the substantive R059 declaration")
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
@@ -58,8 +51,6 @@ if config.get("definition_names") != []:
     issues.append("unexpected Comparator definition list")
 if meta.get("status", {}).get("axioms") != config.get("permitted_axioms"):
     issues.append("axioms mismatch metadata / Comparator")
-if [x.get("lean") for x in ledger.get("alignment", {}).get("statements", [])] != [r.get("lean") for r in ledger.get("research_results", [])]:
-    issues.append("internal registry alignment must cover the complete cumulative result ledger")
 # Palomar checks every tracked regular .lean file, not just the
 # theorem sources used by Comparator. Keep header and size guards here.
 tracked = subprocess.check_output(

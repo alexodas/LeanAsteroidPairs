@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Check README, R059 Palomar metadata, and the internal research ledger.
+"""Check README, R059 Palomar metadata, and the canonical scientific documentation.
 
 This is a packaging/documentation check, not a substitute for Lean, Comparator,
 scientific assessment or peer review.
 """
 from pathlib import Path
 import json
-import os
 import re
 import subprocess
 import sys
@@ -19,13 +18,41 @@ verification_page = (root / "docs/building-and-verification.md").read_text(encod
 wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
-ledger = json.loads((root / "research-ledger.json").read_text(encoding="utf-8"))
-results = ledger.get("research_results", [])
-roadmap = ledger.get("research_roadmap", [])
 issues = []
 
+# The scientific chapter already contains stable IDs, exact Lean names and
+# source links. Parse those references directly; do not maintain a second registry.
+def result_rows(document):
+    markers = re.findall(r"(?m)^<!-- RESULT:(R\d{3,}) -->\s*$", document)
+    pattern = r"(?m)^<!-- RESULT:(R\d{3,}) -->[ \t]*\n- \*\*(R\d{3,}) — [^\n]+?:\*\* \x60([A-Za-z0-9_.]+)\x60 · \[source\]\(\.\./(AsteroidPairs/[A-Za-z0-9_/]+\.lean)\)\.[ \t]*$"
+    rows = []
+    for identifier, label, lean, file in re.findall(pattern, document):
+        if identifier != label:
+            issues.append(f"{identifier}: displayed result ID differs from marker")
+        rows.append({"id": identifier, "lean": lean, "file": file,
+                     "module": file.removesuffix(".lean").replace("/", ".")})
+    ids = [row["id"] for row in rows]
+    if markers != ids or len(ids) != len(set(ids)) or not ids:
+        issues.append("Scientific result markers must be unique and each have one exact theorem/source reference")
+    if len({r["lean"] for r in rows}) != len(rows):
+        issues.append("Duplicate indexed Lean theorem")
+    return rows
+
+def milestone_ids(document):
+    return re.findall(r"(?m)^<!-- ROADMAP:(M\d{3,}) -->[ \t]*$", document)
+
+results = result_rows(results_page)
+roadmap = milestone_ids(roadmap_page)
+archive_page = (root / "docs/research-roadmap-history.md").read_text(encoding="utf-8")
+archived_roadmap = milestone_ids(archive_page)
+if len(roadmap) != len(set(roadmap)):
+    issues.append("Active roadmap milestone IDs must be unique")
+if roadmap != re.findall(r"(?m)^### (M\d{3,}) — .+$", roadmap_page):
+    issues.append("Active roadmap milestone markers and headings differ")
+
+
 # Registry-facing scientific metadata should use the descriptive theorem
-# title, not internal Rxxx milestone identifiers. The historical ledger and
+# title, not internal Rxxx milestone identifiers. The scientific chapter and
 # sole selected Comparator declaration remain authoritative separately.
 metadata_ids = set(re.findall(r"\bR\d{3}\b", json.dumps(meta, ensure_ascii=False)))
 if metadata_ids:
@@ -38,7 +65,7 @@ if "Newtonian Close-Approach Exclusion" not in meta.get("project", {}).get("name
 
 # Like the focused Palomar metadata of the reference project, publish only
 # the selected theorem in alignment, while preserving all historical results
-# separately in research-ledger.json.
+# in the scientific chapter.
 public_alignment = meta.get("alignment", {})
 public_rows = public_alignment.get("statements", [])
 selected_names = comparator.get("theorem_names", [])
@@ -49,7 +76,7 @@ if public_alignment.get("namespace") != "AsteroidPairs.RelativeModel":
 modules = {row.get("lean"): row.get("module") for row in results}
 for row in public_rows:
     if row.get("module") != modules.get(row.get("lean")):
-        issues.append("formalization.yaml selected theorem/module mapping differs from the internal ledger")
+        issues.append("formalization.yaml selected theorem/module mapping differs from the scientific chapter")
 if not any(item.get("type") == "paper" and item.get("relationship") == "background" for item in meta.get("sources", [])):
     issues.append("formalization.yaml must identify a clearly distinguished scientific background source")
 if not original_proofs or not original_proofs[0].get("contributors"):
@@ -83,33 +110,6 @@ for old_literal in ("Action #", "commit c5bf", "run 469"):
         issues.append("Technical CI chronology must not appear in the formalization description")
 
 
-def check_ids(label, registry, marker):
-    ids = [r.get("id") for r in registry]
-    if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
-        issues.append(f"{label}: IDs must be nonempty and unique")
-    for filename, source in ([("docs/main-result-details.md", results_page)] if label == "results" else [("docs/research-roadmap.md", roadmap_page)]):
-        found = re.findall(r"<!--\s*" + re.escape(marker) + r":([A-Za-z0-9_-]+)\s*-->", source)
-        if found != ids:
-            issues.append(f"{filename}: {label} markers mismatch registry/order: {found} != {ids}")
-        for row in registry:
-            identifier = row.get("id", "")
-            start_token = f"<!-- {marker}:{identifier} -->"
-            if start_token not in source:
-                continue
-            section = source.split(start_token, 1)[1]
-            section = re.split(r"<!--\s*(?:RESULT|ROADMAP):", section, 1)[0]
-            if label == "results":
-                if row.get("lean", "") not in section:
-                    issues.append(f"{filename}: {identifier} missing exact Lean theorem name")
-                if row.get("file", "") not in section:
-                    issues.append(f"{filename}: {identifier} missing source-file reference")
-            else:
-                expected_heading = f"### {identifier} — {row.get('title', '')}"
-                if expected_heading not in section:
-                    issues.append(f"{filename}: {identifier} title disagrees with active roadmap ledger")
-
-check_ids("results", results, "RESULT")
-check_ids("roadmap", roadmap, "ROADMAP")
 # Chapter 5 is a remaining-work-only roadmap, not a second cumulative
 # results catalogue. Previous cumulative prose is kept in the history file.
 if "## 5. Research roadmap and open questions" not in roadmap_page:
@@ -134,8 +134,6 @@ if re.search(r"(?m)^\s*[-*]?\s*\[ \]\s+", wip_page):
     issues.append("Undesignated prospective task checklist belongs in the roadmap, not WIP")
 
 
-if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
-    issues.append("research-ledger.json alignment is incomplete")
 if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
@@ -171,51 +169,39 @@ for r in results:
         continue
     if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(r.get("lean", "").rsplit(".", 1)[-1]) + r"\b", path.read_text(encoding="utf-8")):
         issues.append(f"Result {r.get('id')} theorem not declared in {r.get('file')}")
-    if r.get("verification") in ("compiled-and-comparator", "pending-comparator"):
-        if r.get("lean") not in comparator.get("theorem_names", []):
-            issues.append(f"Result {r.get('id')}: active Comparator claim not selected")
-    elif r.get("verification") in ("compiled-only", "pending-ci", "historical-comparator"):
-        if r.get("lean") in comparator.get("theorem_names", []):
-            issues.append(f"Result {r.get('id')}: inactive result selected")
-    else:
-        issues.append(f"Result {r.get('id')}: unrecognized verification status")
-if [r.get("lean") for r in results if r.get("verification") in ("compiled-and-comparator", "pending-comparator")] != comparator.get("theorem_names", []):
-    issues.append("Active Comparator config and result registry disagree")
-aligned = {x.get("lean"): x.get("module") for x in ledger.get("alignment", {}).get("statements", [])}
-for r in results:
-    if aligned.get(r.get("lean")) != r.get("module"):
-        issues.append(f"Result {r.get('id')}: formalization alignment mismatch")
 
-# For pull-request merge refs, HEAD^1 is the base branch; for ordinary pushes
-# HEAD^ is the previous state. With checkout fetch-depth=2, compare the earlier
-# registry when it exists and forbid silent deletion/reordering of old results.
-previous = None
-for old_path in ("research-ledger.json", "formalization.yaml"):
-    try:
-        p = subprocess.run(
-            ["git", "show", f"HEAD^1:{old_path}"],
-            cwd=root, capture_output=True, text=True, check=True
-        )
-        previous = json.loads(p.stdout)
-        break
-    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
-        continue
-if previous and isinstance(previous.get("research_results"), list):
-    old_results = previous["research_results"]
-    old_ids = [r.get("id") for r in old_results]
-    new_ids = [r.get("id") for r in results]
-    if new_ids[:len(old_ids)] != old_ids:
-        issues.append("Cumulative ledger violation: previous research results removed/reordered")
-    for old in old_results:
-        current = next((r for r in results if r.get("id") == old.get("id")), None)
-        if current and (current.get("lean"), current.get("file")) != (old.get("lean"), old.get("file")):
-            issues.append(f"Result {old.get('id')}: existing theorem/file mapping changed")
-if previous and isinstance(previous.get("research_roadmap"), list):
-    old_ids = [r.get("id") for r in previous["research_roadmap"]]
-    new_ids = [r.get("id") for r in roadmap]
-    if not set(old_ids).issubset(set(new_ids)):
-        issues.append("Roadmap entries must be preserved (mark completed/superseded instead of deleting)")
+# Preserve stable result IDs and exact theorem/source mappings across revisions.
+# PR merge refs have the base branch at HEAD^1; ordinary commits have their
+# previous state there. The one-time migration also reads the deleted ledger
+# from Git history, never from the working tree.
+def previous_text(path):
+    p = subprocess.run(["git", "show", f"HEAD^1:{path}"], cwd=root,
+                       capture_output=True, text=True, encoding="utf-8")
+    return p.stdout if p.returncode == 0 else None
 
+old_science = previous_text("docs/main-result-details.md")
+old_ledger = previous_text("research-ledger.json")
+if old_science and "<!-- RESULT:" in old_science:
+    old_results = result_rows(old_science)
+elif old_ledger:
+    old_results = json.loads(old_ledger).get("research_results", [])
+else:
+    old_results = []
+
+current = {row["id"]: (row["lean"], row["file"]) for row in results}
+for old in old_results:
+    if current.get(old["id"]) != (old["lean"], old["file"]):
+        issues.append(f"Result {old['id']}: previous theorem/file mapping removed or changed")
+
+old_active = milestone_ids(previous_text("docs/research-roadmap.md") or "")
+old_archived = milestone_ids(previous_text("docs/research-roadmap-history.md") or "")
+if old_ledger:
+    old_active += [row["id"] for row in json.loads(old_ledger).get("research_roadmap", [])]
+if not set(old_active + old_archived).issubset(set(roadmap + archived_roadmap)):
+    issues.append("Previous roadmap IDs must remain active or preserved in the archived roadmap")
+
+if (root / "research-ledger.json").exists():
+    issues.append("Duplicate research ledger must not be retained; use canonical Markdown and Git history")
 
 # README is a brief scientific entrypoint; cumulative Rxxx results live
 # in the permanent scientific detail chapter, Mxxx objectives in the roadmap.
