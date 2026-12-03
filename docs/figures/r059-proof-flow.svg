@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="688" viewBox="0 0 780 688" role="img" aria-labelledby="title description">
+  <title id="title">From relative acceleration to rigorous close-approach exclusion</title>
+  <desc id="description">Given a full-interval modeled solution and the certified force and clearance hypotheses, bound total relative acceleration by B and specific torque by K while the trajectory is inside the ball. The first strict inequality prevents first exit, making the bounds valid throughout the interval. The second strict inequality makes an encounter incompatible with the angular momentum lower bound, so separation exceeds R at all target times.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="780" height="688" rx="18" fill="#f8fafc"/>
+  <g font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="390" y="33" font-size="21" font-weight="700">From relative acceleration to exclusion</text>
+    <text x="390" y="55" font-size="13" fill="#475569">Assume the modeled solution exists and the force and clearance premises hold.</text>
+
+    <rect x="134" y="70" width="512" height="76" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="390" y="95" font-size="17" font-weight="700">Relative acceleration</text>
+    <text x="390" y="125" font-size="17">q″(t) = −μ q(t) / ‖q(t)‖₂³ + A_ext(t, q(t))</text>
+
+    <path d="M390 146 V160 H198 V177 M390 160 H582 V177" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="17" y="184" width="746" height="181" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="390" y="204" font-size="13" font-weight="600" fill="#475569">While the trajectory stays within the certification ball</text>
+
+    <rect x="32" y="218" width="332" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="198" y="239" font-size="15" font-weight="700" fill="#1e40af">Total acceleration bound</text>
+    <text x="198" y="263" font-size="18" fill="#1d4ed8">‖q″(t)‖₂ ≤ B</text>
+
+    <rect x="416" y="218" width="332" height="64" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="582" y="239" font-size="15" font-weight="700" fill="#166534">Specific torque bound</text>
+    <text x="582" y="263" font-size="18" fill="#166534">‖q(t) × q″(t)‖₂ ≤ K</text>
+
+    <path d="M198 282 V296 M582 282 V296" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="32" y="301" width="332" height="51" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="198" y="320" font-size="13" font-weight="600" fill="#1e40af">Upper bounds on speed and displacement</text>
+    <text x="198" y="341" font-size="17">V₀ + BT  ·  (V₀ + BT)T</text>
+
+    <rect x="416" y="301" width="332" height="51" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="582" y="320" font-size="13" font-weight="600" fill="#166534">Lower bound on angular momentum</text>
+    <text x="582" y="341" font-size="17">H₀ − KT</text>
+
+    <path d="M198 365 V382 M582 365 V382" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="32" y="390" width="716" height="78" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="390" y="411" font-size="15" font-weight="700" fill="#1e40af">1 · First-exit guard</text>
+    <text x="390" y="436" font-size="21" font-weight="700" fill="#1d4ed8">(V₀ + BT)T &lt; D</text>
+    <text x="390" y="456" font-size="13" fill="#334155">Prevents exit from the ball: both sets of bounds now hold throughout the interval.</text>
+
+    <path d="M390 468 V484" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="32" y="492" width="716" height="82" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="390" y="513" font-size="15" font-weight="700" fill="#166534">2 · Angular-momentum gap</text>
+    <text x="390" y="539" font-size="21" font-weight="700" fill="#166534">R(V₀ + BT) + KT &lt; H₀</text>
+    <text x="390" y="560" font-size="13" fill="#334155">An encounter would force angular momentum below its guaranteed lower bound.</text>
+
+    <path d="M390 574 V589" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="134" y="596" width="512" height="64" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="390" y="619" font-size="16" font-weight="700" fill="#166534">Rigorous conditional exclusion</text>
+    <text x="390" y="644" font-size="20" font-weight="700" fill="#166534">‖q(t)‖₂ &gt; R  for every t in W</text>
+    <text x="390" y="678" font-size="12" fill="#475569">The certificate uses rigorous force bounds, not a numerically propagated relative orbit.</text>
+  </g>
+</svg>

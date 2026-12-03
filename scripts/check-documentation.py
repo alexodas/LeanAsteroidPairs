@@ -9,6 +9,10 @@ import json
 import re
 import subprocess
 import sys
+from package_history import (
+    previous_package_entries, current_package_entries, authorized_draft_retirements, package_name,
+    active_package_dir, active_package_path,
+)
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
     historical_run_links, verification_issues, main_result_rows, main_result_issues,
@@ -20,8 +24,9 @@ results_page = (root / "docs/main-result-details.md").read_text(encoding="utf-8"
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
 verification_page = (root / "docs/building-and-verification.md").read_text(encoding="utf-8")
 wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
-meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
-comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
+active = active_package_dir(root, current_package_entries(root))
+meta = json.loads((active / "formalization.yaml").read_text(encoding="utf-8"))
+comparator = json.loads((active / "comparator.json").read_text(encoding="utf-8"))
 issues = []
 
 # The scientific chapter already contains stable IDs, exact Lean names and
@@ -79,10 +84,10 @@ if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
 # Keep the existing theorem-specific packaging requirements while R059 is selected.
 if selected_names == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]:
-    for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R",
+    for phrase in ("(V₀+BT)T<D", "R(V₀+BT)+KT<H₀", "‖q(t)‖₂>R",
                    "NG₂(t)−NG₁(t)", "NG₁(t)=NG₂(t)=0",
-                   "NanoDa and con-ron", "**Intended scientific audience.**"):
-        if phrase not in meta.get("project", {}).get("description", ""):
+                   "NanoDaandcon-ron", "**Intendedscientificaudience.**"):
+        if phrase not in re.sub(r"\s+", "", meta.get("project", {}).get("description", "")):
             issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
 # The registry description belongs to the selected theorem, not all of §1.1.
 principal_results = main_result_rows(readme, issues)
@@ -178,12 +183,40 @@ else:
 issues.extend(mapping_issues(old_results, results))
 
 old_readme = previous_text("README.md")
+# The previous accepted revision may predate the no-duplicates layout.
 old_meta = previous_text("formalization.yaml")
+if old_meta is None:
+    old_lakefile = previous_text("lakefile.toml")
+    if old_lakefile is not None:
+        old_meta = previous_text(active_package_path(old_lakefile) + "/formalization.yaml")
 if old_readme is not None:
     old_selected = [row["lean"] for row in json.loads(old_meta or "{}").get("alignment", {}).get("statements", [])]
     previous_principal = main_result_rows(old_readme, issues, old_selected[0] if len(old_selected) == 1 else None)
+    # Accept an editorial revision only when the exact old description for
+    # the same theorem survives in an unchanged archive, or in the Git
+    # parent of an explicitly authorized exact unpublished-draft retirement.
+    # Package integrity and the unique active selection are checked separately.
+    archived_descriptions = set()
+    previous_packages = previous_package_entries(root)
+    retired_drafts = authorized_draft_retirements(previous_packages, current_package_entries(root))
+    for path in previous_packages:
+        if not path.endswith("/formalization.yaml"):
+            continue
+        old_package_text = previous_text(path)
+        package_file = root / path
+        if not old_package_text:
+            continue
+        if package_name(path) not in retired_drafts and (
+            not package_file.is_file() or package_file.read_text(encoding="utf-8") != old_package_text
+        ):
+            continue
+        old_package = json.loads(old_package_text)
+        old_description = old_package.get("project", {}).get("description", "")
+        for statement in old_package.get("alignment", {}).get("statements", []):
+            archived_descriptions.add((statement.get("lean"), old_description))
     issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
-        meta.get("project", {}).get("description", ""), {row["lean"] for row in results}))
+        meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
+        archived_descriptions))
 
 
 # Preserve actual completed individual checks, not pending selections.

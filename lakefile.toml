@@ -12,8 +12,10 @@ name = "AsteroidPairs"
 
 [[lean_lib]]
 name = "Challenge"
+srcDir = "palomar/r059-newtonian-exclusion-description-v2"
 roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
+srcDir = "palomar/r059-newtonian-exclusion-description-v2"
 roots = ["Solution"]

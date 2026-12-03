@@ -101,14 +101,20 @@ def main_result_rows(document, issues, legacy_name=None):
     return rows
 
 
-def main_result_issues(previous, current, selected, description, scientific_names):
+def main_result_issues(previous, current, selected, description, scientific_names,
+                       archived_descriptions=()):
     issues = []
     for name, old in previous.items():
         new = current.get(name)
         if new is None:
             issues.append(f"Previous principal result removed: {name}")
-        elif any(new.get(key) != old.get(key) for key in ("number", "description")):
-            issues.append(f"Previous principal result number or preserved scientific description changed: {name}")
+        elif new.get("number") != old.get("number"):
+            issues.append(f"Previous principal result number changed: {name}")
+        elif new.get("description") != old.get("description"):
+            # A selected candidate may receive an editorial revision, but its
+            # exact former account must be preserved in a pre-existing archive.
+            if name not in selected or (name, old["description"]) not in archived_descriptions:
+                issues.append(f"Previous principal result description changed without preserved candidate: {name}")
     for name in current:
         if name not in scientific_names:
             issues.append(f"Principal result missing from scientific theorem references: {name}")

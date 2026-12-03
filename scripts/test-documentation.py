@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
+from package_history import active_package_dir
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
     historical_run_links, verification_issues, main_result_rows, main_result_issues,
@@ -94,7 +95,7 @@ class MainResultTests(unittest.TestCase):
     def setUp(self):
         import json
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.meta = json.loads((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
+        self.meta = json.loads((active_package_dir(ROOT) / "formalization.yaml").read_text(encoding="utf-8"))
         self.selected = [r["lean"] for r in self.meta["alignment"]["statements"]]
         self.description = self.meta["project"]["description"]
         errors = []
@@ -138,6 +139,30 @@ class MainResultTests(unittest.TestCase):
         name = self.selected[0]
         changed = {**self.rows, name: {**self.rows[name], "description": "Replaced"}}
         self.assertTrue(main_result_issues(self.rows, changed, [name], "Replaced", self.names))
+
+    def test_selected_description_revision_with_archive_allowed(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "description": "Revised"}}
+        archive = {(name, self.rows[name]["description"])}
+        self.assertFalse(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_description_revision_with_wrong_archive_rejected(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "description": "Revised"}}
+        archive = {(name, "Different historical account")}
+        self.assertTrue(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_archived_description_does_not_allow_renumbering(self):
+        name = self.selected[0]
+        changed = {**self.rows, name: {**self.rows[name], "number": "999", "description": "Revised"}}
+        archive = {(name, self.rows[name]["description"])}
+        self.assertTrue(main_result_issues(self.rows, changed, [name], "Revised", self.names, archive))
+
+    def test_unselected_description_revision_rejected_even_with_archive(self):
+        name, rows = self.with_second()
+        changed = {**rows, name: {**rows[name], "description": "Revised"}}
+        archive = {(name, rows[name]["description"])}
+        self.assertTrue(main_result_issues(rows, changed, self.selected, self.description, self.names, archive))
 
     def test_selected_description_must_match(self):
         name, rows = self.with_second()

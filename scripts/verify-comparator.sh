@@ -10,7 +10,8 @@ for tool in lake leanexport leanchecker nanoda_bin con-ron; do
 done
 tmp=$(mktemp "${TMPDIR:-/tmp}/asteroid-comparator.XXXXXX")
 trap 'rm -f "$tmp"' EXIT
-python3 - comparator.json "$tmp" "$prefix" <<'PY'
+active=$(python3 scripts/package_history.py)
+python3 - "$active/comparator.json" "$tmp" "$prefix" <<'PY'
 import json
 import pathlib
 import sys
