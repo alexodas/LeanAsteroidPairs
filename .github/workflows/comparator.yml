@@ -93,6 +93,7 @@ jobs:
           python3 scripts/check-repository.py
           python3 scripts/check-documentation.py
           python3 scripts/test-documentation.py
+          python3 scripts/test-package-history.py
           python3 scripts/check-no-proof-holes.py
 
       - name: Install elan

@@ -5,22 +5,28 @@ import json
 import re
 import sys
 import subprocess
+from package_history import (
+    previous_package_entries, current_package_entries, archive_issues,
+    package_layout_issues, active_package_matches, candidate_metadata_issues,
+)
 
 root = Path(__file__).resolve().parent.parent
 config = json.loads((root / "comparator.json").read_text())
 meta = json.loads((root / "formalization.yaml").read_text())
 issues = []
-# The complete selected Palomar package mirrors all four root inputs.
-# Its copied Lean files are package snapshots, not separately selected
-# or compiled Challenge/Solution modules.
-palomar_package = root / "palomar" / "r059-newtonian-exclusion"
-for filename in ("Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml"):
-    packaged = palomar_package / filename
-    canonical = root / filename
-    if not packaged.is_file():
-        issues.append(f"missing Palomar package copy: {packaged.relative_to(root)}")
-    elif packaged.read_bytes() != canonical.read_bytes():
-        issues.append(f"Palomar package drift: {filename} differs from root copy")
+# Find the active package by content, not by a fixed candidate directory.
+# Preserve ALL tracked artifacts of every previously finalized package.
+try:
+    previous_packages = previous_package_entries(root)
+    current_packages = current_package_entries(root)
+    issues.extend(archive_issues(previous_packages, current_packages))
+    issues.extend(package_layout_issues(current_packages))
+    issues.extend(candidate_metadata_issues(root, current_packages))
+    matches = active_package_matches(root, current_packages)
+    if len(matches) != 1:
+        issues.append(f"Expected exactly one complete active package snapshot, found: {matches}")
+except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    issues.append(f"Cannot validate candidate package history: {exc}")
 if (root / "PALOMAR.md").exists():
     issues.append("obsolete PALOMAR.md must be absent; description now lives in metadata")
 # Palomar standard v0.4: scientific result history is separate from this metadata.
@@ -38,11 +44,12 @@ if "verification" in meta.get("status", {}):
     issues.append("status.verification is not part of the official standard")
 if not meta.get("project", {}).get("authors") or not meta.get("sources") or not meta.get("automation", {}).get("methods") or not meta.get("review", {}).get("status"):
     issues.append("missing required Palomar provenance/automation/review data")
-# The sole active Comparator selection is the substantive R059 declaration.
-# Historical verification is documented in Chapter 4 and Git history.
-expected = ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]
-if [row.get("lean") for row in meta.get("alignment", {}).get("statements", [])] != expected:
-    issues.append("Palomar alignment must select exactly the substantive R059 declaration")
+# The active Comparator selection is declared in the active metadata.
+# Keep a reviewed statement-specific trust-boundary check for each candidate.
+expected = [row.get("lean") for row in meta.get("alignment", {}).get("statements", [])]
+if len(expected) != 1 or not isinstance(expected[0], str) or not re.fullmatch(r"[A-Za-z0-9_.]+", expected[0]):
+    issues.append("Palomar alignment must select exactly one valid substantive declaration")
+    expected = []
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
 if config.get("theorem_names") != expected:
@@ -91,69 +98,76 @@ if len(challenge.splitlines()) > 1000 or len(challenge.encode("utf-8")) > 100 * 
     issues.append("Palomar Challenge exceeds the 1000-line / 100 KiB cap")
 if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
     issues.append("Challenge must contain exactly one theorem placeholder")
-# R059's challenge contains only actual source definitions and the
-# exact substantive theorem signature. A single theorem placeholder is
-# allowed only in Challenge; any substitute field/definition is rejected.
-# Exactly two Lean definition-height annotations mirror the fact that
-# the substantive Cartesian Newtonian field imports these two original
-# definitions rather than redeclaring them in the same source module.
-# They only affect reducer-height metadata for subsequent declarations;
-# neither statement, body nor axiom dependencies are modified.
-expected_height_bridges = [
-    ("AsteroidPairs.toPhysicalVec3", "0"),
-    ("AsteroidPairs.physicalNewtonianAcceleration", "0"),
-]
-observed_height_bridges = re.findall(
-    r"open Lean in\nrun_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env `([A-Za-z0-9_.]+) (\d+)",
-    challenge,
-)
-if observed_height_bridges != expected_height_bridges:
-    issues.append("R059 Challenge reducer-height boundaries differ from the documented imported-definition boundaries")
-if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
-    issues.append("R059 Challenge must contain exactly two documented nonlogical height-boundary commands")
-if not re.search(r"\btheorem\s+RelativeModel\.euclidean_excludes_close_of_newtonian_initial_certificate\b", challenge):
-    issues.append("R059 theorem declaration missing from Challenge")
-if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
-    issues.append("Solution must import the actual substantive R059 proof module")
-for theorem in expected:
-    if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
-        issues.append("missing Challenge declaration: " + theorem)
-
-def exact_declaration(path, marker):
-    source = (root / path).read_text(encoding="utf-8")
-    start = source.find(marker)
-    if start < 0:
-        issues.append(f"source declaration not found in {path}: {marker}")
-        return ""
-    end = source.find("\n\n", start)
-    if end < 0:
-        issues.append(f"source declaration boundary not found in {path}: {marker}")
-        return ""
-    return source[start:end].strip()
-
-r059_definitions = [
-    ("AsteroidPairs/RelativeDynamics.lean", "abbrev Vec3 := Fin 3 → ℝ"),
-    ("AsteroidPairs/RelativeDynamics.lean", "structure RelativeModel where"),
-    ("AsteroidPairs/EuclideanGeometry.lean", "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"),
-    ("AsteroidPairs/EuclideanGeometry.lean", "def toPhysicalVec3 (q : Vec3)"),
-    ("AsteroidPairs/NewtonianRegularity.lean", "noncomputable def physicalNewtonianAcceleration"),
-    ("AsteroidPairs/CartesianRegularity.lean", "noncomputable def RelativeModel.cartesianNewtonianField"),
-]
-for file_path, marker in r059_definitions:
-    exact = exact_declaration(file_path, marker)
-    if exact and exact not in challenge:
-        issues.append(f"R059 Challenge definition differs from source: {file_path} / {marker}")
-    if exact and challenge.count(exact) != 1:
-        issues.append(f"R059 Challenge definition not unique: {file_path} / {marker}")
-
-source = (root / "AsteroidPairs/NewtonianGuardedWindow.lean").read_text(
-    encoding="utf-8"
-)
-target = "theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"
-i = source.find(target)
-j = source.find(" := by", i) if i >= 0 else -1
-if i < 0 or j < 0 or source[i:j] not in challenge:
-    issues.append("R059 Challenge theorem signature differs from substantive source")
+# Candidate-specific checks are deliberately fail-closed. A new active theorem
+# needs a reviewed profile of its actual trusted definitions and signature;
+# the independent Comparator is still mandatory. The archive discovery and
+# preservation checks above do not need to be changed for new candidates.
+if expected == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]:
+    # R059's challenge contains only actual source definitions and the
+    # exact substantive theorem signature. A single theorem placeholder is
+    # allowed only in Challenge; any substitute field/definition is rejected.
+    # Exactly two Lean definition-height annotations mirror the fact that
+    # the substantive Cartesian Newtonian field imports these two original
+    # definitions rather than redeclaring them in the same source module.
+    # They only affect reducer-height metadata for subsequent declarations;
+    # neither statement, body nor axiom dependencies are modified.
+    expected_height_bridges = [
+        ("AsteroidPairs.toPhysicalVec3", "0"),
+        ("AsteroidPairs.physicalNewtonianAcceleration", "0"),
+    ]
+    observed_height_bridges = re.findall(
+        r"open Lean in\nrun_cmd do\n\s+modifyEnv fun env =>\n\s+Lean\.setDefHeightOverride env `([A-Za-z0-9_.]+) (\d+)",
+        challenge,
+    )
+    if observed_height_bridges != expected_height_bridges:
+        issues.append("R059 Challenge reducer-height boundaries differ from the documented imported-definition boundaries")
+    if len(re.findall(r"(?m)^\s*run_cmd\s+do\s*$", challenge)) != 2:
+        issues.append("R059 Challenge must contain exactly two documented nonlogical height-boundary commands")
+    if not re.search(r"\btheorem\s+RelativeModel\.euclidean_excludes_close_of_newtonian_initial_certificate\b", challenge):
+        issues.append("R059 theorem declaration missing from Challenge")
+    if re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", solution, re.M) != ["AsteroidPairs.NewtonianGuardedWindow"]:
+        issues.append("Solution must import the actual substantive R059 proof module")
+    for theorem in expected:
+        if not re.search(r"\btheorem\s+(?:[A-Za-z_][A-Za-z0-9_]*\.)*" + re.escape(theorem.rsplit(".", 1)[-1]) + r"\b", challenge):
+            issues.append("missing Challenge declaration: " + theorem)
+    
+    def exact_declaration(path, marker):
+        source = (root / path).read_text(encoding="utf-8")
+        start = source.find(marker)
+        if start < 0:
+            issues.append(f"source declaration not found in {path}: {marker}")
+            return ""
+        end = source.find("\n\n", start)
+        if end < 0:
+            issues.append(f"source declaration boundary not found in {path}: {marker}")
+            return ""
+        return source[start:end].strip()
+    
+    r059_definitions = [
+        ("AsteroidPairs/RelativeDynamics.lean", "abbrev Vec3 := Fin 3 → ℝ"),
+        ("AsteroidPairs/RelativeDynamics.lean", "structure RelativeModel where"),
+        ("AsteroidPairs/EuclideanGeometry.lean", "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"),
+        ("AsteroidPairs/EuclideanGeometry.lean", "def toPhysicalVec3 (q : Vec3)"),
+        ("AsteroidPairs/NewtonianRegularity.lean", "noncomputable def physicalNewtonianAcceleration"),
+        ("AsteroidPairs/CartesianRegularity.lean", "noncomputable def RelativeModel.cartesianNewtonianField"),
+    ]
+    for file_path, marker in r059_definitions:
+        exact = exact_declaration(file_path, marker)
+        if exact and exact not in challenge:
+            issues.append(f"R059 Challenge definition differs from source: {file_path} / {marker}")
+        if exact and challenge.count(exact) != 1:
+            issues.append(f"R059 Challenge definition not unique: {file_path} / {marker}")
+    
+    source = (root / "AsteroidPairs/NewtonianGuardedWindow.lean").read_text(
+        encoding="utf-8"
+    )
+    target = "theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"
+    i = source.find(target)
+    j = source.find(" := by", i) if i >= 0 else -1
+    if i < 0 or j < 0 or source[i:j] not in challenge:
+        issues.append("R059 Challenge theorem signature differs from substantive source")
+else:
+    issues.append("New active theorem requires a reviewed statement-specific Challenge/Solution validation profile")
 
 modules = sorted((root / "AsteroidPairs").rglob("*.lean"))
 imports = re.findall(r"^(?:public\s+)?import\s+(AsteroidPairs\.\S+)", (root / "AsteroidPairs.lean").read_text(), re.M)

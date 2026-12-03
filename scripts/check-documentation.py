@@ -232,10 +232,6 @@ docs_required = [
     "docs/scientific-audience.md", "docs/building-and-verification.md",
     "docs/work-in-progress.md", "docs/maintenance-rules.md",
     "docs/figures/r059-exclusion-window.svg",
-    "palomar/r059-newtonian-exclusion/Challenge.lean",
-    "palomar/r059-newtonian-exclusion/Solution.lean",
-    "palomar/r059-newtonian-exclusion/formalization.yaml",
-    "palomar/r059-newtonian-exclusion/comparator.json",
     "docs/research-roadmap-history.md",
 ]
 for rel in docs_required:
