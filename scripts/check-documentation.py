@@ -35,9 +35,31 @@ if len(original_proofs) != 1:
     issues.append("formalization.yaml must cite exactly one selected original Lean proof")
 if "Newtonian Close-Approach Exclusion" not in meta.get("project", {}).get("name", ""):
     issues.append("formalization.yaml needs the descriptive main theorem title")
+
+# Like the focused Palomar metadata of the reference project, publish only
+# the selected theorem in alignment, while preserving all historical results
+# separately in research-ledger.json.
+public_alignment = meta.get("alignment", {})
+public_rows = public_alignment.get("statements", [])
+selected_names = comparator.get("theorem_names", [])
+if [row.get("lean") for row in public_rows] != selected_names:
+    issues.append("formalization.yaml alignment must contain exactly the selected Comparator theorem")
+if public_alignment.get("namespace") != "AsteroidPairs.RelativeModel":
+    issues.append("formalization.yaml alignment namespace must match the selected theorem")
+modules = {row.get("lean"): row.get("module") for row in results}
+for row in public_rows:
+    if row.get("module") != modules.get(row.get("lean")):
+        issues.append("formalization.yaml selected theorem/module mapping differs from the internal ledger")
+if not any(item.get("type") == "paper" and item.get("relationship") == "background" for item in meta.get("sources", [])):
+    issues.append("formalization.yaml must identify a clearly distinguished scientific background source")
+if not original_proofs or not original_proofs[0].get("contributors"):
+    issues.append("formalization.yaml should credit non-author research direction using source contributors")
+if not meta.get("related_formalizations"):
+    issues.append("formalization.yaml should explain the related but non-equivalent external Newtonian formalization")
+
 if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
-for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "NanoDa and con-ron"):
+for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "NanoDa and con-ron", "**Intended scientific audience.**"):
     if phrase not in meta.get("project", {}).get("description", ""):
         issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
 # The public scientific Main Result and the registry abstract must remain
