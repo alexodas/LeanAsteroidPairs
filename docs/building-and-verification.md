@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. Below are the **45 tracked Lean files** at this reorganization (the canonical module, 42 `AsteroidPairs/` sources, and the standalone Challenge and Solution). No Lean source is moved, renamed, deleted or edited.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. Below are the **45 canonical/root Lean files** (the root import module, 42 `AsteroidPairs/` sources, plus the active Challenge and Solution). The two additional **byte-identical Palomar package snapshots** listed after them make **47 tracked Lean files** in total. The 45 canonical/source files are not moved, renamed, deleted or edited.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -51,6 +51,8 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/Windows.lean`](../AsteroidPairs/Windows.lean)
 - [`Challenge.lean`](../Challenge.lean) — Mathlib-only R059 Challenge
 - [`Solution.lean`](../Solution.lean) — R059 Solution import
+- [`palomar/r059-newtonian-exclusion/Challenge.lean`](../palomar/r059-newtonian-exclusion/Challenge.lean) — exact archive copy of root Challenge
+- [`palomar/r059-newtonian-exclusion/Solution.lean`](../palomar/r059-newtonian-exclusion/Solution.lean) — exact archive copy of root Solution
 
 ### 4.2. Lean toolchain and build
 
@@ -77,6 +79,6 @@ An independently checked theorem establishes only its mathematical conclusion **
 
 ### 4.4. Provenance and Palomar packaging
 
-[`formalization.yaml`](../formalization.yaml) contains the detailed R059 mathematical description, assumptions and scientific scope. Its byte-identical copy is [`palomar/r059-newtonian-exclusion/formalization.yaml`](../palomar/r059-newtonian-exclusion/formalization.yaml); the active [`comparator.json`](../comparator.json) has a byte-identical [submission copy](../palomar/r059-newtonian-exclusion/comparator.json). The root copies remain authoritative for the workflow; CI rejects any drift. The standalone Challenge/Solution remain at the repository root. Full historical results and verification records remain in [Appendix A](results-catalogue.md) and [`research-ledger.json`](../research-ledger.json).
+[`formalization.yaml`](../formalization.yaml) contains the detailed R059 mathematical description, assumptions and scientific scope. Its byte-identical copy is [`palomar/r059-newtonian-exclusion/formalization.yaml`](../palomar/r059-newtonian-exclusion/formalization.yaml); the active [`comparator.json`](../comparator.json) has a byte-identical [submission copy](../palomar/r059-newtonian-exclusion/comparator.json). **The same directory also includes complete byte-identical Challenge.lean and Solution.lean copies.** The root four files remain authoritative for the active workflow; CI rejects any drift. The archived package files are not substituted for or built instead of the canonical root modules. Full historical results and verification records remain in [Appendix A](results-catalogue.md) and [`research-ledger.json`](../research-ledger.json).
 
 The research is directed by Alessandro Odasso; GPT-6 assisted with the Lean formalization. Verification, originality, scientific utility and observation-grounded conclusions are different claims.

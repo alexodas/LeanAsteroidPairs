@@ -66,6 +66,16 @@ def check_ids(label, registry, marker):
 
 check_ids("results", results, "RESULT")
 check_ids("roadmap", roadmap, "ROADMAP")
+# Chapter 5 is a remaining-work-only roadmap, not a second cumulative
+# results catalogue. Previous cumulative prose is kept in the history file.
+if "## 5. Research roadmap and open questions" not in roadmap_page:
+    issues.append("Active roadmap chapter header missing")
+for token in ("<!-- RESULT:", "### R059", "### R058", "**Verification:**"):
+    if token in roadmap_page:
+        issues.append(f"Active roadmap includes completed-result content: {token}")
+if "This chapter contains **only unresolved scientific objectives**" not in roadmap_page:
+    issues.append("Active roadmap must explicitly follow remaining-work-only policy")
+
 if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
     issues.append("research-ledger.json alignment is incomplete")
 if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
@@ -141,8 +151,11 @@ docs_required = [
     "docs/scientific-audience.md", "docs/building-and-verification.md",
     "docs/work-in-progress.md", "docs/maintenance-rules.md",
     "docs/figures/r059-exclusion-window.svg",
+    "palomar/r059-newtonian-exclusion/Challenge.lean",
+    "palomar/r059-newtonian-exclusion/Solution.lean",
     "palomar/r059-newtonian-exclusion/formalization.yaml",
     "palomar/r059-newtonian-exclusion/comparator.json",
+    "docs/research-roadmap-history.md",
 ]
 for rel in docs_required:
     if not (root / rel).is_file():

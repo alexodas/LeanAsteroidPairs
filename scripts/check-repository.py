@@ -11,11 +11,11 @@ config = json.loads((root / "comparator.json").read_text())
 meta = json.loads((root / "formalization.yaml").read_text())
 ledger = json.loads((root / "research-ledger.json").read_text())
 issues = []
-# Keep the standalone Palomar package metadata byte-identical to the
-# active root copies. Challenge/Solution remain at root: there is exactly
-# one currently selected theorem and no duplicate Lean module tree.
+# The complete selected Palomar package mirrors all four root inputs.
+# Its copied Lean files are package snapshots, not separately selected
+# or compiled Challenge/Solution modules.
 palomar_package = root / "palomar" / "r059-newtonian-exclusion"
-for filename in ("comparator.json", "formalization.yaml"):
+for filename in ("Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml"):
     packaged = palomar_package / filename
     canonical = root / filename
     if not packaged.is_file():
