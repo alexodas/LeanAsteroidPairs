@@ -135,7 +135,7 @@ per-scenario local solutions. **R059** supplies a conditional
 Newtonian exclusion theorem for a future target window, given an
 existing differentiable solution and verified force certificates.
 The exact result statements and verification records are retained
-in the [cumulative result catalogue](results-catalogue.md).
+in the [cumulative result catalogue](https://github.com/alexodas/LeanAsteroidPairs/blob/d5b968c72f5989dba6b1fed8c5bd1bbd6f76eec7/docs/results-catalogue.md).
 
 **Next modeling work:** Specify a common-epoch Cartesian state
 interface, window-direction semantics and event definitions for the

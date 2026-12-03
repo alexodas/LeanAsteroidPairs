@@ -1,0 +1,119 @@
+"""Parse canonical documentation and check preservation of research history.
+
+No duplicate registry: callers supply the current and previous Markdown, or
+the former ledger read from Git history during the one-time migration.
+"""
+import re
+
+
+def result_rows(document, issues):
+    markers = re.findall(r"(?m)^<!-- RESULT:(R\d{3,}) -->\s*$", document)
+    pattern = r"(?m)^<!-- RESULT:(R\d{3,}) -->[ \t]*\n- \*\*(R\d{3,}) — [^\n]+?:\*\* \x60([A-Za-z0-9_.]+)\x60 · \[source\]\(\.\./(AsteroidPairs/[A-Za-z0-9_/]+\.lean)\)\.[ \t]*$"
+    rows = []
+    for identifier, label, lean, file in re.findall(pattern, document):
+        if identifier != label:
+            issues.append(f"{identifier}: displayed result ID differs from marker")
+        rows.append({"id": identifier, "lean": lean, "file": file,
+                     "module": file.removesuffix(".lean").replace("/", ".")})
+    ids = [row["id"] for row in rows]
+    if markers != ids or len(ids) != len(set(ids)) or not ids:
+        issues.append("Scientific result markers must be unique and each have one exact theorem/source reference")
+    if len({r["lean"] for r in rows}) != len(rows):
+        issues.append("Duplicate indexed Lean theorem")
+    return rows
+
+
+def mapping_issues(previous, current):
+    mapping = {row["id"]: (row["lean"], row["file"]) for row in current}
+    return [
+        f"Result {old['id']}: previous theorem/file mapping removed or changed"
+        for old in previous
+        if mapping.get(old["id"]) != (old["lean"], old["file"])
+    ]
+
+
+def comparator_checked_ids(document, issues):
+    label = "**Individually Comparator-checked results (cumulative):**"
+    records = re.findall(r"(?m)^" + re.escape(label) + r" (R\d{3,}(?:, R\d{3,})*)\.[ \t]*$", document)
+    if len(records) != 1 or document.count(label) != 1:
+        issues.append("Chapter 4 must contain one well-formed cumulative individual Comparator record")
+        return set()
+    ids = records[0].split(", ")
+    if len(ids) != len(set(ids)):
+        issues.append("Duplicate ID in cumulative individual Comparator record")
+    return set(ids)
+
+
+def historical_run_links(document):
+    return set(re.findall(r"https://github\.com/alexodas/LeanAsteroidPairs/actions/runs/\d+\b", document))
+
+
+def verification_issues(previous_checked, current_checked, result_ids,
+                        previous_links, current_links):
+    issues = []
+    for identifier in sorted(previous_checked - current_checked):
+        issues.append(f"Historical individual Comparator verification removed: {identifier}")
+    for identifier in sorted(current_checked - result_ids):
+        issues.append(f"Comparator verification refers to unknown scientific result: {identifier}")
+    for link in sorted(previous_links - current_links):
+        issues.append(f"Historical Actions run link removed: {link}")
+    return issues
+
+
+def main_result_rows(document, issues, legacy_name=None):
+    """Read the permanent principal result descriptions by exact Lean name.
+
+    The legacy form is accepted only when reading a pre-migration parent.
+    """
+    begin = r"(?m)^<!-- MAIN_RESULT_DESCRIPTION_BEGIN:([A-Za-z0-9_.]+) -->[ \t]*$"
+    end = r"(?m)^<!-- MAIN_RESULT_DESCRIPTION_END:([A-Za-z0-9_.]+) -->[ \t]*$"
+    if legacy_name and "<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->" in document:
+        if document.count("<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->") != 1 or document.count("<!-- MAIN_RESULT_DESCRIPTION_END -->") != 1:
+            issues.append("Invalid legacy principal result description")
+            return {}
+        description = document.split("<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->", 1)[1].split("<!-- MAIN_RESULT_DESCRIPTION_END -->", 1)[0].strip()
+        return {legacy_name: {"number": "1", "description": description}}
+    section = re.search(r"(?ms)^### 1\.1\. Main scientific results[ \t]*\n(.*?)(?=^#{1,3} |\Z)", document)
+    # Match the section through the next level 1–3 heading or end of file.
+    if not section:
+        issues.append("Missing cumulative main scientific results section")
+        return {}
+    content = section.group(1)
+    headings = list(re.finditer(r"(?m)^#### 1\.1\.(\d+)\. (.+)$", content))
+    rows = {}
+    numbers = set()
+    for i, heading in enumerate(headings):
+        number, title = heading.groups()
+        subsection = content[heading.end():headings[i + 1].start() if i + 1 < len(headings) else len(content)]
+        starts, ends = list(re.finditer(begin, subsection)), list(re.finditer(end, subsection))
+        if len(starts) != 1 or len(ends) != 1 or starts[0].group(1) != ends[0].group(1) or starts[0].end() >= ends[0].start():
+            issues.append(f"Main result 1.1.{number}: expected one matching theorem-keyed description")
+            continue
+        name = starts[0].group(1)
+        description = subsection[starts[0].end():ends[0].start()].strip()
+        if not description or name in rows or number in numbers:
+            issues.append(f"Empty or duplicate main result: {name} / 1.1.{number}")
+            continue
+        numbers.add(number)
+        rows[name] = {"number": number, "title": title, "description": description}
+    if not rows or len(list(re.finditer(begin, document))) != len(rows) or len(list(re.finditer(end, document))) != len(rows) or len(headings) != len(rows):
+        issues.append("Each principal result needs its own numbered subsection and exactly one matching description pair")
+    return rows
+
+
+def main_result_issues(previous, current, selected, description, scientific_names):
+    issues = []
+    for name, old in previous.items():
+        new = current.get(name)
+        if new is None:
+            issues.append(f"Previous principal result removed: {name}")
+        elif any(new.get(key) != old.get(key) for key in ("number", "description")):
+            issues.append(f"Previous principal result number or preserved scientific description changed: {name}")
+    for name in current:
+        if name not in scientific_names:
+            issues.append(f"Principal result missing from scientific theorem references: {name}")
+    if len(selected) != 1 or selected[0] not in current:
+        issues.append("Selected Comparator theorem must identify exactly one principal result")
+    elif current[selected[0]]["description"] != description.strip():
+        issues.append("Selected principal result and formalization.yaml project.description differ")
+    return issues

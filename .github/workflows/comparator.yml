@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Needed for reliable merge-base diff and historical ledger checking.
+          # Needed for reliable merge-base diff and historical scientific-documentation checking.
           fetch-depth: 0
 
       - name: Determine whether mathematical verification inputs changed
@@ -68,7 +68,6 @@ jobs:
                       or path in {
                           "lean-toolchain", "lakefile.toml", "lake-manifest.json",
                           "formalization.yaml", "comparator.json",
-                          "research-ledger.json",
                       }
                       or path.startswith("palomar/")
                       or path.startswith("scripts/")
@@ -93,6 +92,8 @@ jobs:
         run: |
           python3 scripts/check-repository.py
           python3 scripts/check-documentation.py
+          python3 scripts/test-documentation.py
+          python3 scripts/test-package-history.py
           python3 scripts/check-no-proof-holes.py
 
       - name: Install elan
