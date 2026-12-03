@@ -75,7 +75,7 @@ The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean)
 | $q''(t)$ | Relative acceleration, the second time derivative of position | m/s² |
 | $G,m_1,m_2,\mu=G(m_1+m_2)$ | Gravitational constant, nonnegative masses of bodies 1 and 2, and mutual gravitational parameter | m³/(kg·s²), kg, kg, m³/s² |
 | $\|\cdot\|_2,\times$ | Euclidean vector norm (square root of the sum of squared coordinates), and vector cross product | Norm retains the vector's units; cross product has product units |
-| $V_0,H_0$ | Initial speed and magnitude of **specific** relative angular momentum (per unit reduced mass), not the mass-weighted total angular momentum | m/s, m²/s |
+| $V_0,H_0$ | Initial speed and magnitude of **specific** relative angular momentum (angular momentum per unit reduced mass when the reduced mass is positive), not the mass-weighted total angular momentum | m/s, m²/s |
 | $R,D,\rho,Q$ | Encounter radius, certification-ball radius, guaranteed lower bound on distance from zero separation, and upper bound on distance from zero separation | m |
 | $\mathrm{Tidal},\mathrm{NG}_1,\mathrm{NG}_2,F_{\mathrm{ext}}$ | Differential external gravitational acceleration, selected non-gravitational acceleration histories of bodies 1 and 2, and their combined external relative acceleration field | m/s² |
 | $A_0,E,B$ | Uniform acceleration bound at the fixed initial position, uniform external acceleration bound on the ball, and uniform total acceleration bound | m/s² |
@@ -86,10 +86,10 @@ Time quantities use one consistent time unit (seconds in SI). The SI column illu
 
 **Meaning of the Lipschitz premise.** For every $t\in[t_0,t_1]$ and any positions $x,y$ in the closed ball $\mathcal B=\{z\in\mathbb R^3:\|z-q_0\|_2\le D\}$, require
 
-$
+$$
 \|F_{\mathrm{ext}}(t,x)-F_{\mathrm{ext}}(t,y)\|_2
 \le L\|x-y\|_2.
-$
+$$
 
 Here $x,y,z$ denote relative position vectors; the letter $z$ is the variable defining the ball. Also require $\|F_{\mathrm{ext}}(t,q_0)\|_2\le A_0$ throughout the same interval. These are uniform bounds, not values estimated only at the initial instant.
 
