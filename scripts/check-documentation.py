@@ -24,21 +24,36 @@ results = ledger.get("research_results", [])
 roadmap = ledger.get("research_roadmap", [])
 issues = []
 
-# The Registry metadata presents the one currently selected theorem,
-# not the cumulative Rxxx research programme. Keep history in README
-# and the internal ledger, never in the public Palomar abstract.
+# Registry-facing scientific metadata should use the descriptive theorem
+# title, not internal Rxxx milestone identifiers. The historical ledger and
+# sole selected Comparator declaration remain authoritative separately.
 metadata_ids = set(re.findall(r"\bR\d{3}\b", json.dumps(meta, ensure_ascii=False)))
-if metadata_ids != {"R059"}:
-    issues.append(f"formalization.yaml must discuss only the selected R059 theorem: {sorted(metadata_ids)}")
-if [src.get("title", "") for src in meta.get("sources", []) if "R059" in src.get("title", "")] != [
-    src.get("title", "") for src in meta.get("sources", [])
-]:
-    issues.append("formalization.yaml should cite only the selected R059 proof as a source")
+if metadata_ids:
+    issues.append(f"formalization.yaml must not use internal result IDs: {sorted(metadata_ids)}")
+original_proofs = [src for src in meta.get("sources", []) if src.get("type") == "original-proof"]
+if len(original_proofs) != 1:
+    issues.append("formalization.yaml must cite exactly one selected original Lean proof")
+if "Newtonian Close-Approach Exclusion" not in meta.get("project", {}).get("name", ""):
+    issues.append("formalization.yaml needs the descriptive main theorem title")
 if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
-for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "Action #339"):
+for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "NanoDa and con-ron"):
     if phrase not in meta.get("project", {}).get("description", ""):
-        issues.append(f"formalization.yaml project.description missing R059 detail: {phrase}")
+        issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
+# The public scientific Main Result and the registry abstract must remain
+# verbatim synchronized; no CI run or SHA belongs in that summary.
+start, end = "<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->", "<!-- MAIN_RESULT_DESCRIPTION_END -->"
+if readme.count(start) != 1 or readme.count(end) != 1:
+    issues.append("Main Result description delimiters missing or duplicated")
+else:
+    executive_summary = readme.split(start, 1)[1].split(end, 1)[0].strip()
+    if executive_summary != meta.get("project", {}).get("description", "").strip():
+        issues.append("Main Result and formalization.yaml project.description differ")
+if re.search(r"\bR\d{3}\b", readme):
+    issues.append("The scientific README must use a descriptive main theorem title, not an Rxxx identifier")
+for old_literal in ("Action #", "commit c5bf", "run 469"):
+    if old_literal in meta.get("project", {}).get("description", ""):
+        issues.append("Technical CI chronology must not appear in the formalization description")
 
 
 def check_ids(label, registry, marker):
@@ -97,7 +112,7 @@ if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
 if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
-required_sections = ["## Table of contents", "## 1. Research overview and main result", "### 1.1. R059", "#### 1.1.1. Visual summary", "## 7. References"]
+required_sections = ["## Table of contents", "## 1. Research overview and main result", "### 1.1. Newtonian close-approach exclusion", "#### 1.1.1. Visual summary", "## 7. References"]
 for heading in required_sections:
     if heading not in readme:
         issues.append(f"README.md: missing required section {heading!r}")
@@ -178,8 +193,8 @@ for rel in docs_required:
         issues.append(f"Missing documentation chapter or R059 figure: {rel}")
 # The README should state the verified scientific result without repeating
 # numbered CI runs. Those operational details belong in Chapter 4.
-if "R059" not in readme or "NanoDa and con-ron" not in readme:
-    issues.append("README must feature the independently verified R059 theorem")
+if "Newtonian close-approach exclusion on a guarded future window" not in readme or "NanoDa and con-ron" not in readme:
+    issues.append("README must feature the independently verified main theorem")
 if "Action #339" not in verification_page or "NanoDa and con-ron" not in verification_page:
     issues.append("Verification chapter must retain R059 independent Comparator evidence")
 if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:

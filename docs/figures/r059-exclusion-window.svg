@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title description">
-<title id="title">R059 guarded Newtonian exclusion window</title>
+<title id="title">Guarded Newtonian exclusion window</title>
 <desc id="description">Conceptual geometry: a ball around the initial relative separation stays away from zero separation, and two strict inequalities certify that the trajectory cannot enter the encounter radius on a future target window. Diagram is not an integrated orbit.</desc>
 <rect width="960" height="470" rx="18" fill="#f8fafc"/>
-<text x="35" y="46" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0f172a">R059 · Newtonian close-approach exclusion</text>
+<text x="35" y="46" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0f172a">Newtonian close-approach exclusion</text>
 <text x="35" y="73" font-family="Arial,sans-serif" font-size="14" fill="#475569">Conceptual certificate geometry — not a numerically propagated orbit</text>
 <rect x="34" y="100" width="560" height="324" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
 <circle cx="158" cy="266" r="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>

@@ -9,7 +9,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 ## Table of contents
 
 - [1. Research overview and main result](#1-research-overview-and-main-result)
-  - [1.1. R059 — Newtonian close-approach exclusion](#11-r059--newtonian-close-approach-exclusion)
+  - [1.1. Newtonian close-approach exclusion on a guarded future window](#11-newtonian-close-approach-exclusion-on-a-guarded-future-window)
   - [1.1.1. Visual summary](#111-visual-summary)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
 - [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
@@ -26,28 +26,45 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for a specified future window, distance threshold and physical model, using initial orbital states and rigorous analytic force estimates. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The principal result is **R059**. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
+The principal result is a formally verified **Newtonian close-approach exclusion theorem**. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
 
-### 1.1. R059 — Newtonian close-approach exclusion
+### 1.1. Newtonian close-approach exclusion on a guarded future window
 
-**Main result.** For an already-defined Newtonian relative trajectory, rigorously bounded external perturbations, a collision-free Euclidean certification ball and **two explicit strict inequalities** are sufficient to exclude every approach to within distance `R` throughout a specified future window. The first inequality proves that the trajectory stays inside the certified ball; the second controls angular momentum using **external torque only**, since central gravity contributes no torque.
+<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->
+Can a close encounter between two bodies governed by mutual Newtonian gravity be **excluded on an entire future time window** from initial relative position and velocity and rigorous bounds on external forces, without numerically propagating every candidate orbit? This theorem establishes a conditional sufficient certificate for both asteroid–asteroid and asteroid–planet relative models.
 
-The complete quantitative statement, definitions of every symbol, assumptions, equations and limitations are collected in the **[`project.description` of `formalization.yaml`](formalization.yaml)**, alongside the exact [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean).
+Let q(t)∈ℝ³ denote the relative position, v(t)=q'(t) the relative velocity, μ=G(m₁+m₂) the mutual gravitational parameter, and F_ext(t,q) the modeled external differential tidal and non-gravitational acceleration. An **existing differentiable solution** on [t₀,t₁] must satisfy
 
-**Formal verification:** the substantive R059 theorem compiled in Lean, and its exact Mathlib-only Challenge/Solution passed independent **NanoDa and con-ron** checking. R059 is the sole selected target in [`comparator.json`](comparator.json); see [technical verification](docs/building-and-verification.md#43-workflows-and-independent-statement-verification) for the corresponding CI evidence. These are formal mathematical checks, not an observational certificate or independent human peer review.
+    q''(t) = −μ q(t)/‖q(t)‖₂³ + F_ext(t,q(t)).
+
+Fix T=t₁−t₀≥0, a target time set W⊆[t₀,t₁], encounter radius R≥0, initial position q₀=q(t₀) and speed V₀=‖v(t₀)‖₂, and initial angular momentum magnitude H₀=‖q₀×v(t₀)‖₂. Choose a certification-ball radius D≥0 and positive clearance ρ with ρ+D≤‖q₀‖₂. Assume for **all** t in [t₀,t₁] that the Euclidean external-force norm at the fixed anchor q₀ is at most A₀≥0 and that the external force is spatially Lipschitz with a common constant L≥0 on the **whole closed Euclidean ball** of radius D about q₀.
+
+Define the uniform external-force budget E=A₀+LD, total acceleration budget B=μ/ρ²+E, maximum radial distance Q=‖q₀‖₂+D and external-torque budget K=QE. The two **strict sufficient conditions** are
+
+    (V₀+BT)T < D
+    R(V₀+BT)+KT < H₀.
+
+**Conclusion:** for every t∈W, **‖q(t)‖₂>R**. The first inequality establishes that the trajectory cannot exit the certified collision-free ball; no prior trajectory-in-ball assumption or global velocity bound is required. The exact mutual Newtonian central force contributes to the acceleration bound but has **zero torque**, so only external tidal and differential non-gravitational forces enter K. The second inequality therefore forbids the relative position from entering the chosen encounter radius, **without any separate restriction on relative speed during the window**. Choosing R at least as large as a justified physical collision threshold additionally excludes modeled geometric collision.
+
+**Why this matters.** The certificate replaces trajectory-by-trajectory numerical propagation, when its hypotheses can be independently established, with explicit initial-state and force-envelope inequalities. It may become a conservative screening method in celestial mechanics and validated dynamical systems. This is a proposed scientific application, **not an established computational speedup**.
+
+**Limits and verification.** The theorem **assumes**, but does not construct, a differentiable solution over the whole connecting interval. It does not derive rigorous ephemeris, mass or non-gravitational force enclosures; establish nonemptiness of W; cover every state in a correlated observational uncertainty region; or certify any actual asteroid encounter or exclusion. Setting a non-gravitational contribution to zero is a model choice, not proof it is absent in nature. The proof covers forward connecting intervals; a backward-time extension needs additional justification. Its Lean/Mathlib proof has compiled, and the selected statement has passed independent NanoDa and con-ron comparison. **Machine verification does not establish mathematical originality, independent human peer review, observational fidelity or Palomar Registry acceptance.**
+<!-- MAIN_RESULT_DESCRIPTION_END -->
+
+The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean) provide the exact formal statement. The same scientific account is reproduced verbatim as `project.description` in the [Palomar metadata](formalization.yaml), with a byte-identical [candidate package copy](palomar/r059-newtonian-exclusion/formalization.yaml). Technical [Lean and independent Comparator evidence](docs/building-and-verification.md#43-workflows-and-independent-statement-verification) is documented separately.
 
 [↑ Back to table of contents](#table-of-contents)
 
 #### 1.1.1. Visual summary
 
-![R059 guarded Newtonian exclusion window](docs/figures/r059-exclusion-window.svg)
+![Guarded Newtonian exclusion window](docs/figures/r059-exclusion-window.svg)
 
 *Figure — Schematic geometry of the certified ball and the two sufficient inequalities. The figure is illustrative and does not depict a propagated physical orbit. See the [full theorem statement](AsteroidPairs/NewtonianGuardedWindow.lean), [technical verification](docs/building-and-verification.md) and [work in progress](docs/work-in-progress.md).*
 
 ## 7. References
 
-- [R059 Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [verified standalone Comparator](comparator.json)
-- [R059 detailed mathematical description and Palomar metadata](formalization.yaml), with a byte-identical [submission copy](palomar/r059-newtonian-exclusion/formalization.yaml); no external acceptance is claimed
-- [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for R059's Euclidean external `L`
+- [Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [verified standalone Comparator](comparator.json)
+- [Mathematical description and Palomar metadata](formalization.yaml), with a byte-identical [submission copy](palomar/r059-newtonian-exclusion/formalization.yaml); no external acceptance is claimed
+- [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for the theorem's Euclidean external `L`
 - [Published observational study motivating asteroid-pair research](https://doi.org/10.1051/0004-6361/202244589)
 - [Apache License 2.0](LICENSE)
