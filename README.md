@@ -31,33 +31,11 @@ The principal result is **R059**. The complete cumulative record (R001–R059), 
 
 ### 1.1. R059 — Newtonian close-approach exclusion
 
-The theorem [`AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate`](AsteroidPairs/NewtonianGuardedWindow.lean) concerns a differentiable relative trajectory satisfying the **actual mutual Newtonian central force** and prescribed differential tidal and non-gravitational accelerations:
+**Main result.** For an already-defined Newtonian relative trajectory, rigorously bounded external perturbations, a collision-free Euclidean certification ball and **two explicit strict inequalities** are sufficient to exclude every approach to within distance `R` throughout a specified future window. The first inequality proves that the trajectory stays inside the certified ball; the second controls angular momentum using **external torque only**, since central gravity contributes no torque.
 
-```text
-q''(t) = -μ q(t)/‖q(t)‖₂³ + F_ext(t,q(t)),   μ = G(m₁+m₂).
-```
+The complete quantitative statement, definitions of every symbol, assumptions, equations and limitations are collected in the **[`project.description` of `formalization.yaml`](formalization.yaml)**, alongside the exact [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean).
 
-Fix initial time `t₀`, terminal time `t₁ ≥ t₀`, duration `T = t₁-t₀`, a target set `W ⊆ [t₀,t₁]`, and a close-approach radius `R ≥ 0`. Let `q₀=q(t₀)`, `V₀=‖q'(t₀)‖₂`, `H₀=‖q₀×q'(t₀)‖₂`. A fixed Euclidean ball of radius `D` about `q₀` has guaranteed positive central clearance `ρ` if `ρ + D ≤ ‖q₀‖₂`.
-
-Assume an external-force bound `A₀` at the anchor `q₀` **for every time in the interval**, and a time-uniform *Euclidean spatial* Lipschitz certificate `L` throughout that ball. Define
-
-```text
-E = A₀ + LD                B = μ/ρ² + E
-Q = ‖q₀‖₂ + D             K = QE
-```
-
-The two strict sufficient conditions are
-
-```text
-(V₀ + BT) T < D
-R(V₀ + BT) + KT < H₀ .
-```
-
-**Conclusion:** for every `t ∈ W`, **`‖q(t)‖₂ > R`**. The first inequality proves tube containment by a first-exit argument, rather than assuming it. The second uses the initial angular momentum and a bound on external torque. **The mutual central Newtonian force contributes zero torque exactly.** Exclusion holds at *any* relative speed during the window; velocity enters only through the sufficient initial-state conditions. With `R` chosen at or above the geometric collision threshold, the result also excludes geometric collision.
-
-The theorem requires that a differentiable solution **already exists on the full connecting interval**, and that the external-force and Lipschitz envelopes are justified. It does **not** prove common solution continuation, a numerical ephemeris certificate, a universal covariance-region statement, a backward-time window, or an observed-pair exclusion. Setting non-gravitational acceleration to zero is a **modeling choice**, not a proof that actual omitted forces vanish.
-
-**Verification:** substantive Lean compilation [Action #328](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46980285681); exact single-theorem Mathlib-only Challenge/Solution independently checked by **NanoDa and con-ron** in [Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560). R059 is the only selected target in [`comparator.json`](comparator.json). Independent formal verification does not imply Palomar acceptance or scientific novelty.
+**Formal verification:** the substantive R059 theorem compiled in [Action #328](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46980285681); its exact Mathlib-only Challenge/Solution independently passed **NanoDa and con-ron** in [Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560). R059 is the sole selected target in [`comparator.json`](comparator.json). These are formal mathematical checks, not a validated astronomical observation or independent scientific peer review.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -71,7 +49,7 @@ The theorem requires that a differentiable solution **already exists on the full
 
 - [Cumulative formal results R001–R059](docs/results-catalogue.md) and [machine-readable research ledger](research-ledger.json)
 - [R059 Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [verified standalone Comparator](comparator.json)
-- [Palomar metadata](formalization.yaml) and [submission-oriented notes](PALOMAR.md); no external acceptance is claimed
+- [R059 detailed mathematical description and Palomar metadata](formalization.yaml), with a byte-identical [submission copy](palomar/r059-newtonian-exclusion/formalization.yaml); no external acceptance is claimed
 - [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for R059's Euclidean external `L`
 - [Published observational study motivating asteroid-pair research](https://doi.org/10.1051/0004-6361/202244589)
 - [Apache License 2.0](LICENSE)

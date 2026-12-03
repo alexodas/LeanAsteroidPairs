@@ -11,6 +11,19 @@ config = json.loads((root / "comparator.json").read_text())
 meta = json.loads((root / "formalization.yaml").read_text())
 ledger = json.loads((root / "research-ledger.json").read_text())
 issues = []
+# Keep the standalone Palomar package metadata byte-identical to the
+# active root copies. Challenge/Solution remain at root: there is exactly
+# one currently selected theorem and no duplicate Lean module tree.
+palomar_package = root / "palomar" / "r059-newtonian-exclusion"
+for filename in ("comparator.json", "formalization.yaml"):
+    packaged = palomar_package / filename
+    canonical = root / filename
+    if not packaged.is_file():
+        issues.append(f"missing Palomar package copy: {packaged.relative_to(root)}")
+    elif packaged.read_bytes() != canonical.read_bytes():
+        issues.append(f"Palomar package drift: {filename} differs from root copy")
+if (root / "PALOMAR.md").exists():
+    issues.append("obsolete PALOMAR.md must be absent; description now lives in metadata")
 # Palomar standard v0.4: the Rxxx research ledger is separate from this metadata.
 official_fields = {
     "version", "project", "repository", "classification", "sources",

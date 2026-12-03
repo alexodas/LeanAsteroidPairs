@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the README, short Palomar notes and internal research ledger.
+"""Check README, R059 Palomar metadata, and the internal research ledger.
 
 This is a packaging/documentation check, not a substitute for Lean, Comparator,
 scientific assessment or peer review.
@@ -15,7 +15,6 @@ root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
 results_page = (root / "docs/results-catalogue.md").read_text(encoding="utf-8")
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
-palomar = (root / "PALOMAR.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
 ledger = json.loads((root / "research-ledger.json").read_text(encoding="utf-8"))
@@ -33,8 +32,11 @@ if [src.get("title", "") for src in meta.get("sources", []) if "R059" in src.get
     src.get("title", "") for src in meta.get("sources", [])
 ]:
     issues.append("formalization.yaml should cite only the selected R059 proof as a source")
-if len(meta.get("project", {}).get("description", "")) > 1200:
-    issues.append("formalization.yaml public abstract should be concise (<= 1200 characters)")
+if len(meta.get("project", {}).get("description", "")) > 6000:
+    issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
+for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "Action #339"):
+    if phrase not in meta.get("project", {}).get("description", ""):
+        issues.append(f"formalization.yaml project.description missing R059 detail: {phrase}")
 
 
 def check_ids(label, registry, marker):
@@ -64,24 +66,20 @@ def check_ids(label, registry, marker):
 
 check_ids("results", results, "RESULT")
 check_ids("roadmap", roadmap, "ROADMAP")
-if "<!-- RESULT:" in palomar or "<!-- ROADMAP:" in palomar:
-    issues.append("PALOMAR.md must not duplicate the Rxxx or milestone ledger")
 if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
     issues.append("research-ledger.json alignment is incomplete")
 if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
-required_sections = {
-    "README.md": ["## Table of contents", "## 1. Research overview and main result", "### 1.1. R059", "#### 1.1.1. Visual summary", "## 7. References"],
-    "PALOMAR.md": ["# LeanAsteroidPairs", "## Submission context", "**Provenance and review:**"],
-}
-for filename, source in [("README.md", readme), ("PALOMAR.md", palomar)]:
-    for heading in required_sections[filename]:
-        if heading not in source:
-            issues.append(f"{filename}: missing required section {heading!r}")
-    for token in ("GPT-6", "Alessandro Odasso", "scientific community", "formalization.yaml"):
-        if token not in source:
-            issues.append(f"{filename}: missing governance/provenance marker {token!r}")
+required_sections = ["## Table of contents", "## 1. Research overview and main result", "### 1.1. R059", "#### 1.1.1. Visual summary", "## 7. References"]
+for heading in required_sections:
+    if heading not in readme:
+        issues.append(f"README.md: missing required section {heading!r}")
+for token in ("GPT-6", "Alessandro Odasso", "scientific community", "formalization.yaml"):
+    if token not in readme:
+        issues.append(f"README.md: missing governance/provenance marker {token!r}")
+if (root / "PALOMAR.md").exists():
+    issues.append("Obsolete PALOMAR.md should be removed; scientific description lives in formalization.yaml")
 
 for r in results:
     path = root / r.get("file", "")
@@ -143,6 +141,8 @@ docs_required = [
     "docs/scientific-audience.md", "docs/building-and-verification.md",
     "docs/work-in-progress.md", "docs/maintenance-rules.md",
     "docs/figures/r059-exclusion-window.svg",
+    "palomar/r059-newtonian-exclusion/formalization.yaml",
+    "palomar/r059-newtonian-exclusion/comparator.json",
 ]
 for rel in docs_required:
     if not (root / rel).is_file():

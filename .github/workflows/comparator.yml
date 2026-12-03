@@ -1,49 +1,156 @@
 name: Full Lean 4 build and independent Comparator
 
 on:
-  # Verify the proposed merge result on each PR and on updates to its head.
-  # No push/main trigger: a green PR check is not repeated after merge.
   pull_request:
     branches: [main]
-  # Retain an explicit manual recovery/audit option when requested.
   workflow_dispatch:
+    inputs:
+      run_comparator:
+        description: Also run independent NanoDa/con-ron Comparator verification
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+# Cancel obsolete checks when the same PR receives a newer commit.
+concurrency:
+  group: asteroid-comparator-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   all-proofs-and-comparator:
+    # Preserve the existing job identity for repository check compatibility.
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2 # Preserve base/previous commit for append-only result ledger checking
-      - name: Install elan
+          # Needed for reliable merge-base diff and historical ledger checking.
+          fetch-depth: 0
+
+      - name: Determine whether mathematical verification inputs changed
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MANUAL_COMPARATOR: ${{ inputs.run_comparator }}
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Install pinned Lean toolchain
-        run: |
-          for attempt in 1 2 3 4 5; do
-            if lake --version && lean --version; then exit 0; fi
-            echo "Retry Lean toolchain download: $attempt/5"
-            sleep $((5 * attempt))
-          done
-          exit 1
-      - name: Download pinned Mathlib cache
-        run: lake exe cache get
-      - name: Validate full source coverage and metadata
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          event = os.environ["EVENT"]
+          if event == "workflow_dispatch":
+              lean_required = True
+              comparator_required = os.environ["MANUAL_COMPARATOR"].lower() != "false"
+              changes = ["manual verification request"]
+          elif event == "pull_request":
+              base = os.environ["BASE_SHA"]
+              head = os.environ["HEAD_SHA"]
+              ancestor = subprocess.check_output(
+                  ["git", "merge-base", base, head], text=True
+              ).strip()
+              changes = [
+                  name for name in subprocess.check_output(
+                      ["git", "diff", "--name-only", "--no-renames", ancestor, head],
+                      text=True
+                  ).splitlines() if name
+              ]
+
+              def proof_input(path):
+                  # A change in *any* mathematical source is independently
+                  # rechecked. This deliberately does not weaken the
+                  # all-proofs/Comparator trust boundary.
+                  return (
+                      path.endswith(".lean")
+                      or path in {
+                          "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                          "formalization.yaml", "comparator.json",
+                          "research-ledger.json",
+                      }
+                      or path.startswith("palomar/")
+                      or path.startswith("scripts/")
+                      or path.startswith(".github/workflows/")
+                  )
+
+              lean_required = any(proof_input(path) for path in changes)
+              comparator_required = lean_required
+          else:
+              lean_required = comparator_required = True
+              changes = ["unrecognized event: full verification"]
+
+          print("Changed paths:", changes)
+          print("Lean required:", lean_required)
+          print("Independent Comparator required:", comparator_required)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              print(f"lean={str(lean_required).lower()}", file=out)
+              print(f"comparator={str(comparator_required).lower()}", file=out)
+          PY
+
+      - name: Check documentation, metadata, source closure and proof holes
         run: |
           python3 scripts/check-repository.py
           python3 scripts/check-documentation.py
           python3 scripts/check-no-proof-holes.py
-      - name: Compile the complete substantive library and Comparator modules
-        run: lake build AsteroidPairs Challenge Solution
-      - name: Install Comparator sandbox dependency
+
+      - name: Install elan
+        if: steps.scope.outputs.lean == 'true'
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Ensure pinned Lean toolchain
+        if: steps.scope.outputs.lean == 'true'
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if lake --version && lean --version; then exit 0; fi
+            echo "Retry pinned Lean download: $attempt/5"
+            sleep $((5 * attempt))
+          done
+          exit 1
+
+      # Restore the entire pinned Lake workspace. Includes Mathlib objects
+      # under .lake/packages and avoids redundant ~9000-artifact downloads.
+      - name: Restore Lake workspace
+        if: steps.scope.outputs.lean == 'true'
+        id: lake-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake
+          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'Challenge.lean', 'Solution.lean') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+
+      - name: Ensure compiled Mathlib artifacts
+        if: steps.scope.outputs.lean == 'true'
+        run: |
+          if test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean; then
+            echo "Mathlib compiled objects restored; skip redundant cache download"
+          else
+            lake exe cache get
+          fi
+
+      - name: Compile all substantive Lean proofs and Comparator modules
+        if: steps.scope.outputs.lean == 'true'
+        id: lean-build
+        run: lake build AsteroidPairs Challenge Solution
+
+      - name: Cache successful Lean build for future runs
+        if: steps.scope.outputs.lean == 'true' && steps.lake-cache.outputs.cache-hit != 'true' && steps.lean-build.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake
+          key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'Challenge.lean', 'Solution.lean') }}
+
+      - name: Install Comparator sandbox
+        if: steps.scope.outputs.comparator == 'true'
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Run Comparator with independent kernels
+
+      - name: Run independent NanoDa and con-ron Comparator
+        if: steps.scope.outputs.comparator == 'true'
         run: timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh

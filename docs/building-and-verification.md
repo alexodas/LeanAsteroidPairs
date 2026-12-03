@@ -66,7 +66,7 @@ bash scripts/verify-comparator.sh
 
 ### 4.3. Workflows and independent statement verification
 
-The existing single [Comparator workflow](../.github/workflows/comparator.yml) performs full source and metadata validation, complete Lean compilation, and independent NanoDa/con-ron comparison. This documentation change does **not** modify or split it.
+The [Comparator workflow](../.github/workflows/comparator.yml) now performs static repository and documentation checks on every pull request. On source, proof-package, metadata or workflow changes it additionally compiles all Lean modules and runs NanoDa/con-ron comparison. A complete `.lake` cache, keyed to the pinned toolchain/dependencies and substantive source, avoids repeated Mathlib downloads when available; the official Mathlib cache remains the cold-cache fallback. Documentation-only changes no longer force a costly kernel comparison. The existing job name and full independent verification of proof-relevant changes are preserved.
 
 The sole target in [`comparator.json`](../comparator.json) is `AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate` (**R059**). [`Challenge.lean`](../Challenge.lean) imports Mathlib only and faithfully declares the theorem with its expected single placeholder; [`Solution.lean`](../Solution.lean) imports its [substantive proof](../AsteroidPairs/NewtonianGuardedWindow.lean). The substantive source contains no proof holes.
 
@@ -77,6 +77,6 @@ An independently checked theorem establishes only its mathematical conclusion **
 
 ### 4.4. Provenance and Palomar packaging
 
-[`formalization.yaml`](../formalization.yaml) describes only selected R059. [`PALOMAR.md`](../PALOMAR.md) is a short submission-oriented introduction. All historical results and verification records live in [Appendix A](results-catalogue.md) and [`research-ledger.json`](../research-ledger.json).
+[`formalization.yaml`](../formalization.yaml) contains the detailed R059 mathematical description, assumptions and scientific scope. Its byte-identical copy is [`palomar/r059-newtonian-exclusion/formalization.yaml`](../palomar/r059-newtonian-exclusion/formalization.yaml); the active [`comparator.json`](../comparator.json) has a byte-identical [submission copy](../palomar/r059-newtonian-exclusion/comparator.json). The root copies remain authoritative for the workflow; CI rejects any drift. The standalone Challenge/Solution remain at the repository root. Full historical results and verification records remain in [Appendix A](results-catalogue.md) and [`research-ledger.json`](../research-ledger.json).
 
 The research is directed by Alessandro Odasso; GPT-6 assisted with the Lean formalization. Verification, originality, scientific utility and observation-grounded conclusions are different claims.

@@ -1,0 +1,66 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "R059 — Newtonian initial-state exclusion window with first-exit certificate",
+    "description": "R059 — Newtonian initial-state exclusion without trajectory propagation.\n\nScientific question. Can a close encounter between two bodies governed by mutual Newtonian gravity be ruled out on a whole future time window from initial relative position/velocity and rigorous force estimates, without numerically integrating every candidate pair trajectory? R059 provides a sufficient, conditional mathematical answer; it is applicable to asteroid–asteroid and asteroid–planet relative models, but has not yet been instantiated with certified observational inputs.\n\nDynamics. Let q(t)=r₂(t)−r₁(t)∈ℝ³, v(t)=q'(t), and a(t)=v'(t), with Euclidean norm ‖·‖₂. For the existing differentiable solution on [t₀,t₁], the actual modeled acceleration is a(t)=−μ q(t)/‖q(t)‖₂³+F_ext(t,q(t)), where μ=G(m₁+m₂)≥0. The external differential force F_ext comprises the selected Newtonian tidal field and the difference between the two non-gravitational accelerations. The Lean source uses a totalized central field at q=0; the geometric certificate and first-exit proof imply that the certified path remains in the nonsingular region.\n\nCertificate parameters. Choose t₀≤t₁, T=t₁−t₀, a target time set W⊆[t₀,t₁], encounter threshold R≥0, ball radius D≥0, clearance ρ>0, anchor cap A₀≥0, and a nonnegative Euclidean spatial Lipschitz constant L. Write q₀=q(t₀), v₀=v(t₀), V₀=‖v₀‖₂, H₀=‖q₀×v₀‖₂. Require the fixed certification ball around q₀ to avoid the singularity: ρ+D≤‖q₀‖₂. For every time t∈[t₀,t₁], require ‖F_ext(t,q₀)‖₂≤A₀ and LipschitzOnWith L of F_ext(t,·) on the *whole closed Euclidean ball* of radius D about q₀. These are uniform, all-time input hypotheses, not values estimated only at the reference epoch.\n\nDerived budgets. Set E=A₀+LD (external-force magnitude bound in the ball); B=μ/ρ²+E (total relative acceleration bound); Q=‖q₀‖₂+D (maximum radial distance in the ball); K=QE (maximum external torque magnitude); and T=t₁−t₀. The quantitative sufficient inequalities are STRICT:\n\n    (V₀+BT)T < D\n    R(V₀+BT)+KT < H₀.\n\nFirst-exit and torque argument. The first inequality derives tube containment on the entire connecting time interval; it does not postulate tube invariance, noncollision or a uniform velocity cap. The exact central inverse-square attraction contributes to B but cancels in q×a because q×q=0, so only tidal and differential non-gravitational forces contribute to the angular-momentum change budget K. The second strict inequality then excludes any instant with ‖q(t)‖₂≤R. Consequently, for every t∈W, ‖q(t)‖₂>R. The result excludes encounters at any relative speed during that window, and geometric collisions when R is at least the applicable collision radius.\n\nLimits and planned use. R059 ASSUMES the regular trajectory exists on the full interval: it does not itself construct a common continuation interval, derive A₀ and L from validated planetary ephemerides, certify a nonempty target, transfer the sharp Cartesian C₃ coefficient into its Euclidean L, or quantify uniformly over an actual correlated orbital uncertainty set. A zero non-gravitational force is a modeling choice, not proof omitted physical accelerations vanish. The theorem covers future target subsets of [t₀,t₁], not yet a backward-time window, and does not prove any actual asteroid encounter or exclusion. A planned rigorous Python evaluator may try to establish the hypotheses and report 'Exclusion Certificate Demonstrated' or 'Not Established'; the latter does not mean an encounter exists. Numerical efficiency and mathematical originality remain unassessed.\n\nProvenance. The complete substantive Lean theorem compiled in Action #328. The exact one-file Mathlib-only Challenge and imported Solution passed the independently implemented NanoDa and con-ron Comparator checks in Action #339 (run 46986101560; SHA c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0). This is machine-checked formal mathematics under explicitly stated premises, not external Palomar acceptance, observation-based validation, or independent human mathematical peer review.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "R059 — Lean-verified Newtonian first-exit Exclusion Windows theorem",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/b288e55ad530f6cde3aa1219ce7c216e25cb128a/AsteroidPairs/NewtonianGuardedWindow.lean",
+      "note": "Original substantive R059 theorem and proof; full Lean/Mathlib library compiled in Action #328 (2026-12-02). Its exact one-file Challenge/Solution and independent NanoDa/con-ron Comparator passed in Action #339 (run 46986101560, SHA c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0). The statement is conditional on explicit force, existence and quantitative hypotheses, not an observational validation or independent mathematical peer review."
+    }
+  ],
+  "status": {
+    "scope": "R059: for an already-defined differentiable Cartesian relative trajectory on [t0,t1] satisfying the exact totalized mutual Newtonian acceleration plus the modeled tidal and differential NG force, assume time-uniform Euclidean external-force-at-initial-position cap A0 and spatial Lipschitz certificate L on a fixed ball of radius D. Certified positive geometric clearance rho+D<=‖q0‖₂ guarantees the entire ball avoids q=0. If (‖v0‖₂+B*T)*T<D, B=G(m1+m2)/rho²+A0+L*D, first exit yields tube invariance without assuming noncollision or a uniform speed bound. If also R*(‖v0‖₂+B*T)+(‖q0‖₂+D)*(A0+L*D)*T<‖q0×v0‖₂, conclude ‖q(t)‖₂>R at each time in the target subset. Central gravity contributes no torque. The external L is an EXPLICIT hypothesis, not a proved sharp 2/d³ source bound. The theorem does not prove a common ODE existence interval, external ephemeris/NG calibration, nonempty target, correlated scenario universal quantification, or real-pair exclusion.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "Connected GitHub and GitHub Actions (Lean 4.35, Mathlib, independent-kernel Comparator)"
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "The substantive R059 theorem and supporting full Lean library compiled without proof holes in Action #328 (run 46980285681). The Mathlib-only R059 Challenge, Solution and independent NanoDa/con-ron Comparator passed in Action #339 (run 46986101560). Previous results and their independent checks remain preserved separately in the cumulative research catalogue and research-ledger.json. No external Palomar submission, approval, measured speedup or astronomical certificate is asserted."
+  },
+  "fidelity": {
+    "divergences": "R059 is a mathematically proved conditional implication. It assumes a differentiable solution already exists on the full connecting interval; it does not prove existence/continuation for each uncertainty scenario. A0 and time-uniform Euclidean L for the external tidal+NG force are premises, not derived from source ephemerides or the previous Cartesian force coefficient. The fixed ball must satisfy a strict radius/clearance certificate, and two strict quantitative inequalities may be too conservative for real asteroid-pair data. The true sharp Euclidean Newtonian Lipschitz coefficient 2 concerns source-field regularity; it has not been substituted into R059's abstract external L. A target window may be empty; no actual pair exclusion or observational interpretation follows automatically. Novelty, computational practicality, and publication relevance remain unassessed."
+  },
+  "review": {
+    "status": "self-assessed",
+    "reviewers": [],
+    "notes": "R059's substantive theorem and the complete library compiled in Action #328 (run 46980285681). Its exact one-file Mathlib-only Challenge and imported Solution passed independent NanoDa and con-ron kernel comparison in Action #339 (run 46986101560), commit c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0. Formal proof checking does not validate observations, physical-model calibration, mathematical originality or numerical practicality. No external specialist peer review or Palomar submission has occurred."
+  },
+  "acknowledgements": "Alessandro Odasso leads the LeanAsteroidPairs research; GPT-6 formalized the conditional actual-model Newtonian first-exit exclusion theorem in Lean 4 and Mathlib. The exact force and physical Euclidean norms remain part of the mathematical statement; any sharper external source-field coefficient requires a separate norm-faithful proof before use. Independent R059 Comparator checking is completed successfully in Action #339; no astronomical input validation, publication acceptance or speedup is asserted."
+}
