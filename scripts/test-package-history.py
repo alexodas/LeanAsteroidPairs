@@ -6,6 +6,7 @@ import unittest
 
 from package_history import (
     REQUIRED, archive_issues, package_layout_issues, active_package_matches,
+    APPROVED_DRAFT_RETIREMENTS, authorized_draft_retirements,
 )
 
 
@@ -72,6 +73,38 @@ class PackageHistoryTests(unittest.TestCase):
         old = self.entries.copy()
         renamed = {p.replace("/first/", "/renamed/"): v for p, v in old.items()}
         self.assertTrue(archive_issues(old, renamed))
+
+    def test_exact_authorized_unused_draft_can_be_removed(self):
+        name, approved = next(iter(APPROVED_DRAFT_RETIREMENTS.items()))
+        previous = {f"palomar/{name}/{file}": entry for file, entry in approved.items()}
+        self.add_package("replacement", "v2")
+        self.select("replacement")
+        self.assertEqual(authorized_draft_retirements(previous, self.entries), {name})
+        self.assertFalse(archive_issues(previous, self.entries))
+        self.assertEqual(active_package_matches(self.root, self.entries), ["replacement"])
+
+    def test_authorized_draft_partial_removal_rejected(self):
+        name, approved = next(iter(APPROVED_DRAFT_RETIREMENTS.items()))
+        previous = {f"palomar/{name}/{file}": entry for file, entry in approved.items()}
+        current = dict(previous)
+        current.pop(f"palomar/{name}/Solution.lean")
+        self.assertTrue(archive_issues(previous, current))
+
+    def test_authorized_draft_different_content_rejected(self):
+        name, approved = next(iter(APPROVED_DRAFT_RETIREMENTS.items()))
+        previous = {f"palomar/{name}/{file}": entry for file, entry in approved.items()}
+        previous[f"palomar/{name}/formalization.yaml"] = ("100644", "blob", "different")
+        self.assertTrue(archive_issues(previous, {}))
+
+    def test_authorized_draft_extra_artifact_cannot_be_removed(self):
+        name, approved = next(iter(APPROVED_DRAFT_RETIREMENTS.items()))
+        previous = {f"palomar/{name}/{file}": entry for file, entry in approved.items()}
+        previous[f"palomar/{name}/additional.txt"] = ("100644", "blob", "extra")
+        self.assertTrue(archive_issues(previous, {}))
+
+    def test_other_complete_package_removal_rejected(self):
+        self.add_package("unapproved", "v1")
+        self.assertTrue(archive_issues(self.entries, {}))
 
     def test_incomplete_candidate_rejected(self):
         self.add_package("first", "v1")

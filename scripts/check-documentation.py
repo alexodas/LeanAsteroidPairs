@@ -9,7 +9,9 @@ import json
 import re
 import subprocess
 import sys
-from package_history import previous_package_entries
+from package_history import (
+    previous_package_entries, current_package_entries, authorized_draft_retirements, package_name,
+)
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
     historical_run_links, verification_issues, main_result_rows, main_result_issues,
@@ -184,16 +186,22 @@ if old_readme is not None:
     old_selected = [row["lean"] for row in json.loads(old_meta or "{}").get("alignment", {}).get("statements", [])]
     previous_principal = main_result_rows(old_readme, issues, old_selected[0] if len(old_selected) == 1 else None)
     # Accept an editorial revision only when the exact old description for
-    # the same theorem was already archived in the accepted parent and is
-    # still present unchanged. Package integrity and unique active matching
-    # are independently checked by check-repository.py.
+    # the same theorem survives in an unchanged archive, or in the Git
+    # parent of an explicitly authorized exact unpublished-draft retirement.
+    # Package integrity and unique active matching are checked separately.
     archived_descriptions = set()
-    for path in previous_package_entries(root):
+    previous_packages = previous_package_entries(root)
+    retired_drafts = authorized_draft_retirements(previous_packages, current_package_entries(root))
+    for path in previous_packages:
         if not path.endswith("/formalization.yaml"):
             continue
         old_package_text = previous_text(path)
         package_file = root / path
-        if not old_package_text or not package_file.is_file() or package_file.read_text(encoding="utf-8") != old_package_text:
+        if not old_package_text:
+            continue
+        if package_name(path) not in retired_drafts and (
+            not package_file.is_file() or package_file.read_text(encoding="utf-8") != old_package_text
+        ):
             continue
         old_package = json.loads(old_package_text)
         old_description = old_package.get("project", {}).get("description", "")
