@@ -11,6 +11,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 - [1. Research overview and main result](#1-research-overview-and-main-result)
   - [1.1. Newtonian close-approach exclusion on a guarded future window](#11-newtonian-close-approach-exclusion-on-a-guarded-future-window)
   - [1.1.1. Visual summary](#111-visual-summary)
+  - [1.2. Scientific details and supporting lemmas](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
 - [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
 - [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
@@ -61,7 +62,7 @@ The original [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean)
 
 ![Guarded Newtonian exclusion window](docs/figures/r059-exclusion-window.svg)
 
-*Figure — Schematic geometry of the certified ball and the two sufficient inequalities. The figure is illustrative and does not depict a propagated physical orbit. See the [full theorem statement](AsteroidPairs/NewtonianGuardedWindow.lean), [technical verification](docs/building-and-verification.md) and [work in progress](docs/work-in-progress.md).*
+*Figure — Schematic geometry of the certified ball and the two sufficient inequalities. The figure is illustrative and does not depict a propagated physical orbit. See the [full theorem statement](AsteroidPairs/NewtonianGuardedWindow.lean), [supporting mathematical details](docs/main-result-details.md), and [technical verification](docs/building-and-verification.md).*
 
 ## 7. References
 

@@ -102,9 +102,9 @@ def check_ids(label, registry, marker):
                 if row.get("file", "") not in section:
                     issues.append(f"{filename}: {identifier} missing source-file reference")
             else:
-                if row.get("title", "").lower().split(" ")[0] not in section.lower():
-                    # Headings may be edited; stable roadmap marker is authoritative.
-                    pass
+                expected_heading = f"### {identifier} — {row.get('title', '')}"
+                if expected_heading not in section:
+                    issues.append(f"{filename}: {identifier} title disagrees with active roadmap ledger")
 
 check_ids("results", results, "RESULT")
 check_ids("roadmap", roadmap, "ROADMAP")
@@ -204,6 +204,7 @@ if previous and isinstance(previous.get("research_roadmap"), list):
 # records are kept in dedicated documentation and must not disappear.
 docs_required = [
     "docs/results-catalogue.md", "docs/research-roadmap.md",
+    "docs/main-result-details.md",
     "docs/scientific-audience.md", "docs/building-and-verification.md",
     "docs/work-in-progress.md", "docs/maintenance-rules.md",
     "docs/figures/r059-exclusion-window.svg",
@@ -229,6 +230,47 @@ if "Appendix A" in toc or "results-catalogue.md" in toc:
     issues.append("The cumulative historical catalogue must not appear in the main README table of contents")
 if "results-catalogue.md" in readme:
     issues.append("The historical result catalogue should be discoverable through methodology, not promoted in README")
+if "docs/main-result-details.md#12-scientific-details-and-supporting-lemmas" not in toc:
+    issues.append("README TOC must link the permanent scientific detail chapter")
+
+
+# Audit Markdown navigation and fragments across the complete active and
+# historical documentation, not just file existence in the root TOC.
+# Follow GitHub's heading slug convention for the chapter headings used here.
+from urllib.parse import unquote
+from collections import defaultdict
+
+def github_heading_fragments(document):
+    fragments = set()
+    seen = defaultdict(int)
+    for line in document.splitlines():
+        match = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+        if not match:
+            continue
+        heading = re.sub(r"<[^>]+>", "", match.group(1))
+        heading = heading.replace(chr(96), "").replace("*", "").replace("_", "").lower()
+        slug = "".join(c for c in heading if c.isalnum() or c in " _-").strip().replace(" ", "-")
+        index = seen[slug]
+        seen[slug] += 1
+        fragments.add(f"{slug}-{index}" if index else slug)
+    return fragments
+
+doc_pages = [root / "README.md", *sorted((root / "docs").glob("*.md"))]
+cached_headings = {}
+for doc_page in doc_pages:
+    for raw_link in re.findall(r"\]\(([^)]+)\)", doc_page.read_text(encoding="utf-8")):
+        if raw_link.startswith(("http:", "https:", "mailto:", "data:")):
+            continue
+        linked_path, separator, fragment = raw_link.partition("#")
+        destination = (doc_page.parent / linked_path).resolve() if linked_path else doc_page.resolve()
+        if not destination.is_file():
+            issues.append(f"{doc_page.relative_to(root)}: broken local link to {raw_link}")
+            continue
+        if separator and destination.suffix.lower() == ".md":
+            if destination not in cached_headings:
+                cached_headings[destination] = github_heading_fragments(destination.read_text(encoding="utf-8"))
+            if unquote(fragment) not in cached_headings[destination]:
+                issues.append(f"{doc_page.relative_to(root)}: missing Markdown fragment {raw_link}")
 
 # Every repository-local documentation target in the table of contents
 # must point to a real file. GitHub heading anchors are editorially reviewed.

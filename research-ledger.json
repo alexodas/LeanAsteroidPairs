@@ -21,7 +21,7 @@
       }
     ],
     "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
-    "documentation_policy": "Preserve all R001–R059 Lean theorem/file mappings, historical independent Comparator evidence and M001–M006 roadmap identifiers in the cumulative result catalogue, research-ledger.json and docs/. The README highlights R059 and links to the full records; the complete R059 mathematical description is in the root v0.4 formalization.yaml project.description, with an exact copy in palomar/r059-newtonian-exclusion/. The sole active Comparator is R059, successfully verified by NanoDa and con-ron in Action #339 at commit c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0; comparator.json has an identical package copy. R058 and all previously established results retain their independent historical status and mathematical source files, without being separate active Comparator selections. Previous workflow runs and merge history remain available on GitHub. All astronomical applicability, force enclosures, ODE continuation, numeric verification, speed claims, mathematical novelty, peer review and Palomar acceptance must be established separately."
+    "documentation_policy": "Preserve the complete R001–R059 numbered result history, exact Lean theorem/file mappings, historical independent Comparator evidence and stable M001–M006 milestone identities in the cumulative result catalogue, research-ledger.json and the archived roadmap. The active README highlights the consolidated main theorem under its descriptive title without an Rxxx identifier, with an identical scientific description in root v0.4 formalization.yaml and its byte-identical Palomar package copy. The README table of contents links a permanent scientific details chapter preserving established auxiliary mathematics, but de-emphasizes the historical result catalogue, which remains discoverable through the research methodology. Work in progress is blank until the author designates a new target. The active roadmap lists only unresolved objectives, with no reference to the consolidated main result. All four root Palomar inputs and their candidate snapshots remain byte-identical; only the selected declaration belongs in registry-facing alignment. The selected theorem was compiled in Lean and independently NanoDa/con-ron Comparator-verified in Action #339; older Comparator selections remain purely historical. Verification-run details belong in Chapter 4 and GitHub Actions, never the scientific executive abstract. No real asteroid-pair exclusion, calibrated force enclosure, whole-window ODE existence, validated uncertainty propagation, measured speedup, mathematical priority, independent human review or Registry acceptance is claimed."
   },
   "research_results": [
     {
@@ -618,32 +618,32 @@
   "research_roadmap": [
     {
       "id": "M001",
-      "title": "Relative-motion semantics",
+      "title": "Physically faithful input and trajectory-continuation certificate",
       "status": "open"
     },
     {
       "id": "M002",
-      "title": "Uniform torque/force budgets",
+      "title": "Validated force bounds and quantitative margins",
       "status": "open"
     },
     {
       "id": "M003",
-      "title": "Nontrivial universal exclusion windows",
+      "title": "Nonvacuous exclusion demonstration and initial Python prototype",
       "status": "open"
     },
     {
       "id": "M004",
-      "title": "Existential convergence witnesses",
-      "status": "open"
+      "title": "Existential encounter certificates",
+      "status": "deferred"
     },
     {
       "id": "M005",
-      "title": "Real-pair application and scientific review",
+      "title": "Observational application, benchmarks and scientific assessment",
       "status": "open"
     },
     {
       "id": "M006",
-      "title": "Uncertainty-aware asteroid-encounter and common-origin decision interface",
+      "title": "Uncertainty-aware and extensible decision interface",
       "status": "open",
       "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies. Modularity (agreed 2026-11-15): independently selectable asteroid, planetary (ephemeris/mass) and NG uncertainties, including nominal planet and NG=0 options and all/selected gravitating bodies. Such omissions are conditional assumptions unless their propagated effects are rigorously bounded. Preserve correlations and list inputs/assumptions in the output. Not implemented. Strategy update 2026-11-20: prioritize Exclusion Windows M002-M003, including close-and-slow past encounters, future speed-independent close approaches and geometric collisions on windows potentially disjoint from the reference epoch; retain the distinct existential target M004 and explicit indeterminate outcomes. Start from nominal orbital inputs, then seek covariance-certified sets and reuse the same theorem-backed evaluator per clone without treating finite samples as universal certificates. The past close-and-slow exclusion refutes a common-origin hypothesis only where the specified encounter is a necessary premise. R017 already proves a conditional bidirectional center-noncoincidence margin given a speed bound; deriving useful speed and force envelopes from inputs remains open."
     }
