@@ -77,6 +77,9 @@ for token in ("<!-- RESULT:", "### R059", "### R058", "**Verification:**"):
         issues.append(f"Active roadmap includes completed-result content: {token}")
 if "This chapter contains **only unresolved scientific objectives**" not in roadmap_page:
     issues.append("Active roadmap must explicitly follow remaining-work-only policy")
+if re.search(r"\\bR059\\b", roadmap_page):
+    issues.append("Roadmap must contain future work only, without referring to the consolidated main theorem")
+
 # Chapter 2 contains the designated target and achieved intermediate
 # results, not a second list of future objectives. Prospective checklists
 # are confined to the roadmap until the author designates new work.
@@ -180,7 +183,13 @@ if "R059" not in readme or "NanoDa and con-ron" not in readme:
 if "Action #339" not in verification_page or "NanoDa and con-ron" not in verification_page:
     issues.append("Verification chapter must retain R059 independent Comparator evidence")
 if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:
-    issues.append("README must link to the separate cumulative result/roadmap catalogues")
+    issues.append("README must not duplicate historical result or roadmap markers")
+toc = readme.split("## Table of contents", 1)[-1].split("## 1. Research overview and main result", 1)[0]
+if "Appendix A" in toc or "results-catalogue.md" in toc:
+    issues.append("The cumulative historical catalogue must not appear in the main README table of contents")
+if "results-catalogue.md" in readme:
+    issues.append("The historical result catalogue should be discoverable through methodology, not promoted in README")
+
 # Every repository-local documentation target in the table of contents
 # must point to a real file. GitHub heading anchors are editorially reviewed.
 for destination in re.findall(r"\]\((docs/[^)#]+)(?:#[^)]*)?\)", readme):

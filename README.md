@@ -18,7 +18,6 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
   - [4.3. Workflows and independent statement verification](docs/building-and-verification.md#43-workflows-and-independent-statement-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
 - [6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
-- [Appendix A — All 59 Lean results and proof history](docs/results-catalogue.md#appendix-a--cumulative-lean-results-and-proof-record)
 - [7. References](#7-references)
 
 ## 1. Research overview and main result
@@ -27,7 +26,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for a specified future window, distance threshold and physical model, using initial orbital states and rigorous analytic force estimates. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The principal result is **R059**. The complete cumulative record (R001–R059), with theorem sources and verification history, remains available in [Appendix A](docs/results-catalogue.md) and [`research-ledger.json`](research-ledger.json). The [roadmap](docs/research-roadmap.md) preserves M001–M006.
+The principal result is **R059**. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
 
 ### 1.1. R059 — Newtonian close-approach exclusion
 
@@ -47,7 +46,6 @@ The complete quantitative statement, definitions of every symbol, assumptions, e
 
 ## 7. References
 
-- [Cumulative formal results R001–R059](docs/results-catalogue.md) and [machine-readable research ledger](research-ledger.json)
 - [R059 Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [verified standalone Comparator](comparator.json)
 - [R059 detailed mathematical description and Palomar metadata](formalization.yaml), with a byte-identical [submission copy](palomar/r059-newtonian-exclusion/formalization.yaml); no external acceptance is claimed
 - [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for R059's Euclidean external `L`
