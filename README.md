@@ -113,6 +113,10 @@ Both bounds must hold throughout the connecting interval, not just at the initia
 
 **From relative acceleration to the two exclusion inequalities**
 
+![Proof flow: relative acceleration, first-exit guard, angular-momentum gap, and conditional exclusion](docs/figures/r059-proof-flow.svg)
+
+*Figure — Logical structure of the exclusion proof. The first inequality establishes ball containment, so the acceleration and torque bounds become valid over the whole connecting interval. The second inequality then excludes a close approach at every target time.*
+
 The relative acceleration q″(t) is the difference between the accelerations of body 2 and body 1. The modeled equation of motion is
 
     q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t)).
