@@ -15,6 +15,7 @@ root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
 results_page = (root / "docs/results-catalogue.md").read_text(encoding="utf-8")
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
+verification_page = (root / "docs/building-and-verification.md").read_text(encoding="utf-8")
 wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
@@ -172,8 +173,12 @@ docs_required = [
 for rel in docs_required:
     if not (root / rel).is_file():
         issues.append(f"Missing documentation chapter or R059 figure: {rel}")
-if "R059" not in readme or "Action #339" not in readme:
-    issues.append("README must feature the selected independently verified R059 theorem")
+# The README should state the verified scientific result without repeating
+# numbered CI runs. Those operational details belong in Chapter 4.
+if "R059" not in readme or "NanoDa and con-ron" not in readme:
+    issues.append("README must feature the independently verified R059 theorem")
+if "Action #339" not in verification_page or "NanoDa and con-ron" not in verification_page:
+    issues.append("Verification chapter must retain R059 independent Comparator evidence")
 if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:
     issues.append("README must link to the separate cumulative result/roadmap catalogues")
 # Every repository-local documentation target in the table of contents
