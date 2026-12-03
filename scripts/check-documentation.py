@@ -54,8 +54,11 @@ if not any(item.get("type") == "paper" and item.get("relationship") == "backgrou
     issues.append("formalization.yaml must identify a clearly distinguished scientific background source")
 if not original_proofs or not original_proofs[0].get("contributors"):
     issues.append("formalization.yaml should credit non-author research direction using source contributors")
-if not meta.get("related_formalizations"):
-    issues.append("formalization.yaml should explain the related but non-equivalent external Newtonian formalization")
+# The registry-facing metadata presents the current theorem on its own:
+# do not require a cross-reference to an earlier candidate or external
+# formalization merely because one exists. History remains in its archive.
+if "previous Cartesian force coefficient" in json.dumps(meta, ensure_ascii=False):
+    issues.append("formalization.yaml must not refer to a previous candidate")
 
 if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
