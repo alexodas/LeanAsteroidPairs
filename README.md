@@ -111,6 +111,50 @@ The external acceleration at the fixed initial position must also satisfy:
 
 Both bounds must hold throughout the connecting interval, not just at the initial instant.
 
+**From relative acceleration to the two exclusion inequalities**
+
+The relative acceleration q″(t) is the difference between the accelerations of body 2 and body 1. The modeled equation of motion is
+
+    q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t)).
+
+The first term is mutual Newtonian gravity; the second is the full external relative acceleration, including the selected non-gravitational contributions.
+
+While the trajectory stays inside the certification ball, the clearance ρ and the external acceleration bounds give
+
+    E = A₀ + LD,
+    B = μ / ρ² + E,
+    ‖q″(t)‖₂ ≤ B.
+
+Thus B bounds the total relative acceleration without requiring its actual time history. The speed is bounded by V₀ + BT on any initial portion of the interval that stays inside the ball. The corresponding displacement from q₀ is at most (V₀ + BT)T.
+
+The first strict condition,
+
+**(V₀ + BT)T < D,**
+
+rules out a first exit from the ball: reaching its boundary would require displacement D. Consequently the acceleration and speed bounds hold throughout the connecting interval.
+
+For the second condition, write h(t) = q(t) × v(t) for the specific relative angular momentum vector. Its time derivative h′(t) is the specific torque:
+
+    h′(t) = q(t) × q″(t)
+          = q(t) × F_ext(t, q(t)).
+
+Mutual gravity is parallel to q(t), so its cross product with q(t) vanishes. Only the external acceleration contributes to this torque. Since Q = ‖q₀‖₂ + D bounds the separation, we obtain
+
+    ‖h′(t)‖₂ ≤ K = QE,
+    ‖h(t)‖₂ ≥ H₀ − KT.
+
+If an encounter occurred at a target time, the separation would be at most R and the speed at most V₀ + BT. The Euclidean cross-product inequality would therefore imply
+
+    ‖h(t)‖₂ ≤ R(V₀ + BT).
+
+The second strict condition,
+
+**R(V₀ + BT) + KT < H₀,**
+
+makes these upper and lower bounds incompatible. It excludes every such encounter in W.
+
+The relative acceleration is therefore essential to the proof, but the certificate does not require evaluating q″(t) along a numerically propagated trajectory. It requires rigorous bounds on the modeled acceleration, a solution existing over the full connecting interval, and both strict inequalities.
+
 **Newtonian Lipschitz coefficients in the two norms**
 
 For the exact Newtonian point-source acceleration, distinguish two sharp dimensionless coefficients:

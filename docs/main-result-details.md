@@ -261,7 +261,7 @@ For the actual relative Newtonian/NG model, use the physical Euclidean notation 
 
     (V₀+BT)T < D
 
-proves containment by first exit. It makes the acceleration budget valid on the whole interval. Central gravity is included in `B` but cancels exactly from the torque, giving the external-only bound `K`. The second strict inequality
+proves containment by first exit. Before a possible first exit, the modeled relative acceleration q″ has norm at most B; the speed is at most V₀ + BT, and the displacement at most (V₀ + BT)T. The strict condition contradicts the displacement D needed at first exit. It therefore makes these acceleration and speed bounds valid throughout the interval. Writing h(t) = q(t) × v(t) for the specific relative angular momentum, its derivative is h′(t) = q(t) × q″(t). Central gravity is included in B but cancels exactly from the torque because it is parallel to q(t). Hence ‖h′(t)‖₂ ≤ K and ‖h(t)‖₂ ≥ H₀ − KT. An encounter would imply ‖h(t)‖₂ ≤ R(V₀ + BT) by the Euclidean cross-product inequality. The second strict inequality
 
     R(V₀+BT)+KT < H₀
 
