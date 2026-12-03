@@ -122,12 +122,24 @@ For the exact Newtonian point-source acceleration, distinguish two sharp dimensi
 
 The Cartesian result, including global two-point estimates outside Cartesian safety cubes, is established in the separate [Palomar Registry entry PALOMAR-2026-11-19-000007 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1).
 
-These coefficients are not the dimensional bound L for an arbitrary external field. For a source with gravitational parameter μₛ = G mₛ, where mₛ is its mass, and certified clearance d > 0, the corresponding bounds are:
+**From the dimensionless coefficient to the physical Lipschitz bound**
 
-- Euclidean: 2 μₛ / d³, provided the connecting segment has Euclidean clearance at least d.
-- Cartesian: C₃ μₛ / d³, provided both endpoints have Cartesian clearance at least d; the joining segment need not be safe.
+For N Newtonian point sources, the dimensional Lipschitz bound is obtained by multiplying the dimensionless coefficient C by the physical and geometric factor N M / d³:
 
-See [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates) for the exact definitions, finite-source bounds and their applicability. Neither coefficient alone supplies the full external Euclidean Lipschitz premise of this theorem.
+**L = C · N M / d³**
+
+Here N is the number of sources, M is a common upper bound on their gravitational parameters (G times source mass), and d > 0 is a certified minimum source clearance in the relevant norm. The coefficient C depends on the norm; N M / d³ has units of inverse time squared.
+
+| Norm | Coefficient C | Admissible Lipschitz bound L |
+| --- | --- | --- |
+| Euclidean | 2 | 2 N M / d³ |
+| Cartesian maximum norm | C₃ ≈ 2.5775644212 | C₃ N M / d³ |
+
+For one source of mass mₛ, the formula specializes to L = C · G mₛ / d³. For several sources with different known gravitational parameters, their individual bounds can be added; N M is a convenient upper bound on their sum.
+
+The Euclidean estimate stated here requires the joining segment to have Euclidean clearance at least d. The registered Cartesian estimate requires only that both endpoints have Cartesian clearance at least d from every source. These formulas supply valid upper bounds, not necessarily the smallest Lipschitz constant for a particular source arrangement.
+
+For the main theorem, L must bound the full external acceleration in the Euclidean norm throughout the certification ball and time interval. The Euclidean formula can supply such a bound when the external field consists of these Newtonian contributions (and spatially constant terms) and the required uniform clearance is certified. The corresponding formal bridge is still open; the present theorem retains L as an explicit premise. See [§1.2.6](docs/main-result-details.md#126-uniform-anchored-force-bounds-and-quantitative-newtonian-estimates).
 
 [↑ Back to table of contents](#table-of-contents)
 

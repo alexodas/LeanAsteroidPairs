@@ -215,16 +215,26 @@ The registered global estimate is
 
 The connecting segment may cross an excluded safety cube. No smaller dimensionless coefficient is universally valid, even for one unit source. Optimality is not asserted for each fixed multisource arrangement.
 
-**Use in this project**
+**From dimensionless coefficients to usable force bounds**
 
-In R053–R058, N denotes the source count and M denotes a gravitational-parameter cap (already including G), rather than a mass cap. Under the respective certified clearance and domain hypotheses, the finite-source upper bounds therefore take the following form:
+In R053–R058, N denotes the source count and M denotes a common upper bound on the gravitational parameter of each source, already including G. Let d > 0 be the certified source clearance in the norm of the estimate. The dimensional Lipschitz upper bound has the common form
 
-| Norm | Spatial Lipschitz upper bound |
-| --- | --- |
-| Euclidean | 2 N M / d³ |
-| Cartesian | C₃ N M / d³ |
+**L = C · N M / d³.**
 
-Both have units of inverse time squared. The Euclidean estimate above requires certified segment clearance; the registered Cartesian estimate requires certified endpoint clearance in its own norm.
+The number C is the dimensionless coefficient. The physical and geometric factor N M / d³ carries units of inverse time squared.
+
+| Norm | Coefficient C | Admissible spatial Lipschitz bound L |
+| --- | --- | --- |
+| Euclidean | 2 | 2 N M / d³ |
+| Cartesian | C₃ ≈ 2.5775644212 | C₃ N M / d³ |
+
+For one source with gravitational parameter μₛ, this reduces to L = C · μₛ / d³. When individual source parameters μᵢ = G mᵢ and certified positive clearances dᵢ are available, adding the individual upper bounds gives the potentially tighter bound
+
+**L = C · Σᵢ (μᵢ / dᵢ³).**
+
+Here i ranges over all sources, Σᵢ denotes their finite sum, and each clearance must satisfy the hypotheses for the same selected norm. The common-cap formula follows from μᵢ ≤ M and dᵢ ≥ d for every i. These are admissible choices of L, not necessarily the optimal dimensional bound for each fixed configuration.
+
+The Euclidean estimate above requires certified segment clearance; the registered Cartesian estimate requires certified endpoint clearance in its own norm.
 
 For a differential tide, a source-field term evaluated at a position fixed with respect to the spatial variable cancels from the difference. Selected time-only NG histories likewise cancel. Applying either estimate still requires the correct source geometry, uniform bounds at every relevant time, and matching model, norm and domain. The external registered Cartesian theorem does not automatically supply the physical Euclidean L of R059. The current Lean proof assumes that full external Lipschitz premise; a verified bridge or a separate Euclidean certificate remains to be established. Retain the general abstract nonnegative L with its explicit Lipschitz property, not an unconditional axiom for a numerical constant.
 
