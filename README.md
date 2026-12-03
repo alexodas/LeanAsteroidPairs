@@ -35,7 +35,7 @@ The principal result is **R059**. The complete cumulative record (R001–R059), 
 
 The complete quantitative statement, definitions of every symbol, assumptions, equations and limitations are collected in the **[`project.description` of `formalization.yaml`](formalization.yaml)**, alongside the exact [Lean theorem and proof](AsteroidPairs/NewtonianGuardedWindow.lean).
 
-**Formal verification:** the substantive R059 theorem compiled in [Action #328](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46980285681); its exact Mathlib-only Challenge/Solution independently passed **NanoDa and con-ron** in [Action #339](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/46986101560). R059 is the sole selected target in [`comparator.json`](comparator.json). These are formal mathematical checks, not a validated astronomical observation or independent scientific peer review.
+**Formal verification:** the substantive R059 theorem compiled in Lean, and its exact Mathlib-only Challenge/Solution passed independent **NanoDa and con-ron** checking. R059 is the sole selected target in [`comparator.json`](comparator.json); see [technical verification](docs/building-and-verification.md#43-workflows-and-independent-statement-verification) for the corresponding CI evidence. These are formal mathematical checks, not an observational certificate or independent human peer review.
 
 [↑ Back to table of contents](#table-of-contents)
 
