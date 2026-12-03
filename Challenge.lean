@@ -5,166 +5,109 @@ public import Mathlib
 public section
 
 /-!
-# R058 — Palomar-compatible independent Comparator statement
+# R059 — actual Newtonian exclusion on an initial-data window
 
-The entire trusted transitive import closure is Mathlib only. Every
-mathematical structure, definition and theorem signature below is copied
-from the substantive Lean files, without replacing exact nonlinear
-Newtonian tides, selected/omitted NG histories, or correlated scenarios
-with surrogate declarations.
+Standalone Mathlib-only Challenge of the EXACT substantive R059 theorem.
+Each physical definition below is copied verbatim from the corresponding
+AsteroidPairs source module; no surrogate force, weakened hypotheses or
+extra axioms are permitted. The unique sorry is only the expected
+Comparator challenge placeholder, not a proof hole in the Solution.
 
-Palomar disallows locally imported Challenge helper files. A single
-file would normally give the exact Newtonian force definitions a
-different internal *kernel reducibility height* than the independently
-compiled substantive modules. Lean provides a declaration-height override
-for this situation: two commands immediately after the module-boundary definitions
-`euclideanRadius` and `NewtonianPointSource.exactDifferentialAcceleration`
-treat those definitions as imported *only when assigning heights to
-later definitions*. This is an elaboration
-metadata hint, not a new mathematical premise or force approximation.
-The resulting theorem and all body expressions remain exactly the
-substantive source terms; Comparator must independently confirm their
-kernel equality. No extra axioms or definition exemptions are allowed.
-
-R058 is a conditional but *quantitative*, spatial Pi-norm regularity
-theorem: its coefficient is computed from the positive clearance d,
-the fixed finite source count N and the common parameter cap M. The
-source-center geometric enclosures, positive clearance and parameter
-cap must be certified separately. No real-pair astronomical
-encounter/exclusion or numerical speedup follows.
+The theorem assumes an existing differentiable solution and genuine
+external-force anchor and Lipschitz certificates; it derives tube
+containment and excludes a close approach. It does NOT prove a common
+ODE lifetime, astronomical inputs or optimality of the supplied L.
+The Euclidean sharp Newtonian constant 2 is not asserted or assumed
+by this standalone theorem.
 -/
 
-open scoped NNReal Topology
+open Matrix WithLp InnerProductGeometry
+open scoped RealInnerProductSpace NNReal
 
 namespace AsteroidPairs
 
-/-- Three real Cartesian coordinates; their native norm is the Pi/sup norm. -/
 abbrev Vec3 := Fin 3 → ℝ
 
-/-- Physical Euclidean radius of a Cartesian displacement, not its Pi norm. -/
-noncomputable def euclideanRadius (q : Vec3) : ℝ :=
-  Real.sqrt (q (Fin.castSucc (Fin.castSucc (Fin.last 0))) ^ 2 +
-    q (Fin.castSucc (Fin.last 1)) ^ 2 +
-    q (Fin.last 2) ^ 2)
-
--- Lean's reducer-height computation sees locally declared radius with a
--- higher height than when it is imported from RelativeDynamics in the
--- substantive proof. Model *only* that imported-height boundary here.
--- Lean.setDefHeightOverride changes no declaration's type, value or axiom
--- dependencies. The independent Comparator verifies the entire kernel
--- declaration graph; this is not a proof shortcut.
-open Lean in
-run_cmd do
-  modifyEnv fun env =>
-    Lean.setDefHeightOverride env `AsteroidPairs.euclideanRadius 0
-
-/-- A modeled point-source parameter and displacement, including explicit nonzero reference separation. -/
-structure NewtonianPointSource where
-  gravitationalParameter : ℝ
-  gravitationalParameter_nonneg : 0 ≤ gravitationalParameter
-  displacement : Vec3
-  displacement_ne_zero : displacement ≠ 0
-
-/-- Exact inverse-cube Newtonian acceleration, with physical Euclidean radius. -/
-noncomputable def NewtonianPointSource.accelerationField
-    (c : NewtonianPointSource) (x : Vec3) : Vec3 :=
-  (-(c.gravitationalParameter) / euclideanRadius x ^ 3) • x
-
-/-- Exact two-position nonlinear differential acceleration; not its linearization. -/
-noncomputable def NewtonianPointSource.exactDifferentialAcceleration
-    (c : NewtonianPointSource) (q : Vec3) : Vec3 :=
-  c.accelerationField (c.displacement + q) -
-    c.accelerationField c.displacement
-
--- In the substantive library the exact two-position acceleration is
--- imported from NewtonianPointSourceTide by FinitePointSourceTide.
--- Mirror *only this imported-definition height boundary* so Lean's
--- regular reducibility hint for finiteDifferentialAcceleration agrees
--- with the source module. The exact source expression is unchanged.
-open Lean in
-run_cmd do
-  modifyEnv fun env =>
-    Lean.setDefHeightOverride env `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration 0
-
-/-- Finite sum of exact differential forces, subtracting each reference acceleration. -/
-noncomputable def NewtonianPointSource.finiteDifferentialAcceleration
-    (sources : List (ℝ → NewtonianPointSource)) (t : ℝ) (q : Vec3) : Vec3 :=
-  (sources.map (fun source =>
-    (source t).exactDifferentialAcceleration q)).sum
-
-/-- Modeled optional NG histories and explicit omitted/residual histories. -/
-structure NonGravitationalConfiguration where
-  firstSelected : Option (ℝ → Vec3)
-  secondSelected : Option (ℝ → Vec3)
-  firstOmitted : ℝ → Vec3
-  secondOmitted : ℝ → Vec3
-
-/-- Complete joint scenario: gravity, masses, phase, sources and NG data, with joint correlations retained. -/
-structure CoupledRelativeScenario where
+structure RelativeModel where
   gravitationalConstant : ℝ
   firstMass : ℝ
   secondMass : ℝ
   gravitationalConstant_nonneg : 0 ≤ gravitationalConstant
   firstMass_nonneg : 0 ≤ firstMass
   secondMass_nonneg : 0 ≤ secondMass
-  referenceTime : ℝ
-  initialPhase : Vec3 × Vec3
-  initialPosition_ne_zero : initialPhase.1 ≠ 0
-  sources : List (ℝ → NewtonianPointSource)
-  initialSourceNoncollision :
-    ∀ source ∈ sources,
-      (source referenceTime).displacement + initialPhase.1 ≠ 0
-  nongravitational : NonGravitationalConfiguration
+  tidal : ℝ → Vec3 → Vec3
+  ngFirst : ℝ → Vec3
+  ngSecond : ℝ → Vec3
 
-/-- A possibly infinite set of *whole* jointly admissible scenarios. -/
-structure CorrelatedRelativeAdmissibility where
-  scenarios : Set CoupledRelativeScenario
+abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
 
-/-- Derived nonnegative single-source coefficient, with its exact
-quantitative value determined by the certified clearance d and mass
-cap M. Copied from QuantitativeNewtonianLipschitz.lean; it is NOT an
-assumed unit-field Lipschitz certificate. -/
-noncomputable def NewtonianPointSource.clearanceLipschitzCoefficient
-    (d : ℝ) (M : ℝ≥0) (hd : 0 < d) : ℝ≥0 :=
-  Real.toNNReal (((10 : ℕ) : ℝ) * (M : ℝ) / d ^ 3)
+def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal) q
 
-/-- R058 — an explicit quantitative spatial Lipschitz coefficient for
-the exact nonlinear Newtonian finite-source differential force, valid
-over arbitrary whole jointly correlated scenario families. The
-coefficient is derived as 10*N*M/d^3 in the Cartesian/Pi norm, from
-positive finite-anchor clearance, an explicit source count and a
-shared parameter cap; it is NOT a supplied Lipschitz hypothesis.
+-- This definition is imported, not local, when the substantive
+-- Newtonian field is compiled. Mirror only that module-boundary
+-- reducer height for declarations that follow, as in historical R058.
+-- This changes no theorem, definition body, type or allowed axiom.
+open Lean in
+run_cmd do
+  modifyEnv fun env =>
+    Lean.setDefHeightOverride env `AsteroidPairs.toPhysicalVec3 0
 
-The source time-window enclosures and parameter caps are assumptions;
-no physical ephemeris validation, numerical speedup, algorithm, common
-ODE existence interval, nonempty scenario family or N>0 is asserted. -/
-theorem CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors
-    (a : CorrelatedRelativeAdmissibility)
-    (anchors : List Vec3) (t₀ δt δq ε d : ℝ)
-    (M : ℝ≥0) (N : ℕ)
-    (hd : 0 < d)
-    (hδq : 0 < δq) (hε : 0 ≤ ε)
-    (hanchor : ∀ anchor ∈ anchors,
-      d + ε + δq ≤ dist anchor (0 : Vec3))
-    (hcount : ∀ s ∈ a.scenarios, s.sources.length = N)
-    (hM : ∀ s ∈ a.scenarios,
-      ∀ t ∈ Metric.ball t₀ δt,
-        ∀ source ∈ s.sources,
-          (source t).gravitationalParameter ≤ (M : ℝ))
-    (hcenters : ∀ s ∈ a.scenarios,
-      ∀ t ∈ Metric.ball t₀ δt,
-        ∀ source ∈ s.sources,
-          ∃ anchor ∈ anchors,
-            dist ((source t).displacement + s.initialPhase.1)
-              anchor ≤ ε) :
-    ∀ s ∈ a.scenarios,
-      ∀ t ∈ Metric.ball t₀ δt,
-        LipschitzOnWith
-          (N • (NewtonianPointSource.clearanceLipschitzCoefficient
-              d (1 : ℝ≥0) hd * M))
-          (NewtonianPointSource.finiteDifferentialAcceleration
-            s.sources t)
-          (Metric.ball s.initialPhase.1 δq) := by
+noncomputable def physicalNewtonianAcceleration
+    (μ : ℝ) (q : PhysicalVec3) : PhysicalVec3 :=
+  (-(μ) / ‖q‖ ^ 3) • q
+
+-- The substantive Cartesian field similarly imports this exact physical
+-- Newtonian definition. A local one-file Challenge must model that
+-- imported-height boundary when computing the next definition's height.
+open Lean in
+run_cmd do
+  modifyEnv fun env =>
+    Lean.setDefHeightOverride env `AsteroidPairs.physicalNewtonianAcceleration 0
+
+noncomputable def RelativeModel.cartesianNewtonianField
+    (p : RelativeModel) (q : Vec3) : Vec3 :=
+  WithLp.ofLp <|
+    physicalNewtonianAcceleration
+      (p.gravitationalConstant * (p.firstMass + p.secondMass))
+      (toPhysicalVec3 q)
+
+theorem RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate
+    (p : RelativeModel)
+    (q v a : ℝ → Vec3)
+    (target : Set ℝ)
+    (t₀ t₁ R D ρ A₀ : ℝ) (L : NNReal)
+    (htimes : t₀ ≤ t₁)
+    (hR : 0 ≤ R) (hD : 0 ≤ D) (hρ : 0 < ρ)
+    (hA₀ : 0 ≤ A₀)
+    (hgeom : ρ + D ≤ ‖toPhysicalVec3 (q t₀)‖)
+    (hcont : Continuous (fun t => toPhysicalVec3 (q t)))
+    (hq : ∀ t ∈ Set.Icc t₀ t₁, HasDerivAt q (v t) t)
+    (hv : ∀ t ∈ Set.Icc t₀ t₁, HasDerivAt v (a t) t)
+    (hmodel : ∀ t ∈ Set.Icc t₀ t₁,
+      a t = p.cartesianNewtonianField (q t) +
+        (p.tidal t (q t) + (p.ngSecond t - p.ngFirst t)))
+    (hanchor : ∀ t ∈ Set.Icc t₀ t₁,
+      ‖toPhysicalVec3
+        (p.tidal t (q t₀) + (p.ngSecond t - p.ngFirst t))‖ ≤ A₀)
+    (hL : ∀ t ∈ Set.Icc t₀ t₁,
+      LipschitzOnWith L
+        (fun x : PhysicalVec3 => toPhysicalVec3
+          (p.tidal t (WithLp.ofLp x) + (p.ngSecond t - p.ngFirst t)))
+        (Metric.closedBall (toPhysicalVec3 (q t₀)) D))
+    (htarget : target ⊆ Set.Icc t₀ t₁)
+    (htubeGap :
+      (‖toPhysicalVec3 (v t₀)‖ +
+          ((p.gravitationalConstant * (p.firstMass + p.secondMass)) /
+            ρ ^ 2 + A₀ + (L : ℝ) * D) * (t₁ - t₀)) *
+        (t₁ - t₀) < D)
+    (hangularGap :
+      R * (‖toPhysicalVec3 (v t₀)‖ +
+          ((p.gravitationalConstant * (p.firstMass + p.secondMass)) /
+            ρ ^ 2 + A₀ + (L : ℝ) * D) * (t₁ - t₀)) +
+        ((‖toPhysicalVec3 (q t₀)‖ + D) *
+          (A₀ + (L : ℝ) * D)) * (t₁ - t₀) <
+        ‖toPhysicalVec3 (q t₀ ⨯₃ v t₀)‖) :
+    ∀ t ∈ target, R < ‖toPhysicalVec3 (q t)‖ := by
   sorry
 
 end AsteroidPairs

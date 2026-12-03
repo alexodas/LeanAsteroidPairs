@@ -1,6 +1,6 @@
 {
   "research_program": {
-    "scientific_question": "Can possible or excluded convergence epochs for asteroid pairs be rigorously certified for all admissible masses, initial states and vector non-gravitational accelerations without relying solely on sampled orbital clones?",
+    "scientific_question": "Can exclusion windows for close-and-slow past asteroid-pair encounters and for future close approaches or modeled collisions be certified from common-epoch nominal states and, when possible, correlated uncertainty/covariance sets, without relying solely on numerical orbit-by-orbit propagation? Distinct positive existential encounter certificates and indeterminate cases remain part of the wider research question.",
     "origin_and_responsibility": "Alessandro Odasso proposed and directs the research direction to test LLM capabilities in scientific work. GPT-6 generated the current conditional theorem formulations, proofs and formalization.",
     "target_audiences": [
       {
@@ -21,7 +21,7 @@
       }
     ],
     "novelty_policy": "No novelty or relevance claim. Automated evaluation may help, but the scientific community and peer review determine eventual novelty, originality and relevance.",
-    "documentation_policy": "Keep stable Rxxx identifiers, exact Lean theorem/source mappings and all six milestone IDs. README: cumulative accessible results and precise limitations; GitHub Actions: exact SHA-based verification/retry history. PALOMAR.md and formalization.yaml: select R058 alone, verified in Action #293 on exact commit 60cc27d3e07f5b73004755742c862b14562bd9ee by both independent NanoDa and con-ron kernels. R053's earlier independent proof checks remain historical and must not be ascribed to R058. Ledger marks R058 compiled-and-comparator and R053 historical-comparator; previous 57 results retain their individual statuses. PR #44 merged into main on 16 November 2026 at 20:19 UTC after the final-head Action #299 succeeded (commit 565776b00487cb7b746df7a7d722c529542a83c6). This does not constitute Palomar submission, external acceptance, numerical astronomical validation or scientific review. Numeric astronomical validity, mathematical novelty, certified ephemerides, real-pair conclusion, algorithmic speedup and peer review remain unestablished."
+    "documentation_policy": "Preserve the complete R001–R059 numbered result history, exact Lean theorem/file mappings, historical independent Comparator evidence and stable M001–M006 milestone identities in the cumulative result catalogue, research-ledger.json and the archived roadmap. The active README highlights the consolidated main theorem under its descriptive title without an Rxxx identifier, with an identical scientific description in root v0.4 formalization.yaml and its byte-identical Palomar package copy. The README table of contents links a permanent scientific details chapter preserving established auxiliary mathematics, but de-emphasizes the historical result catalogue, which remains discoverable through the research methodology. Work in progress is blank until the author designates a new target. The active roadmap lists only unresolved objectives, with no reference to the consolidated main result. All four root Palomar inputs and their candidate snapshots remain byte-identical; only the selected declaration belongs in registry-facing alignment. The selected theorem was compiled in Lean and independently NanoDa/con-ron Comparator-verified in Action #339; older Comparator selections remain purely historical. Verification-run details belong in Chapter 4 and GitHub Actions, never the scientific executive abstract. No real asteroid-pair exclusion, calibrated force enclosure, whole-window ODE existence, validated uncertainty propagation, measured speedup, mathematical priority, independent human review or Registry acceptance is claimed."
   },
   "research_results": [
     {
@@ -192,7 +192,7 @@
       "file": "AsteroidPairs/Noncollision.lean",
       "verification": "compiled-only",
       "status": "verified-conditional",
-      "qualification": "Result: Sufficient separation relative to a speed bound guarantees short-window noncollision. Use: Creates a practical mathematical safety condition. Scope/limitation: Speed bound must be justified."
+      "qualification": "Result: On a convex interval containing the reference epoch, a uniform Euclidean speed bound and strict initial separation-minus-speed-times-duration margin imply q(t) != 0 throughout. The bound uses |t-t0| and applies toward the past, the future or both. Use: Existing conditional bidirectional center-noncoincidence certificate; the preparatory euclidean_separation_lower_bound lemma also supports a future, separately formulated close-approach threshold estimate. Scope/limitation: The selected R017 theorem does not exclude all positive-physical-radius collisions or certify a distance threshold R_enc, and does not derive a speed envelope, trajectory existence or observational validity from orbital inputs."
     },
     {
       "id": "R018",
@@ -600,42 +600,52 @@
       "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors",
       "module": "AsteroidPairs.QuantitativeNewtonianLipschitz",
       "file": "AsteroidPairs/QuantitativeNewtonianLipschitz.lean",
+      "verification": "historical-comparator",
+      "status": "verified-conditional",
+      "qualification": "R058: substantive Lean-compiled quantitative theorem and proof in successful Action #272 (run 43932517629) at commit caea5bf6984e75304b675e50d190895109629523, after eleven derivative/norm lemmas were checked in Action #268. The explicit spatial Cartesian/Pi-norm coefficient is N • ((10/d^3) * M), deduced from true inverse-cube differentiation, Cauchy--Schwarz, a conservative dimension-three norm factor, a convex-domain mean-value theorem and exact finite-source sum transport. Applies uniformly across any set of complete jointly correlated scenarios given supplied positive geometric anchor clearance d, fixed modeled finite source count N, common nonnegative gravitational-parameter cap M and all-times center-enclosure hypotheses. These inputs are not computed ephemerides. Empty scenario family, N=0 or empty time ball are permitted; no common ODE lifetime, NG/omitted-source uncertainty, numerical algorithm, speedup, observational certificate or originality is proved. Challenge.lean, Solution.lean, comparator.json and formalization.yaml select R058 alone. The theorem was independently NanoDa/con-ron Comparator-verified in successful Action #293 (run 43942971651), exact commit 60cc27d3e07f5b73004755742c862b14562bd9ee; all source coverage/metadata and complete Lean library/Challenge/Solution compilation steps also passed. This is software proof checking, not independent scientific peer review. R058 remains the sole current Comparator target. PR #44 merged into main on 16 November 2026 at 20:19 UTC, after the final-head independent-kernel Action #299 succeeded; no external Palomar submission or acceptance has occurred. Historical status update (2026-12-02): after a user-directed replacement of the *active* Comparator target by R059, R058's successful independent NanoDa/con-ron checks remain valid historical verification; its theorem and proof have not been deleted or mathematically invalidated. R058's Cartesian/Pi 10 coefficient is conservative; the separate NewtonianLipschitzOptimality repository proves a sharper coefficient for a different source/domain statement."
+    },
+    {
+      "id": "R059",
+      "title": "Newtonian initial-state exclusion window with first-exit bootstrap and central torque cancellation",
+      "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate",
+      "module": "AsteroidPairs.NewtonianGuardedWindow",
+      "file": "AsteroidPairs/NewtonianGuardedWindow.lean",
       "verification": "compiled-and-comparator",
       "status": "verified-conditional",
-      "qualification": "R058: substantive Lean-compiled quantitative theorem and proof in successful Action #272 (run 43932517629) at commit caea5bf6984e75304b675e50d190895109629523, after eleven derivative/norm lemmas were checked in Action #268. The explicit spatial Cartesian/Pi-norm coefficient is N • ((10/d^3) * M), deduced from true inverse-cube differentiation, Cauchy--Schwarz, a conservative dimension-three norm factor, a convex-domain mean-value theorem and exact finite-source sum transport. Applies uniformly across any set of complete jointly correlated scenarios given supplied positive geometric anchor clearance d, fixed modeled finite source count N, common nonnegative gravitational-parameter cap M and all-times center-enclosure hypotheses. These inputs are not computed ephemerides. Empty scenario family, N=0 or empty time ball are permitted; no common ODE lifetime, NG/omitted-source uncertainty, numerical algorithm, speedup, observational certificate or originality is proved. Challenge.lean, Solution.lean, comparator.json and formalization.yaml select R058 alone. The theorem was independently NanoDa/con-ron Comparator-verified in successful Action #293 (run 43942971651), exact commit 60cc27d3e07f5b73004755742c862b14562bd9ee; all source coverage/metadata and complete Lean library/Challenge/Solution compilation steps also passed. This is software proof checking, not independent scientific peer review. R058 remains the sole current Comparator target. PR #44 merged into main on 16 November 2026 at 20:19 UTC, after the final-head independent-kernel Action #299 succeeded; no external Palomar submission or acceptance has occurred."
+      "qualification": "R059 candidate: the exact relative-model mutual Newtonian force, tidal and differential NG accelerations, and explicit initial-state force certificates imply strict separation above R on a target window. A fixed positive-clearance Euclidean ball with rho + D <= ‖q0‖₂, a per-time physical-Euclidean external Lipschitz certificate L and force-at-anchor cap A0 give acceleration B=mu/rho²+A0+L D, while exact central-torque cancellation gives external-only K=(‖q0‖₂+D)(A0+L D). The first-exit proof derives tube containment from (‖v0‖₂+B T) T < D; a second strict angular gap excludes r(t)<=R. The result assumes an already-existing regular solution on the whole connecting time interval and genuinely certified external-force bounds, without deriving common ODE continuation, source/NG ephemeris envelopes, nonempty scenario families, uncertainty propagation or an observed-pair exclusion. The external Lipschitz L remains a hypothesis, NOT the sharp Euclidean coefficient 2. Substantive Lean theorem compiled in successful Action #328 (run 46980285681), exact commit b288e55ad530f6cde3aa1219ce7c216e25cb128a; independent R059 Mathlib-only Challenge, NanoDa and con-ron Comparator passed in Action #339 (run 46986101560), commit c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0. Historical Comparator target R058 remains preserved in the ledger."
     }
   ],
   "research_roadmap": [
     {
       "id": "M001",
-      "title": "Relative-motion semantics",
-      "status": "in-progress"
+      "title": "Physically faithful input and trajectory-continuation certificate",
+      "status": "open"
     },
     {
       "id": "M002",
-      "title": "Uniform torque/force budgets",
-      "status": "in-progress"
+      "title": "Validated force bounds and quantitative margins",
+      "status": "open"
     },
     {
       "id": "M003",
-      "title": "Nontrivial universal exclusion windows",
+      "title": "Nonvacuous exclusion demonstration and initial Python prototype",
       "status": "open"
     },
     {
       "id": "M004",
-      "title": "Existential convergence witnesses",
-      "status": "open"
+      "title": "Existential encounter certificates",
+      "status": "deferred"
     },
     {
       "id": "M005",
-      "title": "Real-pair application and scientific review",
+      "title": "Observational application, benchmarks and scientific assessment",
       "status": "open"
     },
     {
       "id": "M006",
-      "title": "Uncertainty-aware common-origin decision interface",
+      "title": "Uncertainty-aware and extensible decision interface",
       "status": "open",
-      "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies. Modularity (agreed 2026-11-15): independently selectable asteroid, planetary (ephemeris/mass) and NG uncertainties, including nominal planet and NG=0 options and all/selected gravitating bodies. Such omissions are conditional assumptions unless their propagated effects are rigorously bounded. Preserve correlations and list inputs/assumptions in the output. Not implemented."
+      "qualification": "Agreed with project lead 2026-11-14. Planned downstream input: two sets of osculating elements at shared epoch/frame, full correlated covariance matrices, masses, uncertain NG forces and time window. Distinguish statistical confidence regions from guaranteed admissibility enclosures. Output rigorously universally excluded (M001-M003), validated existentially witnessed possible (M004), or indeterminate with epoch intervals and explicit diagnostics; M005 supplies real-pair and peer review. Optional posterior common-origin odds require priors, observation likelihood and unrelated-pair null/population calibration; clone-convergence frequencies are not posteriors. Not implemented or calibrated. M001-M005 retained as distinct dependencies. Modularity (agreed 2026-11-15): independently selectable asteroid, planetary (ephemeris/mass) and NG uncertainties, including nominal planet and NG=0 options and all/selected gravitating bodies. Such omissions are conditional assumptions unless their propagated effects are rigorously bounded. Preserve correlations and list inputs/assumptions in the output. Not implemented. Strategy update 2026-11-20: prioritize Exclusion Windows M002-M003, including close-and-slow past encounters, future speed-independent close approaches and geometric collisions on windows potentially disjoint from the reference epoch; retain the distinct existential target M004 and explicit indeterminate outcomes. Start from nominal orbital inputs, then seek covariance-certified sets and reuse the same theorem-backed evaluator per clone without treating finite samples as universal certificates. The past close-and-slow exclusion refutes a common-origin hypothesis only where the specified encounter is a necessary premise. R017 already proves a conditional bidirectional center-noncoincidence margin given a speed bound; deriving useful speed and force envelopes from inputs remains open."
     }
   ],
   "alignment": {
@@ -724,7 +734,7 @@
       {
         "lean": "AsteroidPairs.euclidean_noncollision_of_speed_gap",
         "module": "AsteroidPairs.Noncollision",
-        "status": "R017: Lean-compiled; not individually Comparator-selected. Speed bound must be justified."
+        "status": "R017: Lean-compiled; not individually Comparator-selected. Bidirectional center-noncoincidence over a convex interval containing t0 under an assumed common speed bound and initial gap; not yet a covariance- or ephemeris-derived distance-threshold certificate."
       },
       {
         "lean": "AsteroidPairs.RelativeModel.exists_local_noncolliding_phase_of_picard",
@@ -930,6 +940,11 @@
         "lean": "AsteroidPairs.CorrelatedRelativeAdmissibility.uniform_force_lipschitz_explicit_of_anchors",
         "module": "AsteroidPairs.QuantitativeNewtonianLipschitz",
         "status": "R058: substantive Lean-compiled quantitative theorem and proof in successful Action #272 (run 43932517629) at commit caea5bf6984e75304b675e50d190895109629523, after eleven derivative/norm lemmas were checked in Action #268. The explicit spatial Cartesian/Pi-norm coefficient is N • ((10/d^3) * M), deduced from true inverse-cube differentiation, Cauchy--Schwarz, a conservative dimension-three norm factor, a convex-domain mean-value theorem and exact finite-source sum transport. Applies uniformly across any set of complete jointly correlated scenarios given supplied positive geometric anchor clearance d, fixed modeled finite source count N, common nonnegative gravitational-parameter cap M and all-times center-enclosure hypotheses. These inputs are not computed ephemerides. Empty scenario family, N=0 or empty time ball are permitted; no common ODE lifetime, NG/omitted-source uncertainty, numerical algorithm, speedup, observational certificate or originality is proved. Challenge.lean, Solution.lean, comparator.json and formalization.yaml select R058 alone. The theorem was independently NanoDa/con-ron Comparator-verified in successful Action #293 (run 43942971651), exact commit 60cc27d3e07f5b73004755742c862b14562bd9ee; all source coverage/metadata and complete Lean library/Challenge/Solution compilation steps also passed. This is software proof checking, not independent scientific peer review. R058 remains the sole current Comparator target. PR #44 merged into main on 16 November 2026 at 20:19 UTC, after the final-head independent-kernel Action #299 succeeded; no external Palomar submission or acceptance has occurred."
+      },
+      {
+        "lean": "AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate",
+        "module": "AsteroidPairs.NewtonianGuardedWindow",
+        "status": "R059 candidate: the exact relative-model mutual Newtonian force, tidal and differential NG accelerations, and explicit initial-state force certificates imply strict separation above R on a target window. A fixed positive-clearance Euclidean ball with rho + D <= ‖q0‖₂, a per-time physical-Euclidean external Lipschitz certificate L and force-at-anchor cap A0 give acceleration B=mu/rho²+A0+L D, while exact central-torque cancellation gives external-only K=(‖q0‖₂+D)(A0+L D). The first-exit proof derives tube containment from (‖v0‖₂+B T) T < D; a second strict angular gap excludes r(t)<=R. The result assumes an already-existing regular solution on the whole connecting time interval and genuinely certified external-force bounds, without deriving common ODE continuation, source/NG ephemeris envelopes, nonempty scenario families, uncertainty propagation or an observed-pair exclusion. The external Lipschitz L remains a hypothesis, NOT the sharp Euclidean coefficient 2. Substantive Lean theorem compiled in successful Action #328 (run 46980285681), exact commit b288e55ad530f6cde3aa1219ce7c216e25cb128a; independent R059 Mathlib-only Challenge, NanoDa and con-ron Comparator passed in Action #339 (run 46986101560), commit c5bf634ed4eb3b7a1ec4698afd8c546821d7b2f0. Historical Comparator target R058 remains preserved in the ledger."
       }
     ]
   }

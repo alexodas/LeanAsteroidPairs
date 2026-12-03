@@ -42,6 +42,30 @@ noncomputable def RelativeModel.cartesianNewtonianField
       (p.gravitationalConstant * (p.firstMass + p.secondMass))
       (toPhysicalVec3 q)
 
+/-- Cartesian central Newtonian force as the actual inverse-cube
+formula, including Lean's totalized value at zero. The only physical
+applications below use a certified strictly positive clearance. -/
+theorem RelativeModel.cartesianNewtonianField_eq_formula
+    (p : RelativeModel) (q : Vec3) :
+    p.cartesianNewtonianField q =
+      (-(p.gravitationalConstant * (p.firstMass + p.secondMass)) /
+        euclideanRadius q ^ 3) • q := by
+  rw [RelativeModel.cartesianNewtonianField,
+    physicalNewtonianAcceleration_eq_smul,
+    ← euclideanRadius_eq_physical_norm]
+  rw [WithLp.ofLp_smul, ofLp_toPhysicalVec3]
+
+/-- Passing the central Cartesian force into the physical L² space
+recovers the exact physical inverse-cube field, not a surrogate. -/
+theorem RelativeModel.toPhysicalVec3_cartesianNewtonianField
+    (p : RelativeModel) (q : Vec3) :
+    toPhysicalVec3 (p.cartesianNewtonianField q) =
+      physicalNewtonianAcceleration
+        (p.gravitationalConstant * (p.firstMass + p.secondMass))
+        (toPhysicalVec3 q) := by
+  rw [p.cartesianNewtonianField_eq_formula, toPhysicalVec3_smul,
+    euclideanRadius_eq_physical_norm, physicalNewtonianAcceleration_eq_smul]
+
 /-- The transported physical Newtonian field agrees exactly with the
 central-acceleration term already used in the project's relative ODE,
 for all admissible, noncolliding relative states. -/

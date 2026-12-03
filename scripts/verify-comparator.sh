@@ -36,7 +36,7 @@ else
 fi
 
 echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
-echo "exported R058 coefficient and Newtonian finite-source definitions on each side:" >&2
+echo "exported R059 theorem and physical Newtonian field definitions on each side:" >&2
 debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
 trap 'rm -f "$tmp" "$debug_file"' EXIT
 for module in Challenge Solution; do
@@ -46,17 +46,14 @@ for module in Challenge Solution; do
   printf 'import %s\n' "$module" > "$debug_file"
   cat >> "$debug_file" <<'LEAN'
 set_option pp.all true
-#print AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration
-#print AsteroidPairs.NewtonianPointSource.clearanceLipschitzCoefficient
+#print AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let targets : List Lean.Name := [
-    `AsteroidPairs.euclideanRadius,
-    `AsteroidPairs.NewtonianPointSource.accelerationField,
-    `AsteroidPairs.NewtonianPointSource.exactDifferentialAcceleration,
-    `AsteroidPairs.NewtonianPointSource.finiteDifferentialAcceleration,
-    `AsteroidPairs.NewtonianPointSource.clearanceLipschitzCoefficient
+    `AsteroidPairs.toPhysicalVec3,
+    `AsteroidPairs.physicalNewtonianAcceleration,
+    `AsteroidPairs.RelativeModel.cartesianNewtonianField
   ]
   for target in targets do
     match env.find? target with
@@ -69,9 +66,9 @@ run_cmd do
         | .safe => "safe"
         | .unsafe => "unsafe"
         | .partial => "partial"
-      logInfo m!"R058 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
-    | some _ => logInfo m!"R058 DEBUG {target}: not a definition"
-    | none => throwError "R058 debug: declaration unavailable: {target}"
+      logInfo m!"R059 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+    | some _ => logInfo m!"R059 DEBUG {target}: not a definition"
+    | none => throwError "R059 debug: declaration unavailable: {target}"
 LEAN
   lake env lean "$debug_file" || true
 done

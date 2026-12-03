@@ -34,6 +34,16 @@ abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)
 /-- Interpret Cartesian coordinates as a Euclidean-normed physical vector. -/
 def toPhysicalVec3 (q : Vec3) : PhysicalVec3 := WithLp.toLp ((2 : ℕ) : ENNReal) q
 
+/-- Physical L² representation is additive, without a norm conversion. -/
+@[simp] theorem toPhysicalVec3_add (q v : Vec3) :
+    toPhysicalVec3 (q + v) = toPhysicalVec3 q + toPhysicalVec3 v := by
+  rfl
+
+/-- Physical L² representation commutes with real scalar action. -/
+@[simp] theorem toPhysicalVec3_smul (c : ℝ) (q : Vec3) :
+    toPhysicalVec3 (c • q) = c • toPhysicalVec3 q := by
+  rfl
+
 /-- The Cartesian-to-physical Euclidean map preserves the zero vector.
 This also makes the property available to downstream modules, where
 the body of `toPhysicalVec3` is deliberately opaque. -/
@@ -73,6 +83,23 @@ theorem euclidean_cross_norm_le
       exact mul_le_mul_of_nonneg_left (Real.sin_le_one _)
         (mul_nonneg (norm_nonneg q) (norm_nonneg v))
     _ = ‖q‖ * ‖v‖ := mul_one _
+
+/-- Export the sharp physical cross-product inequality through the opaque
+\`physicalCross\` definition, so downstream modules can use it without
+unfolding the originating module. -/
+theorem physicalCross_norm_le (q v : PhysicalVec3) :
+    ‖physicalCross q v‖ ≤ ‖q‖ * ‖v‖ := by
+  change ‖WithLp.toLp 2 (WithLp.ofLp q ⨯₃ WithLp.ofLp v)‖ ≤ ‖q‖ * ‖v‖
+  exact euclidean_cross_norm_le q v
+
+/-- The sharp Euclidean cross-product norm bound in the Cartesian
+interface. The two norms on the right are both physical L² norms, not
+the ambient Pi/sup norm of the Cartesian representation. -/
+theorem euclidean_cross_norm_le_cartesian (q v : Vec3) :
+    ‖toPhysicalVec3 (q ⨯₃ v)‖ ≤
+      ‖toPhysicalVec3 q‖ * ‖toPhysicalVec3 v‖ := by
+  simpa only [toPhysicalVec3, ofLp_toLp, Nat.cast_ofNat] using
+    (euclidean_cross_norm_le (toPhysicalVec3 q) (toPhysicalVec3 v))
 
 /-- A physical Euclidean event-exclusion certificate automatically
 discharges the cross-product norm hypothesis of R001. -/

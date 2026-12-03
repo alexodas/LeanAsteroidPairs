@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title description">
+<title id="title">Guarded Newtonian exclusion window</title>
+<desc id="description">Conceptual geometry: a ball around the initial relative separation stays away from zero separation, and two strict inequalities certify that the trajectory cannot enter the encounter radius on a future target window. Diagram is not an integrated orbit.</desc>
+<rect width="960" height="470" rx="18" fill="#f8fafc"/>
+<text x="35" y="46" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0f172a">Newtonian close-approach exclusion</text>
+<text x="35" y="73" font-family="Arial,sans-serif" font-size="14" fill="#475569">Conceptual certificate geometry — not a numerically propagated orbit</text>
+<rect x="34" y="100" width="560" height="324" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<circle cx="158" cy="266" r="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<circle cx="158" cy="266" r="5" fill="#b91c1c"/>
+<text x="70" y="337" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#b91c1c">Encounter region · radius R</text>
+<circle cx="390" cy="266" r="112" fill="#dbeafe" fill-opacity=".72" stroke="#2563eb" stroke-width="3" stroke-dasharray="9 6"/>
+<circle cx="390" cy="266" r="6" fill="#1d4ed8"/>
+<line x1="390" y1="266" x2="502" y2="266" stroke="#2563eb" stroke-width="2.5"/>
+<text x="443" y="253" font-family="Arial,sans-serif" font-size="17" font-weight="600" fill="#1d4ed8">D</text>
+<text x="370" y="287" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#1d4ed8">q₀</text>
+<text x="275" y="405" font-family="Arial,sans-serif" font-size="13" fill="#475569">Guaranteed tube around q₀</text>
+<line x1="203" y1="231" x2="273" y2="231" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 6"/>
+<text x="229" y="218" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#0f766e">ρ</text>
+<text x="57" y="130" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#0f172a">Certified clearance</text>
+<text x="57" y="153" font-family="Arial,sans-serif" font-size="14" fill="#475569">ρ + D ≤ ‖q₀‖₂</text>
+<rect x="617" y="100" width="308" height="152" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="635" y="131" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1e40af">1 · First-exit guard</text>
+<text x="635" y="166" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#1d4ed8">(V₀ + BT)T &lt; D</text>
+<text x="635" y="194" font-family="Arial,sans-serif" font-size="13" fill="#334155">The path stays in the</text>
+<text x="635" y="213" font-family="Arial,sans-serif" font-size="13" fill="#334155">noncollision certification ball</text>
+<rect x="617" y="272" width="308" height="152" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+<text x="635" y="303" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#166534">2 · Angular-momentum gap</text>
+<text x="635" y="338" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#166534">R(V₀ + BT) + KT &lt; H₀</text>
+<text x="635" y="367" font-family="Arial,sans-serif" font-size="13" fill="#334155">Therefore ‖q(t)‖₂ &gt; R</text>
+<text x="635" y="386" font-family="Arial,sans-serif" font-size="13" fill="#334155">for all t in the target window W</text>
+</svg>

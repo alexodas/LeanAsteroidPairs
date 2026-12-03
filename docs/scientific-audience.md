@@ -1,0 +1,17 @@
+[↑ Back to table of contents](../README.md#table-of-contents)
+
+## 3. Scientific audience and possible relevance
+
+### Who may find this useful, and why?
+
+| Audience / community | Potential interest |
+| --- | --- |
+| **Celestial mechanics, minor-planet and asteroid-pair researchers** | Rigorous limits on candidate separation epochs, with transparent physical assumptions and explicit mass/NG uncertainty. |
+| **Validated numerics and dynamical-systems researchers** | Proof certificates that exclude entire ranges of possible histories rather than sampling finite ensembles. |
+| **Lean, Mathlib, and formal-methods communities** | An applied testbed for formal verification of differential dynamics, uncertainty bounds, and independently checked scientific certificates. |
+| **AI-for-science and research-methodology community** | A documented experiment in which an LLM proposes and formalizes mathematics within a research program directed by a human investigator. |
+
+**Novelty and relevance are explicitly open questions.** Neither the research director nor the AI-generated formalization claims mathematical priority, a new astronomical discovery, or publication-level significance. Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature.
+
+**Provenance for Palomar:** [`formalization.yaml`](../formalization.yaml) presents the currently selected main theorem using the same scientific description as the README, without internal result numbering or CI history. The technical [verification chapter](building-and-verification.md#43-palomar-and-independent-statement-verification) records Lean/Comparator evidence; the other formal results remain in the [cumulative catalogue](results-catalogue.md) and [`research-ledger.json`](../research-ledger.json). The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` informed the documentation methodology.
+
