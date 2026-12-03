@@ -15,6 +15,7 @@ root = Path(__file__).resolve().parent.parent
 readme = (root / "README.md").read_text(encoding="utf-8")
 results_page = (root / "docs/results-catalogue.md").read_text(encoding="utf-8")
 roadmap_page = (root / "docs/research-roadmap.md").read_text(encoding="utf-8")
+wip_page = (root / "docs/work-in-progress.md").read_text(encoding="utf-8")
 meta = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
 comparator = json.loads((root / "comparator.json").read_text(encoding="utf-8"))
 ledger = json.loads((root / "research-ledger.json").read_text(encoding="utf-8"))
@@ -75,6 +76,17 @@ for token in ("<!-- RESULT:", "### R059", "### R058", "**Verification:**"):
         issues.append(f"Active roadmap includes completed-result content: {token}")
 if "This chapter contains **only unresolved scientific objectives**" not in roadmap_page:
     issues.append("Active roadmap must explicitly follow remaining-work-only policy")
+# Chapter 2 contains the designated target and achieved intermediate
+# results, not a second list of future objectives. Prospective checklists
+# are confined to the roadmap until the author designates new work.
+for heading in ("### 2.1. Current research target", "### 2.2. Intermediate results"):
+    if heading not in wip_page:
+        issues.append(f"WIP chapter missing methodology section: {heading}")
+if "<!-- ROADMAP:" in wip_page or "<!-- RESULT:" in wip_page:
+    issues.append("WIP must not duplicate roadmap or result registry markers")
+if re.search(r"(?m)^\s*[-*]?\s*\[ \]\s+", wip_page):
+    issues.append("Undesignated prospective task checklist belongs in the roadmap, not WIP")
+
 
 if len(results) != len(ledger.get("alignment", {}).get("statements", [])):
     issues.append("research-ledger.json alignment is incomplete")

@@ -2,70 +2,84 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-This chapter contains **only unresolved scientific objectives**: no completed result is presented here as work to be proved again. R059 is already established; its statement, proof, limits and verification belong to the [main result](../README.md#11-r059--newtonian-close-approach-exclusion) and the [complete scientific record](results-catalogue.md). The task is now to determine whether its conditional exclusion can be made useful on rigorously defined astronomical inputs **without numerically integrating every candidate pair trajectory**.
+This chapter contains **only unresolved scientific objectives** and their dependencies. The general conditional R059 theorem is already part of the [consolidated main result](../README.md#11-r059--newtonian-close-approach-exclusion); it must not be re-proposed as unproved. The aim of the remaining research is to determine when R059 can yield **rigorously justified exclusion certificates without numerically propagating every candidate relative trajectory**, for both asteroid–asteroid and asteroid–planet pairs.
 
-**Current research priority:** M001–M003, especially a nonvacuous future-window nominal application for asteroid–asteroid and asteroid–planet pairs. No new Lean target or numerical program is declared complete. M004 is deferred; M005–M006 depend on the input and interval certifications. These priorities may be revised only by the project lead under [§6.6](maintenance-rules.md#66-research-workflow).
+**Designation status:** No new mathematical theorem or software implementation has been designated for active development. The stages below are **prospective**, not started merely by being listed. The project lead chooses the next target under the [research methodology](maintenance-rules.md#66-research-workflow). Stable milestone IDs M001–M006 preserve the existing programme.
+
+### Proposed order and dependencies
+
+| Stage | Milestone | What remains to be established | Dependency / status |
+| --- | --- | --- | --- |
+| A · Rigorous foundations | **M001** | Valid input model and whole-window existence | Open; prerequisite |
+| A · Rigorous bounds | **M002** | Certified external-force, Lipschitz and numerical margins | Open; relies on M001's model |
+| B · Initial application | **M003** | Nonvacuous Lean example and nominal Python exclusion evaluator | Open; requires M001–M002 |
+| C · Scientific validation | **M005** | Real-input tests, benchmark and independent assessment | Open; follows a valid M003 prototype |
+| D · Broader interface | **M006** | Correlated uncertainty, clones and additional modes | Open; follows validated nominal capability |
+| Independent later direction | **M004** | Verified *existential* encounter witnesses | Deferred; not implied by non-exclusion |
+
+M001 and M002 can be investigated together if a concrete certificate construction requires it. This table is a dependency map, **not an authorization or fixed execution schedule**. The first intended evaluation is a **future** window; past windows and continuous uncertainty sets require further mathematics.
 
 <!-- ROADMAP:M001 -->
-### M001 — Complete physically admissible inputs and interval continuation
+### M001 — Physically faithful input and trajectory-continuation certificate
 
-**Partly completed; remaining obligations only.**
+**Open prerequisites for a genuine application.**
 
-- [ ] Define a rigorous common-epoch, common-reference-frame input adapter from orbital data to relative Cartesian position/velocity, gravitational parameters and consistent units for both pair types.
-- [ ] Specify the chosen source ephemerides, the two-body-versus-external-source partition, and all modeled, neglected or bounded non-gravitational terms; prevent double-counting the two central bodies.
-- [ ] Establish or explicitly certify a differentiable solution satisfying the selected full Newtonian differential model **on the entire connecting interval**, not merely as a local solution germ.
-- [ ] Certify that the required target window is nonempty and contained in the connection interval. Preserve time-direction semantics for later retrospective applications.
-- [ ] Prove the validity of parameter/mass/force enclosures; a zero omitted force is not an observational fact.
+- [ ] Specify common-epoch and common-reference-frame orbital inputs, unit conversions, gravitational parameters, initial relative Cartesian position/velocity and the encounter threshold `R` for both **asteroid–asteroid** and **asteroid–planet** cases.
+- [ ] Define the selected gravitational-source histories and distinguish the mutual central interaction from differential external perturbations, avoiding double counting. State NG and omitted-force assumptions explicitly; `NG=0` is a model choice, not observational proof.
+- [ ] Establish or rigorously certify **existence and differentiability of the modeled relative solution on the whole connecting interval** from the initial epoch through the target window. Local existence alone is insufficient.
+- [ ] Specify a **nonempty** target time set within that interval and check all time, frame, mass and source-domain assumptions required by R059.
 
 <!-- ROADMAP:M002 -->
-### M002 — Construct numerical external-force and uncertainty budgets
+### M002 — Validated force bounds and quantitative margins
 
-**Open quantitative specialization; do not restate already-proved conditional torque identities.**
+**Open mathematical/numerical certification inputs, not new versions of already-established abstract torque identities.**
 
-- [ ] Produce a genuinely validated uniform Euclidean external-force-at-anchor bound `A₀` for every time of a selected window, including all modeled moving sources and NG assumptions.
-- [ ] Produce a valid **Euclidean** spatial Lipschitz bound `L` on the **entire** fixed certification ball and connecting time interval. If using the independently verified sharp Cartesian `C₃` factor, first prove or validate the correct norm/domain transfer; do not substitute it directly for Euclidean `L`.
-- [ ] Choose positive clearance `ρ` and ball radius `D` with `ρ+D≤‖q₀‖₂`, and obtain strict, outward-rounded numerical lower bounds for the first-exit and angular-momentum margins.
-- [ ] Later, bound the initial angular momentum and all force parameters **uniformly** over a genuinely admissible correlated joint state/mass/source/NG uncertainty set, rather than only over finitely sampled clones.
+- [ ] Derive and validate a time-uniform *physical Euclidean* external-acceleration bound `A₀` at the initial relative position for the chosen source ephemerides and NG model.
+- [ ] Derive and validate the **spatial Euclidean Lipschitz constant `L`** for the external differential acceleration on the *entire* fixed ball and the full connecting interval. If considering the external sharp Cartesian coefficient `C₃`, supply a norm-faithful domain and unit bridge rather than substituting it directly.
+- [ ] Certify `ρ>0`, `D≥0`, `ρ+D≤‖q₀‖₂`, and the two **strict** R059 inequalities with outward-rounded numeric enclosures for acceleration, velocity, angular momentum and time.
+- [ ] Clearly separate validated numerical inputs and exact mathematical hypotheses from ordinary floating-point approximations and unverified ephemeris assumptions.
+- [ ] At a later stage, extend the force and initial-angular-momentum enclosures to **whole correlated uncertainty regions**, including source masses and initial-state correlations; do not infer universal coverage from finite clones.
 
 <!-- ROADMAP:M003 -->
-### M003 — Demonstrate useful nonvacuous Exclusion Windows
+### M003 — Nonvacuous exclusion demonstration and initial Python prototype
 
-**First application milestone; not fulfilled merely by the general R059 theorem.**
+**First proposed application milestone after M001–M002; neither task has been completed.**
 
-- [ ] Establish an explicit nonempty-window and genuine-solution **Lean-checked** toy example that applies the exact theorem with both positive gaps.
-- [ ] Build and validate an initial nominal-state numerical implementation that tests R059 for future windows using certified bounds. Report **Exclusion Certificate Demonstrated** only when *every* premise is satisfied; otherwise report **Not Established**, not encounter or physical indeterminacy.
-- [ ] Support both **asteroid–asteroid** and **asteroid–planet** through two physical data adapters feeding one norm-consistent mathematical evaluator.
-- [ ] Evaluate decisiveness, conservatism and cost against established validated orbit-propagation methods, without presupposing a speed advantage.
-- [ ] Develop a **past-window** theorem or correct time-reversal bridge, including the transformed time-dependent source/NG histories, before using R059 for retrospective encounter exclusions.
+- [ ] Construct a **Lean-checked, nonvacuous R059 worked example** with an explicitly defined genuine Newtonian trajectory, a nonempty future target and both strict positive margins. A proposed circular toy trajectory is only an illustration until Lean verifies all assumptions.
+- [ ] Design and implement one rigorously rounded **nominal-state Python evaluator**, shared by two **physical adapters** (asteroid–asteroid and asteroid–planet), that checks *all* applicable R059 hypotheses without integrating the candidate relative orbit as its primary proof method.
+- [ ] Return **`Exclusion Certificate Demonstrated`** only when every required premise is rigorously certified; otherwise return **`Not Established`**, never an unjustified assertion of an encounter or physical indeterminacy.
+- [ ] Provide transparent certificate diagnostics, units, numerical margins, source assumptions and a reproducible interpretation of the interval. Decide separately whether to add a generated Lean-readable certificate/checker.
+- [ ] Test the proportion and duration of successfully excluded windows and compare running costs with established **validated** numerical orbit propagation; do not assume speedup from the theorem alone.
+- [ ] **Later retrospective extension:** formally handle backward-time target windows, including reversal of time-dependent tidal/NG histories and certification of the entire connecting interval, before claiming past encounter exclusion.
 
 <!-- ROADMAP:M004 -->
-### M004 — Certify genuinely possible encounters
+### M004 — Existential encounter certificates
 
-**Deferred independent objective, not implied by failing an exclusion test.**
+**Deferred, logically independent research direction.**
 
-- [ ] Define an existential certificate with an admissible scenario, an actual solution and an event time in the specified window, for each event predicate.
-- [ ] Separate close-and-slow common-origin compatibility, speed-independent close approaches and modeled geometric collision.
-- [ ] Verify any analytic or numerical witness, without representing non-exclusion, one sampled clone or an insufficient margin as proof that an encounter exists.
+- [ ] Define and verify an existential witness that includes an admissible physical scenario, an actual solution and an event time within a specified window.
+- [ ] Distinguish past close-and-slow, future speed-independent close approaches and modeled geometric collision, with precise event radius and speed semantics.
+- [ ] Do not interpret a failed R059 exclusion, a single sampled clone, or a numerical minimum without rigorous validation as proof of an encounter. A close-and-slow witness alone does not establish common ancestry.
 
 <!-- ROADMAP:M005 -->
-### M005 — Assess an observed pair and scientific contribution
+### M005 — Observational application, benchmarks and scientific assessment
 
-**Open observational validation and independent assessment.**
+**Requires traceable physical inputs and a validated nominal implementation.**
 
-- [ ] Obtain traceable nominal observational inputs at a common epoch/frame, and rigorous source and optional NG force enclosures; test at least one well-defined nonempty window.
-- [ ] Reconcile the claimed physical event radius with the bodies' geometry and report all modeling omissions.
-- [ ] If useful nominal exclusions exist, test correlated observation uncertainties with deterministic coverage and correct interpretation of statistical covariance/confidence regions.
-- [ ] Compare the quantitative test with the specialist celestial-mechanics literature, seek independent review, and measure practical benefits or limitations.
+- [ ] Obtain consistent nominal orbital data for a selected observed pair and/or asteroid–planet case, with justified ephemeris, mass, perturbation and time-window enclosures.
+- [ ] Test at least one well-defined nonempty window and document modeled versus omitted physical effects, geometric thresholds and all certificate assumptions.
+- [ ] Evaluate **decisiveness, conservatism and computational cost** against validated orbital methods. Report negative or inconclusive outcomes rather than interpreting them as a physical encounter.
+- [ ] Compare the exact quantitative contribution and application with the specialist literature, and seek independent mathematical and astronomical assessment before claiming originality or impact relevance.
 
 <!-- ROADMAP:M006 -->
-### M006 — Deliver an uncertainty-aware encounter decision interface
+### M006 — Uncertainty-aware and extensible decision interface
 
-**Downstream software objective; not implemented.**
+**Later software and uncertainty-quantification objective; no implementation exists.**
 
-- [ ] Provide one theorem-backed interface with nominal asteroid–asteroid and asteroid–planet modes, epoch/frame, event radius, window, source selection, masses and optional NG assumptions.
-- [ ] Add independent per-clone assessment, explicitly distinguishing finite-sample results from exclusion of a continuous uncertainty family.
-- [ ] Add **joint uncertainty-set mode** only after certified enclosures and theorem hypotheses hold uniformly across correlated admissible scenarios.
-- [ ] Distinguish `Exclusion Certificate Demonstrated`, `Not Established` and any separately proved existential encounter certificate. Include units, assumptions, margins and proof provenance for every output.
-- [ ] Consider probabilistic common-origin inference only with an explicit likelihood, population/null model and prior; clone frequencies alone are not posterior probabilities.
+- [ ] Retain a single theorem-backed interface for both physical pair types, with selected model, epoch/frame, window, encounter radius, gravitational sources, optional NG forces and certificate provenance.
+- [ ] Add **per-clone mode** while reporting that success for finitely many orbital clones certifies only those clones, not a continuous statistical confidence region.
+- [ ] Add **joint uncertainty-region mode** only after certified full-state enclosures (including possible cross-object and source correlations) and genuine uniform validity of every requisite theorem hypothesis are established. A covariance ellipsoid is not automatically a guaranteed enclosure, and a linearized covariance transform is not automatically exact.
+- [ ] Provide separate, honest outcomes for universal exclusion, **`Not Established`**, and any independently verified existential event witness under M004. Include the event definition, uncertainty-coverage assumptions and mathematical versus physical trust boundaries.
+- [ ] Consider probabilistic common-origin inference only with explicit likelihood, population/null model and prior assumptions; clone counts alone are not posterior probabilities.
 
-The roadmap is a list of **work still to be done**. Verified mathematics belongs in the [scientific record](results-catalogue.md), the current designated target and its newly acquired intermediate results belong in [Work in progress](work-in-progress.md), and exact verification evidence belongs in [Building and verification](building-and-verification.md).
+The **active roadmap lists plans only**. The selected research target and verified intermediate steps belong in [Work in progress](work-in-progress.md#2-work-in-progress) **after designation**, while established theorems and their historical verification belong in the [scientific catalogue](results-catalogue.md) and [technical verification chapter](building-and-verification.md). This division follows [§§6.1–6.6 of the methodology](maintenance-rules.md#66-research-workflow).

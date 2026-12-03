@@ -619,12 +619,12 @@
     {
       "id": "M001",
       "title": "Relative-motion semantics",
-      "status": "in-progress"
+      "status": "open"
     },
     {
       "id": "M002",
       "title": "Uniform torque/force budgets",
-      "status": "in-progress"
+      "status": "open"
     },
     {
       "id": "M003",

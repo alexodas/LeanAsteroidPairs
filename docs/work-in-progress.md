@@ -2,22 +2,14 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-### 2.1. Current application target
+This chapter records **only the currently author-designated research target and the intermediate results actually acquired during its development**, following the six-stage [research workflow](maintenance-rules.md#66-research-workflow). Future proposals, checklists and dependencies belong exclusively in [Chapter 5 — Research roadmap](research-roadmap.md#5-research-roadmap-and-open-questions).
 
-R059 is already Lean-compiled and independently Comparator-verified (see [Chapter 4](building-and-verification.md#43-workflows-and-independent-statement-verification)); **no new theorem has been designated**.
+### 2.1. Current research target
 
-The next application idea is a validated numerical **nominal-state evaluator** for future windows using the same R059 for asteroid–asteroid and asteroid–planet pairs. The goal is to try to exclude encounters **without propagating each candidate relative trajectory numerically**. A possible Python implementation and any claim of computational advantage remain *work in progress*, not achieved results.
+**No new research target is currently designated for active development.**
 
-A positive result should be printed as **Exclusion Certificate Demonstrated** only when all of R059's physical and numerical hypotheses are rigorously satisfied, including existence/continuation of the solution on the whole connecting interval. Otherwise the honest outcome is **Not Established**, not proof of an encounter.
+R059 has already been formally verified and consolidated in [Chapter 1](../README.md#11-r059--newtonian-close-approach-exclusion), with its complete [proof history](results-catalogue.md) and [technical verification](building-and-verification.md#43-workflows-and-independent-statement-verification). A possible validated Python evaluator and further theorems have been discussed as **future objectives**, not initiated or achieved research steps. Their scope and dependencies are recorded in the [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions).
 
-### 2.2. Intermediate obligations
+### 2.2. Intermediate results
 
-1. Produce a Lean-checked **nonvacuous example** for R059, with a nonempty target window and fully discharged hypotheses. A candidate analytic circular trajectory is not yet a Lean-checked example.
-2. Certify the external gravitational force-at-anchor and physical Euclidean Lipschitz bounds for the chosen ephemeris interval. The separately proved sharp Cartesian factor `C₃` applies to a different norm; a faithful bridge or direct Euclidean proof is needed.
-3. Discharge the pre-existing-solution premise by an appropriate verified existence/continuation argument.
-4. Implement a rigorously rounded nominal numerical evaluator and measure certificate success rates and computational cost.
-5. Later extend the method to past windows through time reversal and to whole correlated uncertainty families through justified covariance enclosures.
-
-### 2.3. Scientific limits
-
-R059 itself is a **conditional future-window** exclusion theorem at **any relative speed**, not a physically calibrated pair-specific conclusion or an automatic impact prediction. The exact force model may set non-gravitational contributions to zero only as an explicit modeling choice.
+No intermediate result belongs to a newly designated target at present. This section will be populated only when the project lead explicitly selects a new objective and new mathematical or computational work has been carried out and assessed. No unproved prospective task is presented here as work in progress.
