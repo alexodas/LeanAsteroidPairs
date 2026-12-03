@@ -13,7 +13,7 @@
 
     <rect x="134" y="70" width="512" height="76" rx="12" fill="#ffffff" stroke="#94a3b8"/>
     <text x="390" y="95" font-size="17" font-weight="700">Relative acceleration</text>
-    <text x="390" y="125" font-size="17">q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t))</text>
+    <text x="390" y="125" font-size="17">q″(t) = −μ q(t) / ‖q(t)‖₂³ + A_ext(t, q(t))</text>
 
     <path d="M390 146 V160 H198 V177 M390 160 H582 V177" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
     <rect x="17" y="184" width="746" height="181" rx="14" fill="#ffffff" stroke="#cbd5e1"/>

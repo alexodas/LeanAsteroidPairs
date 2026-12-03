@@ -48,11 +48,11 @@ Can we exclude a close approach between two gravitating bodies over a future tim
 
 Let G be the nonnegative gravitational constant and m₁, m₂ the nonnegative masses. Their mutual gravitational parameter is μ = G(m₁ + m₂). Write Tidal(t, q) for the external differential gravitational acceleration and NG₁(t), NG₂(t) for the two separately selected non-gravitational acceleration histories. The full external relative acceleration is
 
-    F_ext(t, q) = Tidal(t, q) + NG₂(t) − NG₁(t).
+    A_ext(t, q) = Tidal(t, q) + NG₂(t) − NG₁(t).
 
 An existing differentiable solution must obey the modeled relative equation. Away from zero separation it is
 
-    q″(t) = −μ q(t) / ‖q(t)‖₂³ + F_ext(t, q(t)).
+    q″(t) = −μ q(t) / ‖q(t)‖₂³ + A_ext(t, q(t)).
 
 Mutual gravity is parallel to q(t); the external acceleration need not be.
 
@@ -60,8 +60,8 @@ Mutual gravity is parallel to q(t); the external acceleration need not be.
 
 Let A₀ ≥ 0 bound the external acceleration at the fixed initial position, and L ≥ 0 be a common spatial Lipschitz bound on the ball. At every time in the connecting interval and for any two positions x and y inside the closed ball, require
 
-    ‖F_ext(t, q₀)‖₂ ≤ A₀,
-    ‖F_ext(t, x) − F_ext(t, y)‖₂ ≤ L · ‖x − y‖₂.
+    ‖A_ext(t, q₀)‖₂ ≤ A₀,
+    ‖A_ext(t, x) − A_ext(t, y)‖₂ ≤ L · ‖x − y‖₂.
 
 The time-only NG histories contribute to A₀ but cancel from the spatial difference, so they add no spatial variation to L. The external acceleration everywhere in the ball is bounded by E = A₀ + LD. The mutual gravitational acceleration is bounded by μ / ρ² there. Hence the total acceleration bound is B = μ / ρ² + E, and while the trajectory is inside the ball, ‖q″(t)‖₂ ≤ B.
 
@@ -73,7 +73,7 @@ Therefore the trajectory remains inside the ball and the acceleration and speed 
 
 **Second inequality: angular momentum forbids a close approach.** Define the specific relative angular momentum h(t) = q(t) × v(t), where × denotes the vector cross product. Its initial magnitude is H₀ = ‖q₀ × v₀‖₂. Its time derivative h′(t) is the specific torque:
 
-    h′(t) = q(t) × q″(t) = q(t) × F_ext(t, q(t)).
+    h′(t) = q(t) × q″(t) = q(t) × A_ext(t, q(t)).
 
 Mutual gravity contributes zero torque because it is parallel to q(t). Since Q = ‖q₀‖₂ + D bounds the separation, the specific torque has magnitude at most K = QE. Over time T, the angular momentum magnitude can decrease by at most KT. Thus ‖h(t)‖₂ ≥ H₀ − KT.
 
