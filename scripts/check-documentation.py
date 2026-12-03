@@ -62,7 +62,9 @@ if "previous Cartesian force coefficient" in json.dumps(meta, ensure_ascii=False
 
 if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
-for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R", "NanoDa and con-ron", "**Intended scientific audience.**"):
+for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R",
+               "NG₂(t)−NG₁(t)", "NG₁(t)=NG₂(t)=0",
+               "NanoDa and con-ron", "**Intended scientific audience.**"):
     if phrase not in meta.get("project", {}).get("description", ""):
         issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
 # The public scientific Main Result and the registry abstract must remain
