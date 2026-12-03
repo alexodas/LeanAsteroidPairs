@@ -11,7 +11,7 @@ import subprocess
 import sys
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
-    historical_run_links, verification_issues,
+    historical_run_links, verification_issues, main_result_rows, main_result_issues,
 )
 
 root = Path(__file__).resolve().parent.parent
@@ -48,8 +48,8 @@ if metadata_ids:
 original_proofs = [src for src in meta.get("sources", []) if src.get("type") == "original-proof"]
 if len(original_proofs) != 1:
     issues.append("formalization.yaml must cite exactly one selected original Lean proof")
-if "Newtonian Close-Approach Exclusion" not in meta.get("project", {}).get("name", ""):
-    issues.append("formalization.yaml needs the descriptive main theorem title")
+if not meta.get("project", {}).get("name", "").strip():
+    issues.append("formalization.yaml needs a descriptive selected theorem title")
 
 # Like the focused Palomar metadata of the reference project, publish only
 # the selected theorem in alignment, while preserving all historical results
@@ -59,7 +59,7 @@ public_rows = public_alignment.get("statements", [])
 selected_names = comparator.get("theorem_names", [])
 if [row.get("lean") for row in public_rows] != selected_names:
     issues.append("formalization.yaml alignment must contain exactly the selected Comparator theorem")
-if public_alignment.get("namespace") != "AsteroidPairs.RelativeModel":
+if len(selected_names) != 1 or public_alignment.get("namespace") != selected_names[0].rsplit(".", 1)[0]:
     issues.append("formalization.yaml alignment namespace must match the selected theorem")
 modules = {row.get("lean"): row.get("module") for row in results}
 for row in public_rows:
@@ -77,20 +77,17 @@ if "previous Cartesian force coefficient" in json.dumps(meta, ensure_ascii=False
 
 if len(meta.get("project", {}).get("description", "")) > 6000:
     issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
-for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R",
-               "NG₂(t)−NG₁(t)", "NG₁(t)=NG₂(t)=0",
-               "NanoDa and con-ron", "**Intended scientific audience.**"):
-    if phrase not in meta.get("project", {}).get("description", ""):
-        issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
-# The public scientific Main Result and the registry abstract must remain
-# verbatim synchronized; no CI run or SHA belongs in that summary.
-start, end = "<!-- MAIN_RESULT_DESCRIPTION_BEGIN -->", "<!-- MAIN_RESULT_DESCRIPTION_END -->"
-if readme.count(start) != 1 or readme.count(end) != 1:
-    issues.append("Main Result description delimiters missing or duplicated")
-else:
-    executive_summary = readme.split(start, 1)[1].split(end, 1)[0].strip()
-    if executive_summary != meta.get("project", {}).get("description", "").strip():
-        issues.append("Main Result and formalization.yaml project.description differ")
+# Keep the existing theorem-specific packaging requirements while R059 is selected.
+if selected_names == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]:
+    for phrase in ("(V₀+BT)T < D", "R(V₀+BT)+KT < H₀", "‖q(t)‖₂>R",
+                   "NG₂(t)−NG₁(t)", "NG₁(t)=NG₂(t)=0",
+                   "NanoDa and con-ron", "**Intended scientific audience.**"):
+        if phrase not in meta.get("project", {}).get("description", ""):
+            issues.append(f"formalization.yaml project.description missing theorem content: {phrase}")
+# The registry description belongs to the selected theorem, not all of §1.1.
+principal_results = main_result_rows(readme, issues)
+issues.extend(main_result_issues({}, principal_results, selected_names,
+    meta.get("project", {}).get("description", ""), {row["lean"] for row in results}))
 if re.search(r"\bR\d{3}\b", readme):
     issues.append("The scientific README must use a descriptive main theorem title, not an Rxxx identifier")
 for old_literal in ("Action #", "commit c5bf", "run 469"):
@@ -125,7 +122,7 @@ if re.search(r"(?m)^\s*[-*]?\s*\[ \]\s+", wip_page):
 if any(k in meta for k in ("research_program", "research_results", "research_roadmap")) or "verification" in meta.get("status", {}):
     issues.append("formalization.yaml contains nonstandard project ledger/verification fields")
 
-required_sections = ["## Table of contents", "## 1. Research overview and main result", "### 1.1. Newtonian close-approach exclusion", "#### 1.1.1. Visual summary", "## 7. References"]
+required_sections = ["## Table of contents", "## 1. Research overview and main results", "### 1.1. Main scientific results", "## 7. References"]
 verification_chapter = verification_page
 for section in ("### 4.2. Lean toolchain and build commands",
                 "### 4.3. Palomar and independent statement verification",
@@ -179,6 +176,15 @@ else:
     old_results = []
 
 issues.extend(mapping_issues(old_results, results))
+
+old_readme = previous_text("README.md")
+old_meta = previous_text("formalization.yaml")
+if old_readme is not None:
+    old_selected = [row["lean"] for row in json.loads(old_meta or "{}").get("alignment", {}).get("statements", [])]
+    previous_principal = main_result_rows(old_readme, issues, old_selected[0] if len(old_selected) == 1 else None)
+    issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
+        meta.get("project", {}).get("description", ""), {row["lean"] for row in results}))
+
 
 # Preserve actual completed individual checks, not pending selections.
 # The historical ledger is used only when migrating from a pre-Markdown parent.
@@ -243,7 +249,7 @@ if "Action #339" not in verification_page or "NanoDa and con-ron" not in verific
     issues.append("Verification chapter must retain R059 independent Comparator evidence")
 if "<!-- RESULT:" in readme or "<!-- ROADMAP:" in readme:
     issues.append("README must not duplicate historical result or roadmap markers")
-toc = readme.split("## Table of contents", 1)[-1].split("## 1. Research overview and main result", 1)[0]
+toc = readme.split("## Table of contents", 1)[-1].split("## 1. Research overview and main results", 1)[0]
 if "Appendix A" in toc or "results-catalogue.md" in toc:
     issues.append("The removed duplicate scientific appendix must not appear in the README table of contents")
 if "results-catalogue.md" in readme:
@@ -277,6 +283,12 @@ def github_heading_fragments(document):
 
 doc_pages = [root / "README.md", *sorted((root / "docs").glob("*.md"))]
 cached_headings = {}
+for name, row in principal_results.items():
+    heading = f"1.1.{row['number']}. {row['title']}"
+    fragments = github_heading_fragments('#### ' + heading)
+    if not any(f'[{heading}](#{fragment})' in toc for fragment in fragments):
+        issues.append(f"README TOC omits principal result: {name}")
+
 for doc_page in doc_pages:
     for raw_link in re.findall(r"\]\(([^)]+)\)", doc_page.read_text(encoding="utf-8")):
         if raw_link.startswith(("http:", "https:", "mailto:", "data:")):
