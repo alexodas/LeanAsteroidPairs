@@ -15,9 +15,9 @@ squared-norm identity, an upper bound of 2 on unit directions, and a
 radial equality witness. The factor 3 in the anticipated second derivative
 would give 6 after the bilinear and differentiation bridges are proved.
 
-This module does not yet identify the candidate tensor with the second
-Fréchet derivative, establish its full operator norm, or prove global
-tidal-tensor or differential-force stability.
+The subsequent development identifies the actual second Fréchet derivative
+and addresses its exact induced operator norm. Global tidal-tensor and
+differential-force stability are separate obligations.
 -/
 
 open scoped InnerProductSpace Topology
@@ -298,5 +298,173 @@ theorem physicalNewtonianAcceleration_secondFDeriv_full
           ⟪r, u⟫_ℝ * ((-15 * μ / ‖r‖ ^ 7) * ⟪r, v⟫_ℝ)) • r) := by
   rw [← physicalNewtonianAcceleration_secondFDeriv_eval μ r u v hr]
   exact physicalNewtonianAcceleration_fderiv_apply_fderiv μ r u v hr
+
+/-!
+## Sharp operator norm of the actual second derivative
+
+Use the normalized diagonal geometry, symmetry, bilinearity, and the
+Euclidean parallelogram identity. The norm on nested continuous linear
+maps is exactly the induced bilinear operator norm.
+-/
+
+/-- Normalization preserves a unit physical direction. -/
+theorem physicalUnitDirection_norm (r : PhysicalVec3) (hr : r ≠ 0) :
+    ‖‖r‖⁻¹ • r‖ = 1 := by
+  have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg r))]
+  exact inv_mul_cancel₀ hn
+
+/-- Identify the actual unit diagonal with the previously proved
+dimensionless geometric expression. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_diagonal
+    (μ : ℝ) (r u : PhysicalVec3) (hr : r ≠ 0) (hu : ‖u‖ = 1) :
+    let n := ‖r‖⁻¹ • r
+    let a := ⟪n, u⟫_ℝ
+    ((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) u) u =
+      (3 * μ / ‖r‖ ^ 4) • ((2 * a) • u + (1 - 5 * a ^ 2) • n) := by
+  dsimp only
+  rw [physicalNewtonianAcceleration_secondFDeriv_full μ r u u hr]
+  have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
+  apply PiLp.ext
+  intro i
+  simp only [real_inner_smul_left, real_inner_self_eq_norm_sq, hu, one_pow,
+    PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  field_simp [hn] <;> ring
+
+/-- The actual second derivative is symmetric in the two input
+directions, by its established explicit formula. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_symmetric
+    (μ : ℝ) (r u v : PhysicalVec3) (hr : r ≠ 0) :
+    ((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) u) v =
+    ((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) v) u := by
+  rw [physicalNewtonianAcceleration_secondFDeriv_full μ r v u hr,
+    physicalNewtonianAcceleration_secondFDeriv_full μ r u v hr]
+  rw [real_inner_comm v u]
+  apply PiLp.ext
+  intro i
+  simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- The unit diagonal of the actual second derivative has norm at most
+the sharp candidate coefficient 6μ/R⁴. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_diagonal_le
+    (μ : ℝ) (r u : PhysicalVec3) (hμ : 0 ≤ μ) (hr : r ≠ 0)
+    (hu : ‖u‖ = 1) :
+    ‖((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) u) u‖ ≤
+      6 * μ / ‖r‖ ^ 4 := by
+  rw [physicalNewtonianAcceleration_secondFDeriv_diagonal μ r u hr hu]
+  dsimp only
+  have hc : 0 ≤ 3 * μ / ‖r‖ ^ 4 := by positivity
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
+  calc
+    _ ≤ (3 * μ / ‖r‖ ^ 4) * 2 :=
+      mul_le_mul_of_nonneg_left
+        (newtonianSecondDiagonal_norm_le_two (‖r‖⁻¹ • r) u _
+          (physicalUnitDirection_norm r hr) hu rfl) hc
+    _ = _ := by ring
+
+/-- A symmetric continuous bilinear map on physical Euclidean space
+has its full nested operator norm bounded by a unit-diagonal bound.
+The proof uses homogeneity and polarization; there is no norm loss. -/
+theorem physicalSymmetricBilinear_opNorm_le_of_diagonal
+    (B : PhysicalVec3 →L[ℝ] (PhysicalVec3 →L[ℝ] PhysicalVec3))
+    (C : ℝ) (hC : 0 ≤ C)
+    (hsym : ∀ u v, B u v = B v u)
+    (hdiag : ∀ u, ‖u‖ = 1 → ‖B u u‖ ≤ C) :
+    ‖B‖ ≤ C := by
+  have hdiagAll : ∀ u : PhysicalVec3, ‖B u u‖ ≤ C * ‖u‖ ^ 2 := by
+    intro u
+    by_cases hu : u = 0
+    · simp [hu]
+    · have hnu : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
+      let n : PhysicalVec3 := ‖u‖⁻¹ • u
+      have hn : ‖n‖ = 1 := physicalUnitDirection_norm u hu
+      have hrepr : ‖u‖ • n = u := by
+        dsimp only [n]
+        rw [smul_smul, mul_inv_cancel₀ hnu, one_smul]
+      calc
+        ‖B u u‖ = ‖B (‖u‖ • n) (‖u‖ • n)‖ := by rw [hrepr]
+        _ = ‖u‖ ^ 2 * ‖B n n‖ := by
+          simp only [map_smul, ContinuousLinearMap.smul_apply, norm_smul,
+            Real.norm_eq_abs, abs_of_nonneg (norm_nonneg u)]
+          ring
+        _ ≤ ‖u‖ ^ 2 * C := mul_le_mul_of_nonneg_left (hdiag n hn) (sq_nonneg _)
+        _ = C * ‖u‖ ^ 2 := mul_comm _ _
+  have hunit : ∀ u v : PhysicalVec3, ‖u‖ = 1 → ‖v‖ = 1 →
+      ‖B u v‖ ≤ C := by
+    intro u v hu hv
+    have hp : B (u + v) (u + v) - B (u - v) (u - v) =
+        (4 : ℝ) • B u v := by
+      simp only [map_add, map_sub, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.sub_apply, hsym v u]
+      module
+    have hpar : ‖u + v‖ ^ 2 + ‖u - v‖ ^ 2 = 4 := by
+      rw [norm_add_sq_real, norm_sub_sq_real, hu, hv]
+      ring
+    have hh : 4 * ‖B u v‖ ≤ 4 * C := by
+      calc
+        4 * ‖B u v‖ = ‖B (u + v) (u + v) - B (u - v) (u - v)‖ := by
+          rw [hp, norm_smul]
+          norm_num [Real.norm_eq_abs]
+        _ ≤ ‖B (u + v) (u + v)‖ + ‖B (u - v) (u - v)‖ :=
+          norm_sub_le _ _
+        _ ≤ C * ‖u + v‖ ^ 2 + C * ‖u - v‖ ^ 2 :=
+          add_le_add (hdiagAll (u + v)) (hdiagAll (u - v))
+        _ = 4 * C := by rw [← mul_add, hpar, mul_comm]
+    linarith
+  apply ContinuousLinearMap.opNorm_le_of_unit_norm hC
+  intro u hu
+  apply ContinuousLinearMap.opNorm_le_of_unit_norm hC
+  intro v hv
+  exact hunit u v hu hv
+
+/-- The radial unit input attains the diagonal estimate of the actual
+second derivative, including the zero gravitational parameter case. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_radial_norm
+    (μ : ℝ) (r : PhysicalVec3) (hμ : 0 ≤ μ) (hr : r ≠ 0) :
+    let n := ‖r‖⁻¹ • r
+    ‖((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) n) n‖ =
+      6 * μ / ‖r‖ ^ 4 := by
+  dsimp only
+  let n : PhysicalVec3 := ‖r‖⁻¹ • r
+  have hn : ‖n‖ = 1 := physicalUnitDirection_norm r hr
+  have hc : 0 ≤ 3 * μ / ‖r‖ ^ 4 := by positivity
+  change ‖((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) n) n‖ = _
+  rw [physicalNewtonianAcceleration_secondFDeriv_diagonal μ r n hr hn]
+  dsimp only
+  change ‖(3 * μ / ‖r‖ ^ 4) •
+    ((2 * ⟪n, n⟫_ℝ) • n + (1 - 5 * ⟪n, n⟫_ℝ ^ 2) • n)‖ = _
+  rw [real_inner_self_eq_norm_sq, hn]
+  norm_num only [one_pow, mul_one]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc,
+    newtonianSecondDiagonal_norm_radial n hn]
+  ring
+
+/-- Exact induced Euclidean norm of the actual nested second Fréchet
+derivative at every nonsingular source-relative position. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_opNorm
+    (μ : ℝ) (r : PhysicalVec3) (hμ : 0 ≤ μ) (hr : r ≠ 0) :
+    ‖fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r‖ =
+      6 * μ / ‖r‖ ^ 4 := by
+  let B : PhysicalVec3 →L[ℝ] (PhysicalVec3 →L[ℝ] PhysicalVec3) :=
+    fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r
+  let C : ℝ := 6 * μ / ‖r‖ ^ 4
+  have hC : 0 ≤ C := by dsimp only [C]; positivity
+  have hsym : ∀ u v, B u v = B v u := by
+    intro u v
+    exact physicalNewtonianAcceleration_secondFDeriv_symmetric μ r u v hr
+  have hdiag : ∀ u, ‖u‖ = 1 → ‖B u u‖ ≤ C := by
+    intro u hu
+    exact physicalNewtonianAcceleration_secondFDeriv_diagonal_le μ r u hμ hr hu
+  change ‖B‖ = C
+  apply le_antisymm (physicalSymmetricBilinear_opNorm_le_of_diagonal B C hC hsym hdiag)
+  let n : PhysicalVec3 := ‖r‖⁻¹ • r
+  have hn : ‖n‖ = 1 := physicalUnitDirection_norm r hr
+  have hrad : ‖B n n‖ = C :=
+    physicalNewtonianAcceleration_secondFDeriv_radial_norm μ r hμ hr
+  calc
+    C = ‖B n n‖ := hrad.symm
+    _ ≤ ‖B n‖ := (B n).unit_le_opNorm hn.le
+    _ ≤ ‖B‖ := B.unit_le_opNorm hn.le
 
 end AsteroidPairs
