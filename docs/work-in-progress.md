@@ -8,7 +8,7 @@
 
 **Milestone:** [M002 — Certified gravitational bounds and dynamical response](research-roadmap.md#m002--certified-gravitational-bounds-and-dynamical-response).
 
-**Status:** Designated by the project lead on 4 December 2026. The exact second-derivative operator norm in source-relative coordinates has been verified (A.19 in §2.2.4). The explicit translation to an arbitrary source position and the global statements B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
+**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. Preparatory endpoint-geometry results for B are verified in §2.2.6. B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
 
 **Scientific question.** How strongly can a common displacement of two bodies relative to a gravitational source change their exact differential acceleration, and what is the least universal dimensionless coefficient for such a bound? Can the sharp spatial variation of the tidal tensor be controlled by clearance at the two evaluation points alone, even when their connecting segment passes through an excluded region?
 
@@ -197,8 +197,58 @@ Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_ra
 
     ‖D²g₀(r)‖ₒₚ = 6μ/R⁴.
 
-The norm here is that of the actual nested Fréchet derivative in three-dimensional real Euclidean space, not a norm of a separately defined tensor. This proves the sharp local norm calculation at every nonsingular source-relative position. The explicit spatial translation to an arbitrary source location is the remaining formal step for A as stated in §2.1.
+The norm here is that of the actual nested Fréchet derivative in three-dimensional real Euclidean space, not a norm of a separately defined tensor. This proves the sharp local norm calculation at every nonsingular source-relative position. The explicit spatial translation to an arbitrary source location is established in §2.2.5.
 
 Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 A.13–A.19 have been compiled with the pinned Lean and Mathlib versions; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The local norm equality alone does not imply B by a straight-segment mean-value argument because the exterior domain is nonconvex. B and C require separate proofs.
+
+#### 2.2.5. Exact local norm for an arbitrary fixed source
+
+Let z be a fixed source position and g(x) = g₀(x − z). The following results transfer the actual derivatives of the source-relative field to physical observation coordinates.
+
+**A.20 — Translation of the first derivative.** The derivative of the translated field is Dg(x) = Dg₀(x − z), because translation of its argument has identity derivative. The formal identity also holds for the totalized derivative at the singularity, without asserting differentiability there.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.21 — Translation of the second derivative.** Applying the same translation identity to the first-derivative function yields D²g(x) = D²g₀(x − z).
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.22 — Exact local norm at every nonsingular observation point.** For μ = GM ≥ 0 and x ≠ z, A.19 and A.21 give
+
+    ‖D²g(x)‖ₒₚ = 6μ/‖x − z‖₂⁴.
+
+Together with the radial witness in A.18 and translation identity A.21, this establishes component A of §2.1. The equality concerns the actual second Fréchet derivative, including the zero gravitational parameter case. No regularity is claimed at the source.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+#### 2.2.6. Endpoint geometry for global tidal stability
+
+Let R and S be two radial distances and n and m the corresponding unit directions. The comparison of tidal tensors must use endpoint clearance, not a derivative bound along an assumed safe straight segment.
+
+**B.1 — Radial-angular decomposition of squared distance.** For unit n and m and real scalars R and S,
+
+    ‖Rn − Sm‖₂² = (R − S)² + RS‖n − m‖₂².
+
+For positive radial distances this splits squared distance into nonnegative radial and angular terms, without any restriction on the angle.
+
+Formal declaration: `AsteroidPairs.physicalRadialDistance_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.2 — Angular comparison.** For unit n and m,
+
+    1 − ⟨n,m⟩² ≤ ‖n − m‖₂².
+
+The difference between the right and left sides is (1 − ⟨n,m⟩)². This covers parallel, antiparallel and intermediate directions.
+
+Formal declaration: `AsteroidPairs.physicalAngularFactor_le_chord_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.3 — Ordered radial coefficient comparison.** For μ ≥ 0 and 0 < d ≤ R ≤ S,
+
+    μ/R³ − μ/S³ ≤ (3μ/d⁴)(S − R).
+
+Factoring the difference gives (S − R) times the sum of μ/(R³S), μ/(R²S²) and μ/(RS³), each at most μ/d⁴. This is a purely endpoint-based scalar estimate.
+
+Formal declaration: `AsteroidPairs.newtonianInverseCube_sub_le_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+A.20–A.22 and B.1–B.3 are Lean-compiled intermediate results; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The remaining proof of B requires an operator estimate combining radial and angular changes without losing the coefficient 6, followed by its sharpness proof. C remains open.
