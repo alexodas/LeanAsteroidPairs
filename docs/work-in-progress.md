@@ -84,3 +84,33 @@ Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_le_two` · [sour
 Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. This formula remains to be verified. The bound 2 and its radial witness would then give the candidate coefficient 6 on diagonal unit inputs for positive μ. To obtain the full operator norm in A, the actual derivative must be identified, and the bound extended rigorously to two independently chosen unit inputs using symmetry, polarization and the parallelogram identity (or an equivalent norm-faithful argument). The present results do not prove A in full, B, C or any astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
+
+#### 2.2.2. Exact first Fréchet derivative in physical Euclidean space
+
+The next verified step identifies the tidal derivative of the actual physical field, without a change of norm or an assumption equating it with a candidate tensor. Let r = x − z be the source-relative position vector, with r ≠ 0, let R = ‖r‖₂ be its positive length, and let u be an arbitrary vector in physical three-dimensional Euclidean space. Here R is a local radial-distance notation, not an encounter radius. The scalar μ is the source gravitational parameter (μ = μₛ in §2.1); the analytic identities hold for any real μ, including zero, though the physical parameter is nonnegative.
+
+**A.5 — Derivative of the Euclidean norm.** Define N(r) = ‖r‖₂. At every nonzero r its Fréchet derivative is the continuous linear functional
+
+    DN(r)[u] = ⟨r,u⟩ / R.
+
+Here ⟨·,·⟩ denotes the real Euclidean inner product. The proof differentiates the squared norm and composes with the square-root derivative at the positive squared radius. This is a derivative in the physical Euclidean norm, not the Cartesian supremum norm.
+
+Formal declaration: `AsteroidPairs.physicalNorm_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.6 — Derivative of the inverse-cube radial coefficient.** Define c(r) = −μ/R³, the scalar coefficient multiplying the position in g₀(r) = c(r)r. The exact Fréchet derivative satisfies
+
+    Dc(r)[u] = (3μ/R⁵)⟨r,u⟩.
+
+This follows from A.5 and the scalar quotient and chain rules away from the zero radius.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianRadialCoefficient_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.7 — Actual Newtonian tidal derivative.** Applying the scalar-vector product rule to g₀ gives, for every nonzero r and arbitrary u,
+
+    Dg₀(r)[u] = −(μ/R³)u + (3μ/R⁵)⟨r,u⟩r.
+
+Equivalently, writing n = r/R for the unit radial vector, the expression is (μ/R³)(3⟨n,u⟩n − u). This latter expression describes the radial and transverse structure of the same operator; the formal declaration establishes the preceding formula directly for the actual Fréchet derivative in physical Euclidean space. It supplies the analytic foundation for differentiating the tidal operator in A and for the global comparison of tidal operators in B. For a fixed source z, the derivative of the spatial translation x ↦ x − z is the identity; §2.1 retains the general source-centered statement.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The next mathematical obligation is to differentiate the actual tidal operator, establish the second-derivative expression on arbitrary inputs and identify its unit diagonal with A.2–A.4. The full second-derivative norm, its global two-point counterpart and the finite differential-displacement inequality remain open.
