@@ -624,7 +624,7 @@ theorem physicalUnitGram_le
   have habs := abs_real_inner_le_norm M W
   have hsq : |⟪M, W⟫_ℝ| ^ 2 ≤ (‖M‖ * ‖W‖) ^ 2 := by
     have hprod := mul_nonneg (sub_nonneg.mpr habs)
-      (add_nonneg (mul_nonneg (norm_nonneg M) (norm_nonneg W)) (abs_nonneg _))
+      (add_nonneg (mul_nonneg (norm_nonneg M) (norm_nonneg W)) (abs_nonneg ⟪M, W⟫_ℝ))
     nlinarith only [hprod]
   rw [sq_abs, mul_pow, hinner, hM, hW] at hsq
   change p ^ 2 + q ^ 2 - 2 * c * p * q ≤ 1 - c ^ 2
@@ -655,9 +655,9 @@ theorem physicalWeightedReflection_norm_sq_le
       b • ((2 * ⟪m, w⟫_ℝ) • m - w)‖ ^ 2 ≤
       (a - b) ^ 2 + 4 * a * b * (1 - ⟪n, m⟫_ℝ ^ 2) := by
   rw [physicalWeightedReflection_norm_sq a b n m w hn hm hw]
-  exact add_le_add_left
+  exact add_le_add (le_refl ((a - b) ^ 2))
     (mul_le_mul_of_nonneg_left (physicalUnitGram_le n m w hn hm hw)
-      (by positivity : 0 ≤ 4 * a * b)) _
+      (by positivity : 0 ≤ 4 * a * b))
 
 /-- Algebraic decomposition of the weighted tidal difference into
 a weighted reflection difference and a scalar identity term. -/
