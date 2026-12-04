@@ -8,7 +8,7 @@
 
 **Milestone:** [M002 — Certified gravitational bounds and dynamical response](research-roadmap.md#m002--certified-gravitational-bounds-and-dynamical-response).
 
-**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. The endpoint-only global upper bound in B is verified (B.14 in §2.2.8). Its universal optimality and statement C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
+**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. Component B is verified in full (B.14 in §2.2.8 and B.19 in §2.2.9), including endpoint-only clearance and universal optimality for every positive source parameter and clearance. Statement C remains a proof objective; no complete A–B–C theorem or numerical application has yet been verified.
 
 **Scientific question.** How strongly can a common displacement of two bodies relative to a gravitational source change their exact differential acceleration, and what is the least universal dimensionless coefficient for such a bound? Can the sharp spatial variation of the tidal tensor be controlled by clearance at the two evaluation points alone, even when their connecting segment passes through an excluded region?
 
@@ -349,4 +349,48 @@ This is the global upper-bound statement of B, with exactly the proposed endpoin
 
 Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-B.9–B.14 compiled successfully in Lean; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The optimality of the constant for positive μ and d remains to be verified, as does C.
+B.9–B.14 compiled successfully in Lean; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The optimality of the constant is established in §2.2.9. Statement C remains open.
+
+#### 2.2.9. Universal optimality of the global tidal coefficient
+
+Let μ > 0 and d > 0. Radial points alone suffice to disprove every proposed coefficient C < 6. The proof uses a lower bound for the radial divided difference and continuity, without requiring an operator-valued limit theorem.
+
+**B.15 — Actual radial tidal action.** For a Euclidean unit vector n and R > 0,
+
+    Dg₀(Rn)[n] = (2μ/R³)n.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.16 — Radial operator lower bound.** For 0 < R ≤ S and μ ≥ 0,
+
+    ‖Dg₀(Rn) − Dg₀(Sn)‖ₒₚ ≥ 2μ/R³ − 2μ/S³.
+
+The norm of the difference applied to n is the nonnegative scalar on the right.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.17 — Radial scalar lower bound.** Under the same scalar hypotheses,
+
+    2μ/R³ − 2μ/S³ ≥ (6μ/S⁴)(S − R).
+
+After factoring S − R, each of the three positive denominator products is at most S⁴. Combined with B.3, this squeezes the divided difference to 6μ/R⁴ as S decreases to R.
+
+Formal declaration: `AsteroidPairs.newtonianInverseCube_sub_ge_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.18 — Strict gap outside the boundary.** For any real C < 6, continuity of S ↦ 6μ/S⁴ at d gives an S > d with
+
+    Cμ/d⁴ < 6μ/S⁴.
+
+The argument selects a positive increment within a continuity neighborhood; it does not depend on floating-point approximations.
+
+Formal declaration: `AsteroidPairs.newtonianInverseFourth_exists_radius` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.19 — Universal optimality at any fixed source.** For every μ > 0, d > 0, C < 6 and fixed z, there are distinct points x,y at distances at least d from z such that
+
+    (Cμ/d⁴)‖x − y‖₂ < ‖Dg(x) − Dg(y)‖ₒₚ.
+
+Use x = z + dn and y = z + Sn, with S chosen by B.18. The separation is S − d > 0. B.16 and B.17 give the strict counterexample. Together B.14 and B.19 establish the least universal coefficient 6 for the stated endpoint-only domain. When μ = 0 the field is identically zero, so positive μ is required for the nontrivial optimality assertion.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_sharp` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+B.15–B.19 compiled successfully in Lean; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. A and B are now fully verified as intermediate statements; the common-displacement estimate C and its optimality remain open.
