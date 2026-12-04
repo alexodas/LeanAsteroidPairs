@@ -8,7 +8,7 @@
 
 **Milestone:** [M002 — Certified gravitational bounds and dynamical response](research-roadmap.md#m002--certified-gravitational-bounds-and-dynamical-response).
 
-**Status:** Designated by the project lead on 4 December 2026. The three main statements below remain proposed proof objectives. The first formally verified preparatory results are recorded in §2.2; no complete A–B–C theorem or numerical application has yet been verified.
+**Status:** Designated by the project lead on 4 December 2026. The exact second-derivative operator norm in source-relative coordinates has been verified (A.19 in §2.2.4). The explicit translation to an arbitrary source position and the global statements B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
 
 **Scientific question.** How strongly can a common displacement of two bodies relative to a gravitational source change their exact differential acceleration, and what is the least universal dimensionless coefficient for such a bound? Can the sharp spatial variation of the tidal tensor be controlled by clearance at the two evaluation points alone, even when their connecting segment passes through an excluded region?
 
@@ -83,7 +83,7 @@ Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_le_two` · [sour
 
 Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. This formula remains to be verified. The bound 2 and its radial witness would then give the candidate coefficient 6 on diagonal unit inputs for positive μ. To obtain the full operator norm in A, the actual derivative (now identified in §2.2.3) must be connected to the normalized diagonal formula, and the bound extended rigorously to two independently chosen unit inputs using symmetry, polarization and the parallelogram identity (or an equivalent norm-faithful argument). The present results do not prove A in full, B, C or any astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
+**Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. The identification and extension to the full operator norm have subsequently been proved in §2.2.4, using symmetry, polarization and the parallelogram identity. These results do not by themselves establish B, C or an astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
 
 #### 2.2.2. Exact first Fréchet derivative in physical Euclidean space
 
@@ -113,7 +113,7 @@ Equivalently, writing n = r/R for the unit radial vector, the expression is (μ/
 
 Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The actual tidal operator has subsequently been differentiated on arbitrary inputs in §2.2.3. The next mathematical obligation is to identify its unit diagonal with A.2–A.4. The full second-derivative norm, its global two-point counterpart and the finite differential-displacement inequality remain open.
+**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The actual tidal operator has subsequently been differentiated on arbitrary inputs in §2.2.3. The unit-diagonal identification and full second-derivative norm are established in §2.2.4; the global two-point and finite differential-displacement estimates remain open.
 
 #### 2.2.3. Exact second Fréchet derivative in physical Euclidean space
 
@@ -155,4 +155,50 @@ The displayed grouped form is the algebraic rearrangement of the expression in A
 
 Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Remaining scope.** The second derivative has now been identified. For n = r/R and ‖u‖₂ = 1, the diagonal formula should reduce to (3μ/R⁴)H(n,u) from A.2. The remaining proof of A must formally connect these expressions, establish the symmetry needed for polarization (or use an equivalent bilinear argument), extend the sharp bound from the diagonal to arbitrary inputs and show radial attainment in the actual operator norm. A.8–A.12 have compiled in Lean, but are not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). No full operator norm equality, global tensor stability, differential-force stability or astronomical certificate is yet established.
+**Remaining scope.** The second derivative has now been identified. For n = r/R and ‖u‖₂ = 1, the diagonal formula should reduce to (3μ/R⁴)H(n,u) from A.2. These steps have now been verified in §2.2.4, giving the full sharp operator norm in source-relative coordinates. A.8–A.12 have compiled in Lean, but are not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). The global tensor stability, differential-force stability and astronomical certification remain open.
+
+#### 2.2.4. Exact induced Euclidean norm of the second derivative
+
+Let r ≠ 0, R = ‖r‖₂, μ ≥ 0, and let B = D²g₀(r) denote the actual second Fréchet derivative, represented as a continuous linear map into continuous linear maps. Its nested operator norm is the induced bilinear norm on independently chosen unit inputs. The following declarations complete the sharp norm calculation in source-relative coordinates.
+
+**A.13 — Unit radial direction.** The normalized vector n = r/R satisfies ‖n‖₂ = 1 for every nonzero r.
+
+Formal declaration: `AsteroidPairs.physicalUnitDirection_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.14 — Actual diagonal formula.** For a unit vector u and a = ⟨n,u⟩, substitution of A.12 gives
+
+    B[u,u] = (3μ/R⁴)(2au + (1 − 5a²)n).
+
+This identifies the dimensionless expression of A.2 with the actual derivative.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.15 — Symmetry.** The actual second derivative satisfies B[u,v] = B[v,u] for arbitrary u and v, by the explicit formula A.12.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_symmetric` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.16 — Unit-diagonal bound.** Combining A.3 and A.14 yields ‖B[u,u]‖₂ ≤ 6μ/R⁴ whenever ‖u‖₂ = 1.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.17 — From a diagonal bound to the full operator norm.** For any symmetric continuous bilinear map T from two physical Euclidean inputs to a physical Euclidean output, suppose C ≥ 0 bounds ‖T[u,u]‖₂ for every unit u. Homogeneity gives ‖T[w,w]‖₂ ≤ C‖w‖₂² for every w, including zero. Polarization gives
+
+    4T[u,v] = T[u+v,u+v] − T[u−v,u−v].
+
+For unit u and v, the Euclidean parallelogram identity gives ‖u+v‖₂² + ‖u−v‖₂² = 4. The triangle inequality and the homogeneous diagonal estimate therefore give ‖T[u,v]‖₂ ≤ C. Applying the continuous linear operator-norm bound to each input yields ‖T‖ₒₚ ≤ C. This argument introduces no additional numerical factor.
+
+Formal declaration: `AsteroidPairs.physicalSymmetricBilinear_opNorm_le_of_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.18 — Actual radial attainment.** For the unit radial vector n, A.14 gives B[n,n] = −(6μ/R⁴)n, so its Euclidean norm is exactly 6μ/R⁴. The Lean declaration verifies the norm equality, including μ = 0.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_radial_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.19 — Exact operator norm.** A.15–A.17 imply the upper bound; A.18 supplies a unit-input lower bound of the same value. Thus
+
+    ‖D²g₀(r)‖ₒₚ = 6μ/R⁴.
+
+The norm here is that of the actual nested Fréchet derivative in three-dimensional real Euclidean space, not a norm of a separately defined tensor. This proves the sharp local norm calculation at every nonsingular source-relative position. The explicit spatial translation to an arbitrary source location is the remaining formal step for A as stated in §2.1.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+A.13–A.19 have been compiled with the pinned Lean and Mathlib versions; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The local norm equality alone does not imply B by a straight-segment mean-value argument because the exterior domain is nonconvex. B and C require separate proofs.
