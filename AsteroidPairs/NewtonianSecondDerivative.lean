@@ -353,7 +353,6 @@ theorem physicalNewtonianAcceleration_secondFDeriv_diagonal_le
     ‖((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) u) u‖ ≤
       6 * μ / ‖r‖ ^ 4 := by
   rw [physicalNewtonianAcceleration_secondFDeriv_diagonal μ r u hr hu]
-  dsimp only
   have hc : 0 ≤ 3 * μ / ‖r‖ ^ 4 := by positivity
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
   calc
@@ -431,7 +430,6 @@ theorem physicalNewtonianAcceleration_secondFDeriv_radial_norm
   have hc : 0 ≤ 3 * μ / ‖r‖ ^ 4 := by positivity
   change ‖((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) n) n‖ = _
   rw [physicalNewtonianAcceleration_secondFDeriv_diagonal μ r n hr hn]
-  dsimp only
   change ‖(3 * μ / ‖r‖ ^ 4) •
     ((2 * ⟪n, n⟫_ℝ) • n + (1 - 5 * ⟪n, n⟫_ℝ ^ 2) • n)‖ = _
   rw [real_inner_self_eq_norm_sq, hn]
@@ -464,7 +462,7 @@ theorem physicalNewtonianAcceleration_secondFDeriv_opNorm
     physicalNewtonianAcceleration_secondFDeriv_radial_norm μ r hμ hr
   calc
     C = ‖B n n‖ := hrad.symm
-    _ ≤ ‖B n‖ := (B n).unit_le_opNorm hn.le
-    _ ≤ ‖B‖ := B.unit_le_opNorm hn.le
+    _ ≤ ‖B n‖ := (B n).unit_le_opNorm n hn.le
+    _ ≤ ‖B‖ := B.unit_le_opNorm n hn.le
 
 end AsteroidPairs
