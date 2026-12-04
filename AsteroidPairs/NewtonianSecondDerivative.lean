@@ -566,4 +566,109 @@ theorem newtonianInverseCube_sub_le_of_le
   rw [hfactor, mul_comm (3 * μ / d ^ 4) (S - R)]
   exact mul_le_mul_of_nonneg_left hsum (sub_nonneg.mpr hRS)
 
+/-!
+## Weighted reflection geometry
+
+The tidal operator is a linear combination of a radial reflection
+and the identity. Estimating the weighted difference of reflections
+through a Gram inequality avoids diagonalization and covers collinear
+directions without a separate basis construction.
+-/
+
+/-- Actual first derivative in normalized radial coordinates. -/
+theorem physicalNewtonianAcceleration_fderiv_unitRadial
+    (μ : ℝ) (r w : PhysicalVec3) (hr : r ≠ 0) :
+    let n := ‖r‖⁻¹ • r
+    (fderiv ℝ (physicalNewtonianAcceleration μ) r) w =
+      (μ / ‖r‖ ^ 3) • ((3 * ⟪n, w⟫_ℝ) • n - w) := by
+  dsimp only
+  rw [physicalNewtonianAcceleration_fderiv_full μ r w hr]
+  have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
+  apply PiLp.ext
+  intro i
+  simp only [real_inner_smul_left, PiLp.add_apply, PiLp.sub_apply,
+    PiLp.smul_apply, smul_eq_mul]
+  field_simp [hn] <;> ring
+
+/-- Three-unit-vector Gram inequality, derived by projecting away
+the first direction and applying Cauchy--Schwarz to the residuals.
+It applies unchanged to parallel and antiparallel unit directions. -/
+theorem physicalUnitGram_le
+    (n m w : PhysicalVec3) (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) (hw : ‖w‖ = 1) :
+    ⟪n, w⟫_ℝ ^ 2 + ⟪m, w⟫_ℝ ^ 2 -
+      2 * ⟪n, m⟫_ℝ * ⟪n, w⟫_ℝ * ⟪m, w⟫_ℝ ≤
+      1 - ⟪n, m⟫_ℝ ^ 2 := by
+  let c : ℝ := ⟪n, m⟫_ℝ
+  let p : ℝ := ⟪n, w⟫_ℝ
+  let q : ℝ := ⟪m, w⟫_ℝ
+  let M : PhysicalVec3 := m - c • n
+  let W : PhysicalVec3 := w - p • n
+  have hM : ‖M‖ ^ 2 = 1 - c ^ 2 := by
+    dsimp only [M, c]
+    rw [norm_sub_sq_real]
+    simp only [hm, hn, one_pow, norm_smul, Real.norm_eq_abs,
+      mul_one, sq_abs, real_inner_smul_right, real_inner_comm m n]
+    ring
+  have hW : ‖W‖ ^ 2 = 1 - p ^ 2 := by
+    dsimp only [W, p]
+    rw [norm_sub_sq_real]
+    simp only [hw, hn, one_pow, norm_smul, Real.norm_eq_abs,
+      mul_one, sq_abs, real_inner_smul_right, real_inner_comm w n]
+    ring
+  have hinner : ⟪M, W⟫_ℝ = q - c * p := by
+    dsimp only [M, W, c, p, q]
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left,
+      real_inner_smul_right, real_inner_self_eq_norm_sq, hn, one_pow,
+      real_inner_comm m n]
+    ring
+  have habs := abs_real_inner_le_norm M W
+  have hsq : |⟪M, W⟫_ℝ| ^ 2 ≤ (‖M‖ * ‖W‖) ^ 2 := by
+    have hprod := mul_nonneg (sub_nonneg.mpr habs)
+      (add_nonneg (mul_nonneg (norm_nonneg M) (norm_nonneg W)) (abs_nonneg _))
+    nlinarith only [hprod]
+  rw [sq_abs, mul_pow, hinner, hM, hW] at hsq
+  change p ^ 2 + q ^ 2 - 2 * c * p * q ≤ 1 - c ^ 2
+  nlinarith only [hsq]
+
+/-- Exact squared norm of the weighted difference of radial
+reflections applied to a unit vector. No spectral assumption is used. -/
+theorem physicalWeightedReflection_norm_sq
+    (a b : ℝ) (n m w : PhysicalVec3)
+    (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) (hw : ‖w‖ = 1) :
+    ‖a • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((2 * ⟪m, w⟫_ℝ) • m - w)‖ ^ 2 =
+      (a - b) ^ 2 + 4 * a * b *
+        (⟪n, w⟫_ℝ ^ 2 + ⟪m, w⟫_ℝ ^ 2 -
+          2 * ⟪n, m⟫_ℝ * ⟪n, w⟫_ℝ * ⟪m, w⟫_ℝ) := by
+  simp only [norm_sub_sq_real, norm_smul, Real.norm_eq_abs, mul_pow,
+    sq_abs, hn, hm, hw, one_pow, mul_one, inner_sub_left, inner_sub_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq,
+    real_inner_comm w n, real_inner_comm w m]
+  ring
+
+/-- Sharp radial-angular upper estimate for the weighted reflection
+difference, valid for every unit input and nonnegative weights. -/
+theorem physicalWeightedReflection_norm_sq_le
+    (a b : ℝ) (n m w : PhysicalVec3) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) (hw : ‖w‖ = 1) :
+    ‖a • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((2 * ⟪m, w⟫_ℝ) • m - w)‖ ^ 2 ≤
+      (a - b) ^ 2 + 4 * a * b * (1 - ⟪n, m⟫_ℝ ^ 2) := by
+  rw [physicalWeightedReflection_norm_sq a b n m w hn hm hw]
+  exact add_le_add_left
+    (mul_le_mul_of_nonneg_left (physicalUnitGram_le n m w hn hm hw)
+      (by positivity : 0 ≤ 4 * a * b)) _
+
+/-- Algebraic decomposition of the weighted tidal difference into
+a weighted reflection difference and a scalar identity term. -/
+theorem physicalWeightedTidal_sub_eq
+    (a b : ℝ) (n m w : PhysicalVec3) :
+    a • ((3 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((3 * ⟪m, w⟫_ℝ) • m - w) =
+    (3 / 2 : ℝ) •
+      (a • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+        b • ((2 * ⟪m, w⟫_ℝ) • m - w)) +
+      ((a - b) / 2) • w := by
+  module
+
 end AsteroidPairs
