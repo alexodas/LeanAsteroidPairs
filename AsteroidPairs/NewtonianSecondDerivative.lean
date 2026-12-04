@@ -880,4 +880,164 @@ theorem physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le
   rw [heq] at h
   exact h
 
+/-!
+## Optimality of the global tidal coefficient
+
+Radial endpoints just outside the clearance boundary suffice. The
+lower estimate uses factorization and continuity of the inverse
+fourth power, rather than a limit of operator-valued difference
+quotients.
+-/
+
+/-- The tidal derivative evaluated radially along a positive ray. -/
+theorem physicalNewtonianAcceleration_fderiv_radial
+    (μ R : ℝ) (n : PhysicalVec3) (hR : 0 < R) (hn : ‖n‖ = 1) :
+    (fderiv ℝ (physicalNewtonianAcceleration μ) (R • n)) n =
+      (2 * μ / R ^ 3) • n := by
+  have hnorm : ‖R • n‖ = R := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR, hn, mul_one]
+  have hne : R • n ≠ 0 := norm_ne_zero_iff.mp (by rw [hnorm]; exact ne_of_gt hR)
+  have hdir : ‖R • n‖⁻¹ • (R • n) = n := by
+    rw [hnorm, smul_smul, inv_mul_cancel₀ (ne_of_gt hR), one_smul]
+  rw [physicalNewtonianAcceleration_fderiv_unitRadial μ (R • n) n hne]
+  rw [hdir, hnorm, real_inner_self_eq_norm_sq, hn]
+  simp only [one_pow, mul_one]
+  module
+
+/-- A lower estimate for the actual radial tidal difference on
+two positive ordered radii. -/
+theorem physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge
+    (μ R S : ℝ) (n : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hR : 0 < R) (hRS : R ≤ S) (hn : ‖n‖ = 1) :
+    2 * μ / R ^ 3 - 2 * μ / S ^ 3 ≤
+      ‖fderiv ℝ (physicalNewtonianAcceleration μ) (R • n) -
+        fderiv ℝ (physicalNewtonianAcceleration μ) (S • n)‖ := by
+  have hS : 0 < S := lt_of_lt_of_le hR hRS
+  let B : PhysicalVec3 →L[ℝ] PhysicalVec3 :=
+    fderiv ℝ (physicalNewtonianAcceleration μ) (R • n) -
+      fderiv ℝ (physicalNewtonianAcceleration μ) (S • n)
+  have hc : 0 ≤ 2 * μ / R ^ 3 - 2 * μ / S ^ 3 := by
+    apply sub_nonneg.mpr
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by gcongr)
+  have heval : B n = (2 * μ / R ^ 3 - 2 * μ / S ^ 3) • n := by
+    dsimp only [B]
+    rw [ContinuousLinearMap.sub_apply,
+      physicalNewtonianAcceleration_fderiv_radial μ R n hR hn,
+      physicalNewtonianAcceleration_fderiv_radial μ S n hS hn, ← sub_smul]
+  change 2 * μ / R ^ 3 - 2 * μ / S ^ 3 ≤ ‖B‖
+  calc
+    _ = ‖B n‖ := by rw [heval, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc,
+      hn, mul_one]
+    _ ≤ ‖B‖ := B.unit_le_opNorm n hn.le
+
+/-- Lower bound for the radial inverse-cube difference. Together
+with B.3 this sandwiches the radial divided difference as the two
+radii coalesce. -/
+theorem newtonianInverseCube_sub_ge_of_le
+    (μ R S : ℝ) (hμ : 0 ≤ μ) (hR : 0 < R) (hRS : R ≤ S) :
+    (6 * μ / S ^ 4) * (S - R) ≤
+      2 * μ / R ^ 3 - 2 * μ / S ^ 3 := by
+  have hS : 0 < S := lt_of_lt_of_le hR hRS
+  have hfactor : 2 * μ / R ^ 3 - 2 * μ / S ^ 3 =
+      (S - R) * (2 * μ / (R ^ 3 * S) + 2 * μ / (R ^ 2 * S ^ 2) +
+        2 * μ / (R * S ^ 3)) := by
+    field_simp [ne_of_gt hR, ne_of_gt hS] <;> ring
+  have h1 : R ^ 3 * S ≤ S ^ 4 := by
+    calc
+      R ^ 3 * S ≤ S ^ 3 * S := by gcongr
+      _ = S ^ 4 := by ring
+  have h2 : R ^ 2 * S ^ 2 ≤ S ^ 4 := by
+    calc
+      R ^ 2 * S ^ 2 ≤ S ^ 2 * S ^ 2 := by gcongr
+      _ = S ^ 4 := by ring
+  have h3 : R * S ^ 3 ≤ S ^ 4 := by
+    calc
+      R * S ^ 3 ≤ S * S ^ 3 := by gcongr
+      _ = S ^ 4 := by ring
+  have hsum : 6 * μ / S ^ 4 ≤
+      2 * μ / (R ^ 3 * S) + 2 * μ / (R ^ 2 * S ^ 2) +
+        2 * μ / (R * S ^ 3) := by
+    have hm : 0 ≤ 2 * μ := by positivity
+    have ha := div_le_div_of_nonneg_left hm (by positivity : 0 < R ^ 3 * S) h1
+    have hb := div_le_div_of_nonneg_left hm (by positivity : 0 < R ^ 2 * S ^ 2) h2
+    have hc := div_le_div_of_nonneg_left hm (by positivity : 0 < R * S ^ 3) h3
+    have heq : 6 * μ / S ^ 4 = 3 * (2 * μ / S ^ 4) := by ring
+    rw [heq]
+    linarith
+  rw [hfactor, mul_comm (6 * μ / S ^ 4) (S - R)]
+  exact mul_le_mul_of_nonneg_left hsum (sub_nonneg.mpr hRS)
+
+/-- For every coefficient strictly below six, a positive radius
+strictly outside the clearance boundary preserves the strict gap. -/
+theorem newtonianInverseFourth_exists_radius
+    (μ d C : ℝ) (hμ : 0 < μ) (hd : 0 < d) (hC : C < 6) :
+    ∃ S : ℝ, d < S ∧ C * μ / d ^ 4 < 6 * μ / S ^ 4 := by
+  have hgap : C * μ / d ^ 4 < 6 * μ / d ^ 4 :=
+    div_lt_div_of_pos_right (mul_lt_mul_of_pos_right hC hμ) (pow_pos hd 4)
+  have hcont : ContinuousAt (fun t : ℝ => 6 * μ / t ^ 4) d := by
+    apply ContinuousAt.div
+    · exact continuousAt_const
+    · exact continuousAt_id.pow 4
+    · exact pow_ne_zero 4 (ne_of_gt hd)
+  obtain ⟨ε, hε, hclose⟩ := Metric.continuousAt_iff.mp hcont
+    (6 * μ / d ^ 4 - C * μ / d ^ 4) (sub_pos.mpr hgap)
+  let S : ℝ := d + ε / 2
+  have hds : d < S := by dsimp only [S]; linarith
+  have hdist : dist S d < ε := by
+    rw [Real.dist_eq, abs_of_pos (sub_pos.mpr hds)]
+    dsimp only [S]
+    linarith
+  have hnear := hclose hdist
+  change dist (6 * μ / S ^ 4) (6 * μ / d ^ 4) <
+    6 * μ / d ^ 4 - C * μ / d ^ 4 at hnear
+  rw [Real.dist_eq] at hnear
+  have hl := (abs_lt.mp hnear).1
+  exact ⟨S, hds, by linarith⟩
+
+/-- Every smaller coefficient fails for a radial pair, for each
+positive source parameter and clearance and each fixed source. -/
+theorem physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_sharp
+    (μ d C : ℝ) (z : PhysicalVec3) (hμ : 0 < μ) (hd : 0 < d) (hC : C < 6) :
+    ∃ x y : PhysicalVec3, x ≠ y ∧
+      d ≤ ‖x - z‖ ∧ d ≤ ‖y - z‖ ∧
+      (C * μ / d ^ 4) * ‖x - y‖ <
+        ‖fderiv ℝ (fun w : PhysicalVec3 => physicalNewtonianAcceleration μ (w - z)) x -
+          fderiv ℝ (fun w : PhysicalVec3 => physicalNewtonianAcceleration μ (w - z)) y‖ := by
+  obtain ⟨v, hv⟩ := exists_ne (0 : PhysicalVec3)
+  let n : PhysicalVec3 := ‖v‖⁻¹ • v
+  have hn : ‖n‖ = 1 := physicalUnitDirection_norm v hv
+  obtain ⟨S, hds, hcoeff⟩ := newtonianInverseFourth_exists_radius μ d C hμ hd hC
+  have hS : 0 < S := hd.trans hds
+  let x : PhysicalVec3 := z + d • n
+  let y : PhysicalVec3 := z + S • n
+  have hx : x - z = d • n := by dsimp only [x]; abel
+  have hy : y - z = S • n := by dsimp only [y]; abel
+  have hxnorm : ‖x - z‖ = d := by
+    rw [hx, norm_smul, Real.norm_eq_abs, abs_of_pos hd, hn, mul_one]
+  have hynorm : ‖y - z‖ = S := by
+    rw [hy, norm_smul, Real.norm_eq_abs, abs_of_pos hS, hn, mul_one]
+  have hxy : x - y = (d - S) • n := by
+    rw [sub_smul]
+    dsimp only [x, y]
+    abel
+  have hdxy : ‖x - y‖ = S - d := by
+    rw [hxy, norm_smul, Real.norm_eq_abs, abs_sub_comm d S,
+      abs_of_pos (sub_pos.mpr hds), hn, mul_one]
+  have hne : x ≠ y := by
+    intro heq
+    have hzero : ‖x - y‖ = 0 := by rw [heq, sub_self, norm_zero]
+    linarith
+  refine ⟨x, y, hne, hxnorm.ge, ?_, ?_⟩
+  · rw [hynorm]
+    exact hds.le
+  rw [hdxy, physicalNewtonianAcceleration_translated_fderiv μ z x,
+    physicalNewtonianAcceleration_translated_fderiv μ z y, hx, hy]
+  calc
+    _ < (6 * μ / S ^ 4) * (S - d) :=
+      mul_lt_mul_of_pos_right hcoeff (sub_pos.mpr hds)
+    _ ≤ 2 * μ / d ^ 3 - 2 * μ / S ^ 3 :=
+      newtonianInverseCube_sub_ge_of_le μ d S hμ.le hd hds.le
+    _ ≤ _ := physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge μ d S n
+      hμ.le hd hds.le hn
+
 end AsteroidPairs
