@@ -1185,4 +1185,173 @@ theorem physicalNewtonianAcceleration_translated_commonDisplacement_le
   rw [h₁, h₂, h₃] at h
   exact h
 
+/-!
+## Universal optimality of the common-displacement coefficient
+
+Take the original pair at radii d and d+h on a single ray, and
+translate it radially by h. Both pair segments are safe. The
+positive inverse-square second difference has a rational lower
+bound with the coefficient 6 at the outer radius d+2h.
+-/
+
+/-- Actual Newtonian acceleration on a positive radial ray. -/
+theorem physicalNewtonianAcceleration_radial
+    (μ R : ℝ) (n : PhysicalVec3) (hR : 0 < R) (hn : ‖n‖ = 1) :
+    physicalNewtonianAcceleration μ (R • n) = (-(μ / R ^ 2)) • n := by
+  have hc : -(μ) / R ^ 3 * R = -(μ / R ^ 2) := by
+    field_simp [ne_of_gt hR] <;> ring
+  rw [physicalNewtonianAcceleration_eq_smul, norm_smul, Real.norm_eq_abs,
+    abs_of_pos hR, hn, mul_one, smul_smul, hc]
+
+/-- Lower bound for the positive radial second difference. The
+factorization avoids limits, integrations and numerical approximations. -/
+theorem newtonianInverseSquare_secondDifference_ge
+    (μ d h : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d) (hh : 0 < h) :
+    (6 * μ / (d + 2 * h) ^ 4) * h ^ 2 ≤
+      μ / d ^ 2 - 2 * μ / (d + h) ^ 2 + μ / (d + 2 * h) ^ 2 := by
+  have hb : 0 < d + h := by linarith
+  have hc : 0 < d + 2 * h := by linarith
+  have hfactor :
+      μ / d ^ 2 - 2 * μ / (d + h) ^ 2 + μ / (d + 2 * h) ^ 2 =
+        h ^ 2 * (6 * μ / ((d + h) ^ 2 * (d + 2 * h) ^ 2) +
+          μ * (12 * d * h + 4 * h ^ 2) /
+            (d ^ 2 * (d + h) ^ 2 * (d + 2 * h) ^ 2)) := by
+    field_simp [ne_of_gt hd, ne_of_gt hb, ne_of_gt hc] <;> ring
+  have hbc : d + h ≤ d + 2 * h := by linarith
+  have hden : (d + h) ^ 2 * (d + 2 * h) ^ 2 ≤ (d + 2 * h) ^ 4 := by
+    calc
+      _ ≤ (d + 2 * h) ^ 2 * (d + 2 * h) ^ 2 :=
+        by gcongr
+      _ = _ := by ring
+  have hmain : 6 * μ / (d + 2 * h) ^ 4 ≤
+      6 * μ / ((d + h) ^ 2 * (d + 2 * h) ^ 2) :=
+    div_le_div_of_nonneg_left (by positivity) (by positivity) hden
+  have hrest : 0 ≤ μ * (12 * d * h + 4 * h ^ 2) /
+      (d ^ 2 * (d + h) ^ 2 * (d + 2 * h) ^ 2) := by positivity
+  rw [hfactor, mul_comm (6 * μ / (d + 2 * h) ^ 4) (h ^ 2)]
+  exact mul_le_mul_of_nonneg_left (le_trans hmain (le_add_of_nonneg_right hrest))
+    (sq_nonneg h)
+
+/-- Every smaller coefficient fails for a genuine radial pair and
+nonzero common displacement, at every positive source parameter
+and clearance and every fixed source position. -/
+theorem physicalNewtonianAcceleration_translated_commonDisplacement_sharp
+    (μ d C : ℝ) (z : PhysicalVec3) (hμ : 0 < μ) (hd : 0 < d) (hC : C < 6) :
+    ∃ x₁ x₂ δ : PhysicalVec3, x₁ ≠ x₂ ∧ δ ≠ 0 ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + t • (x₂ - x₁) - z‖) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + δ + t • (x₂ - x₁) - z‖) ∧
+      (C * μ / d ^ 4) * ‖x₂ - x₁‖ * ‖δ‖ <
+        ‖(physicalNewtonianAcceleration μ (x₂ + δ - z) -
+            physicalNewtonianAcceleration μ (x₁ + δ - z)) -
+          (physicalNewtonianAcceleration μ (x₂ - z) -
+            physicalNewtonianAcceleration μ (x₁ - z))‖ := by
+  obtain ⟨v, hv⟩ := exists_ne (0 : PhysicalVec3)
+  let n : PhysicalVec3 := ‖v‖⁻¹ • v
+  have hn : ‖n‖ = 1 := physicalUnitDirection_norm v hv
+  obtain ⟨S, hds, hcoeff⟩ := newtonianInverseFourth_exists_radius μ d C hμ hd hC
+  let h : ℝ := (S - d) / 2
+  have hh : 0 < h := by dsimp only [h]; linarith
+  have houter : d + 2 * h = S := by dsimp only [h]; ring
+  have hb : 0 < d + h := by linarith
+  have hc : 0 < d + 2 * h := by linarith
+  let x₁ : PhysicalVec3 := z + d • n
+  let x₂ : PhysicalVec3 := z + (d + h) • n
+  let δ : PhysicalVec3 := h • n
+  have hsep : x₂ - x₁ = h • n := by
+    dsimp only [x₁, x₂]
+    rw [add_smul]
+    abel
+  have hsepnorm : ‖x₂ - x₁‖ = h := by
+    rw [hsep, norm_smul, Real.norm_eq_abs, abs_of_pos hh, hn, mul_one]
+  have hδnorm : ‖δ‖ = h := by
+    dsimp only [δ]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hh, hn, mul_one]
+  have hxne : x₁ ≠ x₂ := by
+    intro heq
+    have hz : ‖x₂ - x₁‖ = 0 := by rw [heq, sub_self, norm_zero]
+    linarith
+  have hδne : δ ≠ 0 := by
+    intro heq
+    have hz : ‖δ‖ = 0 := by rw [heq, norm_zero]
+    linarith
+  have hx₁ : x₁ - z = d • n := by dsimp only [x₁]; abel
+  have hx₂ : x₂ - z = (d + h) • n := by dsimp only [x₂]; abel
+  have hx₁δ : x₁ + δ - z = (d + h) • n := by
+    dsimp only [x₁, δ]
+    rw [add_smul]
+    abel
+  have hx₂δ : x₂ + δ - z = (d + 2 * h) • n := by
+    have heq : d + 2 * h = (d + h) + h := by ring
+    rw [heq, add_smul]
+    dsimp only [x₂, δ]
+    abel
+  have hclear : ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + t • (x₂ - x₁) - z‖ := by
+    intro t ht
+    have ht0 : 0 ≤ t := ht.1
+    have hp : 0 ≤ t * h := mul_nonneg ht0 hh.le
+    have heq : x₁ + t • (x₂ - x₁) - z = (d + t * h) • n := by
+      rw [hsep, smul_smul, add_smul]
+      dsimp only [x₁]
+      abel
+    rw [heq, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), hn, mul_one]
+    linarith
+  have hclearδ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖x₁ + δ + t • (x₂ - x₁) - z‖ := by
+    intro t ht
+    have ht0 : 0 ≤ t := ht.1
+    have hp : 0 ≤ t * h := mul_nonneg ht0 hh.le
+    have heq : x₁ + δ + t • (x₂ - x₁) - z = (d + h + t * h) • n := by
+      rw [hsep, smul_smul, add_smul, add_smul]
+      dsimp only [x₁, δ]
+      abel
+    rw [heq, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), hn, mul_one]
+    linarith
+  refine ⟨x₁, x₂, δ, hxne, hδne, hclear, hclearδ, ?_⟩
+  rw [hsepnorm, hδnorm, hx₁δ, hx₂δ, hx₂, hx₁,
+    physicalNewtonianAcceleration_radial μ d n hd hn,
+    physicalNewtonianAcceleration_radial μ (d + h) n hb hn,
+    physicalNewtonianAcceleration_radial μ (d + 2 * h) n hc hn]
+  simp only [← sub_smul]
+  have hscalar : -(μ / (d + 2 * h) ^ 2) - -(μ / (d + h) ^ 2) -
+      (-(μ / (d + h) ^ 2) - -(μ / d ^ 2)) =
+      -(μ / d ^ 2 - 2 * μ / (d + h) ^ 2 + μ / (d + 2 * h) ^ 2) := by ring
+  rw [hscalar, norm_smul, Real.norm_eq_abs, abs_neg, hn, mul_one]
+  have hlow := newtonianInverseSquare_secondDifference_ge μ d h hμ.le hd hh
+  rw [← houter] at hcoeff
+  calc
+    _ < (6 * μ / (d + 2 * h) ^ 4) * h * h :=
+      mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hcoeff hh) hh
+    _ = (6 * μ / (d + 2 * h) ^ 4) * h ^ 2 := by ring
+    _ ≤ μ / d ^ 2 - 2 * μ / (d + h) ^ 2 + μ / (d + 2 * h) ^ 2 := hlow
+    _ ≤ _ := le_abs_self _
+
+/-- Single statement of the common-displacement upper bound and its
+universal optimality. For zero source parameter only the upper bound
+is asserted; for every positive parameter no smaller constant works. -/
+theorem physicalNewtonianAcceleration_translated_commonDisplacement_optimal
+    (μ d : ℝ) (z : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d) :
+    (∀ x₁ x₂ δ : PhysicalVec3,
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + t • (x₂ - x₁) - z‖) →
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + δ + t • (x₂ - x₁) - z‖) →
+      ‖(physicalNewtonianAcceleration μ (x₂ + δ - z) -
+          physicalNewtonianAcceleration μ (x₁ + δ - z)) -
+        (physicalNewtonianAcceleration μ (x₂ - z) -
+          physicalNewtonianAcceleration μ (x₁ - z))‖ ≤
+        (6 * μ / d ^ 4) * ‖x₂ - x₁‖ * ‖δ‖) ∧
+    (0 < μ → ∀ C : ℝ, C < 6 →
+      ∃ x₁ x₂ δ : PhysicalVec3, x₁ ≠ x₂ ∧ δ ≠ 0 ∧
+        (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + t • (x₂ - x₁) - z‖) ∧
+        (∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x₁ + δ + t • (x₂ - x₁) - z‖) ∧
+        (C * μ / d ^ 4) * ‖x₂ - x₁‖ * ‖δ‖ <
+          ‖(physicalNewtonianAcceleration μ (x₂ + δ - z) -
+              physicalNewtonianAcceleration μ (x₁ + δ - z)) -
+            (physicalNewtonianAcceleration μ (x₂ - z) -
+              physicalNewtonianAcceleration μ (x₁ - z))‖) := by
+  constructor
+  · intro x₁ x₂ δ hclear hclearδ
+    exact physicalNewtonianAcceleration_translated_commonDisplacement_le μ d z
+      x₁ x₂ δ hμ hd hclear hclearδ
+  · intro hpos C hC
+    exact physicalNewtonianAcceleration_translated_commonDisplacement_sharp μ d C z hpos hd hC
+
 end AsteroidPairs
