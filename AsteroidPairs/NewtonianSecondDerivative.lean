@@ -152,17 +152,22 @@ theorem physicalNewtonianAcceleration_fderiv_full
         ((3 * μ / ‖r‖ ^ 5) * ⟪r, u⟫_ℝ) • r := by
   have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
   have hnorm := (physicalNorm_hasFDerivAt r hr).differentiableAt
+  have hconst : DifferentiableAt ℝ (fun _ : PhysicalVec3 => -μ) r :=
+    differentiableAt_const
   have hc : DifferentiableAt ℝ (fun x : PhysicalVec3 => -μ / ‖x‖ ^ 3) r :=
-    differentiableAt_const.div (hnorm.pow 3) (pow_ne_zero 3 hn)
+    hconst.div (hnorm.pow 3) (pow_ne_zero 3 hn)
+  have hidF : HasFDerivAt (fun x : PhysicalVec3 => x)
+      (ContinuousLinearMap.id ℝ PhysicalVec3) r :=
+    hasFDerivAt_id r
   have hid : DifferentiableAt ℝ (fun x : PhysicalVec3 => x) r :=
-    differentiableAt_id
+    hidF.differentiableAt
   have heq : physicalNewtonianAcceleration μ =
       (fun x : PhysicalVec3 => (-μ / ‖x‖ ^ 3) • x) := by
     funext x
     exact physicalNewtonianAcceleration_eq_smul μ x
-  rw [heq, fderiv_fun_smul hc hid]
+  rw [heq, fderiv_fun_smul hc hid, hidF.fderiv]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    fderiv_id, ContinuousLinearMap.id_apply, ContinuousLinearMap.smulRight_apply]
+    ContinuousLinearMap.id_apply, ContinuousLinearMap.smulRight_apply]
   rw [physicalNewtonianRadialCoefficient_fderiv μ r u hr]
 
 end AsteroidPairs
