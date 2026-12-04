@@ -83,7 +83,7 @@ Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_le_two` · [sour
 
 Formal declaration: `AsteroidPairs.newtonianSecondDiagonal_norm_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. This formula remains to be verified. The bound 2 and its radial witness would then give the candidate coefficient 6 on diagonal unit inputs for positive μ. To obtain the full operator norm in A, the actual derivative must be identified, and the bound extended rigorously to two independently chosen unit inputs using symmetry, polarization and the parallelogram identity (or an equivalent norm-faithful argument). The present results do not prove A in full, B, C or any astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
+**Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. This formula remains to be verified. The bound 2 and its radial witness would then give the candidate coefficient 6 on diagonal unit inputs for positive μ. To obtain the full operator norm in A, the actual derivative (now identified in §2.2.3) must be connected to the normalized diagonal formula, and the bound extended rigorously to two independently chosen unit inputs using symmetry, polarization and the parallelogram identity (or an equivalent norm-faithful argument). The present results do not prove A in full, B, C or any astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
 
 #### 2.2.2. Exact first Fréchet derivative in physical Euclidean space
 
@@ -113,4 +113,46 @@ Equivalently, writing n = r/R for the unit radial vector, the expression is (μ/
 
 Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The next mathematical obligation is to differentiate the actual tidal operator, establish the second-derivative expression on arbitrary inputs and identify its unit diagonal with A.2–A.4. The full second-derivative norm, its global two-point counterpart and the finite differential-displacement inequality remain open.
+**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The actual tidal operator has subsequently been differentiated on arbitrary inputs in §2.2.3. The next mathematical obligation is to identify its unit diagonal with A.2–A.4. The full second-derivative norm, its global two-point counterpart and the finite differential-displacement inequality remain open.
+
+#### 2.2.3. Exact second Fréchet derivative in physical Euclidean space
+
+The actual first derivative is now differentiated in its continuous-linear-operator space. Let r ≠ 0 be the source-relative position, R = ‖r‖₂ its positive length, μ the gravitational parameter, and u and v arbitrary physical Euclidean vectors. The notation D²g₀(r)[u,v] below means that the Jacobian is differentiated in direction v and the resulting linear map is evaluated at u. The analytic identities hold for any real μ.
+
+**A.8 — Derivative of the inverse-fifth coefficient.** For b(r) = 3μ/R⁵, the actual Fréchet derivative is the continuous linear functional
+
+    Db(r)[v] = −(15μ/R⁷)⟨r,v⟩.
+
+The proof uses the Euclidean norm derivative A.5 and the scalar quotient and chain rules.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianInverseFifth_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.9 — Differentiability of the tidal operator.** The function r ↦ Dg₀(r), with values in continuous linear maps from physical Euclidean space to itself, is differentiable at every r ≠ 0. This follows from the C² result A.1 by Mathlib's regularity theorem for the Fréchet derivative.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_differentiableAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.10 — Evaluation commutes with differentiation at a fixed input.** For fixed u, differentiating r ↦ Dg₀(r)[u] in direction v gives the evaluation of the actual nested Fréchet derivative at v and u. The proof uses A.9 and the continuous-linear-map evaluation derivative, keeping u constant.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_eval` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.11 — Differentiation of the evaluated Jacobian.** On a neighborhood of each nonzero r the formula A.7 holds, since that neighborhood can be chosen to avoid the singularity. Differentiating its two terms with A.5, A.6, A.8 and the product rules gives the vector expression
+
+    b(r)⟨r,v⟩u
+      + (b(r)⟨r,u⟩v
+      + (b(r)⟨u,v⟩ − (15μ/R⁷)⟨r,u⟩⟨r,v⟩)r).
+
+The local agreement is used explicitly, rather than assuming a globally differentiable field at zero.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_apply_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**A.12 — Actual second derivative.** Combining A.10 and A.11 identifies the nested Fréchet derivative itself, on arbitrary independent inputs:
+
+    D²g₀(r)[u,v] =
+        (3μ/R⁵)(⟨r,v⟩u + ⟨r,u⟩v + ⟨u,v⟩r)
+        − (15μ/R⁷)⟨r,u⟩⟨r,v⟩r.
+
+The displayed grouped form is the algebraic rearrangement of the expression in A.11, which is the form of the Lean declaration. In particular it exhibits the symmetry in u and v. The derivative is taken with the physical Euclidean norm throughout, not a Cartesian maximum-norm representation.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**Remaining scope.** The second derivative has now been identified. For n = r/R and ‖u‖₂ = 1, the diagonal formula should reduce to (3μ/R⁴)H(n,u) from A.2. The remaining proof of A must formally connect these expressions, establish the symmetry needed for polarization (or use an equivalent bilinear argument), extend the sharp bound from the diagonal to arbitrary inputs and show radial attainment in the actual operator norm. A.8–A.12 have compiled in Lean, but are not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). No full operator norm equality, global tensor stability, differential-force stability or astronomical certificate is yet established.
