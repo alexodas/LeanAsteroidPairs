@@ -737,7 +737,7 @@ theorem newtonianWeightedReflection_le
   have hL : 0 ≤ L := norm_nonneg _
   have hab : |a - b| ≤ (3 * k) * |R - S| := by
     dsimp only [a, b, k]
-    rw [mul_div_assoc]
+    rw [← mul_div_assoc]
     exact newtonianInverseCube_abs_sub_le μ d R S hμ hd hR hS
   have hrad : (a - b) ^ 2 ≤ (3 * k) ^ 2 * (R - S) ^ 2 := by
     have hsum : 0 ≤ (3 * k) * |R - S| + |a - b| := by positivity
@@ -774,7 +774,9 @@ theorem newtonianWeightedReflection_le
         physicalWeightedReflection_norm_sq_le a b n m w ha hb hn hm hw
       _ ≤ (3 * k) ^ 2 * (R - S) ^ 2 +
           (3 * k) ^ 2 * (R * S * ‖n - m‖ ^ 2) := add_le_add hrad hangle
-      _ = ((3 * k) * L) ^ 2 := by rw [mul_pow, hdist]; ring
+      _ = (3 * k) ^ 2 * ((R - S) ^ 2 + R * S * ‖n - m‖ ^ 2) := by ring
+      _ = ((3 * k) * L) ^ 2 := by
+        rw [← hdist, mul_pow (3 * k) L]
   have hnon : 0 ≤ (3 * k) * L := by positivity
   have hbound : ‖V‖ ≤ (3 * k) * L := by
     by_contra! hgt
@@ -812,9 +814,9 @@ theorem newtonianWeightedTidal_le
   have hSnorm : ‖S • m‖ = S := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hSp.le, hm, mul_one]
   have hradial : |R - S| ≤ L := by
-    dsimp only [L]
-    rw [← hRnorm, ← hSnorm]
-    exact abs_norm_sub_norm_le _ _
+    have h := abs_norm_sub_norm_le (R • n) (S • m)
+    rw [hRnorm, hSnorm] at h
+    exact h
   have hab : |a - b| ≤ K * L :=
     (newtonianInverseCube_abs_sub_le μ d R S hμ hd hR hS).trans
       (mul_le_mul_of_nonneg_left hradial hK)
@@ -826,7 +828,7 @@ theorem newtonianWeightedTidal_le
     _ ≤ ‖(3 / 2 : ℝ) • V‖ + ‖((a - b) / 2) • w‖ := norm_add_le _ _
     _ = (3 / 2) * ‖V‖ + |a - b| / 2 := by
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hw, mul_one,
-        abs_div]
+        abs_div (a - b) (2 : ℝ)]
       norm_num
     _ ≤ (3 / 2) * (K * L) + (K * L) / 2 :=
       add_le_add (mul_le_mul_of_nonneg_left hreflection (by norm_num))
