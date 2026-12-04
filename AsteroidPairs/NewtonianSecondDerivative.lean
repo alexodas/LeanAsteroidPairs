@@ -20,7 +20,7 @@ Fréchet derivative, establish its full operator norm, or prove global
 tidal-tensor or differential-force stability.
 -/
 
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 
 namespace AsteroidPairs
 
