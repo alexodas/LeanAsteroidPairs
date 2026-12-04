@@ -671,4 +671,211 @@ theorem physicalWeightedTidal_sub_eq
       ((a - b) / 2) • w := by
   module
 
+/-!
+## Global endpoint-only bound
+
+Combine the verified reflection geometry with the inverse-cube
+coefficient bounds, without integrating through the excluded region.
+-/
+
+/-- Absolute inverse-cube coefficient difference, with no ordering
+assumption on the endpoint radii. -/
+theorem newtonianInverseCube_abs_sub_le
+    (μ d R S : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hR : d ≤ R) (hS : d ≤ S) :
+    |μ / R ^ 3 - μ / S ^ 3| ≤ (3 * μ / d ^ 4) * |R - S| := by
+  have hRp : 0 < R := lt_of_lt_of_le hd hR
+  have hSp : 0 < S := lt_of_lt_of_le hd hS
+  rcases le_total R S with hRS | hSR
+  · have hcoeff : μ / S ^ 3 ≤ μ / R ^ 3 :=
+      div_le_div_of_nonneg_left hμ (by positivity) (by gcongr)
+    rw [abs_of_nonneg (sub_nonneg.mpr hcoeff), abs_sub_comm R S,
+      abs_of_nonneg (sub_nonneg.mpr hRS)]
+    exact newtonianInverseCube_sub_le_of_le μ d R S hμ hd hR hRS
+  · have hcoeff : μ / R ^ 3 ≤ μ / S ^ 3 :=
+      div_le_div_of_nonneg_left hμ (by positivity) (by gcongr)
+    rw [abs_sub_comm (μ / R ^ 3) (μ / S ^ 3),
+      abs_of_nonneg (sub_nonneg.mpr hcoeff),
+      abs_of_nonneg (sub_nonneg.mpr hSR)]
+    exact newtonianInverseCube_sub_le_of_le μ d S R hμ hd hS hSR
+
+/-- Each radial coefficient is bounded by the endpoint radius
+times the common inverse-fourth clearance factor. -/
+theorem newtonianInverseCube_le_radius_mul
+    (μ d R : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d) (hR : d ≤ R) :
+    μ / R ^ 3 ≤ (μ / d ^ 4) * R := by
+  have hRp : 0 < R := lt_of_lt_of_le hd hR
+  have hp : d ^ 4 ≤ R ^ 4 := by gcongr
+  calc
+    μ / R ^ 3 = (μ / R ^ 4) * R := by
+      field_simp [ne_of_gt hRp] <;> ring
+    _ ≤ (μ / d ^ 4) * R :=
+      mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_left hμ (by positivity) hp) hRp.le
+
+/-- A simultaneous radial-angular bound for the weighted reflection
+difference, expressed in terms of actual endpoint separation. -/
+theorem newtonianWeightedReflection_le
+    (μ d R S : ℝ) (n m w : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hR : d ≤ R) (hS : d ≤ S)
+    (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) (hw : ‖w‖ = 1) :
+    ‖(μ / R ^ 3) • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+      (μ / S ^ 3) • ((2 * ⟪m, w⟫_ℝ) • m - w)‖ ≤
+      (3 * μ / d ^ 4) * ‖R • n - S • m‖ := by
+  let a : ℝ := μ / R ^ 3
+  let b : ℝ := μ / S ^ 3
+  let k : ℝ := μ / d ^ 4
+  let L : ℝ := ‖R • n - S • m‖
+  let V : PhysicalVec3 :=
+    a • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((2 * ⟪m, w⟫_ℝ) • m - w)
+  have hRp : 0 < R := lt_of_lt_of_le hd hR
+  have hSp : 0 < S := lt_of_lt_of_le hd hS
+  have ha : 0 ≤ a := by dsimp only [a]; positivity
+  have hb : 0 ≤ b := by dsimp only [b]; positivity
+  have hk : 0 ≤ k := by dsimp only [k]; positivity
+  have hL : 0 ≤ L := norm_nonneg _
+  have hab : |a - b| ≤ (3 * k) * |R - S| := by
+    dsimp only [a, b, k]
+    rw [mul_div_assoc]
+    exact newtonianInverseCube_abs_sub_le μ d R S hμ hd hR hS
+  have hrad : (a - b) ^ 2 ≤ (3 * k) ^ 2 * (R - S) ^ 2 := by
+    have hsum : 0 ≤ (3 * k) * |R - S| + |a - b| := by positivity
+    have hprod := mul_nonneg (sub_nonneg.mpr hab) hsum
+    have hs : |a - b| ^ 2 ≤ ((3 * k) * |R - S|) ^ 2 := by
+      nlinarith only [hprod]
+    simpa only [mul_pow, sq_abs] using hs
+  have haR : a ≤ k * R := newtonianInverseCube_le_radius_mul μ d R hμ hd hR
+  have hbS : b ≤ k * S := newtonianInverseCube_le_radius_mul μ d S hμ hd hS
+  have hweights : a * b ≤ k ^ 2 * (R * S) := by
+    calc
+      a * b ≤ (k * R) * (k * S) :=
+        mul_le_mul haR hbS hb (by positivity)
+      _ = k ^ 2 * (R * S) := by ring
+  have hangle : 4 * a * b * (1 - ⟪n, m⟫_ℝ ^ 2) ≤
+      (3 * k) ^ 2 * (R * S * ‖n - m‖ ^ 2) := by
+    calc
+      _ ≤ 4 * a * b * ‖n - m‖ ^ 2 :=
+        mul_le_mul_of_nonneg_left (physicalAngularFactor_le_chord_sq n m hn hm)
+          (by positivity)
+      _ = 4 * (a * b) * ‖n - m‖ ^ 2 := by ring
+      _ ≤ 4 * (k ^ 2 * (R * S)) * ‖n - m‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hweights (by norm_num)) (sq_nonneg _)
+      _ = 4 * (k ^ 2 * (R * S * ‖n - m‖ ^ 2)) := by ring
+      _ ≤ 9 * (k ^ 2 * (R * S * ‖n - m‖ ^ 2)) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+      _ = _ := by ring
+  have hdist : L ^ 2 = (R - S) ^ 2 + R * S * ‖n - m‖ ^ 2 :=
+    physicalRadialDistance_sq R S n m hn hm
+  have hV : ‖V‖ ^ 2 ≤ ((3 * k) * L) ^ 2 := by
+    calc
+      ‖V‖ ^ 2 ≤ (a - b) ^ 2 + 4 * a * b * (1 - ⟪n, m⟫_ℝ ^ 2) :=
+        physicalWeightedReflection_norm_sq_le a b n m w ha hb hn hm hw
+      _ ≤ (3 * k) ^ 2 * (R - S) ^ 2 +
+          (3 * k) ^ 2 * (R * S * ‖n - m‖ ^ 2) := add_le_add hrad hangle
+      _ = ((3 * k) * L) ^ 2 := by rw [mul_pow, hdist]; ring
+  have hnon : 0 ≤ (3 * k) * L := by positivity
+  have hbound : ‖V‖ ≤ (3 * k) * L := by
+    by_contra! hgt
+    have hpos : 0 < ‖V‖ - (3 * k) * L := sub_pos.mpr hgt
+    have hsum : 0 < ‖V‖ + (3 * k) * L := by linarith
+    have hprod := mul_pos hpos hsum
+    nlinarith only [hprod, hV]
+  change ‖V‖ ≤ (3 * μ / d ^ 4) * L
+  rw [mul_div_assoc]
+  exact hbound
+
+/-- Sharp-coefficient upper bound for the normalized tidal difference
+on any unit input, using endpoint clearance alone. -/
+theorem newtonianWeightedTidal_le
+    (μ d R S : ℝ) (n m w : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hR : d ≤ R) (hS : d ≤ S)
+    (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) (hw : ‖w‖ = 1) :
+    ‖(μ / R ^ 3) • ((3 * ⟪n, w⟫_ℝ) • n - w) -
+      (μ / S ^ 3) • ((3 * ⟪m, w⟫_ℝ) • m - w)‖ ≤
+      (6 * μ / d ^ 4) * ‖R • n - S • m‖ := by
+  let a : ℝ := μ / R ^ 3
+  let b : ℝ := μ / S ^ 3
+  let K : ℝ := 3 * μ / d ^ 4
+  let L : ℝ := ‖R • n - S • m‖
+  let V : PhysicalVec3 :=
+    a • ((2 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((2 * ⟪m, w⟫_ℝ) • m - w)
+  have hRp : 0 < R := lt_of_lt_of_le hd hR
+  have hSp : 0 < S := lt_of_lt_of_le hd hS
+  have hK : 0 ≤ K := by dsimp only [K]; positivity
+  have hreflection : ‖V‖ ≤ K * L :=
+    newtonianWeightedReflection_le μ d R S n m w hμ hd hR hS hn hm hw
+  have hRnorm : ‖R • n‖ = R := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hRp.le, hn, mul_one]
+  have hSnorm : ‖S • m‖ = S := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hSp.le, hm, mul_one]
+  have hradial : |R - S| ≤ L := by
+    dsimp only [L]
+    rw [← hRnorm, ← hSnorm]
+    exact abs_norm_sub_norm_le _ _
+  have hab : |a - b| ≤ K * L :=
+    (newtonianInverseCube_abs_sub_le μ d R S hμ hd hR hS).trans
+      (mul_le_mul_of_nonneg_left hradial hK)
+  change ‖a • ((3 * ⟪n, w⟫_ℝ) • n - w) -
+      b • ((3 * ⟪m, w⟫_ℝ) • m - w)‖ ≤ (6 * μ / d ^ 4) * L
+  rw [physicalWeightedTidal_sub_eq a b n m w]
+  change ‖(3 / 2 : ℝ) • V + ((a - b) / 2) • w‖ ≤ _
+  calc
+    _ ≤ ‖(3 / 2 : ℝ) • V‖ + ‖((a - b) / 2) • w‖ := norm_add_le _ _
+    _ = (3 / 2) * ‖V‖ + |a - b| / 2 := by
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hw, mul_one,
+        abs_div]
+      norm_num
+    _ ≤ (3 / 2) * (K * L) + (K * L) / 2 :=
+      add_le_add (mul_le_mul_of_nonneg_left hreflection (by norm_num))
+        (div_le_div_of_nonneg_right hab (by norm_num))
+    _ = _ := by dsimp only [K]; ring
+
+/-- Global Euclidean operator-norm bound for the actual Newtonian
+tidal tensor. Only the two endpoint clearances are required. -/
+theorem physicalNewtonianAcceleration_fderiv_sub_opNorm_le
+    (μ d : ℝ) (x y : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hx : d ≤ ‖x‖) (hy : d ≤ ‖y‖) :
+    ‖fderiv ℝ (physicalNewtonianAcceleration μ) x -
+      fderiv ℝ (physicalNewtonianAcceleration μ) y‖ ≤
+      (6 * μ / d ^ 4) * ‖x - y‖ := by
+  have hx0 : x ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (lt_of_lt_of_le hd hx))
+  have hy0 : y ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (lt_of_lt_of_le hd hy))
+  let n : PhysicalVec3 := ‖x‖⁻¹ • x
+  let m : PhysicalVec3 := ‖y‖⁻¹ • y
+  have hn : ‖n‖ = 1 := physicalUnitDirection_norm x hx0
+  have hm : ‖m‖ = 1 := physicalUnitDirection_norm y hy0
+  have hxn : ‖x‖ • n = x := by
+    dsimp only [n]
+    rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx0), one_smul]
+  have hym : ‖y‖ • m = y := by
+    dsimp only [m]
+    rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hy0), one_smul]
+  apply ContinuousLinearMap.opNorm_le_of_unit_norm (by positivity)
+  intro w hw
+  rw [ContinuousLinearMap.sub_apply,
+    physicalNewtonianAcceleration_fderiv_unitRadial μ x w hx0,
+    physicalNewtonianAcceleration_fderiv_unitRadial μ y w hy0]
+  have h := newtonianWeightedTidal_le μ d ‖x‖ ‖y‖ n m w hμ hd hx hy hn hm hw
+  rw [hxn, hym] at h
+  exact h
+
+/-- The same global endpoint-only operator bound at an arbitrary
+fixed source position. The segment between the endpoints is unrestricted. -/
+theorem physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le
+    (μ d : ℝ) (z x y : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hx : d ≤ ‖x - z‖) (hy : d ≤ ‖y - z‖) :
+    ‖fderiv ℝ (fun w : PhysicalVec3 => physicalNewtonianAcceleration μ (w - z)) x -
+      fderiv ℝ (fun w : PhysicalVec3 => physicalNewtonianAcceleration μ (w - z)) y‖ ≤
+      (6 * μ / d ^ 4) * ‖x - y‖ := by
+  rw [physicalNewtonianAcceleration_translated_fderiv μ z x,
+    physicalNewtonianAcceleration_translated_fderiv μ z y]
+  have h := physicalNewtonianAcceleration_fderiv_sub_opNorm_le μ d (x - z) (y - z)
+    hμ hd hx hy
+  have heq : x - z - (y - z) = x - y := by abel
+  rw [heq] at h
+  exact h
+
 end AsteroidPairs
