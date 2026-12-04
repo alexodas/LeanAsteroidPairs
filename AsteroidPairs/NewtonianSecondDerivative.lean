@@ -435,7 +435,8 @@ theorem physicalNewtonianAcceleration_secondFDeriv_radial_norm
   rw [real_inner_self_eq_norm_sq, hn]
   norm_num only [one_pow, mul_one]
   have hrad : ‖(2 : ℝ) • n + (-4 : ℝ) • n‖ = 2 := by
-    simpa using newtonianSecondDiagonal_norm_radial n hn
+    rw [← add_smul]
+    norm_num [norm_smul, hn]
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc, hrad]
   ring
 
