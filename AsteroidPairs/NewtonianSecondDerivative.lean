@@ -1058,7 +1058,7 @@ theorem physicalNewtonianAcceleration_segment_hasDerivAt
       ((fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)) q) t := by
   have hline : HasDerivAt (fun u : ℝ => a + u • q) q t := by
     have h := (hasDerivAt_const t a).add ((hasDerivAt_id t).smul_const q)
-    simpa only [id_eq, one_smul, zero_add] using h
+    simpa only [Pi.add_apply, id_eq, one_smul, zero_add] using h
   have hg : DifferentiableAt ℝ (physicalNewtonianAcceleration μ) (a + t • q) :=
     (physicalNewtonianAcceleration_contDiffAt_two μ (a + t • q) ht).differentiableAt
       (by norm_num)
