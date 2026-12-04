@@ -151,11 +151,16 @@ theorem physicalNewtonianAcceleration_fderiv_full
       (-μ / ‖r‖ ^ 3) • u +
         ((3 * μ / ‖r‖ ^ 5) * ⟪r, u⟫_ℝ) • r := by
   have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
-  have hnorm := (physicalNorm_hasFDerivAt r hr).differentiableAt
-  have hconst : DifferentiableAt ℝ (fun _ : PhysicalVec3 => -μ) r :=
-    differentiableAt_const
-  have hc : DifferentiableAt ℝ (fun x : PhysicalVec3 => -μ / ‖x‖ ^ 3) r :=
-    hconst.div (hnorm.pow 3) (pow_ne_zero 3 hn)
+  have hpow : HasDerivAt (fun t : ℝ => t ^ 3)
+      (3 * ‖r‖ ^ 2) ‖r‖ := by
+    simpa using (hasDerivAt_pow 3 (‖r‖))
+  have hquot : HasDerivAt (fun t : ℝ => -μ / t ^ 3)
+      (3 * μ / ‖r‖ ^ 4) ‖r‖ := by
+    have h := (hasDerivAt_const (‖r‖) (-μ)).div hpow (pow_ne_zero 3 hn)
+    convert h using 1 <;> field_simp [hn] <;> ring
+  have hchain := hquot.comp_hasFDerivAt r (physicalNorm_hasFDerivAt r hr)
+  have hc : DifferentiableAt ℝ (fun x : PhysicalVec3 => -μ / ‖x‖ ^ 3) r := by
+    simpa only [Function.comp_def] using hchain.differentiableAt
   have hidF : HasFDerivAt (fun x : PhysicalVec3 => x)
       (ContinuousLinearMap.id ℝ PhysicalVec3) r :=
     hasFDerivAt_id r
