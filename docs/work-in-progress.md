@@ -8,7 +8,7 @@
 
 **Milestone:** [M002 — Certified gravitational bounds and dynamical response](research-roadmap.md#m002--certified-gravitational-bounds-and-dynamical-response).
 
-**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. Preparatory endpoint-geometry and weighted-reflection results for B are verified in §2.2.6–§2.2.7. B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
+**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. The endpoint-only global upper bound in B is verified (B.14 in §2.2.8). Its universal optimality and statement C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
 
 **Scientific question.** How strongly can a common displacement of two bodies relative to a gravitational source change their exact differential acceleration, and what is the least universal dimensionless coefficient for such a bound? Can the sharp spatial variation of the tidal tensor be controlled by clearance at the two evaluation points alone, even when their connecting segment passes through an excluded region?
 
@@ -297,4 +297,56 @@ This follows from scalar-vector algebra. Together with B.7 it gives a route to t
 
 Formal declaration: `AsteroidPairs.physicalWeightedTidal_sub_eq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-B.4–B.8 are Lean-compiled intermediate results, not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). The remaining steps are to combine these identities with B.1–B.3 and endpoint clearance, pass to the actual operator norm, and prove that the resulting universal coefficient cannot be decreased.
+B.4–B.8 are Lean-compiled intermediate results, not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). The combination with B.1–B.3 and passage to the actual operator norm are established in §2.2.8. The universal optimality proof remains open.
+
+#### 2.2.8. Global upper bound for the actual tidal operator
+
+Let μ ≥ 0, let d > 0 be a clearance, and let R,S ≥ d. For unit radial directions n,m and a unit input w, use the reflection and tidal expressions Fₙ,Tₙ defined in §2.2.7. Set a = μ/R³, b = μ/S³, k = μ/d⁴ and L = ‖Rn − Sm‖₂.
+
+**B.9 — Absolute radial coefficient difference.** Applying B.3 in the appropriate order gives
+
+    |a − b| ≤ 3k|R − S|.
+
+This no longer assumes an ordering of R and S.
+
+Formal declaration: `AsteroidPairs.newtonianInverseCube_abs_sub_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.10 — Radius-weighted coefficient bound.** For R ≥ d, μ/R³ ≤ kR, by monotonicity of the positive denominator R⁴. In particular ab ≤ k²RS.
+
+Formal declaration: `AsteroidPairs.newtonianInverseCube_le_radius_mul` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.11 — Global reflection bound.** Combining B.7 with B.9–B.10 and B.2 gives
+
+    ‖aFₙ(w) − bFₘ(w)‖₂²
+        ≤ 9k²(R − S)² + 4k²RS‖n − m‖₂²
+        ≤ 9k²L².
+
+The final step uses B.1 and nonnegativity. The formal declaration proves the resulting norm inequality ‖aFₙ(w) − bFₘ(w)‖₂ ≤ 3kL.
+
+Formal declaration: `AsteroidPairs.newtonianWeightedReflection_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.12 — Global tidal action bound.** The reverse triangle inequality gives |R − S| ≤ L. Combining B.8, B.9 and B.11 yields
+
+    ‖aTₙ(w) − bTₘ(w)‖₂ ≤ (3/2)(3kL) + (1/2)(3kL) = 6kL.
+
+The input w is any Euclidean unit vector.
+
+Formal declaration: `AsteroidPairs.newtonianWeightedTidal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.13 — Actual tidal operator in source-relative coordinates.** For vectors x,y with ‖x‖₂, ‖y‖₂ ≥ d, A.13 and B.4 identify the unit radial directions and actual first derivatives. Applying B.12 to every unit input and taking the induced operator norm gives
+
+    ‖Dg₀(x) − Dg₀(y)‖ₒₚ ≤ (6μ/d⁴)‖x − y‖₂.
+
+No condition is imposed on the segment joining x and y.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.14 — Arbitrary fixed source location.** Using A.20, for g(x) = g₀(x − z) and ‖x − z‖₂, ‖y − z‖₂ ≥ d,
+
+    ‖Dg(x) − Dg(y)‖ₒₚ ≤ (6μ/d⁴)‖x − y‖₂.
+
+This is the global upper-bound statement of B, with exactly the proposed endpoint-only hypotheses. Even a connecting segment through the source is permitted. The proof is algebraic; no differentiability or clearance on that segment is used.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+B.9–B.14 compiled successfully in Lean; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The optimality of the constant for positive μ and d remains to be verified, as does C.
