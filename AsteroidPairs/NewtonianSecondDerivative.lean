@@ -20,7 +20,8 @@ Fréchet derivative, establish its full operator norm, or prove global
 tidal-tensor or differential-force stability.
 -/
 
-open scoped InnerProductSpace
+open scoped InnerProductSpace Topology
+open Filter
 
 namespace AsteroidPairs
 
@@ -174,5 +175,128 @@ theorem physicalNewtonianAcceleration_fderiv_full
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.id_apply, ContinuousLinearMap.smulRight_apply]
   rw [physicalNewtonianRadialCoefficient_fderiv μ r u hr]
+
+/-!
+## Differentiation of the actual physical tidal operator
+
+The nested Fréchet derivative is taken in continuous-linear-map spaces.
+The inner evaluation direction is fixed while the observation point varies.
+The C² result supplies differentiability of the actual first derivative,
+so differentiating an evaluated Jacobian is not a substitute for an
+unproved derivative of the operator itself.
+-/
+
+/-- Derivative of the inverse-fifth coefficient in the first derivative. -/
+theorem physicalNewtonianInverseFifth_hasFDerivAt
+    (μ : ℝ) (r : PhysicalVec3) (hr : r ≠ 0) :
+    HasFDerivAt (fun x : PhysicalVec3 => 3 * μ / ‖x‖ ^ 5)
+      ((-15 * μ / ‖r‖ ^ 7) • innerSL ℝ r) r := by
+  have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
+  have hpow : HasDerivAt (fun t : ℝ => t ^ 5)
+      (5 * ‖r‖ ^ 4) ‖r‖ := by
+    simpa using (hasDerivAt_pow 5 (‖r‖))
+  have hquot : HasDerivAt (fun t : ℝ => 3 * μ / t ^ 5)
+      (-15 * μ / ‖r‖ ^ 6) ‖r‖ := by
+    have h := (hasDerivAt_const (‖r‖) (3 * μ)).div hpow (pow_ne_zero 5 hn)
+    convert h using 1 <;> field_simp [hn] <;> ring
+  have hchain := hquot.comp_hasFDerivAt r (physicalNorm_hasFDerivAt r hr)
+  have heq : ((-15 * μ / ‖r‖ ^ 6) • ((1 / ‖r‖) • innerSL ℝ r)) =
+      ((-15 * μ / ‖r‖ ^ 7) • innerSL ℝ r) := by
+    apply ContinuousLinearMap.ext
+    intro v
+    simp only [ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul]
+    field_simp [hn] <;> ring
+  simpa only [Function.comp_def, heq] using hchain
+
+/-- The first derivative, as a map into continuous linear operators,
+is itself differentiable at every nonsingular physical position. -/
+theorem physicalNewtonianAcceleration_fderiv_differentiableAt
+    (μ : ℝ) (r : PhysicalVec3) (hr : r ≠ 0) :
+    DifferentiableAt ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r := by
+  have h : ContDiffAt ℝ 1 (fderiv ℝ (physicalNewtonianAcceleration μ)) r :=
+    (physicalNewtonianAcceleration_contDiffAt_two μ r hr).fderiv_right
+      (by norm_num)
+  exact h.differentiableAt_one
+
+/-- Evaluation of the true second Fréchet derivative agrees with
+differentiation of the first derivative evaluated on a fixed input. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_eval
+    (μ : ℝ) (r u v : PhysicalVec3) (hr : r ≠ 0) :
+    (fderiv ℝ (fun x : PhysicalVec3 =>
+      (fderiv ℝ (physicalNewtonianAcceleration μ) x) u) r) v =
+      ((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) v) u := by
+  have hd := physicalNewtonianAcceleration_fderiv_differentiableAt μ r hr
+  have hc : HasFDerivAt (fun _ : PhysicalVec3 => u)
+      (0 : PhysicalVec3 →L[ℝ] PhysicalVec3) r := hasFDerivAt_const u r
+  have h := hd.hasFDerivAt.clm_apply hc
+  rw [h.fderiv]
+  simp
+
+/-- Differentiate the actual evaluated Jacobian on the nonsingular
+domain. Keep the two input directions independent. -/
+theorem physicalNewtonianAcceleration_fderiv_apply_fderiv
+    (μ : ℝ) (r u v : PhysicalVec3) (hr : r ≠ 0) :
+    (fderiv ℝ (fun x : PhysicalVec3 =>
+      (fderiv ℝ (physicalNewtonianAcceleration μ) x) u) r) v =
+      ((3 * μ / ‖r‖ ^ 5) * ⟪r, v⟫_ℝ) • u +
+      (((3 * μ / ‖r‖ ^ 5) * ⟪r, u⟫_ℝ) • v +
+        ((3 * μ / ‖r‖ ^ 5) * ⟪u, v⟫_ℝ +
+          ⟪r, u⟫_ℝ * ((-15 * μ / ‖r‖ ^ 7) * ⟪r, v⟫_ℝ)) • r) := by
+  have hn : ‖r‖ ≠ 0 := norm_ne_zero_iff.mpr hr
+  have hpow : HasDerivAt (fun t : ℝ => t ^ 3)
+      (3 * ‖r‖ ^ 2) ‖r‖ := by
+    simpa using (hasDerivAt_pow 3 (‖r‖))
+  have hquot : HasDerivAt (fun t : ℝ => -μ / t ^ 3)
+      (3 * μ / ‖r‖ ^ 4) ‖r‖ := by
+    have h := (hasDerivAt_const (‖r‖) (-μ)).div hpow (pow_ne_zero 3 hn)
+    convert h using 1 <;> field_simp [hn] <;> ring
+  have hchain := hquot.comp_hasFDerivAt r (physicalNorm_hasFDerivAt r hr)
+  have hcoefeq : ((3 * μ / ‖r‖ ^ 4) • ((1 / ‖r‖) • innerSL ℝ r)) =
+      ((3 * μ / ‖r‖ ^ 5) • innerSL ℝ r) := by
+    apply ContinuousLinearMap.ext
+    intro w
+    simp only [ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul]
+    field_simp [hn] <;> ring
+  have h3 : HasFDerivAt (fun x : PhysicalVec3 => -μ / ‖x‖ ^ 3)
+      ((3 * μ / ‖r‖ ^ 5) • innerSL ℝ r) r := by
+    simpa only [Function.comp_def, hcoefeq] using hchain
+  have h5 := physicalNewtonianInverseFifth_hasFDerivAt μ r hr
+  have heq : (fun x : PhysicalVec3 => ⟪x, u⟫_ℝ) =
+      (innerSL ℝ u : PhysicalVec3 → ℝ) := by
+    funext x
+    rw [innerSL_apply_apply, real_inner_comm]
+  have hi : HasFDerivAt (fun x : PhysicalVec3 => ⟪x, u⟫_ℝ)
+      (innerSL ℝ u) r := by
+    rw [heq]
+    exact (innerSL ℝ u).hasFDerivAt
+  have hid : HasFDerivAt (fun x : PhysicalVec3 => x)
+      (ContinuousLinearMap.id ℝ PhysicalVec3) r := hasFDerivAt_id r
+  have hmul := h5.mul hi
+  have hsum := (h3.smul_const u).add (hmul.smul hid)
+  have hsafe : ∀ᶠ x in 𝓝 r, x ≠ (0 : PhysicalVec3) :=
+    (continuousAt_id : ContinuousAt (fun x : PhysicalVec3 => x) r).eventually_ne hr
+  have hlocal :
+      (fun x : PhysicalVec3 => (fderiv ℝ (physicalNewtonianAcceleration μ) x) u)
+        =ᶠ[𝓝 r] (fun x : PhysicalVec3 =>
+          (-μ / ‖x‖ ^ 3) • u + ((3 * μ / ‖x‖ ^ 5) * ⟪x, u⟫_ℝ) • x) := by
+    filter_upwards [hsafe] with x hx
+    exact physicalNewtonianAcceleration_fderiv_full μ x u hx
+  have hactual := hsum.congr_of_eventuallyEq hlocal
+  rw [hactual.fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply,
+    innerSL_apply_apply, smul_eq_mul, Pi.mul_apply]
+
+/-- Exact nested second Fréchet derivative on arbitrary physical
+Euclidean inputs at a nonzero source-relative position. -/
+theorem physicalNewtonianAcceleration_secondFDeriv_full
+    (μ : ℝ) (r u v : PhysicalVec3) (hr : r ≠ 0) :
+    ((fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) r) v) u =
+      ((3 * μ / ‖r‖ ^ 5) * ⟪r, v⟫_ℝ) • u +
+      (((3 * μ / ‖r‖ ^ 5) * ⟪r, u⟫_ℝ) • v +
+        ((3 * μ / ‖r‖ ^ 5) * ⟪u, v⟫_ℝ +
+          ⟪r, u⟫_ℝ * ((-15 * μ / ‖r‖ ^ 7) * ⟪r, v⟫_ℝ)) • r) := by
+  rw [← physicalNewtonianAcceleration_secondFDeriv_eval μ r u v hr]
+  exact physicalNewtonianAcceleration_fderiv_apply_fderiv μ r u v hr
 
 end AsteroidPairs
