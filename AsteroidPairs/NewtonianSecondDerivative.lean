@@ -434,8 +434,9 @@ theorem physicalNewtonianAcceleration_secondFDeriv_radial_norm
     ((2 * ⟪n, n⟫_ℝ) • n + (1 - 5 * ⟪n, n⟫_ℝ ^ 2) • n)‖ = _
   rw [real_inner_self_eq_norm_sq, hn]
   norm_num only [one_pow, mul_one]
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc,
-    newtonianSecondDiagonal_norm_radial n hn]
+  have hrad : ‖(2 : ℝ) • n + (-4 : ℝ) • n‖ = 2 := by
+    simpa using newtonianSecondDiagonal_norm_radial n hn
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc, hrad]
   ring
 
 /-- Exact induced Euclidean norm of the actual nested second Fréchet
