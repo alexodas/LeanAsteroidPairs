@@ -285,3 +285,10 @@ entries. Completing any of these goals, proving a new result beyond R059, changi
 the sole active Comparator target or claiming Palomar acceptance
 requires separate proof, verification and review.
 
+---
+
+## Roadmap revision — 4 December 2026
+
+The project lead authorized a rewrite of the remaining-work roadmap after exploratory assessment of differential gravitational certificates, orbital response, physical uncertainty and astronomical benchmarks. The preceding active roadmap is preserved verbatim in [the immutable GitHub revision](https://github.com/alexodas/LeanAsteroidPairs/blob/b6a75b53ceaddae4e70cbae5a95d2d333ce7997f/docs/research-roadmap.md). The revision retains the six milestone identifiers, broadens the fixed-ball strategy to include coupled a posteriori and weighted-contraction certificates, moves retrospective windows and exploratory astronomical benchmarks earlier, and preserves nominal and correlated uncertainty modes and the deferred existential direction. The exploratory candidates are not established results, and this roadmap change does not designate a new research target. The original snapshot above remains unchanged.
+
+The project lead subsequently designated the first M002 target, sharp differential stability bounds for Newtonian gravitational fields, with the precise proposed statement in Chapter 2. The remaining coupled existence and dynamical certificate work is prospective; the designation does not change established results or the active verification candidate.
