@@ -8,7 +8,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Designated first target:** M002 — sharp differential stability bounds for Newtonian gravitational fields. The precise proposed theorem, hypotheses and scope are recorded in [§2.1](work-in-progress.md#21-current-research-target). This target is a prerequisite for useful coupled gravitational residual bounds; it does not by itself establish the dynamical exclusion certificate. The other objectives remain prospective, subject to designation under [§6.6](maintenance-rules.md#66-research-workflow).
+**Designated first target:** M002 — sharp differential stability bounds for Newtonian gravitational fields. The precise proposed theorem, hypotheses and scope are recorded in [§2.1](work-in-progress.md#21-current-research-target). This target is intended to supply sharp spatial estimates for coupled gravitational residual bounds; it does not by itself establish the dynamical exclusion certificate. The other objectives remain prospective, subject to designation under [§6.6](maintenance-rules.md#66-research-workflow).
 
 ### Priorities and dependencies
 
