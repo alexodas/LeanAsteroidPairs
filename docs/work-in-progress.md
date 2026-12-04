@@ -8,7 +8,7 @@
 
 **Milestone:** [M002 — Certified gravitational bounds and dynamical response](research-roadmap.md#m002--certified-gravitational-bounds-and-dynamical-response).
 
-**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. Preparatory endpoint-geometry results for B are verified in §2.2.6. B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
+**Status:** Designated by the project lead on 4 December 2026. Component A is verified in full (A.22 in §2.2.5), including the exact induced Euclidean norm for an arbitrary fixed source position and radial attainment in source-relative coordinates. Preparatory endpoint-geometry and weighted-reflection results for B are verified in §2.2.6–§2.2.7. B and C remain proof objectives; no complete A–B–C theorem or numerical application has yet been verified.
 
 **Scientific question.** How strongly can a common displacement of two bodies relative to a gravitational source change their exact differential acceleration, and what is the least universal dimensionless coefficient for such a bound? Can the sharp spatial variation of the tidal tensor be controlled by clearance at the two evaluation points alone, even when their connecting segment passes through an excluded region?
 
@@ -43,7 +43,7 @@ Assume that every point on each of the two straight segments joining x₁ to x�
 
 Prove that 6 is the least universal coefficient over all admissible configurations for each positive μₛ and d, using nonzero radial pair separations and common displacements tending to zero. A common shift of the source is equivalent to an opposite shift of both evaluation points relative to it. If Q ≥ ‖q‖₂ and ε ≥ ‖δ‖₂ are nonnegative length bounds, the resulting estimate is 6μₛQε/d⁴, an acceleration. Optimality is asserted for the bound with the actual two lengths, not for each arbitrary choice of loose upper bounds Q and ε.
 
-**Intended proof strategy.** Work in physical Euclidean coordinates, bridging to the existing Cartesian representation only through proved norm-faithful maps. For A, derive the actual second derivative and use its symmetry, diagonal estimates and polarization. For B, exploit the explicit radial and transverse structure of the first derivative, reducing its difference to a symmetric operator on the plane spanned by the two radial directions (with separate treatment of collinear directions). Compare its eigenvalue bounds with the Euclidean distance between the evaluation points. Use a one-sided radial limit for the sharp lower bound. For C, express each differential acceleration by integration of the tidal tensor along its own safe pair segment. Apply B pointwise to corresponding points on those two segments; their common displacement is δ. Use a radial mixed finite-difference limit for optimality. This is a prospective proof route and must be checked in Lean.
+**Intended proof strategy.** Work in physical Euclidean coordinates, bridging to the existing Cartesian representation only through proved norm-faithful maps. For A, derive the actual second derivative and use its symmetry, diagonal estimates and polarization. For B, exploit the explicit radial and transverse structure of the first derivative. The verified development uses weighted radial reflections and a Gram inequality instead of explicit planar diagonalization, including collinear directions without a separate basis construction. Combine the resulting radial-angular bound with the Euclidean distance between the evaluation points. Use a one-sided radial limit for the sharp lower bound. For C, express each differential acceleration by integration of the tidal tensor along its own safe pair segment. Apply B pointwise to corresponding points on those two segments; their common displacement is δ. Use a radial mixed finite-difference limit for optimality. This is a prospective proof route and must be checked in Lean.
 
 **Scientific context and assessment.** Gravitational gradient tensors and higher derivatives of the Newtonian potential are classical; for relevant background see [Gravitational gradients by tensor analysis with application to spherical coordinates](https://research.unipd.it/handle/11577/2265960) and [Higher-order gravitational potential gradients for geoscientific applications](https://www.sciencedirect.com/science/article/pii/S0012825219301709). The proposed mathematical contribution is the combination of exact Euclidean sharpness, endpoint-only global tensor stability, and its finite differential consequence preserving the separation factor. Prior-work assessment is preliminary; no claim of novelty or publication relevance is established. The previously registered sharp Cartesian acceleration-field coefficient in the [separate Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1) concerns a different derivative order and norm. It is not a premise or substitute for this result.
 
@@ -252,3 +252,49 @@ Factoring the difference gives (S − R) times the sum of μ/(R³S), μ/(R²S²)
 Formal declaration: `AsteroidPairs.newtonianInverseCube_sub_le_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 A.20–A.22 and B.1–B.3 are Lean-compiled intermediate results; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been independently selected for Comparator. The remaining proof of B requires an operator estimate combining radial and angular changes without losing the coefficient 6, followed by its sharpness proof. C remains open.
+
+#### 2.2.7. Weighted reflection estimates for the actual tidal tensor
+
+Let n and m be unit radial directions, w a unit input, and a and b nonnegative scalar weights. Define the reflection in the radial line by Fₙ(w) = 2⟨n,w⟩n − w, and the normalized tidal action by Tₙ(w) = 3⟨n,w⟩n − w. These expressions are in physical Euclidean coordinates.
+
+**B.4 — Actual normalized tidal derivative.** At r ≠ 0, with R = ‖r‖₂ and n = r/R, the actual derivative satisfies
+
+    Dg₀(r)[w] = (μ/R³)Tₙ(w).
+
+The identity holds for any input w and real μ.
+
+Formal declaration: `AsteroidPairs.physicalNewtonianAcceleration_fderiv_unitRadial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.5 — Unit-vector Gram inequality.** With c = ⟨n,m⟩, p = ⟨n,w⟩ and q = ⟨m,w⟩, Lean verifies
+
+    p² + q² − 2cpq ≤ 1 − c².
+
+Apply Cauchy–Schwarz to m − cn and w − pn: (q − cp)² ≤ (1 − c²)(1 − p²). Expansion gives the stated result, with no division by the angle factor. Parallel and antiparallel directions are included.
+
+Formal declaration: `AsteroidPairs.physicalUnitGram_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.6 — Exact reflection difference on a unit input.** Expanding the Euclidean squared norm yields
+
+    ‖aFₙ(w) − bFₘ(w)‖₂² = (a − b)² + 4ab(p² + q² − 2cpq).
+
+The identity itself holds for arbitrary real weights.
+
+Formal declaration: `AsteroidPairs.physicalWeightedReflection_norm_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.7 — Reflection difference bound.** For nonnegative weights, B.5 and B.6 imply
+
+    ‖aFₙ(w) − bFₘ(w)‖₂² ≤ (a − b)² + 4ab(1 − c²).
+
+This is a simultaneous radial and angular bound, not a separate sum of two independent spatial error estimates.
+
+Formal declaration: `AsteroidPairs.physicalWeightedReflection_norm_sq_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**B.8 — Decomposition of the weighted tidal difference.** For arbitrary inputs and weights,
+
+    aTₙ(w) − bTₘ(w) = (3/2)(aFₙ(w) − bFₘ(w)) + ((a − b)/2)w.
+
+This follows from scalar-vector algebra. Together with B.7 it gives a route to the sharp coefficient without introducing eigenvector existence or an orthonormal basis of the radial plane.
+
+Formal declaration: `AsteroidPairs.physicalWeightedTidal_sub_eq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+B.4–B.8 are Lean-compiled intermediate results, not individually Comparator-selected; see [§4.3.2](building-and-verification.md#432-historical-verification-record). The remaining steps are to combine these identities with B.1–B.3 and endpoint clearance, pass to the actual operator norm, and prove that the resulting universal coefficient cannot be decreased.
