@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **43 substantive Lean files** (the root import module and 42 `AsteroidPairs/` sources) and two active Palomar modules listed below make **45 tracked Lean files** in total. The Challenge and Solution are maintained only in the selected candidate directory.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **44 substantive Lean files** (the root import module and 43 `AsteroidPairs/` sources) and two active Palomar modules listed below make **46 tracked Lean files** in total. The Challenge and Solution are maintained only in the selected candidate directory.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -35,6 +35,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
+- [`AsteroidPairs/NewtonianSecondDerivative.lean`](../AsteroidPairs/NewtonianSecondDerivative.lean) — preparatory second-derivative geometry for the designated research target
 - [`AsteroidPairs/Noncollision.lean`](../AsteroidPairs/Noncollision.lean)
 - [`AsteroidPairs/PhaseRegularity.lean`](../AsteroidPairs/PhaseRegularity.lean)
 - [`AsteroidPairs/PicardLindelof.lean`](../AsteroidPairs/PicardLindelof.lean)
