@@ -2,6 +2,7 @@ module
 
 public import AsteroidPairs.NewtonianRegularity
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.MeanValue
 
 public section
 
@@ -1039,5 +1040,149 @@ theorem physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_sharp
       newtonianInverseCube_sub_ge_of_le μ d S hμ.le hd hds.le
     _ ≤ _ := physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge μ d S n
       hμ.le hd hds.le hn
+
+/-!
+## Exact differential acceleration under common displacement
+
+Apply the norm mean-value inequality on the scalar parameter interval
+to the difference of the two force curves. Each curve is evaluated
+only on its own guarded pair segment; no intermediate displacement
+between corresponding points is required to maintain clearance.
+-/
+
+/-- Actual derivative of the force along an affine physical segment,
+in source-relative coordinates. -/
+theorem physicalNewtonianAcceleration_segment_hasDerivAt
+    (μ : ℝ) (a q : PhysicalVec3) (t : ℝ) (ht : a + t • q ≠ 0) :
+    HasDerivAt (fun u : ℝ => physicalNewtonianAcceleration μ (a + u • q))
+      ((fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)) q) t := by
+  have hline : HasDerivAt (fun u : ℝ => a + u • q) q t := by
+    have h := (hasDerivAt_const t a).add ((hasDerivAt_id t).smul_const q)
+    simpa only [id_eq, one_smul, zero_add] using h
+  have hg : DifferentiableAt ℝ (physicalNewtonianAcceleration μ) (a + t • q) :=
+    (physicalNewtonianAcceleration_contDiffAt_two μ (a + t • q) ht).differentiableAt
+      (by norm_num)
+  exact hg.hasFDerivAt.comp_hasDerivAt t hline
+
+/-- Derivative of the common-displacement force difference along
+the pair parameter, written as the actual difference of tidal maps. -/
+theorem physicalNewtonianAcceleration_shiftedSegment_hasDerivAt
+    (μ : ℝ) (a q δ : PhysicalVec3) (t : ℝ)
+    (ht : a + t • q ≠ 0) (htδ : a + δ + t • q ≠ 0) :
+    HasDerivAt
+      (fun u : ℝ => physicalNewtonianAcceleration μ (a + δ + u • q) -
+        physicalNewtonianAcceleration μ (a + u • q))
+      ((fderiv ℝ (physicalNewtonianAcceleration μ) (a + δ + t • q) -
+        fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)) q) t := by
+  rw [ContinuousLinearMap.sub_apply]
+  exact (physicalNewtonianAcceleration_segment_hasDerivAt μ (a + δ) q t htδ).sub
+    (physicalNewtonianAcceleration_segment_hasDerivAt μ a q t ht)
+
+/-- Pointwise estimate on the derivative of the two-curve difference.
+Only the two corresponding evaluation points need clearance. -/
+theorem physicalNewtonianAcceleration_shiftedSegment_derivative_le
+    (μ d : ℝ) (a q δ : PhysicalVec3) (t : ℝ)
+    (hμ : 0 ≤ μ) (hd : 0 < d)
+    (ht : d ≤ ‖a + t • q‖) (htδ : d ≤ ‖a + δ + t • q‖) :
+    ‖(fderiv ℝ (physicalNewtonianAcceleration μ) (a + δ + t • q) -
+      fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)) q‖ ≤
+      (6 * μ / d ^ 4) * ‖q‖ * ‖δ‖ := by
+  let B : PhysicalVec3 →L[ℝ] PhysicalVec3 :=
+    fderiv ℝ (physicalNewtonianAcceleration μ) (a + δ + t • q) -
+      fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)
+  have heq : a + δ + t • q - (a + t • q) = δ := by abel
+  have hB : ‖B‖ ≤ (6 * μ / d ^ 4) * ‖δ‖ := by
+    have h := physicalNewtonianAcceleration_fderiv_sub_opNorm_le μ d
+      (a + δ + t • q) (a + t • q) hμ hd htδ ht
+    rw [heq] at h
+    exact h
+  change ‖B q‖ ≤ _
+  calc
+    ‖B q‖ ≤ ‖B‖ * ‖q‖ := B.le_opNorm q
+    _ ≤ ((6 * μ / d ^ 4) * ‖δ‖) * ‖q‖ :=
+      mul_le_mul_of_nonneg_right hB (norm_nonneg q)
+    _ = _ := by ring
+
+/-- Global differential acceleration bound under common displacement,
+with clearance along the original and displaced pair segments only.
+The source is at the origin in these coordinates. -/
+theorem physicalNewtonianAcceleration_commonDisplacement_le
+    (μ d : ℝ) (a q δ : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hclear : ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖a + t • q‖)
+    (hclearδ : ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖a + δ + t • q‖) :
+    ‖(physicalNewtonianAcceleration μ (a + δ + q) -
+        physicalNewtonianAcceleration μ (a + δ)) -
+      (physicalNewtonianAcceleration μ (a + q) -
+        physicalNewtonianAcceleration μ a)‖ ≤
+      (6 * μ / d ^ 4) * ‖q‖ * ‖δ‖ := by
+  let H : ℝ → PhysicalVec3 := fun t =>
+    physicalNewtonianAcceleration μ (a + δ + t • q) -
+      physicalNewtonianAcceleration μ (a + t • q)
+  let H' : ℝ → PhysicalVec3 := fun t =>
+    (fderiv ℝ (physicalNewtonianAcceleration μ) (a + δ + t • q) -
+      fderiv ℝ (physicalNewtonianAcceleration μ) (a + t • q)) q
+  have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt H (H' t) (Set.Icc (0 : ℝ) 1) t := by
+    intro t ht
+    have hne : a + t • q ≠ 0 :=
+      norm_ne_zero_iff.mp (ne_of_gt (hd.trans_le (hclear t ht)))
+    have hneδ : a + δ + t • q ≠ 0 :=
+      norm_ne_zero_iff.mp (ne_of_gt (hd.trans_le (hclearδ t ht)))
+    exact (physicalNewtonianAcceleration_shiftedSegment_hasDerivAt μ a q δ t
+      hne hneδ).hasDerivWithinAt
+  have hbound : ∀ t ∈ Set.Ico (0 : ℝ) 1,
+      ‖H' t‖ ≤ (6 * μ / d ^ 4) * ‖q‖ * ‖δ‖ := by
+    intro t ht
+    exact physicalNewtonianAcceleration_shiftedSegment_derivative_le μ d a q δ t
+      hμ hd (hclear t ⟨ht.1, ht.2.le⟩) (hclearδ t ⟨ht.1, ht.2.le⟩)
+  have h := norm_image_sub_le_of_norm_deriv_le_segment_01' hderiv hbound
+  dsimp only [H] at h
+  simp only [one_smul, zero_smul, add_zero] at h
+  have heq :
+      (physicalNewtonianAcceleration μ (a + δ + q) -
+        physicalNewtonianAcceleration μ (a + q)) -
+      (physicalNewtonianAcceleration μ (a + δ) -
+        physicalNewtonianAcceleration μ a) =
+      (physicalNewtonianAcceleration μ (a + δ + q) -
+        physicalNewtonianAcceleration μ (a + δ)) -
+      (physicalNewtonianAcceleration μ (a + q) -
+        physicalNewtonianAcceleration μ a) := by abel
+  rw [heq] at h
+  exact h
+
+/-- The common-displacement inequality for two actual body
+positions and an arbitrary fixed source, with exactly the two
+pair-segment clearance hypotheses. -/
+theorem physicalNewtonianAcceleration_translated_commonDisplacement_le
+    (μ d : ℝ) (z x₁ x₂ δ : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hclear : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖x₁ + t • (x₂ - x₁) - z‖)
+    (hclearδ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖x₁ + δ + t • (x₂ - x₁) - z‖) :
+    ‖(physicalNewtonianAcceleration μ (x₂ + δ - z) -
+        physicalNewtonianAcceleration μ (x₁ + δ - z)) -
+      (physicalNewtonianAcceleration μ (x₂ - z) -
+        physicalNewtonianAcceleration μ (x₁ - z))‖ ≤
+      (6 * μ / d ^ 4) * ‖x₂ - x₁‖ * ‖δ‖ := by
+  have hc : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖x₁ - z + t • (x₂ - x₁)‖ := by
+    intro t ht
+    have heq : x₁ - z + t • (x₂ - x₁) = x₁ + t • (x₂ - x₁) - z := by abel
+    rw [heq]
+    exact hclear t ht
+  have hcδ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖x₁ - z + δ + t • (x₂ - x₁)‖ := by
+    intro t ht
+    have heq : x₁ - z + δ + t • (x₂ - x₁) =
+        x₁ + δ + t • (x₂ - x₁) - z := by abel
+    rw [heq]
+    exact hclearδ t ht
+  have h := physicalNewtonianAcceleration_commonDisplacement_le μ d (x₁ - z)
+    (x₂ - x₁) δ hμ hd hc hcδ
+  have h₁ : x₁ - z + δ + (x₂ - x₁) = x₂ + δ - z := by abel
+  have h₂ : x₁ - z + δ = x₁ + δ - z := by abel
+  have h₃ : x₁ - z + (x₂ - x₁) = x₂ - z := by abel
+  rw [h₁, h₂, h₃] at h
+  exact h
 
 end AsteroidPairs
