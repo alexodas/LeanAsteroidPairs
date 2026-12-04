@@ -467,4 +467,103 @@ theorem physicalNewtonianAcceleration_secondFDeriv_opNorm
     _ ≤ ‖B n‖ := (B n).unit_le_opNorm n hn.le
     _ ≤ ‖B‖ := B.unit_le_opNorm n hn.le
 
+/-!
+## Arbitrary fixed source location
+-/
+
+/-- Translating the observation point translates the actual first
+Fréchet derivative, including at the totalized singular point. -/
+theorem physicalNewtonianAcceleration_translated_fderiv
+    (μ : ℝ) (z x : PhysicalVec3) :
+    fderiv ℝ (fun y : PhysicalVec3 => physicalNewtonianAcceleration μ (y - z)) x =
+      fderiv ℝ (physicalNewtonianAcceleration μ) (x - z) := by
+  exact fderiv_comp_sub z
+
+/-- The second derivative of the translated field is the second
+derivative in source-relative coordinates. -/
+theorem physicalNewtonianAcceleration_translated_secondFDeriv
+    (μ : ℝ) (z x : PhysicalVec3) :
+    fderiv ℝ
+      (fderiv ℝ (fun y : PhysicalVec3 => physicalNewtonianAcceleration μ (y - z))) x =
+      fderiv ℝ (fderiv ℝ (physicalNewtonianAcceleration μ)) (x - z) := by
+  have heq :
+      fderiv ℝ (fun y : PhysicalVec3 => physicalNewtonianAcceleration μ (y - z)) =
+        (fun y : PhysicalVec3 => fderiv ℝ (physicalNewtonianAcceleration μ) (y - z)) := by
+    funext y
+    exact physicalNewtonianAcceleration_translated_fderiv μ z y
+  rw [heq]
+  exact fderiv_comp_sub z
+
+/-- Sharp local operator norm for a point source at any fixed position. -/
+theorem physicalNewtonianAcceleration_translated_secondFDeriv_opNorm
+    (μ : ℝ) (z x : PhysicalVec3) (hμ : 0 ≤ μ) (hx : x ≠ z) :
+    ‖fderiv ℝ
+      (fderiv ℝ (fun y : PhysicalVec3 => physicalNewtonianAcceleration μ (y - z))) x‖ =
+      6 * μ / ‖x - z‖ ^ 4 := by
+  rw [physicalNewtonianAcceleration_translated_secondFDeriv μ z x]
+  exact physicalNewtonianAcceleration_secondFDeriv_opNorm μ (x - z) hμ
+    (sub_ne_zero.mpr hx)
+
+/-!
+## Endpoint geometry for global tidal stability
+
+The following estimates do not require a safe segment between the
+evaluation points. They prepare the radial and angular decomposition.
+-/
+
+/-- Exact two-radius distance identity for unit directions. -/
+theorem physicalRadialDistance_sq
+    (R S : ℝ) (n m : PhysicalVec3) (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) :
+    ‖R • n - S • m‖ ^ 2 =
+      (R - S) ^ 2 + R * S * ‖n - m‖ ^ 2 := by
+  rw [norm_sub_sq_real, norm_sub_sq_real n m]
+  simp only [norm_smul, Real.norm_eq_abs, hn, hm, mul_one, sq_abs,
+    real_inner_smul_left, real_inner_smul_right, one_pow]
+  ring
+
+/-- The sine-squared angular factor is bounded by the squared
+chord length of the unit directions, even for antipodal directions. -/
+theorem physicalAngularFactor_le_chord_sq
+    (n m : PhysicalVec3) (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) :
+    1 - ⟪n, m⟫_ℝ ^ 2 ≤ ‖n - m‖ ^ 2 := by
+  rw [norm_sub_sq_real, hn, hm]
+  nlinarith [sq_nonneg (1 - ⟪n, m⟫_ℝ)]
+
+/-- Endpoint-only scalar inverse-cube difference on an ordered pair
+of positive radii. The proof uses factorization, not a path integral. -/
+theorem newtonianInverseCube_sub_le_of_le
+    (μ d R S : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hR : d ≤ R) (hRS : R ≤ S) :
+    μ / R ^ 3 - μ / S ^ 3 ≤ (3 * μ / d ^ 4) * (S - R) := by
+  have hRp : 0 < R := lt_of_lt_of_le hd hR
+  have hSp : 0 < S := lt_of_lt_of_le hRp hRS
+  have hd0 : d ≠ 0 := ne_of_gt hd
+  have hR0 : R ≠ 0 := ne_of_gt hRp
+  have hS0 : S ≠ 0 := ne_of_gt hSp
+  have hfactor : μ / R ^ 3 - μ / S ^ 3 =
+      (S - R) * (μ / (R ^ 3 * S) + μ / (R ^ 2 * S ^ 2) + μ / (R * S ^ 3)) := by
+    field_simp [hR0, hS0] <;> ring
+  have hS : d ≤ S := hR.trans hRS
+  have h1 : d ^ 4 ≤ R ^ 3 * S := by
+    calc
+      d ^ 4 = d ^ 3 * d := by ring
+      _ ≤ R ^ 3 * S := by gcongr
+  have h2 : d ^ 4 ≤ R ^ 2 * S ^ 2 := by
+    calc
+      d ^ 4 = d ^ 2 * d ^ 2 := by ring
+      _ ≤ R ^ 2 * S ^ 2 := by gcongr
+  have h3 : d ^ 4 ≤ R * S ^ 3 := by
+    calc
+      d ^ 4 = d * d ^ 3 := by ring
+      _ ≤ R * S ^ 3 := by gcongr
+  have hsum : μ / (R ^ 3 * S) + μ / (R ^ 2 * S ^ 2) + μ / (R * S ^ 3) ≤
+      3 * μ / d ^ 4 := by
+    have ha := div_le_div_of_nonneg_left hμ (by positivity : 0 < d ^ 4) h1
+    have hb := div_le_div_of_nonneg_left hμ (by positivity : 0 < d ^ 4) h2
+    have hc := div_le_div_of_nonneg_left hμ (by positivity : 0 < d ^ 4) h3
+    rw [mul_div_assoc]
+    linarith
+  rw [hfactor, mul_comm (3 * μ / d ^ 4) (S - R)]
+  exact mul_le_mul_of_nonneg_left hsum (sub_nonneg.mpr hRS)
+
 end AsteroidPairs
