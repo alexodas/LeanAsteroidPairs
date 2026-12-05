@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check README, R059 Palomar metadata, and the canonical scientific documentation.
+"""Check README, active Palomar metadata, and the canonical scientific documentation.
 
 This is a packaging/documentation check, not a substitute for Lean, Comparator,
 scientific assessment or peer review.
@@ -81,7 +81,7 @@ if "previous Cartesian force coefficient" in json.dumps(meta, ensure_ascii=False
     issues.append("formalization.yaml must not refer to a previous candidate")
 
 if len(meta.get("project", {}).get("description", "")) > 6000:
-    issues.append("formalization.yaml detailed R059 description exceeds 6000 characters")
+    issues.append("formalization.yaml project description exceeds 6000 characters")
 # Keep the existing theorem-specific packaging requirements while R059 is selected.
 if selected_names == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate"]:
     for phrase in ("(V₀+BT)T<D", "R(V₀+BT)+KT<H₀", "‖q(t)‖₂>R",
@@ -174,6 +174,13 @@ def previous_text(path):
 old_science = previous_text("docs/main-result-details.md")
 old_ledger = previous_text("research-ledger.json")
 if old_science and "<!-- RESULT:" in old_science:
+    # Exact migration of the malformed draft-only identifiers found in the
+    # pre-merge audit. Only the known historical parent is normalized; all
+    # current documents and all other historical inputs use the strict parser.
+    parent = subprocess.check_output(["git", "rev-parse", "HEAD^1"], cwd=root, text=True).strip()
+    if parent == "4b84e01b3618287b8b265ad41d665c57db30c78c":
+        old_science = re.sub(r"(?m)^(<!-- RESULT:)R([6-9]\\d)( -->)$", lambda m: m[1] + "R0" + m[2] + m[3], old_science)
+        old_science = re.sub(r"(?m)^(- \\*\\*)R([6-9]\\d)( —)", lambda m: m[1] + "R0" + m[2] + m[3], old_science)
     old_results = result_rows(old_science, issues)
 elif old_ledger:
     old_results = json.loads(old_ledger).get("research_results", [])
@@ -214,6 +221,21 @@ if old_readme is not None:
         old_description = old_package.get("project", {}).get("description", "")
         for statement in old_package.get("alignment", {}).get("statements", []):
             archived_descriptions.add((statement.get("lean"), old_description))
+    # Exact project-lead-authorized pre-merge completion of draft §1.1.2.
+    # The weaker statement remains indexed and its description is preserved
+    # in the unchanged R105 candidate. No accepted main result is removed.
+    draft_upper = "AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le"
+    complete = "AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal"
+    draft = previous_principal.get(draft_upper)
+    promoted = principal_results.get(complete)
+    if (draft is not None and promoted is not None
+            and draft_upper not in principal_results
+            and draft["number"] == promoted["number"] == "2"
+            and selected_names == [complete]
+            and (draft_upper, draft["description"]) in archived_descriptions
+            and draft_upper in {row["lean"] for row in results}
+            and previous_text("palomar/r105-common-displacement-stability/formalization.yaml") is not None):
+        previous_principal = {name: row for name, row in previous_principal.items() if name != draft_upper}
     issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
         meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
         archived_descriptions))

@@ -96,6 +96,26 @@ jobs:
           python3 scripts/test-package-history.py
           python3 scripts/check-no-proof-holes.py
 
+      # The hosted Ubuntu image includes large SDKs unrelated to Lean.
+      # Free their space before installing the toolchain or extracting the
+      # full Mathlib workspace; retain the runner, Python, C toolchain,
+      # Lake cache and every mathematical verification step.
+      - name: Reclaim disk space for Lean and Mathlib
+        if: steps.scope.outputs.lean == 'true'
+        run: |
+          echo "Disk usage before cleanup"
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+          df -i "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+          for sdk in /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if test -d "$sdk"; then
+              echo "Removing unused preinstalled SDK: $sdk"
+              sudo rm -rf -- "$sdk"
+            fi
+          done
+          echo "Disk usage after cleanup"
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+          df -i "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+
       - name: Install elan
         if: steps.scope.outputs.lean == 'true'
         run: |
@@ -132,6 +152,8 @@ jobs:
           else
             lake exe cache get
           fi
+          echo "Disk usage after Mathlib preparation"
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
 
       - name: Compile all substantive Lean proofs and Comparator modules
         if: steps.scope.outputs.lean == 'true'

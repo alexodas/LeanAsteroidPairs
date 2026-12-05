@@ -42,3 +42,4 @@ public import AsteroidPairs.ComposedRelativeRegularity
 public import AsteroidPairs.ScenarioLocalMotion
 public import AsteroidPairs.QuantitativeNewtonianDerivative
 public import AsteroidPairs.QuantitativeNewtonianLipschitz
+public import AsteroidPairs.NewtonianSecondDerivative

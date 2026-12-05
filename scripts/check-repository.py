@@ -164,6 +164,33 @@ if expected == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtoni
     j = source.find(" := by", i) if i >= 0 else -1
     if i < 0 or j < 0 or source[i:j] not in challenge:
         issues.append("R059 Challenge theorem signature differs from substantive source")
+elif expected in (["AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le"], ["AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal"]):
+    # Reconstruct the entire trusted Challenge from the substantive alias,
+    # field and theorem signature. Reject any additional commands.
+    field_source = (root / "AsteroidPairs/NewtonianRegularity.lean").read_text(encoding="utf-8")
+    alias_source = (root / "AsteroidPairs/EuclideanGeometry.lean").read_text(encoding="utf-8")
+    proof_source = (root / "AsteroidPairs/NewtonianSecondDerivative.lean").read_text(encoding="utf-8")
+    alias = "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"
+    i = field_source.find("noncomputable def physicalNewtonianAcceleration\n")
+    j = field_source.find("\n\n", i) if i >= 0 else -1
+    k = proof_source.find("theorem " + expected[0].rsplit(".", 1)[-1] + "\n")
+    m = proof_source.find(" := by", k) if k >= 0 else -1
+    if alias not in alias_source or min(i, j, k, m) < 0:
+        issues.append("Common-displacement definition or signature not found")
+    else:
+        expected_challenge = ("module\n\npublic import Mathlib\n\npublic section\n\n"
+            "namespace AsteroidPairs\n\n" + alias + "\n\n"
+            + field_source[i:j] + "\n\n" + proof_source[k:m]
+            + " := by\n  sorry\n\nend AsteroidPairs\n")
+        # This editorial candidate permits only the exact reviewed docstrings.
+        if active.name == "r109-sharp-common-displacement-stability-v2":
+            expected_challenge = expected_challenge.replace("abbrev PhysicalVec3", "/-- Real Euclidean three-dimensional space, with the physical Euclidean norm. -/\nabbrev PhysicalVec3", 1)
+            expected_challenge = expected_challenge.replace("noncomputable def physicalNewtonianAcceleration", "/-- Exact point-source acceleration at a source-relative position. The theorem\nuses this field only on configurations with positive source clearance. -/\nnoncomputable def physicalNewtonianAcceleration", 1)
+            expected_challenge = expected_challenge.replace("theorem physicalNewtonianAcceleration_translated_commonDisplacement_optimal", "/-- The coefficient six bounds the change in differential acceleration under\ncommon displacement, assuming clearance on both pair segments. Every smaller\nreal coefficient fails when the source parameter is positive. -/\ntheorem physicalNewtonianAcceleration_translated_commonDisplacement_optimal", 1)
+        if challenge != expected_challenge:
+            issues.append("Common-displacement Challenge differs from exact source definitions/signature")
+    if solution != "module\n\npublic import AsteroidPairs.NewtonianSecondDerivative\n":
+        issues.append("Common-displacement Solution must import only the substantive proof module")
 else:
     issues.append("New active theorem requires a reviewed statement-specific Challenge/Solution validation profile")
 

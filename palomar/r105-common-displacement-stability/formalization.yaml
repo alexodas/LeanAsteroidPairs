@@ -1,0 +1,108 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Newtonian Differential Acceleration under Common Displacement",
+    "description": "**The question.** Two bodies near each other are often accelerated by the same distant gravitational source, such as the Sun. If their positions relative to that source are uncertain by a common amount, how much can the difference between their gravitational accelerations change? This matters because relative motion depends on the difference of the accelerations, not on their absolute values. Treating the two bodies independently can lose an important cancellation.\n\n**The physical field.** Work in three-dimensional real Euclidean space. Let z be the fixed position of a point source, G the nonnegative gravitational constant, M its nonnegative mass and μₛ = GM its gravitational parameter, with units of length cubed divided by time squared. At a position x different from z, the acceleration is\n\n    g(x) = −μₛ (x − z) / ‖x − z‖₂³.\n\nHere ‖·‖₂ is ordinary Euclidean length. The negative sign indicates attraction towards the source. The first spatial derivative Dg(x), also called the tidal tensor, is a linear map describing the infinitesimal acceleration change caused by a displacement. The second spatial derivative D²g(x) is a bilinear map describing how that first derivative changes with position. Write ‖·‖ₒₚ for the induced Euclidean operator norm: the supremum of output lengths over inputs of length at most one, independently for each input of a multilinear map.\n\n**A — Exact local sensitivity.** At every position x different from z, writing r = ‖x − z‖₂, the actual second Fréchet derivative has exactly the norm\n\n    ‖D²g(x)‖ₒₚ = 6μₛ/r⁴.\n\nTwo unit radial inputs attain this norm. This is a result about the actual gravitational field, not just a candidate tensor. The proof differentiates the field, uses symmetry and the Euclidean polarization identity to control arbitrary input directions, and obtains equality on radial inputs. The fourth power shows how rapidly this sensitivity decreases with distance.\n\n**B — Global tidal stability with only endpoint clearance.** Let d > 0 be a guaranteed minimum distance from the source. For any two positions x and y satisfying ‖x − z‖₂ ≥ d and ‖y − z‖₂ ≥ d, the theorem gives\n\n    ‖Dg(x) − Dg(y)‖ₒₚ ≤ (6μₛ/d⁴) ‖x − y‖₂.\n\nThe two positions may lie on opposite sides of the source. Their joining straight segment may enter the excluded ball or even pass through z. A local derivative bound alone does not justify this result, because the exterior of a ball is not convex. The proof instead compares the radial and angular parts of the exact tidal tensors at the two endpoints, using Euclidean geometry and inverse-power inequalities. For every μₛ > 0 and d > 0, any coefficient smaller than 6 fails for some admissible distinct points. Radially aligned points approaching the boundary supply the counterexamples. Thus 6 is the least universal coefficient for this global tensor inequality.\n\n**C — The common-displacement theorem.** Let x₁ and x₂ be the body positions and q = x₂ − x₁ their separation vector. Let δ be a common displacement of both bodies relative to the source. Their separation is unchanged. Before and after this displacement the exact differential accelerations are\n\n    A = g(x₂) − g(x₁),\n    Aδ = g(x₂ + δ) − g(x₁ + δ).\n\nAssume that every point on the original straight pair segment from x₁ to x₂ and every point on the displaced straight pair segment from x₁ + δ to x₂ + δ is at distance at least d > 0 from z. No clearance is required on the segments joining corresponding points of the two configurations, or on the region swept between them. The theorem proves\n\n    ‖Aδ − A‖₂ ≤ (6μₛ/d⁴) ‖q‖₂ ‖δ‖₂.\n\nTo see why, compare the two force curves along their safe pair segments using the same scalar parameter t from 0 to 1. Corresponding points differ by δ, and both are safely distant from the source. The derivative of the difference of the curves is the difference of their tidal tensors applied to q. Result B bounds its length by (6μₛ/d⁴)‖q‖₂‖δ‖₂. A one-dimensional mean-value inequality on the parameter interval gives the result. The proof never evaluates the force along the potentially unsafe common-displacement segments.\n\n**Why this is useful.** Both the pair separation and the common displacement appear as factors. If a pair is close together and far from a source, its differential acceleration may be far less sensitive to common position errors than two independent acceleration estimates suggest. A common shift of the source can also be represented by the opposite displacement of both bodies. If Q bounds the pair separation and ε bounds the common displacement, the certified acceleration-error budget is 6μₛQε/d⁴.\n\nFor comparison, if each individual displacement segment also maintains clearance d, the classical first-derivative bound 2μₛ/d³ gives an independent-error budget of 4μₛε/d³. Where both sets of assumptions hold and μₛε > 0, the ratio of the two budgets is 3Q/(2d). For example, if Q/d = 0.0001, the differential budget is about 6,667 times smaller. This compares upper bounds, not measured errors or computing times. Preserving this cancellation may improve rigorous residual estimates for asteroid pairs, asteroid–planet systems and other problems involving correlated gravitational uncertainty.\n\n**Scope and limits.** A and B have exact or universally optimal coefficients. C proves the displayed coefficient-6 upper bound; its separate universal optimality proof remains open. All three are spatial results for an exact point-source field in the Euclidean norm. They do not construct trajectories, certify existence over a time interval, bound propagated orbital errors, exclude an observed encounter or establish novelty or a speed advantage. Lean/Mathlib has compiled the substantive proofs. The independent comparison of the newly selected statement is a separate verification step; external registration and specialist scientific assessment are not established.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.CA",
+      "math.DS",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "26B25",
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Newtonian Differential Acceleration under Common Displacement — Lean proof",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/d4f4476ccc09bb36d75d5bb2d265f713a2ccb49d/AsteroidPairs/NewtonianSecondDerivative.lean",
+      "note": "Original AI-generated mathematical formulation and Lean proof under the research direction of Alessandro Odasso. The substantive proof compiled; independent comparison of this selected statement is pending. No claim of mathematical priority or astronomical certification.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "authors": [
+        "D. Vokrouhlický",
+        "P. Fatka",
+        "M. Micheli",
+        "P. Pravec",
+        "E. J. Christensen"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1051/0004-6361/202244589",
+      "note": "Observational and dynamical motivation for studying asteroid pairs, including backward numerical integrations and mutual gravity. This formalization does not reproduce its orbital data, model its specific pair, certify its numerical results or claim a different observed history."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Formal analysis, differential calculus, Euclidean spaces and proof-checking infrastructure. Pinned dependencies and exact toolchain are maintained by the repository rather than duplicated in these metadata."
+    }
+  ],
+  "status": {
+    "scope": "Exact physical Euclidean point-source field; nonnegative gravitational parameter, positive clearance on both pair segments, common displacement. Coefficient-6 upper bound on the change in differential acceleration, preserving both length factors. Separate universal optimality for this selected inequality remains open; supporting local norm and global tidal coefficient optimality are established.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated the theorem statement, formal mathematical argument and Lean proof code in an iterative research programme directed by Alessandro Odasso, using connected GitHub for source management and GitHub Actions for Lean/Mathlib kernel and independent Comparator verification. Tool execution is not independent specialist peer review.",
+        "prompting_notes": "Alessandro Odasso originated and directs the scientific research questions and is the responsible maintainer. The mathematical formulation and Lean proof development were AI-generated under his direction according to the project's recorded workflow; this is not a claim that the maintainer independently authored or human-verified the formal mathematics. Mathematical priority and individual contributions have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "Substantive proof compiled with Lean/Mathlib. Independent statement comparison of the new selection is pending; scientific novelty and physical application remain unassessed."
+  },
+  "fidelity": {
+    "divergences": "The selected theorem proves the upper bound only, not universal optimality for common displacement. The exact local second-derivative norm and sharp endpoint-only tensor estimate are supporting mathematical results, not separately selected for comparison. No trajectory construction, observational validation, encounter exclusion or speed advantage follows."
+  },
+  "review": {
+    "status": "Substantive Lean/Mathlib proof compiled; independent statement comparison pending. No independent human peer review or Palomar acceptance.",
+    "reviewers": [],
+    "notes": "Mathematical novelty, utility and physical applications remain subject to specialist assessment."
+  },
+  "acknowledgements": "Alessandro Odasso originated and directs the research programme and maintains the repository. OpenAI ChatGPT generated the mathematical formulation and Lean proof under his direction. Substantive Lean compilation succeeded; independent comparison of the selected statement is pending. No mathematical priority, observational exclusion, human peer review or Registry acceptance is claimed.",
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "source": "README §1.1.2; formalization.yaml project.description",
+        "lean": "AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le",
+        "module": "AsteroidPairs.NewtonianSecondDerivative",
+        "status": "Substantive Lean/Mathlib proof compiled; independent comparison pending.",
+        "note": "Exact common-displacement inequality with the two pair-segment clearance hypotheses; supporting results A and B are not individually selected."
+      }
+    ]
+  }
+}
