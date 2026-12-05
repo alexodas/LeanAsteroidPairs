@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its formal mathematical results, please cite this repository."
+type: software
+title: "LeanAsteroidPairs"
+authors:
+  - family-names: Odasso
+    given-names: Alessandro
+repository-code: "https://github.com/alexodas/LeanAsteroidPairs"
+url: "https://github.com/alexodas/LeanAsteroidPairs"
+license: Apache-2.0
+abstract: >-
+  Lean 4 and Mathlib formalization of sufficient conditions excluding close
+  encounters between two gravitating bodies under Newtonian gravity and external
+  perturbations. Alessandro Odasso originated and directs the scientific research
+  programme and is the responsible maintainer. OpenAI ChatGPT (GPT-6) generated
+  the mathematical formulations, proof development and Lean code under his
+  research direction. The formalized results include conditional close-approach
+  exclusion and sharp common-displacement stability of Newtonian differential
+  acceleration. The latter theorem is registered in the Palomar Registry:
+  https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1.
+  Mathematical verification does not establish observational exclusion,
+  mathematical priority, independent human peer review or computational advantage.
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - celestial mechanics
+  - Newtonian gravity
+  - asteroid pairs
+  - close-encounter exclusion
+  - differential acceleration
