@@ -57,6 +57,16 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 - [ ] Compare the proposed differential certificate with cheaper kinetic, angular-momentum, energy and eccentricity-based tests. Develop only those additional estimates justified by the quantitative need. Keep fixed-ball acceleration and Lipschitz certificates available as an alternative route; prove the applicable norm and domain bridge before importing any external sharp constant.
 - [ ] Investigate longer intervals through suitable reference dynamics, certified local concatenation or adaptive subdivisions. Treat excessively conservative error growth and inconclusive bounds as limitations, not evidence of an encounter.
 
+**Candidate objective — Direct bridge between the two principal theorems (not designated).**
+
+Investigate a conditional close-encounter exclusion certificate that explicitly incorporates the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) into the [guarded-window exclusion theorem](../README.md#111-newtonian-close-approach-exclusion-on-a-guarded-future-window).
+
+Initially assume certified barycentric uncertainty bounds and source clearances over the entire connecting interval and the relevant relative-position domain, without requiring the complete coupled dynamical existence theory of M001. Derive uniform external acceleration and spatial Lipschitz bounds while preserving common-mode gravitational cancellation. In particular, bound the nominal differential acceleration at the fixed initial relative position uniformly in time, not only at the initial epoch. Extend the construction to multiple sources and distinguish common displacement uncertainty from relative-position uncertainty; include other force and parameter uncertainties explicitly.
+
+Assess whether the resulting certificate provides strictly better exclusion margins than both independent-error estimates and direct tidal-acceleration bounds under comparable hypotheses. Seek a nonvacuous example in which the improved certificate succeeds while simpler alternatives are inconclusive. Record negative or inconclusive comparisons as well. This conditional bridge would not itself establish full-interval trajectory existence or validate observational inputs.
+
+Designation as a new formalization target should follow quantitative feasibility and specialist-literature assessment under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+
 <!-- ROADMAP:M003 -->
 ### M003 — End-to-end certification and reproducible evaluator
 
