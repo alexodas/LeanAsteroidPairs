@@ -153,6 +153,8 @@ For comparison, if each individual displacement segment also maintains clearance
 **Scope and limits.** A has an exact norm; B and C have universally optimal coefficients. The selected theorem combines both conclusions of C; A and B are supporting results, not individually selected for independent comparison. All are spatial results for an exact point-source field in the Euclidean norm. They do not construct trajectories, certify whole-interval existence, bound propagated orbital errors, exclude observed encounters or establish novelty or speed advantage. Lean/Mathlib has compiled the substantive proofs. Independent comparison of the complete selected statement is a separate step; external registration and specialist scientific assessment are not established.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal -->
 
+**Registry record.** This theorem has been registered in the Palomar Registry: [https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1).
+
 ![Endpoint-only tidal stability](docs/figures/newtonian-endpoint-clearance.svg)
 
 *Figure — The endpoint-only tensor bound applies even when the joining segment crosses the excluded region.*
