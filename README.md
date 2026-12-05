@@ -1,5 +1,7 @@
 # LeanAsteroidPairs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24868757.svg)](https://doi.org/10.5281/zenodo.24868757)
+
 **Lean 4 and Mathlib formalization of sufficient conditions excluding close encounters between two gravitating bodies under Newtonian gravity and external perturbations.**
 
 Alessandro Odasso conceived and directs the research question of whether an encounter can be **excluded rigorously without first numerically integrating every candidate pair trajectory**. OpenAI ChatGPT (GPT-6) generated the theorem formulations, mathematical proof development and Lean code under his research direction. Lean and independent Comparator kernels check mathematical statements, not astronomical input data, novelty or usefulness; scientific assessment belongs to the **scientific community**.
