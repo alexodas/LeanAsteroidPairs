@@ -37,7 +37,7 @@ else
 fi
 
 echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
-echo "exported R059 theorem and physical Newtonian field definitions on each side:" >&2
+echo "exported selected theorem and physical Newtonian field definitions on each side:" >&2
 debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
 trap 'rm -f "$tmp" "$debug_file"' EXIT
 for module in Challenge Solution; do
@@ -45,16 +45,14 @@ for module in Challenge Solution; do
   # The module name is the *only* shell-expanded input. The Lean script
   # must be literal: a backtick in Lean name syntax is not shell syntax.
   printf 'import %s\n' "$module" > "$debug_file"
+  selected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["theorem_names"][0])' "$active/comparator.json")
+  printf 'set_option pp.all true\n#print %s\n' "$selected" >> "$debug_file"
   cat >> "$debug_file" <<'LEAN'
-set_option pp.all true
-#print AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtonian_initial_certificate
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let targets : List Lean.Name := [
-    `AsteroidPairs.toPhysicalVec3,
-    `AsteroidPairs.physicalNewtonianAcceleration,
-    `AsteroidPairs.RelativeModel.cartesianNewtonianField
+    `AsteroidPairs.physicalNewtonianAcceleration
   ]
   for target in targets do
     match env.find? target with
@@ -67,7 +65,7 @@ run_cmd do
         | .safe => "safe"
         | .unsafe => "unsafe"
         | .partial => "partial"
-      logInfo m!"R059 DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+      logInfo m!"Comparator DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
     | some _ => logInfo m!"R059 DEBUG {target}: not a definition"
     | none => throwError "R059 debug: declaration unavailable: {target}"
 LEAN

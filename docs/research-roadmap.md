@@ -8,13 +8,13 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Current status.** No new target is designated. The separate optimality proof for the common-displacement bound and further quantitative work remain open under M002. Selection requires explicit designation.
+**Current status.** No new target is designated. Further quantitative work remains open under M002. Selection requires explicit designation.
 
 ### Priorities and dependencies
 
 | Milestone | Unresolved objective | Priority and dependency |
 | --- | --- | --- |
-| M002 | Common-displacement optimality; certified residuals, response operators and numerical bounds | Remaining mathematical work alongside M001 |
+| M002 | Certified residuals, response operators and numerical bounds | Remaining mathematical work alongside M001 |
 | M001 | Coupled physical model, weighted block certificate and whole-interval existence | Next proposed mathematical priority; no new designation implied |
 | M003 | Nonvacuous end-to-end examples and a rigorous checker | Incrementally integrate M001–M002 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
@@ -47,9 +47,8 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 <!-- ROADMAP:M002 -->
 ### M002 — Certified gravitational bounds and dynamical response
 
-**Open quantitative foundation.** Complete the remaining common-displacement optimality proof, then develop the residual and response estimates needed for the coupled dynamical certificate. Preserve common-mode cancellation in both acceleration and propagation. Develop only the accuracy needed to obtain useful exclusion margins.
+**Open quantitative foundation.** Develop the residual and response estimates needed for the coupled dynamical certificate. Preserve common-mode cancellation in both acceleration and propagation. Develop only the accuracy needed to obtain useful exclusion margins.
 
-- [ ] Prove that the coefficient 6 in the acquired exact common-displacement inequality is the least universal coefficient for every positive source parameter and clearance, under its two pair-segment clearance hypotheses. Preserve nonzero pair and displacement lengths in the counterexamples. The exact local second-derivative norm and global endpoint-only tensor optimality have already been established.
 - [ ] Derive finite-source and mixed barycentric/relative residual estimates from the sharp bounds, retaining the pair-separation factor where justified. Investigate rigorous second-order Taylor remainders for the subsequent certificate; higher orders are secondary unless quantitative need is demonstrated.
 - [ ] Derive source-specific bounds for the Sun, planets and other selected perturbing bodies, including uncertainty in their positions and masses. Keep omitted forces and NG errors explicit. Zero NG in a nominal model is not a claim that real NG forces vanish.
 - [ ] Develop the response-block estimates for reference dynamics: common-to-common, relative-to-common, common-to-relative and relative-to-relative. Preserve cancellation before taking norms, and preserve time correlations of physical perturbations where this improves the certificate.

@@ -214,6 +214,21 @@ if old_readme is not None:
         old_description = old_package.get("project", {}).get("description", "")
         for statement in old_package.get("alignment", {}).get("statements", []):
             archived_descriptions.add((statement.get("lean"), old_description))
+    # Exact project-lead-authorized pre-merge completion of draft §1.1.2.
+    # The weaker statement remains indexed and its description is preserved
+    # in the unchanged R105 candidate. No accepted main result is removed.
+    draft_upper = "AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le"
+    complete = "AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal"
+    draft = previous_principal.get(draft_upper)
+    promoted = principal_results.get(complete)
+    if (draft is not None and promoted is not None
+            and draft_upper not in principal_results
+            and draft["number"] == promoted["number"] == "2"
+            and selected_names == [complete]
+            and (draft_upper, draft["description"]) in archived_descriptions
+            and draft_upper in {row["lean"] for row in results}
+            and previous_text("palomar/r105-common-displacement-stability/formalization.yaml") is not None):
+        previous_principal = {name: row for name, row in previous_principal.items() if name != draft_upper}
     issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
         meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
         archived_descriptions))

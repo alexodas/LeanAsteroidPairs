@@ -280,11 +280,11 @@ All previously indexed results have recorded Lean compilation. Several have also
 
 ### 1.2.9. Newtonian second derivative and differential stability
 
-A establishes the exact second-derivative norm; B establishes the global endpoint-only tensor bound and its universal optimality; C establishes the common-displacement upper bound. The separate optimality proof for C remains open. The former progressive account is preserved at [the verified development revision](https://github.com/alexodas/LeanAsteroidPairs/blob/d4f4476ccc09bb36d75d5bb2d265f713a2ccb49d/docs/work-in-progress.md). All 46 declarations compiled in the full Lean build at that revision. See [Chapter 4](building-and-verification.md#432-historical-verification-record) for verification.
+A establishes the exact second-derivative norm; B establishes the global endpoint-only tensor bound and its universal optimality; C establishes the common-displacement upper bound and its universal optimality. The former progressive account is preserved at [the verified development revision](https://github.com/alexodas/LeanAsteroidPairs/blob/d4f4476ccc09bb36d75d5bb2d265f713a2ccb49d/docs/work-in-progress.md). The initial 46 declarations compiled at that revision; the four additional optimality declarations compiled in Action #409. See [Chapter 4](building-and-verification.md#432-historical-verification-record) for verification.
 
 #### 1.2.9.1. Twice differentiable Newtonian field and sharp diagonal geometry
 
-The first verified development step for A separates the regularity of the actual field from the Euclidean algebra needed to estimate its second derivative. All four declarations below have compiled in Lean with the pinned Mathlib dependency. They are intermediate results for the current target, not independently selected Comparator statements.
+The first verified development step for A separates the regularity of the actual field from the Euclidean algebra needed to estimate its second derivative. All four declarations below have compiled in Lean with the pinned Mathlib dependency. They are consolidated supporting results, not individually selected Comparator statements.
 
 **A.1 — Twice continuous differentiability.** For any real gravitational parameter μ and nonzero source-relative position r in physical three-dimensional Euclidean space, the actual field g₀(r) = (−μ/‖r‖₂³)r is C² at r (twice continuously differentiable). This follows from smoothness of the Euclidean norm away from zero, the nonvanishing denominator and scalar multiplication of the identity map. The regularity claim needs no sign restriction on μ; physical source parameters are nonnegative. It does not assert regularity at the singularity. For a source at z the relative position is r = x − z.
 
@@ -679,8 +679,30 @@ Here μ ≥ 0 is the gravitational parameter, d > 0 is clearance, a is a source-
 <!-- RESULT:R104 -->
 - **R104 — Common-displacement bound in source-relative coordinates:** `AsteroidPairs.physicalNewtonianAcceleration_commonDisplacement_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**C.5 — Common-displacement bound for an arbitrary fixed source.** Translate the source-relative bound to any fixed source z and body positions x₁,x₂. The two pair segments alone require clearance. The bound is (6μ/d⁴)‖x₂−x₁‖₂‖δ‖₂. Separate universal optimality remains open.
+**C.5 — Common-displacement bound for an arbitrary fixed source.** Translate the source-relative bound to any fixed source z and body positions x₁,x₂. The two pair segments alone require clearance. The bound is (6μ/d⁴)‖x₂−x₁‖₂‖δ‖₂. Universal optimality is proved in C.8–C.9.
 
 <!-- RESULT:R105 -->
 - **R105 — Common-displacement bound for an arbitrary fixed source:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+#### 1.2.9.11. Universal optimality under common displacement
+
+**C.6 — Actual radial acceleration.** For a unit vector n and radius R > 0, the actual source-relative acceleration at Rn is −(μ/R²)n. This follows directly from the radial field definition and the Euclidean norm.
+
+<!-- RESULT:R106 -->
+- **R106 — Actual radial acceleration:** `AsteroidPairs.physicalNewtonianAcceleration_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**C.7 — Algebraic lower bound on the inverse-square second difference.** For μ ≥ 0, d > 0 and h > 0, the exact scalar difference μ/d² − 2μ/(d+h)² + μ/(d+2h)² is at least 6μh²/(d+2h)⁴. Factor out h², compare positive denominators and retain the nonnegative remainder. No limit theorem or numerical approximation is required.
+
+<!-- RESULT:R107 -->
+- **R107 — Algebraic lower bound on the inverse-square second difference:** `AsteroidPairs.newtonianInverseSquare_secondDifference_ge` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**C.8 — Universal optimality of the common-displacement coefficient.** For any fixed source z, μ > 0, d > 0 and real C < 6, choose a unit direction n and h > 0 with Cμ/d⁴ < 6μ/(d+2h)⁴, using continuity of the inverse fourth power. Set x₁ = z+dn, x₂ = z+(d+h)n and δ = hn. Both pair segments satisfy clearance d, and both separation and displacement have length h > 0. C.6–C.7 imply that the exact differential-acceleration change exceeds (Cμ/d⁴)‖x₂−x₁‖₂‖δ‖₂. Thus no smaller universal coefficient works.
+
+<!-- RESULT:R108 -->
+- **R108 — Universal optimality of the common-displacement coefficient:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_sharp` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+**C.9 — Combined upper bound and universal optimality.** For every μ ≥ 0, d > 0 and fixed source z, combine the upper bound of C.5 for every admissible configuration with the counterexample of C.8 for every C < 6 when μ > 0. This single theorem is the selected independent-comparison statement. The two pair-segment clearance assumptions are unchanged.
+
+<!-- RESULT:R109 -->
+- **R109 — Combined upper bound and universal optimality:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 

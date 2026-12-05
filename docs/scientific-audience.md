@@ -4,7 +4,7 @@
 
 ### Who may find this useful, and why?
 
-The programme combines mathematical analysis of Newtonian fields, celestial mechanics and rigorous computational certification. The audiences below include potential readers of the [established results](../README.md#1-research-overview-and-main-results) and of the [acquired spatial results](../README.md#112-newtonian-differential-acceleration-under-common-displacement). A prospective use is not evidence that the corresponding theorem or application has already been established.
+The programme combines mathematical analysis of Newtonian fields, celestial mechanics and rigorous computational certification. The audiences below include potential readers of the [established results](../README.md#1-research-overview-and-main-results) and of the [acquired spatial results](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration). A prospective use is not evidence that the corresponding theorem or application has already been established.
 
 | Audience / community | Potential interest |
 | --- | --- |
@@ -17,7 +17,7 @@ The programme combines mathematical analysis of Newtonian fields, celestial mech
 
 ### Why the acquired spatial results may merit independent attention
 
-The [new principal result](../README.md#112-newtonian-differential-acceleration-under-common-displacement) bounds the change in differential Newtonian acceleration under common displacement. Its supporting mathematics establishes the exact local second-derivative norm and the globally optimal tidal-tensor coefficient with endpoint clearance alone. The common-displacement bound needs clearance on the two pair segments only; its separate universal optimality proof remains open. These are Lean-compiled mathematical results, not observational certificates or evidence of novelty.
+The [new principal result](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) bounds the change in differential Newtonian acceleration under common displacement. Its supporting mathematics establishes the exact local second-derivative norm and the globally optimal tidal-tensor coefficient with endpoint clearance alone. The common-displacement bound needs clearance on the two pair segments only; the coefficient 6 is proved universally optimal. These are Lean-compiled mathematical results, not observational certificates or evidence of novelty.
 
 ### Quantitative motivation: preserving common-error cancellation
 
@@ -31,7 +31,7 @@ The proved differential estimate instead gives the certified mathematical upper 
 
     E_diff = 6GMQε/d⁴,
 
-under the pair-segment clearance assumptions in §2.1. Both budgets have units of acceleration. Where both sets of assumptions hold and GMε > 0, their ratio is
+under the pair-segment clearance assumptions in the principal result §1.1.2. Both budgets have units of acceleration. Where both sets of assumptions hold and GMε > 0, their ratio is
 
     E_diff / E_ind = 3Q/(2d).
 
@@ -45,10 +45,10 @@ The intended astronomical benchmarks are the extremely young pair **(458271) 201
 
 The acquired A–B–C upper-bound development, together with a separate future C optimality proof, a genuinely global estimate and a justified comparison of common-displacement error budgets, could plausibly provide the substance of a short research note for mathematical analysis or mathematical celestial mechanics. This is a reason to investigate possible relevance to the [Palomar Registry](https://palomar-registry.org/how-to-submit), not a claim that the theorem meets its criteria or will be accepted. Any registry-facing assessment should consider the exact proved statements, their relationship to prior work, and the scientific significance of the quantitative consequences. Formalization is valuable evidence of mathematical correctness, but does not by itself establish the interest of the result.
 
-Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature. The acquired bounds have compiled in Lean; separate universal optimality of C remains open. Selection for independent comparison or external submission is a separate decision under the [research methodology](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+Automatic novelty/relevance assessments may inform the investigation, but **the scientific community, through critical expert assessment and peer review, will determine any actual novelty and relevance**. Lean checks logical validity relative to formal assumptions; it does not establish originality or whether a physical model faithfully represents nature. The acquired bounds and universal optimality of C have compiled in Lean. Selection for independent comparison or external submission is a separate decision under the [research methodology](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
 
 ### Provenance and verification
 
-**Provenance for Palomar:** [`formalization.yaml`](../palomar/r105-common-displacement-stability/formalization.yaml) presents the currently selected main theorem using the scientific description in its corresponding §1.1 subsection of the README, without internal result numbering or CI history. The technical [verification chapter](building-and-verification.md#43-palomar-and-independent-statement-verification) records Lean/Comparator evidence; the other established mathematical results are integrated into the [scientific detail chapter](main-result-details.md#12-scientific-details-and-supporting-lemmas), with historical verification recorded in [Chapter 4](building-and-verification.md#432-historical-verification-record). The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` informed the documentation methodology.
+**Provenance for Palomar:** [`formalization.yaml`](../palomar/r109-sharp-common-displacement-stability/formalization.yaml) presents the currently selected main theorem using the scientific description in its corresponding §1.1 subsection of the README, without internal result numbering or CI history. The technical [verification chapter](building-and-verification.md#43-palomar-and-independent-statement-verification) records Lean/Comparator evidence; the other established mathematical results are integrated into the [scientific detail chapter](main-result-details.md#12-scientific-details-and-supporting-lemmas), with historical verification recorded in [Chapter 4](building-and-verification.md#432-historical-verification-record). The published UM26/RN221 study supplies observational background; Mathlib is a software dependency, and `spectral_geometry` informed the documentation methodology.
 
 The existing verification candidate is distinct from the newly acquired spatial estimates. The new selection has not yet passed independent comparison. The separate [registered sharp Cartesian acceleration-field coefficient](https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1) provides methodological context, not evidence that the Euclidean second-derivative and differential-stability results is new or will be registered.

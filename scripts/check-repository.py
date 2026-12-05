@@ -164,7 +164,7 @@ if expected == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_newtoni
     j = source.find(" := by", i) if i >= 0 else -1
     if i < 0 or j < 0 or source[i:j] not in challenge:
         issues.append("R059 Challenge theorem signature differs from substantive source")
-elif expected == ["AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le"]:
+elif expected in (["AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_le"], ["AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal"]):
     # Reconstruct the entire trusted Challenge from the substantive alias,
     # field and theorem signature. Reject any additional commands.
     field_source = (root / "AsteroidPairs/NewtonianRegularity.lean").read_text(encoding="utf-8")
@@ -173,7 +173,7 @@ elif expected == ["AsteroidPairs.physicalNewtonianAcceleration_translated_common
     alias = "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"
     i = field_source.find("noncomputable def physicalNewtonianAcceleration\n")
     j = field_source.find("\n\n", i) if i >= 0 else -1
-    k = proof_source.find("theorem physicalNewtonianAcceleration_translated_commonDisplacement_le")
+    k = proof_source.find("theorem " + expected[0].rsplit(".", 1)[-1] + "\n")
     m = proof_source.find(" := by", k) if k >= 0 else -1
     if alias not in alias_source or min(i, j, k, m) < 0:
         issues.append("Common-displacement definition or signature not found")
