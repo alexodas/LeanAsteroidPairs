@@ -8,6 +8,10 @@ import re
 
 def result_rows(document, issues):
     markers = re.findall(r"(?m)^<!-- RESULT:(R\d{3,}) -->\s*$", document)
+    # Count every marker, including malformed ones that the strict row parser
+    # cannot recognize. A malformed marker must never silently disappear.
+    if len(re.findall(r"<!--\s*RESULT:", document)) != len(markers):
+        issues.append("Malformed scientific result marker (expected R followed by at least three digits)")
     pattern = r"(?m)^<!-- RESULT:(R\d{3,}) -->[ \t]*\n- \*\*(R\d{3,}) — [^\n]+?:\*\* \x60([A-Za-z0-9_.]+)\x60 · \[source\]\(\.\./(AsteroidPairs/[A-Za-z0-9_/]+\.lean)\)\.[ \t]*$"
     rows = []
     for identifier, label, lean, file in re.findall(pattern, document):

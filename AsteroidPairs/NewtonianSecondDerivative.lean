@@ -7,18 +7,18 @@ import Mathlib.Analysis.Calculus.MeanValue
 public section
 
 /-!
-# Euclidean second-derivative geometry of Newtonian gravity
+# Sharp Euclidean differential stability of Newtonian gravity
 
-Preparatory results for the designated sharp differential stability target.
-The actual field is twice continuously differentiable away from its
-singularity. The normalized diagonal tensor expression has an exact
-squared-norm identity, an upper bound of 2 on unit directions, and a
-radial equality witness. The factor 3 in the anticipated second derivative
-would give 6 after the bilinear and differentiation bridges are proved.
+This module establishes the actual first and second Fréchet derivatives
+of the point-source acceleration away from the singularity, and the exact
+induced bilinear norm of its second derivative. It proves the global
+endpoint-only tidal-tensor estimate with universal optimality, then derives
+the differential-acceleration estimate under common displacement with
+clearance along only the two pair segments. Radial second differences
+prove universal optimality of the common-displacement coefficient six.
 
-The subsequent development identifies the actual second Fréchet derivative
-and addresses its exact induced operator norm. Global tidal-tensor and
-differential-force stability are separate obligations.
+These spatial estimates do not by themselves establish trajectory existence
+or an astronomical exclusion certificate.
 -/
 
 open scoped InnerProductSpace Topology

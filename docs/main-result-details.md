@@ -276,11 +276,11 @@ The force certificates and full-interval trajectory existence remain premises. V
 
 ### 1.2.8. Mathematical conclusion and physical application
 
-All previously indexed results have recorded Lean compilation. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
+All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §1.2.9. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
 
 ### 1.2.9. Newtonian second derivative and differential stability
 
-A establishes the exact second-derivative norm; B establishes the global endpoint-only tensor bound and its universal optimality; C establishes the common-displacement upper bound and its universal optimality. The former progressive account is preserved at [the verified development revision](https://github.com/alexodas/LeanAsteroidPairs/blob/d4f4476ccc09bb36d75d5bb2d265f713a2ccb49d/docs/work-in-progress.md). The initial 46 declarations compiled at that revision; the four additional optimality declarations compiled in Action #409. See [Chapter 4](building-and-verification.md#432-historical-verification-record) for verification.
+A establishes the exact second-derivative norm; B establishes the global endpoint-only tensor bound and its universal optimality; C establishes the common-displacement upper bound and its universal optimality. The former progressive account is preserved at [the verified development revision](https://github.com/alexodas/LeanAsteroidPairs/blob/d4f4476ccc09bb36d75d5bb2d265f713a2ccb49d/docs/work-in-progress.md). The initial 46 declarations and the four additional optimality declarations have compiled; the combined theorem has also passed independent comparison. See [Chapter 4](building-and-verification.md#433-sharp-common-displacement-stability-of-newtonian-differential-acceleration) for verification.
 
 #### 1.2.9.1. Twice differentiable Newtonian field and sharp diagonal geometry
 
@@ -288,8 +288,8 @@ The first verified development step for A separates the regularity of the actual
 
 **A.1 — Twice continuous differentiability.** For any real gravitational parameter μ and nonzero source-relative position r in physical three-dimensional Euclidean space, the actual field g₀(r) = (−μ/‖r‖₂³)r is C² at r (twice continuously differentiable). This follows from smoothness of the Euclidean norm away from zero, the nonvanishing denominator and scalar multiplication of the identity map. The regularity claim needs no sign restriction on μ; physical source parameters are nonnegative. It does not assert regularity at the singularity. For a source at z the relative position is r = x − z.
 
-<!-- RESULT:R60 -->
-- **R60 — Twice continuous differentiability:** `AsteroidPairs.physicalNewtonianAcceleration_contDiffAt_two` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R060 -->
+- **R060 — Twice continuous differentiability:** `AsteroidPairs.physicalNewtonianAcceleration_contDiffAt_two` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.2 — Exact squared norm of the normalized diagonal candidate.** Let n be a unit radial vector, u any unit input vector, and a = ⟨n,u⟩ their real Euclidean inner product. Define the dimensionless vector expression
 
@@ -301,8 +301,8 @@ The verified identity is
 
 Expanding the squared norm by the Euclidean inner product reduces the claim to an exact scalar polynomial identity. No derivative identification is assumed.
 
-<!-- RESULT:R61 -->
-- **R61 — Exact squared norm of the normalized diagonal candidate:** `AsteroidPairs.newtonianSecondDiagonal_norm_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R061 -->
+- **R061 — Exact squared norm of the normalized diagonal candidate:** `AsteroidPairs.newtonianSecondDiagonal_norm_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.3 — Uniform diagonal upper bound.** Under the same unit-vector hypotheses, the Cauchy–Schwarz inequality gives |a| ≤ 1. Consequently a² ≤ 1 and a²(1 − a²) ≥ 0; the polynomial in A.2 is at most 4. Lean verifies
 
@@ -310,15 +310,15 @@ Expanding the squared norm by the Euclidean inner product reduces the claim to a
 
 This is a physical Euclidean norm bound, not a Cartesian maximum-norm estimate.
 
-<!-- RESULT:R62 -->
-- **R62 — Uniform diagonal upper bound:** `AsteroidPairs.newtonianSecondDiagonal_norm_le_two` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R062 -->
+- **R062 — Uniform diagonal upper bound:** `AsteroidPairs.newtonianSecondDiagonal_norm_le_two` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.4 — Radial attainment.** Choosing u = n gives a = 1 and H(n,n) = −2n. For any unit n, the verified norm of 2n + (1 − 5)n is exactly 2. Together with A.2–A.3, this supplies a radial equality witness for the normalized diagonal bound.
 
-<!-- RESULT:R63 -->
-- **R63 — Radial attainment:** `AsteroidPairs.newtonianSecondDiagonal_norm_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R063 -->
+- **R063 — Radial attainment:** `AsteroidPairs.newtonianSecondDiagonal_norm_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Scope and remaining mathematical bridge.** The expected diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. The identification and extension to the full operator norm have subsequently been proved in §1.2.9.4, using symmetry, polarization and the parallelogram identity. These results do not by themselves establish B, C or an astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
+**Scope and mathematical bridge.** The diagonal formula for the actual second derivative at a nonzero source-relative position r is D²g₀(r)[u,u] = (3μ/‖r‖₂⁴)H(n,u) for n = r/‖r‖₂ and unit u. The identification and extension to the full operator norm have subsequently been proved in §1.2.9.4, using symmetry, polarization and the parallelogram identity. These results do not by themselves establish B, C or an astronomical error certificate. Verification evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record).
 
 #### 1.2.9.2. Exact first Fréchet derivative in physical Euclidean space
 
@@ -330,8 +330,8 @@ The next verified step identifies the tidal derivative of the actual physical fi
 
 Here ⟨·,·⟩ denotes the real Euclidean inner product. The proof differentiates the squared norm and composes with the square-root derivative at the positive squared radius. This is a derivative in the physical Euclidean norm, not the Cartesian supremum norm.
 
-<!-- RESULT:R64 -->
-- **R64 — Derivative of the Euclidean norm:** `AsteroidPairs.physicalNorm_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R064 -->
+- **R064 — Derivative of the Euclidean norm:** `AsteroidPairs.physicalNorm_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.6 — Derivative of the inverse-cube radial coefficient.** Define c(r) = −μ/R³, the scalar coefficient multiplying the position in g₀(r) = c(r)r. The exact Fréchet derivative satisfies
 
@@ -339,8 +339,8 @@ Here ⟨·,·⟩ denotes the real Euclidean inner product. The proof differentia
 
 This follows from A.5 and the scalar quotient and chain rules away from the zero radius.
 
-<!-- RESULT:R65 -->
-- **R65 — Derivative of the inverse-cube radial coefficient:** `AsteroidPairs.physicalNewtonianRadialCoefficient_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R065 -->
+- **R065 — Derivative of the inverse-cube radial coefficient:** `AsteroidPairs.physicalNewtonianRadialCoefficient_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.7 — Actual Newtonian tidal derivative.** Applying the scalar-vector product rule to g₀ gives, for every nonzero r and arbitrary u,
 
@@ -348,10 +348,10 @@ This follows from A.5 and the scalar quotient and chain rules away from the zero
 
 Equivalently, writing n = r/R for the unit radial vector, the expression is (μ/R³)(3⟨n,u⟩n − u). This latter expression describes the radial and transverse structure of the same operator; the formal declaration establishes the preceding formula directly for the actual Fréchet derivative in physical Euclidean space. It supplies the analytic foundation for differentiating the tidal operator in A and for the global comparison of tidal operators in B. For a fixed source z, the derivative of the spatial translation x ↦ x − z is the identity; the original research target retains the general source-centered statement.
 
-<!-- RESULT:R66 -->
-- **R66 — Actual Newtonian tidal derivative:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R066 -->
+- **R066 — Actual Newtonian tidal derivative:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The actual tidal operator has subsequently been differentiated on arbitrary inputs in §1.2.9.3. The unit-diagonal identification and full second-derivative norm are established in §1.2.9.4; the global two-point and finite differential-displacement estimates remain open.
+**Verification and limitations.** A.5–A.7 compiled successfully with the pinned Lean and Mathlib versions. Their compilation evidence is recorded in [§4.3.2](building-and-verification.md#432-historical-verification-record). These are not individually Comparator-selected results. The actual tidal operator has subsequently been differentiated on arbitrary inputs in §1.2.9.3. The unit-diagonal identification and full second-derivative norm are established in §1.2.9.4; the global two-point estimate and its optimality are established in §§1.2.9.8–1.2.9.9, and the finite differential-displacement estimate and its optimality in §§1.2.9.10–1.2.9.11.
 
 #### 1.2.9.3. Exact second Fréchet derivative in physical Euclidean space
 
@@ -363,18 +363,18 @@ The actual first derivative is now differentiated in its continuous-linear-opera
 
 The proof uses the Euclidean norm derivative A.5 and the scalar quotient and chain rules.
 
-<!-- RESULT:R67 -->
-- **R67 — Derivative of the inverse-fifth coefficient:** `AsteroidPairs.physicalNewtonianInverseFifth_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R067 -->
+- **R067 — Derivative of the inverse-fifth coefficient:** `AsteroidPairs.physicalNewtonianInverseFifth_hasFDerivAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.9 — Differentiability of the tidal operator.** The function r ↦ Dg₀(r), with values in continuous linear maps from physical Euclidean space to itself, is differentiable at every r ≠ 0. This follows from the C² result A.1 by Mathlib's regularity theorem for the Fréchet derivative.
 
-<!-- RESULT:R68 -->
-- **R68 — Differentiability of the tidal operator:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_differentiableAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R068 -->
+- **R068 — Differentiability of the tidal operator:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_differentiableAt` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.10 — Evaluation commutes with differentiation at a fixed input.** For fixed u, differentiating r ↦ Dg₀(r)[u] in direction v gives the evaluation of the actual nested Fréchet derivative at v and u. The proof uses A.9 and the continuous-linear-map evaluation derivative, keeping u constant.
 
-<!-- RESULT:R69 -->
-- **R69 — Evaluation commutes with differentiation at a fixed input:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_eval` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R069 -->
+- **R069 — Evaluation commutes with differentiation at a fixed input:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_eval` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.11 — Differentiation of the evaluated Jacobian.** On a neighborhood of each nonzero r the formula A.7 holds, since that neighborhood can be chosen to avoid the singularity. Differentiating its two terms with A.5, A.6, A.8 and the product rules gives the vector expression
 
@@ -384,8 +384,8 @@ The proof uses the Euclidean norm derivative A.5 and the scalar quotient and cha
 
 The local agreement is used explicitly, rather than assuming a globally differentiable field at zero.
 
-<!-- RESULT:R70 -->
-- **R70 — Differentiation of the evaluated Jacobian:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_apply_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R070 -->
+- **R070 — Differentiation of the evaluated Jacobian:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_apply_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.12 — Actual second derivative.** Combining A.10 and A.11 identifies the nested Fréchet derivative itself, on arbitrary independent inputs:
 
@@ -395,8 +395,8 @@ The local agreement is used explicitly, rather than assuming a globally differen
 
 The displayed grouped form is the algebraic rearrangement of the expression in A.11, which is the form of the Lean declaration. In particular it exhibits the symmetry in u and v. The derivative is taken with the physical Euclidean norm throughout, not a Cartesian maximum-norm representation.
 
-<!-- RESULT:R71 -->
-- **R71 — Actual second derivative:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R071 -->
+- **R071 — Actual second derivative:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_full` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.4. Exact induced Euclidean norm of the second derivative
 
@@ -404,8 +404,8 @@ Let r ≠ 0, R = ‖r‖₂, μ ≥ 0, and let B = D²g₀(r) denote the actual 
 
 **A.13 — Unit radial direction.** The normalized vector n = r/R satisfies ‖n‖₂ = 1 for every nonzero r.
 
-<!-- RESULT:R72 -->
-- **R72 — Unit radial direction:** `AsteroidPairs.physicalUnitDirection_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R072 -->
+- **R072 — Unit radial direction:** `AsteroidPairs.physicalUnitDirection_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.14 — Actual diagonal formula.** For a unit vector u and a = ⟨n,u⟩, substitution of A.12 gives
 
@@ -413,18 +413,18 @@ Let r ≠ 0, R = ‖r‖₂, μ ≥ 0, and let B = D²g₀(r) denote the actual 
 
 This identifies the dimensionless expression of A.2 with the actual derivative.
 
-<!-- RESULT:R73 -->
-- **R73 — Actual diagonal formula:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R073 -->
+- **R073 — Actual diagonal formula:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.15 — Symmetry.** The actual second derivative satisfies B[u,v] = B[v,u] for arbitrary u and v, by the explicit formula A.12.
 
-<!-- RESULT:R74 -->
-- **R74 — Symmetry:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_symmetric` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R074 -->
+- **R074 — Symmetry:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_symmetric` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.16 — Unit-diagonal bound.** Combining A.3 and A.14 yields ‖B[u,u]‖₂ ≤ 6μ/R⁴ whenever ‖u‖₂ = 1.
 
-<!-- RESULT:R75 -->
-- **R75 — Unit-diagonal bound:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R075 -->
+- **R075 — Unit-diagonal bound:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_diagonal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.17 — From a diagonal bound to the full operator norm.** For any symmetric continuous bilinear map T from two physical Euclidean inputs to a physical Euclidean output, suppose C ≥ 0 bounds ‖T[u,u]‖₂ for every unit u. Homogeneity gives ‖T[w,w]‖₂ ≤ C‖w‖₂² for every w, including zero. Polarization gives
 
@@ -432,13 +432,13 @@ This identifies the dimensionless expression of A.2 with the actual derivative.
 
 For unit u and v, the Euclidean parallelogram identity gives ‖u+v‖₂² + ‖u−v‖₂² = 4. The triangle inequality and the homogeneous diagonal estimate therefore give ‖T[u,v]‖₂ ≤ C. Applying the continuous linear operator-norm bound to each input yields ‖T‖ₒₚ ≤ C. This argument introduces no additional numerical factor.
 
-<!-- RESULT:R76 -->
-- **R76 — From a diagonal bound to the full operator norm:** `AsteroidPairs.physicalSymmetricBilinear_opNorm_le_of_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R076 -->
+- **R076 — From a diagonal bound to the full operator norm:** `AsteroidPairs.physicalSymmetricBilinear_opNorm_le_of_diagonal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.18 — Actual radial attainment.** For the unit radial vector n, A.14 gives B[n,n] = −(6μ/R⁴)n, so its Euclidean norm is exactly 6μ/R⁴. The Lean declaration verifies the norm equality, including μ = 0.
 
-<!-- RESULT:R77 -->
-- **R77 — Actual radial attainment:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_radial_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R077 -->
+- **R077 — Actual radial attainment:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_radial_norm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.19 — Exact operator norm.** A.15–A.17 imply the upper bound; A.18 supplies a unit-input lower bound of the same value. Thus
 
@@ -446,8 +446,8 @@ For unit u and v, the Euclidean parallelogram identity gives ‖u+v‖₂² + �
 
 The norm here is that of the actual nested Fréchet derivative in three-dimensional real Euclidean space, not a norm of a separately defined tensor. This proves the sharp local norm calculation at every nonsingular source-relative position. The explicit spatial translation to an arbitrary source location is established in §1.2.9.5.
 
-<!-- RESULT:R78 -->
-- **R78 — Exact operator norm:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R078 -->
+- **R078 — Exact operator norm:** `AsteroidPairs.physicalNewtonianAcceleration_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.5. Exact local norm for an arbitrary fixed source
 
@@ -455,13 +455,13 @@ Let z be a fixed source position and g(x) = g₀(x − z). The following results
 
 **A.20 — Translation of the first derivative.** The derivative of the translated field is Dg(x) = Dg₀(x − z), because translation of its argument has identity derivative. The formal identity also holds for the totalized derivative at the singularity, without asserting differentiability there.
 
-<!-- RESULT:R79 -->
-- **R79 — Translation of the first derivative:** `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R079 -->
+- **R079 — Translation of the first derivative:** `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.21 — Translation of the second derivative.** Applying the same translation identity to the first-derivative function yields D²g(x) = D²g₀(x − z).
 
-<!-- RESULT:R80 -->
-- **R80 — Translation of the second derivative:** `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R080 -->
+- **R080 — Translation of the second derivative:** `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **A.22 — Exact local norm at every nonsingular observation point.** For μ = GM ≥ 0 and x ≠ z, A.19 and A.21 give
 
@@ -469,8 +469,8 @@ Let z be a fixed source position and g(x) = g₀(x − z). The following results
 
 Together with the radial witness in A.18 and translation identity A.21, this establishes component A of the original research target. The equality concerns the actual second Fréchet derivative, including the zero gravitational parameter case. No regularity is claimed at the source.
 
-<!-- RESULT:R81 -->
-- **R81 — Exact local norm at every nonsingular observation point:** `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R081 -->
+- **R081 — Exact local norm at every nonsingular observation point:** `AsteroidPairs.physicalNewtonianAcceleration_translated_secondFDeriv_opNorm` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.6. Endpoint geometry for global tidal stability
 
@@ -482,8 +482,8 @@ Let R and S be two radial distances and n and m the corresponding unit direction
 
 For positive radial distances this splits squared distance into nonnegative radial and angular terms, without any restriction on the angle.
 
-<!-- RESULT:R82 -->
-- **R82 — Radial-angular decomposition of squared distance:** `AsteroidPairs.physicalRadialDistance_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R082 -->
+- **R082 — Radial-angular decomposition of squared distance:** `AsteroidPairs.physicalRadialDistance_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.2 — Angular comparison.** For unit n and m,
 
@@ -491,8 +491,8 @@ For positive radial distances this splits squared distance into nonnegative radi
 
 The difference between the right and left sides is (1 − ⟨n,m⟩)². This covers parallel, antiparallel and intermediate directions.
 
-<!-- RESULT:R83 -->
-- **R83 — Angular comparison:** `AsteroidPairs.physicalAngularFactor_le_chord_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R083 -->
+- **R083 — Angular comparison:** `AsteroidPairs.physicalAngularFactor_le_chord_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.3 — Ordered radial coefficient comparison.** For μ ≥ 0 and 0 < d ≤ R ≤ S,
 
@@ -500,8 +500,8 @@ The difference between the right and left sides is (1 − ⟨n,m⟩)². This cov
 
 Factoring the difference gives (S − R) times the sum of μ/(R³S), μ/(R²S²) and μ/(RS³), each at most μ/d⁴. This is a purely endpoint-based scalar estimate.
 
-<!-- RESULT:R84 -->
-- **R84 — Ordered radial coefficient comparison:** `AsteroidPairs.newtonianInverseCube_sub_le_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R084 -->
+- **R084 — Ordered radial coefficient comparison:** `AsteroidPairs.newtonianInverseCube_sub_le_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.7. Weighted reflection estimates for the actual tidal tensor
 
@@ -513,8 +513,8 @@ Let n and m be unit radial directions, w a unit input, and a and b nonnegative s
 
 The identity holds for any input w and real μ.
 
-<!-- RESULT:R85 -->
-- **R85 — Actual normalized tidal derivative:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_unitRadial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R085 -->
+- **R085 — Actual normalized tidal derivative:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_unitRadial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.5 — Unit-vector Gram inequality.** With c = ⟨n,m⟩, p = ⟨n,w⟩ and q = ⟨m,w⟩, Lean verifies
 
@@ -522,8 +522,8 @@ The identity holds for any input w and real μ.
 
 Apply Cauchy–Schwarz to m − cn and w − pn: (q − cp)² ≤ (1 − c²)(1 − p²). Expansion gives the stated result, with no division by the angle factor. Parallel and antiparallel directions are included.
 
-<!-- RESULT:R86 -->
-- **R86 — Unit-vector Gram inequality:** `AsteroidPairs.physicalUnitGram_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R086 -->
+- **R086 — Unit-vector Gram inequality:** `AsteroidPairs.physicalUnitGram_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.6 — Exact reflection difference on a unit input.** Expanding the Euclidean squared norm yields
 
@@ -531,8 +531,8 @@ Apply Cauchy–Schwarz to m − cn and w − pn: (q − cp)² ≤ (1 − c²)(1 
 
 The identity itself holds for arbitrary real weights.
 
-<!-- RESULT:R87 -->
-- **R87 — Exact reflection difference on a unit input:** `AsteroidPairs.physicalWeightedReflection_norm_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R087 -->
+- **R087 — Exact reflection difference on a unit input:** `AsteroidPairs.physicalWeightedReflection_norm_sq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.7 — Reflection difference bound.** For nonnegative weights, B.5 and B.6 imply
 
@@ -540,8 +540,8 @@ The identity itself holds for arbitrary real weights.
 
 This is a simultaneous radial and angular bound, not a separate sum of two independent spatial error estimates.
 
-<!-- RESULT:R88 -->
-- **R88 — Reflection difference bound:** `AsteroidPairs.physicalWeightedReflection_norm_sq_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R088 -->
+- **R088 — Reflection difference bound:** `AsteroidPairs.physicalWeightedReflection_norm_sq_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.8 — Decomposition of the weighted tidal difference.** For arbitrary inputs and weights,
 
@@ -549,8 +549,8 @@ This is a simultaneous radial and angular bound, not a separate sum of two indep
 
 This follows from scalar-vector algebra. Together with B.7 it gives a route to the sharp coefficient without introducing eigenvector existence or an orthonormal basis of the radial plane.
 
-<!-- RESULT:R89 -->
-- **R89 — Decomposition of the weighted tidal difference:** `AsteroidPairs.physicalWeightedTidal_sub_eq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R089 -->
+- **R089 — Decomposition of the weighted tidal difference:** `AsteroidPairs.physicalWeightedTidal_sub_eq` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.8. Global upper bound for the actual tidal operator
 
@@ -562,13 +562,13 @@ Let μ ≥ 0, let d > 0 be a clearance, and let R,S ≥ d. For unit radial direc
 
 This no longer assumes an ordering of R and S.
 
-<!-- RESULT:R90 -->
-- **R90 — Absolute radial coefficient difference:** `AsteroidPairs.newtonianInverseCube_abs_sub_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R090 -->
+- **R090 — Absolute radial coefficient difference:** `AsteroidPairs.newtonianInverseCube_abs_sub_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.10 — Radius-weighted coefficient bound.** For R ≥ d, μ/R³ ≤ kR, by monotonicity of the positive denominator R⁴. In particular ab ≤ k²RS.
 
-<!-- RESULT:R91 -->
-- **R91 — Radius-weighted coefficient bound:** `AsteroidPairs.newtonianInverseCube_le_radius_mul` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R091 -->
+- **R091 — Radius-weighted coefficient bound:** `AsteroidPairs.newtonianInverseCube_le_radius_mul` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.11 — Global reflection bound.** Combining B.7 with B.9–B.10 and B.2 gives
 
@@ -578,8 +578,8 @@ This no longer assumes an ordering of R and S.
 
 The final step uses B.1 and nonnegativity. The formal declaration proves the resulting norm inequality ‖aFₙ(w) − bFₘ(w)‖₂ ≤ 3kL.
 
-<!-- RESULT:R92 -->
-- **R92 — Global reflection bound:** `AsteroidPairs.newtonianWeightedReflection_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R092 -->
+- **R092 — Global reflection bound:** `AsteroidPairs.newtonianWeightedReflection_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.12 — Global tidal action bound.** The reverse triangle inequality gives |R − S| ≤ L. Combining B.8, B.9 and B.11 yields
 
@@ -587,8 +587,8 @@ The final step uses B.1 and nonnegativity. The formal declaration proves the res
 
 The input w is any Euclidean unit vector.
 
-<!-- RESULT:R93 -->
-- **R93 — Global tidal action bound:** `AsteroidPairs.newtonianWeightedTidal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R093 -->
+- **R093 — Global tidal action bound:** `AsteroidPairs.newtonianWeightedTidal_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.13 — Actual tidal operator in source-relative coordinates.** For vectors x,y with ‖x‖₂, ‖y‖₂ ≥ d, A.13 and B.4 identify the unit radial directions and actual first derivatives. Applying B.12 to every unit input and taking the induced operator norm gives
 
@@ -596,8 +596,8 @@ The input w is any Euclidean unit vector.
 
 No condition is imposed on the segment joining x and y.
 
-<!-- RESULT:R94 -->
-- **R94 — Actual tidal operator in source-relative coordinates:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R094 -->
+- **R094 — Actual tidal operator in source-relative coordinates:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.14 — Arbitrary fixed source location.** Using A.20, for g(x) = g₀(x − z) and ‖x − z‖₂, ‖y − z‖₂ ≥ d,
 
@@ -605,8 +605,8 @@ No condition is imposed on the segment joining x and y.
 
 This is the global upper-bound statement of B, with exactly the proposed endpoint-only hypotheses. Even a connecting segment through the source is permitted. The proof is algebraic; no differentiability or clearance on that segment is used.
 
-<!-- RESULT:R95 -->
-- **R95 — Arbitrary fixed source location:** `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R095 -->
+- **R095 — Arbitrary fixed source location:** `AsteroidPairs.physicalNewtonianAcceleration_translated_fderiv_sub_opNorm_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 #### 1.2.9.9. Universal optimality of the global tidal coefficient
 
@@ -616,8 +616,8 @@ Let μ > 0 and d > 0. Radial points alone suffice to disprove every proposed coe
 
     Dg₀(Rn)[n] = (2μ/R³)n.
 
-<!-- RESULT:R96 -->
-- **R96 — Actual radial tidal action:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R096 -->
+- **R096 — Actual radial tidal action:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_radial` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.16 — Radial operator lower bound.** For 0 < R ≤ S and μ ≥ 0,
 
@@ -625,8 +625,8 @@ Let μ > 0 and d > 0. Radial points alone suffice to disprove every proposed coe
 
 The norm of the difference applied to n is the nonnegative scalar on the right.
 
-<!-- RESULT:R97 -->
-- **R97 — Radial operator lower bound:** `AsteroidPairs.physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R097 -->
+- **R097 — Radial operator lower bound:** `AsteroidPairs.physicalNewtonianAcceleration_radial_fderiv_sub_opNorm_ge` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.17 — Radial scalar lower bound.** Under the same scalar hypotheses,
 
@@ -634,8 +634,8 @@ The norm of the difference applied to n is the nonnegative scalar on the right.
 
 After factoring S − R, each of the three positive denominator products is at most S⁴. Combined with B.3, this squeezes the divided difference to 6μ/R⁴ as S decreases to R.
 
-<!-- RESULT:R98 -->
-- **R98 — Radial scalar lower bound:** `AsteroidPairs.newtonianInverseCube_sub_ge_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R098 -->
+- **R098 — Radial scalar lower bound:** `AsteroidPairs.newtonianInverseCube_sub_ge_of_le` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.18 — Strict gap outside the boundary.** For any real C < 6, continuity of S ↦ 6μ/S⁴ at d gives an S > d with
 
@@ -643,8 +643,8 @@ After factoring S − R, each of the three positive denominator products is at m
 
 The argument selects a positive increment within a continuity neighborhood; it does not depend on floating-point approximations.
 
-<!-- RESULT:R99 -->
-- **R99 — Strict gap outside the boundary:** `AsteroidPairs.newtonianInverseFourth_exists_radius` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+<!-- RESULT:R099 -->
+- **R099 — Strict gap outside the boundary:** `AsteroidPairs.newtonianInverseFourth_exists_radius` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
 **B.19 — Universal optimality at any fixed source.** For every μ > 0, d > 0, C < 6 and fixed z, there are distinct points x,y at distances at least d from z such that
 

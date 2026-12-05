@@ -59,6 +59,18 @@ class DocumentationHistoryTests(unittest.TestCase):
         result_rows(self.document + "\n" + self.entry + "\n", errors)
         self.assertTrue(errors)
 
+    def test_malformed_result_id_rejected_even_when_other_rows_are_valid(self):
+        errors = []
+        malformed = self.entry.replace(self.first["id"], "R60")
+        result_rows(self.document + "\n" + malformed + "\n", errors)
+        self.assertTrue(any("Malformed scientific result marker" in e for e in errors))
+
+    def test_malformed_marker_syntax_rejected(self):
+        errors = []
+        malformed = self.entry.replace("<!-- RESULT:", "<!-- RESULT:bad", 1)
+        result_rows(self.document + "\n" + malformed + "\n", errors)
+        self.assertTrue(errors)
+
     def test_missing_reference_rejected(self):
         errors = []
         result_rows(self.document.replace(self.entry, self.entry.splitlines()[0], 1), errors)

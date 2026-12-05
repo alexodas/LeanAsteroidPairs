@@ -182,6 +182,11 @@ elif expected in (["AsteroidPairs.physicalNewtonianAcceleration_translated_commo
             "namespace AsteroidPairs\n\n" + alias + "\n\n"
             + field_source[i:j] + "\n\n" + proof_source[k:m]
             + " := by\n  sorry\n\nend AsteroidPairs\n")
+        # This editorial candidate permits only the exact reviewed docstrings.
+        if active.name == "r109-sharp-common-displacement-stability-v2":
+            expected_challenge = expected_challenge.replace("abbrev PhysicalVec3", "/-- Real Euclidean three-dimensional space, with the physical Euclidean norm. -/\nabbrev PhysicalVec3", 1)
+            expected_challenge = expected_challenge.replace("noncomputable def physicalNewtonianAcceleration", "/-- Exact point-source acceleration at a source-relative position. The theorem\nuses this field only on configurations with positive source clearance. -/\nnoncomputable def physicalNewtonianAcceleration", 1)
+            expected_challenge = expected_challenge.replace("theorem physicalNewtonianAcceleration_translated_commonDisplacement_optimal", "/-- The coefficient six bounds the change in differential acceleration under\ncommon displacement, assuming clearance on both pair segments. Every smaller\nreal coefficient fails when the source parameter is positive. -/\ntheorem physicalNewtonianAcceleration_translated_commonDisplacement_optimal", 1)
         if challenge != expected_challenge:
             issues.append("Common-displacement Challenge differs from exact source definitions/signature")
     if solution != "module\n\npublic import AsteroidPairs.NewtonianSecondDerivative\n":

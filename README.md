@@ -33,9 +33,9 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 [↑ Back to table of contents](#table-of-contents)
 
-The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The current principal theorem addresses a future distance-only window; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
+The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The first principal theorem is a conditional exclusion certificate for a future distance-only window. The second principal theorem provides sharp spatial differential-force estimates that may improve later certificates. Neither supplies validated inputs or excludes a real astronomical encounter; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
+The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**; the second is a sharp common-displacement stability theorem. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
 
 ### 1.1. Main scientific results
 
@@ -161,7 +161,7 @@ For comparison, if each individual displacement segment also maintains clearance
 
 *Figure — Both pair segments are safe; the paths between corresponding positions need not be safe. The separation q is unchanged.*
 
-[Exact Lean proof](AsteroidPairs/NewtonianSecondDerivative.lean) · [Supporting mathematics](docs/main-result-details.md#129-newtonian-second-derivative-and-differential-stability) · [Selected candidate metadata](palomar/r109-sharp-common-displacement-stability/formalization.yaml).
+[Exact Lean proof](AsteroidPairs/NewtonianSecondDerivative.lean) · [Supporting mathematics](docs/main-result-details.md#129-newtonian-second-derivative-and-differential-stability) · [Selected candidate metadata](palomar/r109-sharp-common-displacement-stability-v2/formalization.yaml).
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -171,5 +171,7 @@ For comparison, if each individual displacement segment also maintains clearance
 - [Mathematical description and Palomar metadata](palomar/r059-newtonian-exclusion-description-v2/formalization.yaml); no external acceptance is claimed
 - [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality), a separate independently verified proof of the sharp Cartesian gravitational Lipschitz coefficient `C₃≈2.5775644212`; **not** a proved substitution for the theorem's Euclidean external `L`
 - [Published observational study motivating asteroid-pair research](https://doi.org/10.1051/0004-6361/202244589)
-- [Differential-stability proof](AsteroidPairs/NewtonianSecondDerivative.lean) and [selected Comparator configuration](palomar/r109-sharp-common-displacement-stability/comparator.json)
+- [Differential-stability proof](AsteroidPairs/NewtonianSecondDerivative.lean) and [selected Comparator configuration](palomar/r109-sharp-common-displacement-stability-v2/comparator.json)
+- Stefano Casotto, Elena Fantino, [Gravitational gradients by tensor analysis with application to spherical coordinates](https://doi.org/10.1007/s00190-008-0276-z) — classical gravitational-gradient background, not a proof of the new selected bound.
+- Pavel Novák, Martin Pitoňák, Michal Šprlák, Robert Tenzer, [Higher-order gravitational potential gradients for geoscientific applications](https://doi.org/10.1016/j.earscirev.2019.102937) — classical gravitational-gradient background, not a proof of the new selected bound.
 - [Apache License 2.0](LICENSE)

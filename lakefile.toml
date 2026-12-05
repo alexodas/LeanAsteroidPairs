@@ -12,10 +12,10 @@ name = "AsteroidPairs"
 
 [[lean_lib]]
 name = "Challenge"
-srcDir = "palomar/r109-sharp-common-displacement-stability"
+srcDir = "palomar/r109-sharp-common-displacement-stability-v2"
 roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-srcDir = "palomar/r109-sharp-common-displacement-stability"
+srcDir = "palomar/r109-sharp-common-displacement-stability-v2"
 roots = ["Solution"]
