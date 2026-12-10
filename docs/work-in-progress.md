@@ -114,3 +114,59 @@ even using the direct-tide budget. Its conservative strict margin is approximate
 **Formal dependencies and research implications.** The existing declarations [`physicalNewtonianAcceleration_commonDisplacement_le`](../AsteroidPairs/NewtonianSecondDerivative.lean) (R104, with R105/R109 for the translated and optimal statements), [`euclidean_excludes_close_of_newtonian_initial_certificate`](../AsteroidPairs/NewtonianGuardedWindow.lean) (R059, in namespace `AsteroidPairs.RelativeModel`), and [`euclidean_separation_lower_bound`](../AsteroidPairs/Noncollision.lean) support the intended bridge and comparison. No new declaration is yet claimed or independently compared. The first proposed formal step is to prove the endpoint-only Euclidean field estimate using the existing radial geometry, then obtain the barycentric anchor and Lipschitz bounds without duplicating the established common-displacement proof. Keep the direct and kinematic bounds available as baselines, not as competing designated objectives.
 
 **Further literature assessment.** [Harms (2019), Terrestrial gravity fluctuations](https://link.springer.com/article/10.1007/s41114-019-0022-2), §2.1.1, treats exact differential gravity and its first-order tidal approximation. [Rigorous computation of orbital conjunctions (2012)](https://www.sciencedirect.com/science/article/pii/S0273117712003213) uses Taylor models for rigorous conjunction range enclosures; [A high order method for orbital conjunctions analysis: Sensitivity to initial uncertainties](https://www.sciencedirect.com/science/article/pii/S0273117713007412) also investigates reuse of one integration for an uncertain initial-state family. [The 2018 differential-algebra importance sampling study](https://academic.oup.com/mnras/article/479/4/5474/5054063) addresses resonant-return impact probabilities, a different target from deterministic exclusion. These comparisons show why avoiding propagation of every candidate is not in itself a new contribution. The more specific question is whether the sharp finite common-displacement estimate improves a conditional, norm-consistent analytic filter at reasonable enclosure cost. The present analysis and accessible literature summaries do not establish priority, an algorithmic advantage or independent scientific assessment. Further specialist comparison and more discriminating examples remain necessary.
+
+#### 2.2.3. Adaptive force and exclusion budgets
+
+**Analytical development; not yet formally verified.** A tighter force bound is not necessarily a better exclusion test. The two stages should be separated: first construct admissible force and torque envelopes on the fixed spatial domain, then choose among sufficient dynamical tests. Each envelope and each test must independently justify its hypotheses.
+
+**Retain vector cancellation across sources.** At the anchor q₀, let Fᵢ and F̄ᵢ be the actual and reference tides of source i. If the norm of the sum of reference tides is bounded uniformly in time by A_ref, then the triangle inequality and R104 give the total bound A_ref + Σᵢ 6μᵢ‖q₀‖₂εᵢ/dᵢ⁴, plus the justified other-force bound. A_ref can be strictly smaller than the sum of individual reference norm bounds, but no cancellation between unrelated errors is assumed. Take the minimum of this aggregate-reference estimate, the sum of sourcewise minimum admissible bounds, and any independently justified direct envelope. For sourcewise comparison, use individual clearances if they are available and do not require a reference if the direct bound already passes the test.
+
+**Exact geometric torque.** For one source, at a fixed time let b be its relative barycenter position, q the relative separation, α, β ≥ 0 the fixed fractions with α + β = 1, and r₁ = ‖b − αq‖₂, r₂ = ‖b + βq‖₂. If r₁,r₂ ≥ d > 0, direct expansion of the exact tide gives
+
+    F(b,q) = −μₛ[(β/r₂³ + α/r₁³)q + (1/r₂³ − 1/r₁³)b],
+    q × F(b,q) = −μₛ(1/r₂³ − 1/r₁³)(q × b).
+
+Here × is the Euclidean vector cross product. The term parallel to q contributes no torque, even though its magnitude contributes to the acceleration budget. Moreover
+
+    r₂² − r₁² = 2⟨b,q⟩ + (β−α)‖q‖₂²,
+
+where ⟨·,·⟩ denotes the Euclidean inner product. The scalar derivative of u ↦ u^(−3/2) for u ≥ d² has magnitude at most 3/(2d⁵). Hence
+
+    ‖q × F(b,q)‖₂ ≤
+        (3μₛ/(2d⁵)) |2⟨b,q⟩ + (β−α)‖q‖₂²| ‖q × b‖₂.
+
+The expression has units of specific torque (length squared per time squared). Its bound can be much smaller than ‖q‖₂ times a force norm, for instance near equal source distances or nearly parallel b and q. With unequal masses, perpendicular b and q alone does not ensure zero torque. For equal masses and perpendicular b and q, the exact torque is zero. For a finite source list, sum justified torque envelopes and include other-force torques. Taking the minimum with Q E cannot weaken the existing angular test. Establish the geometric bounds on the full fixed domain and uniformly in time, not only along a nominal path. This identity is classical algebra, not a novelty claim. A new guarded-window corollary can use the existing [`euclidean_tube_invariant_of_guarded_acceleration`](../AsteroidPairs/GuardedFirstExit.lean) and [`euclidean_excludes_close_from_acceleration_and_torque`](../AsteroidPairs/AngularSpeedWindow.lean) with a separate torque envelope K in place of Q E, without changing R059.
+
+**Second-order kinematic test.** Let q₀ and v₀ be the actual initial position and velocity in physical Euclidean coordinates, with V₀ = ‖v₀‖₂. Assume an existing differentiable solution as in R059 and a uniform acceleration bound B on the fixed ball of radius D, for times from t₀ to t₁. For elapsed time τ ≥ 0 before first contact with the ball boundary, the velocity difference has norm at most Bτ. The first-order Taylor remainder of position is therefore bounded by Bτ²/2. This follows by applying the scalar derivative comparison to each unit projection of the vector remainder (or integrating if acceleration regularity permits it). A sharper guard is V₀T + BT²/2 < D, where T = t₁ − t₀. By first contact, this implies containment. On the full interval,
+
+    ‖q(t₀+τ)‖₂ ≥ ‖q₀+τv₀‖₂ − Bτ²/2.
+
+For a nonempty target W, any certified lower bound ℓ on the norm of the unaccelerated line over W gives the sufficient condition ℓ − BT²/2 > R. The squared norm of the line is a quadratic; for an interval its minimum is at the clamped stationary time, or an endpoint, with the zero-velocity case treated separately. The bound can also be evaluated on smaller time subintervals. This is a separate conditional test, not a replacement for the designated R059 bridge. Unlike an angular test it need not assume nonzero initial angular momentum. A rigorous proof in Lean remains open.
+
+**Quantitative comparison.** Retain the data and the three acceleration budgets of §2.2.2. On the whole guarded ball, |⟨b,q⟩| ≤ 10D = 2.5 and ‖q × b‖₂ ≤ 10Q = 22.5. Equal mass fractions give a uniform geometric torque bound K = 3·1000·5·22.5/(2·9.9⁵), approximately 1.774467. With the original encounter radius R = 1.9915, the direct-tide budget and this K give angular margin H₀ − R(V₀+BT) − KT ≈ 0.007872 > 0, whereas the direct-tide Q E bound failed. This additional negative comparison shows that preserving torque geometry can be as decisive as improving the acceleration budget.
+
+Now change only the encounter radius to R = 1.999735. Because the initial position and velocity are perpendicular, the unaccelerated line has minimum norm 2 over the full interval. The sharper quadratic guard succeeds for all three budgets. The kinematic exclusion margin 2 − BT²/2 − R is positive only with the common-displacement bound:
+
+| Anchor estimate | Kinematic margin (approx.) |
+| --- | ---: |
+| Common displacement | +0.000006726379 |
+| Independent errors | −0.000007639702 |
+| Direct tide | −0.000097499529 |
+
+The signs in these comparisons were checked with exact rational arithmetic. The example uses an existing controlled Newtonian solution from §2.2.2, not an observed pair. It shows a strict gain within a second sufficient test as well as within R059, at different thresholds; it does not show dominance over a direction-specific force estimate, an energy test or a better optimized domain. The direct exact source geometry in this specially symmetric model can itself improve the force bound.
+
+**A quantitative selection rule.** For fixed D, Q, T > 0, V₀, H₀, positive mutual clearance ρ, nonnegative R and mutual gravitational parameter μ, write C = μ/ρ² and B = C+E. Using the original R059 guard and torque envelope Q E, both inequalities hold precisely if the nonnegative external-force budget E is strictly below both thresholds
+
+    E_guard = (D − V₀T)/T² − C,
+    E_angle = (H₀ − R(V₀+CT))/((R+Q)T).
+
+Here Q > 0 follows from the mutual-clearance premise. For the quadratic guard and kinematic test the analogous thresholds are
+
+    E_quad = 2(D − V₀T)/T² − C,
+    E_line = 2(ℓ − R)/T² − C.
+
+All thresholds have acceleration units. If a relevant threshold is nonpositive, no nonnegative E can make that strict test pass at those fixed parameters. First try inexpensive direct force bounds and geometric clearance or line-distance tests. Escalate to a reference-based correlated bound when the direct budget fails but the threshold permits improvement and the reference and displacement enclosures are justified. For an angular test near its threshold, try an independently justified geometric torque budget K rather than forcing K = Q E. When neither route succeeds, improve the domain, use directional bounds, subdivide time with certified handoff or use validated propagation. These are sufficient-test decisions, not a complete decision procedure for encounter existence.
+
+**Directional refinement (analytical candidate).** The difference of tidal Jacobians at the two reference endpoints is a linear map J acting on common displacement δ. If every point of the two individual displacement segments stays at least d > 0 from the source, the classical Taylor remainder and R078/R081 imply that the differential-force residual after subtracting Jδ has norm at most 6μₛ‖δ‖₂²/d⁴ (two remainders, each with half the second-derivative bound). For an ellipsoid δ = P u with ‖u‖₂ ≤ 1 and a supplied linear map P, one can bound the linear part by the Euclidean operator norm ‖JP‖, rather than ‖J‖ times a spherical displacement radius. This bound can be compared with R104; unlike R104 it requires safe displacement segments and can be worse when ε is not small relative to the pair separation. For a family of correlated source errors, combine the linear maps before taking norms when they share the same underlying uncertainty vector. Higher-order, direction-sensitive estimates are only worth formalizing if they produce a measurable improvement over the sharp isotropic estimate. No new uncertainty propagation or covariance validation is asserted.
+
+**Formal progress.** The new source [NewtonianEndpointBounds.lean](../AsteroidPairs/NewtonianEndpointBounds.lean) implements the first endpoint-only estimate from §2.2.1 using the existing radial geometry: `newtonianInverseSquare_sub_le_of_le`, `newtonianInverseSquare_abs_sub_le`, `newtonianInverseSquare_le_radius_mul`, and `physicalNewtonianAcceleration_endpoint_le` in namespace `AsteroidPairs`. The latter proves the coefficient-2 Euclidean field inequality with safe endpoints, using the exact squared radial-angular distance and nonnegative scalar weights. These are submitted proof sources pending full Lean verification; they are not individually Comparator-selected. Barycentric composition, finite-source sums, torque and quadratic-guard developments remain separate proof obligations.
