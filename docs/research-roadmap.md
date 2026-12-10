@@ -102,6 +102,18 @@ Designation as a new formalization target should follow quantitative feasibility
 - [ ] Quantify the reuse of reference trajectories and response operators across the family. Compare computational cost and exclusion coverage with validated propagation and report when subdivision or direct rigorous propagation is necessary.
 - [ ] Consider probabilistic common-origin inference only with a justified likelihood, prior and unrelated-pair null model. Clone frequencies alone are not posterior probabilities.
 
+**Candidate objective — Multiscale geometric certification of anisotropic uncertainty (exploratory, not designated).**
+
+Investigate hierarchical geometric representations of correlated relative-position uncertainty, including Ammann–Beenker octagonal quasiperiodic tilings and their silver-ratio scaling. Study the applicability of B-plane coordinates to different encounter regimes, including slow and temporarily bound encounters, and establish the conditions under which common observational displacements cancel in a shared reference frame. Distinguish cancellation by relative subtraction from any additional benefit of the geometric covering.
+
+Derive rigorous geometric error enclosures from hierarchical cell addresses, including boundary effects and the distinction between tile types and individual cells. A first difference in symbolic addresses does not in general imply a positive lower bound on distance; nearby points may lie on opposite sides of a boundary. Establish coverage and valid cell-diameter bounds for the chosen hierarchy.
+
+Investigate whether directional and multiscale transition statistics can identify or constrain covariance matrices under explicit statistical and sampling assumptions. Account for unobservability of true positions, possible symmetry-induced ambiguities and the difference between statistical confidence regions and deterministic certified enclosures.
+
+Explore direction-dependent gravitational sensitivity estimates that exploit anisotropic uncertainty while preserving the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration). Do not assume tangential errors are harmless or discard covariance directions without a justified bound. Coordinate this investigation with M002 and distinguish projected relative-position uncertainty from three-dimensional common-displacement uncertainty.
+
+Compare quasiperiodic coverings with conventional Cartesian grids, adaptive quadtrees, triangular or hexagonal coverings and direct ellipsoidal enclosures. Assess their mathematical distinctiveness, certification accuracy and computational cost under comparable assumptions before selecting a formalization target. No improvement, covariance reconstruction theorem or astronomical exclusion is assumed.
+
 <!-- ROADMAP:M004 -->
 ### M004 — Existential encounter witnesses
 
