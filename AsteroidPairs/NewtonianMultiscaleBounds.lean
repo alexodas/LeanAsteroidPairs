@@ -585,4 +585,172 @@ theorem octagonalPrecision_eventually_improves_bound
     (B-S) hμ hd hκ (sub_pos.mpr hSB)
   exact ⟨k,(hbracket k).2,by linarith [(hbracket k).1]⟩
 
+/-- Angle-parametric extension of the circumradius argument. The common
+scale and angle bound replace the specific silver-ratio prototiles. -/
+theorem physicalCommonDisplacementResidual_selfSimilar_cos_precision
+    (μ d h0 θmax scale L : ℝ) (k : ℕ) (a q : PhysicalVec3) (U V : Set PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hh0 : 0 < h0) (hθmax : 0 ≤ θmax) (hθupper : θmax ≤ Real.pi / 2)
+    (hscale : 1 < scale)
+    (hconv : Convex ℝ U) (hVU : V ⊆ U)
+    (hclear : ∀ v ∈ U, d ≤ ‖a+v‖ ∧ d ≤ ‖a+q+v‖)
+    (hL : ∀ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ ≤ L)
+    (hatt : ∃ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ = L)
+    (hcover : ∀ p ∈ U, ∃ (x e f : PhysicalVec3) (θ s t u : ℝ),
+      x ∈ V ∧ x+e ∈ V ∧ x+f ∈ V ∧
+      0 ≤ θ ∧ θ ≤ θmax ∧
+      ‖e‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ‖f‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ⟪e, f⟫_ℝ = Real.cos θ * (h0 / scale ^ k) ^ 2 ∧
+      0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧
+      s • x + t • (x+e) + u • (x+f) = p) :
+    L ≤ sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ∧
+    sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ≤
+      L + (3 * μ / d ^ 4) * (h0 / scale ^ k) ^ 2 / (1+Real.cos θmax) := by
+  have hcos : 0 ≤ Real.cos θmax := Real.cos_nonneg_of_neg_pi_div_two_le_of_le
+    (by linarith [Real.pi_pos]) hθupper
+  let h : ℝ := h0 / scale ^ k
+  let R2 : ℝ := h ^ 2 / (2 * (1+Real.cos θmax))
+  have hpaths : ∀ p ∈ U, ∀ v ∈ V, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + p + t • (v-p)‖ ∧ d ≤ ‖a+q+p+t • (v-p)‖ := by
+    intro p hp v hv t ht
+    have hpv : p + (v-p) ∈ U := by
+      have heq : p+(v-p) = v := by abel
+      rw [heq]
+      exact hVU hv
+    have htU : p + t • (v-p) ∈ U := hconv.add_smul_mem hp hpv ht
+    have hsafe := hclear _ htU
+    constructor
+    · simpa only [add_assoc] using hsafe.1
+    · simpa only [add_assoc] using hsafe.2
+  have htri : ∀ p ∈ U, ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V,
+      ∃ (o : PhysicalVec3) (s t u : ℝ),
+        0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧ s • x + t • y + u • z = p ∧
+          ‖x-o‖ ^ 2 ≤ R2 ∧ ‖y-o‖ ^ 2 ≤ R2 ∧ ‖z-o‖ ^ 2 ≤ R2 := by
+    intro p hp
+    obtain ⟨x, e, f, θ, s, t, u, hx, hxe, hxf, hθ, hθle,
+      he, hf, hef, hs, ht, hu, hsum, hmean⟩ := hcover p hp
+    let c : ℝ := Real.cos θ
+    have hκc : Real.cos θmax ≤ c :=
+      Real.cos_le_cos_of_nonneg_of_le_pi hθ (by linarith [Real.pi_pos]) hθle
+    have hc : 0 < 1+c := by linarith
+    let o : PhysicalVec3 := (1 / (2 * (1+c)) : ℝ) • (e+f)
+    have hrad := physicalEqualLegTriangle_circumradius_sq e f (h ^ 2) c hc he hf hef
+    change ‖o‖ ^ 2 = h ^ 2 / (2*(1+c)) ∧
+      ‖e-o‖ ^ 2 = h ^ 2 / (2*(1+c)) ∧
+      ‖f-o‖ ^ 2 = h ^ 2 / (2*(1+c)) at hrad
+    have hR : h ^ 2 / (2*(1+c)) ≤ R2 := by
+      dsimp only [R2]
+      exact div_le_div_of_nonneg_left (sq_nonneg h) (by linarith) (by linarith)
+    refine ⟨x, hx, x+e, hxe, x+f, hxf, x+o, s, t, u, hs, ht, hu, hsum, hmean, ?_, ?_, ?_⟩
+    · have h0e : x - (x+o) = -o := by abel
+      rw [h0e, norm_neg, hrad.1]
+      exact hR
+    · have heq : x+e-(x+o) = e-o := by abel
+      rw [heq, hrad.2.1]
+      exact hR
+    · have heq : x+f-(x+o) = f-o := by abel
+      rw [heq, hrad.2.2]
+      exact hR
+  obtain ⟨hl, hu⟩ := physicalCommonDisplacementResidual_sSup_bracket_of_triangles
+    μ d R2 L a q U V hμ hd hVU hL hatt htri hpaths
+  refine ⟨hl, hu.trans_eq ?_⟩
+  change L + (6*μ/d^4) * (h^2/(2*(1+Real.cos θmax))) = L + (3*μ/d^4)*h^2/(1+Real.cos θmax)
+  have hn : (1+Real.cos θmax : ℝ) ≠ 0 := by positivity
+  have hd0 : d ≠ 0 := ne_of_gt hd
+  field_simp [hn, hd0] <;> ring
+
+/-- Actual differential acceleration of two reference positions subject
+to the same displacement, with the source at the coordinate origin. -/
+noncomputable def physicalDifferentialAcceleration
+    (μ_s : ℝ) (x₁ x₂ δ : PhysicalVec3) : PhysicalVec3 :=
+  physicalNewtonianAcceleration μ_s (x₂ + δ) -
+    physicalNewtonianAcceleration μ_s (x₁ + δ)
+
+/-- Certified precision of the Newtonian differential-acceleration residual
+on a supplied self-similar-scale triangular covering. Angles are in radians.
+The finite sample maximum L_k is defined, not assumed. The common side at
+level k is h0 / scale^k; no existence of a covering is asserted. -/
+theorem physicalDifferentialAcceleration_selfSimilar_precision
+    (μ_s d h0 θmax scale : ℝ) (k : ℕ) (x₁ x₂ : PhysicalVec3)
+    (D : Set PhysicalVec3) (V_k : Finset PhysicalVec3)
+    (hμ : 0 ≤ μ_s) (hd : 0 < d) (hh0 : 0 < h0)
+    (hθmax : 0 ≤ θmax) (hθupper : θmax ≤ Real.pi / 2)
+    (hscale : 1 < scale)
+    (hconv : Convex ℝ D) (hV : (V_k : Set PhysicalVec3) ⊆ D)
+    (hne : V_k.Nonempty)
+    (href : d ≤ ‖x₁‖ ∧ d ≤ ‖x₂‖)
+    (hclear : ∀ δ ∈ D, d ≤ ‖x₁+δ‖ ∧ d ≤ ‖x₂+δ‖)
+    (hcover : ∀ δ ∈ D, ∃ (x e f : PhysicalVec3) (θ s t u : ℝ),
+      x ∈ V_k ∧ x+e ∈ V_k ∧ x+f ∈ V_k ∧
+      0 ≤ θ ∧ θ ≤ θmax ∧
+      ‖e‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ‖f‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ⟪e, f⟫_ℝ = Real.cos θ * (h0 / scale ^ k) ^ 2 ∧
+      0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧
+      s • x + t • (x+e) + u • (x+f) = δ) :
+    let F := physicalDifferentialAcceleration μ_s x₁ x₂
+    let E := fun δ : PhysicalVec3 => ‖F δ - F 0‖
+    let L_k := sSup (E '' (V_k : Set PhysicalVec3))
+    let S := sSup (E '' D)
+    let U_k := L_k + 3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k))
+    L_k ≤ S ∧ S ≤ U_k := by
+  classical
+  let F := physicalDifferentialAcceleration μ_s x₁ x₂
+  let E := fun δ : PhysicalVec3 => ‖F δ - F 0‖
+  let q := x₂-x₁
+  let G := physicalCommonDisplacementResidual μ_s x₁ q
+  have hq : x₁+q = x₂ := by dsimp only [q]; abel
+  have hEG : E = fun δ => ‖G δ‖ := by
+    funext δ
+    dsimp only [E, F, G, physicalDifferentialAcceleration,
+      physicalCommonDisplacementResidual]
+    rw [hq]
+    simp only [add_zero]
+  obtain ⟨v,hv,hmax⟩ := Finset.exists_max_image V_k E hne
+  have hmem : E v ∈ E '' (V_k : Set PhysicalVec3) := ⟨v,hv,rfl⟩
+  have hbound : ∀ b ∈ E '' (V_k : Set PhysicalVec3), b ≤ E v := by
+    rintro b ⟨w,hw,rfl⟩
+    exact hmax w hw
+  have hL : sSup (E '' (V_k : Set PhysicalVec3)) = E v :=
+    le_antisymm (csSup_le ⟨_,hmem⟩ hbound)
+      (le_csSup ⟨_,hbound⟩ hmem)
+  have hsafe : ∀ δ ∈ D, d ≤ ‖x₁+δ‖ ∧ d ≤ ‖x₁+q+δ‖ := by
+    intro δ hδ
+    rw [hq]
+    exact hclear δ hδ
+  have hmaxG : ∀ w ∈ (V_k : Set PhysicalVec3), ‖G w‖ ≤ E v := by
+    intro w hw
+    have hh := hmax w hw
+    rw [hEG] at hh
+    exact hh
+  have hattG : ∃ w ∈ (V_k : Set PhysicalVec3), ‖G w‖ = E v :=
+    ⟨v,hv,by rw [hEG]⟩
+  obtain ⟨hl,hu⟩ := physicalCommonDisplacementResidual_selfSimilar_cos_precision
+    μ_s d h0 θmax scale (E v) k x₁ q D (V_k : Set PhysicalVec3)
+    hμ hd hh0 hθmax hθupper hscale hconv hV hsafe hmaxG hattG hcover
+  have hl' : E v ≤ sSup (E '' D) := by
+    rw [hEG]
+    exact hl
+  have hu' : sSup (E '' D) ≤ E v +
+      (3*μ_s/d^4)*(h0/scale^k)^2/(1+Real.cos θmax) := by
+    rw [hEG]
+    exact hu
+  have heq : (3*μ_s/d^4)*(h0/scale^k)^2/(1+Real.cos θmax) =
+      3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k)) := by
+    have hc : 0 ≤ Real.cos θmax := Real.cos_nonneg_of_neg_pi_div_two_le_of_le
+      (by linarith [Real.pi_pos]) hθupper
+    have hn : (1+Real.cos θmax : ℝ) ≠ 0 := by positivity
+    have hs : scale ≠ 0 := by linarith
+    have hd0 : d ≠ 0 := ne_of_gt hd
+    rw [pow_mul, div_pow]
+    have hpow : (scale^2)^k = (scale^k)^2 := by
+      rw [← pow_mul, Nat.mul_comm 2 k, pow_mul]
+    rw [hpow]
+    field_simp [hn, hs, hd0] <;> ring
+  change sSup (E '' (V_k : Set PhysicalVec3)) ≤ sSup (E '' D) ∧
+    sSup (E '' D) ≤ sSup (E '' (V_k : Set PhysicalVec3)) +
+      3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k))
+  rw [hL]
+  exact ⟨hl',hu'.trans_eq (congrArg (fun z : ℝ => E v + z) heq)⟩
+
 end AsteroidPairs
