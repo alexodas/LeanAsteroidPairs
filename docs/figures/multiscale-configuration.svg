@@ -10,7 +10,7 @@
 <text x="42" y="84" font-size="21" font-weight="bold">A — Physical space (3D)</text>
 <text x="593" y="84" font-size="21" font-weight="bold">B — Displacement space</text>
 <text x="42" y="108" font-size="15">One reference pair and one translated pair</text>
-<text x="593" y="108" font-size="15">Known displacement plane Π (orientation arbitrary)</text>
+<text x="593" y="108" font-size="15">Known plane Π, arbitrary orientation</text>
 <line x1="105" y1="335" x2="232" y2="214" stroke="#a8b4bf" stroke-width="1.6" marker-end="url(#gray)"/>
 <line x1="105" y1="335" x2="410" y2="280" stroke="#a8b4bf" stroke-width="1.6" marker-end="url(#gray)"/>
 <circle cx="105" cy="335" r="15" fill="#e1af4c" stroke="#9e792b"/>

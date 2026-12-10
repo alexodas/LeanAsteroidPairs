@@ -234,7 +234,7 @@ For one source with gravitational parameter μₛ, this reduces to L = C · μ�
 
 Here i ranges over all sources, Σᵢ denotes their finite sum, and each clearance must satisfy the hypotheses for the same selected norm. The common-cap formula follows from μᵢ ≤ M and dᵢ ≥ d for every i. These are admissible choices of L, not necessarily the optimal dimensional bound for each fixed configuration.
 
-The Euclidean estimate above requires certified segment clearance; the registered Cartesian estimate requires certified endpoint clearance in its own norm.
+The classical mean-value derivation above requires certified segment clearance; the later Lean-compiled endpoint-only Euclidean coefficient-2 result (R113, §1.2.10) removes that segment premise for the field inequality. The registered Cartesian estimate requires certified endpoint clearance in its own norm.
 
 For a differential tide, a source-field term evaluated at a position fixed with respect to the spatial variable cancels from the difference. Selected time-only NG histories likewise cancel. Applying either estimate still requires the correct source geometry, uniform bounds at every relevant time, and matching model, norm and domain. The external registered Cartesian theorem does not automatically supply the physical Euclidean L of R059. The current Lean proof assumes that full external Lipschitz premise; a verified bridge or a separate Euclidean certificate remains to be established. Retain the general abstract nonnegative L with its explicit Lipschitz property, not an unconditional axiom for a numerical constant.
 
@@ -276,7 +276,7 @@ The force certificates and full-interval trajectory existence remain premises. V
 
 ### 1.2.8. Mathematical conclusion and physical application
 
-All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §1.2.9. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
+All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §§1.2.9–1.2.10. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
 
 ### 1.2.9. Newtonian second derivative and differential stability
 
@@ -701,7 +701,7 @@ Here μ ≥ 0 is the gravitational parameter, d > 0 is clearance, a is a source-
 <!-- RESULT:R108 -->
 - **R108 — Universal optimality of the common-displacement coefficient:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_sharp` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**C.9 — Combined upper bound and universal optimality.** For every μ ≥ 0, d > 0 and fixed source z, combine the upper bound of C.5 for every admissible configuration with the counterexample of C.8 for every C < 6 when μ > 0. This single theorem is the selected independent-comparison statement. The two pair-segment clearance assumptions are unchanged.
+**C.9 — Combined upper bound and universal optimality.** For every μ ≥ 0, d > 0 and fixed source z, combine the upper bound of C.5 for every admissible configuration with the counterexample of C.8 for every C < 6 when μ > 0. This single theorem was the independently compared and subsequently registered selection of that research cycle. The two pair-segment clearance assumptions are unchanged.
 
 <!-- RESULT:R109 -->
 - **R109 — Combined upper bound and universal optimality:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).

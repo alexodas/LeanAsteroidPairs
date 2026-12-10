@@ -157,7 +157,7 @@ For comparison, if each individual displacement segment also maintains clearance
 **Scope and limits.** A has an exact norm; B and C have universally optimal coefficients. The selected theorem combines both conclusions of C; A and B are supporting results, not individually selected for independent comparison. All are spatial results for an exact point-source field in the Euclidean norm. They do not construct trajectories, certify whole-interval existence, bound propagated orbital errors, exclude observed encounters or establish novelty or speed advantage. Lean/Mathlib has compiled the substantive proofs. Independent comparison of the complete selected statement is a separate step; external registration and specialist scientific assessment are not established.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal -->
 
-**Registry record.** This theorem has been registered in the Palomar Registry: [https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1).
+**Verification and registry record.** The preserved description above records its preparation-time status; the complete selected statement subsequently passed independent comparison. This theorem has been registered in the Palomar Registry: [https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1).
 
 ![Endpoint-only tidal stability](docs/figures/newtonian-endpoint-clearance.svg)
 
@@ -167,7 +167,7 @@ For comparison, if each individual displacement segment also maintains clearance
 
 *Figure — Both pair segments are safe; the paths between corresponding positions need not be safe. The separation q is unchanged.*
 
-[Exact Lean proof](AsteroidPairs/NewtonianSecondDerivative.lean) · [Supporting mathematics](docs/main-result-details.md#129-newtonian-second-derivative-and-differential-stability) · [Selected candidate metadata](palomar/r109-sharp-common-displacement-stability-v2/formalization.yaml).
+[Exact Lean proof](AsteroidPairs/NewtonianSecondDerivative.lean) · [Supporting mathematics](docs/main-result-details.md#129-newtonian-second-derivative-and-differential-stability) · [Historical candidate metadata](palomar/r109-sharp-common-displacement-stability-v2/formalization.yaml).
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -299,7 +299,7 @@ Let B denote the preceding stability bound for the same admitted domain D. Whene
 
 [Exact Lean theorem and proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) · [Full mathematical details and supporting results](docs/multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) · [Active editorial candidate metadata](palomar/multiscale-differential-acceleration-enclosure-v3/formalization.yaml) · [Independent verification in §4.3.4](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors).
 
-The canonical description above is identical to the active editorial metadata. The unchanged theorem passed Lean and independent NanoDa and con-ron in the preserved preceding candidate; fresh verification of the editorial candidate is required. No external submission, registry acceptance, scientific priority, independent specialist review or computational superiority is claimed.
+The canonical description above is identical to the active editorial metadata. The unchanged selected theorem passed Lean and independent NanoDa and con-ron in both the preserved preceding candidate and the editorial v3 candidate; see the exact verification records in §4.3.4. No external submission, registry acceptance, scientific priority, independent specialist review or computational superiority is claimed.
 
 ![Physical configuration and displacement space](docs/figures/multiscale-configuration.svg)
 
@@ -315,7 +315,7 @@ The canonical description above is identical to the active editorial metadata. T
 
 ![Certified convergence of the worst-case error](docs/figures/multiscale-convergence.svg)
 
-*Figure 4 — S is the fixed but unknown supremum of the differential-acceleration error over the admitted displacement domain D. The narrowing intervals estimate this one quantity, not the asteroid positions or the radius of uncertainty. Nested intersections are drawn schematically; raw intervals need not be nested. Their widths shrink by λ⁻² at each step, forcing both endpoints to converge to S.*
+*Figure 4 — S is the fixed but unknown supremum of the differential-acceleration error over the admitted displacement domain D. The narrowing intervals estimate this one quantity, not the asteroid positions or the radius of uncertainty. The raw intervals are drawn schematically for an illustrative λ = √2, not the silver-ratio calculation. Their widths shrink by λ⁻² at each step even when they are not nested; both endpoints converge to S. Intersections of successive certified intervals can enforce nesting, with width no greater than the current raw width.*
 
 [↑ Back to table of contents](#table-of-contents)
 
