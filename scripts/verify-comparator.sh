@@ -53,7 +53,8 @@ run_cmd do
   let env ← getEnv
   let targets : List Lean.Name := [
     `AsteroidPairs.physicalNewtonianAcceleration
-  ]
+  ] ++ (if (env.find? `AsteroidPairs.physicalDifferentialAcceleration).isSome then
+    [`AsteroidPairs.physicalDifferentialAcceleration] else [])
   for target in targets do
     match env.find? target with
     | some (.defnInfo info) =>
@@ -66,6 +67,9 @@ run_cmd do
         | .unsafe => "unsafe"
         | .partial => "partial"
       logInfo m!"Comparator DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
+      if target == `AsteroidPairs.physicalDifferentialAcceleration then
+        logInfo m!"Comparator DEBUG {target} TYPE: {info.type}"
+        logInfo m!"Comparator DEBUG {target} BODY: {info.value}"
     | some _ => logInfo m!"R059 DEBUG {target}: not a definition"
     | none => throwError "R059 debug: declaration unavailable: {target}"
 LEAN

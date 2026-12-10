@@ -12,10 +12,10 @@ name = "AsteroidPairs"
 
 [[lean_lib]]
 name = "Challenge"
-srcDir = "palomar/multiscale-differential-acceleration-enclosure"
+srcDir = "palomar/multiscale-differential-acceleration-enclosure-v2"
 roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-srcDir = "palomar/multiscale-differential-acceleration-enclosure"
+srcDir = "palomar/multiscale-differential-acceleration-enclosure-v2"
 roots = ["Solution"]

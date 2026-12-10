@@ -207,6 +207,18 @@ elif expected == ["AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_co
     if alias not in alias_source or min(i, j, k, m, n, p) < 0:
         issues.append("Multiscale enclosure source definitions or signature not found")
     else:
+        # The second version mirrors the imported Newtonian field height.
+        # Only this exact documented nonlogical command is permitted.
+        height_bridge = (
+            "-- Mirror the imported-definition reducer-height boundary in the substantive\n"
+            "-- module. This affects only the height computed for subsequent definitions,\n"
+            "-- not the field body, theorem statement or permitted axioms.\n"
+            "open Lean in\n"
+            "run_cmd do\n"
+            "  modifyEnv fun env =>\n"
+            "    Lean.setDefHeightOverride env `AsteroidPairs.physicalNewtonianAcceleration 0\n"
+            "\n"
+        ) if active.name == "multiscale-differential-acceleration-enclosure-v2" else ""
         expected_challenge = (
             "module\n\npublic import Mathlib\n\npublic section\n\n"
             "open scoped InnerProductSpace\n\nnamespace AsteroidPairs\n\n"
@@ -214,6 +226,7 @@ elif expected == ["AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_co
             + alias + "\n\n"
             "/-- Newtonian point-source acceleration at a source-relative position. -/\n"
             + field_source[i:j] + "\n\n"
+            + height_bridge +
             "/-- Difference of the two source-induced accelerations under a common\n"
             "displacement. The source is at the coordinate origin. -/\n"
             + proof_source[k:m] + "\n\n"

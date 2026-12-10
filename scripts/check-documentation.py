@@ -77,7 +77,8 @@ if selected_names == [intermediate_name] and intermediate_name not in modules:
     begin = "<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_BEGIN:" + intermediate_name + " -->"
     end = "<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_END:" + intermediate_name + " -->"
     source_path = root / "AsteroidPairs/NewtonianMultiscaleBounds.lean"
-    if (active.name != "multiscale-differential-acceleration-enclosure"
+    if (active.name not in {"multiscale-differential-acceleration-enclosure",
+                                "multiscale-differential-acceleration-enclosure-v2"}
             or wip_page.count(begin) != 1 or wip_page.count(end) != 1
             or wip_page.find(begin) >= wip_page.find(end)
             or not source_path.is_file()
