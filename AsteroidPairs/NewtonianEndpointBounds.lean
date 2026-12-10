@@ -152,7 +152,9 @@ theorem physicalNewtonianAcceleration_endpoint_le
       _ ≤ (2 * k) ^ 2 * (R - S) ^ 2 +
           (2 * k) ^ 2 * (R * S * ‖n - m‖ ^ 2) := add_le_add hrad hangle
       _ = (2 * k) ^ 2 * ((R - S) ^ 2 + R * S * ‖n - m‖ ^ 2) := by ring
-      _ = ((2 * k) * ‖x - y‖) ^ 2 := by rw [← hdist, mul_pow]
+      _ = ((2 * k) * ‖x - y‖) ^ 2 := by
+        rw [← hdist]
+        ring
   have hnon : 0 ≤ (2 * k) * ‖x - y‖ := by positivity
   have hbound : ‖V‖ ≤ (2 * k) * ‖x - y‖ := by
     by_contra! hgt
