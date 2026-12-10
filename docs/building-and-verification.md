@@ -32,7 +32,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalExistence.lean`](../AsteroidPairs/LocalExistence.lean)
 - [`AsteroidPairs/LocalMotionBridge.lean`](../AsteroidPairs/LocalMotionBridge.lean)
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
-- [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (verification pending)
+- [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
@@ -108,6 +108,8 @@ The conditional theorem assumes a full-interval differentiable Newtonian relativ
 #### 4.3.2. Historical verification record
 
 The cumulative scientific references in §1.2 are the canonical result-to-source mappings. At the present consolidation all R001–R109 have recorded Lean compilation. The independently checked statements are distinguished from results with compilation records only. R059, R105 and R109 are independently checked selections. R109 remains the active theorem in the revised editorial candidate; its full build and independent comparison succeeded in [Action #411](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/47454731510) at commit `558839af0876ba6903ac4e4eaa20e35eb65bf4a9`. Historical checks do not imply a fresh pass on the current head.
+
+**Endpoint-force intermediate declarations.** The four declarations in [NewtonianEndpointBounds.lean](../AsteroidPairs/NewtonianEndpointBounds.lean) compiled in the full Lean build in [Action #417](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48531901756), commit `e84338b60bd6e041215441b1d655034d727db246`. Static checks and independent NanoDa and con-ron comparison of the unchanged selected R109 statement also succeeded. These new declarations have not individually been Comparator-selected or consolidated into Chapter 1.
 
 **Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059, R105, R109.
 
