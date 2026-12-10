@@ -232,7 +232,7 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 
 **Why sampling the vertices gives a certified bound (Figure 2).** The error at an unsampled point δ inside a triangle may exceed the largest error at its three vertices x, x+e and x+f. Barycentric cancellation does not rule out such an interior maximum. Instead, every point δ is a weighted average of the vertices, with weights chosen for that point. These weights cancel the linear terms in the vector acceleration-error expansion about δ. Only the quadratic remainder needs to be bounded.
 
-The two ingredients are the squared circumradius r² of the triangle and the Newtonian quadratic-remainder coefficient 6μₛ/d⁴. Their product bounds the possible excess over the sampled maximum:
+The Newtonian acceleration scales as the inverse square of source distance, its first derivative as the inverse cube, and its second derivative as the inverse fourth power. Barycentric cancellation removes the first-order terms, so the remaining bound is quadratic in the triangle size and governed by the second derivative. This explains the dependence hₖ²/d⁴ rather than a first-order estimate proportional to hₖ/d³. Multiplying the geometric squared circumradius r² by the Newtonian quadratic-remainder coefficient 6μₛ/d⁴ converts a squared-distance bound into an acceleration-error bound. Their product bounds the possible excess over the sampled maximum:
 
     r² = hₖ² / [2(1 + cos θ)],
     (6μₛ/d⁴) r² = 3μₛhₖ² / [d⁴(1 + cos θ)],
