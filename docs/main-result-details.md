@@ -706,3 +706,91 @@ Here μ ≥ 0 is the gravitational parameter, d > 0 is clearance, a is a source-
 <!-- RESULT:R109 -->
 - **R109 — Combined upper bound and universal optimality:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
+### 1.2.10. Multiscale Newtonian force bounds and certified precision
+
+The full [scientific detail chapter](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) explains the conditional force bridge, endpoint and local tidal estimates, triangle interpolation, exact recursive geometry, numerical experiments, interval operations and the unified contraction result. The following stable references index its established Lean theorems; no experimental observation or unproved geometric construction is assigned a formal theorem ID. The principal result is developed in [§1.1.3](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors).
+
+<!-- RESULT:R110 -->
+- **R110 — Ordered inverse-square difference:** `AsteroidPairs.newtonianInverseSquare_sub_le_of_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R111 -->
+- **R111 — Absolute inverse-square difference:** `AsteroidPairs.newtonianInverseSquare_abs_sub_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R112 -->
+- **R112 — Inverse-square radial factor:** `AsteroidPairs.newtonianInverseSquare_le_radius_mul` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R113 -->
+- **R113 — Endpoint-only Euclidean acceleration stability:** `AsteroidPairs.physicalNewtonianAcceleration_endpoint_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R114 -->
+- **R114 — Weighted tidal map from local bounds:** `AsteroidPairs.physicalWeightedTidal_le_of_local_bounds` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R115 -->
+- **R115 — Local radial-angular tidal operator bound:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_sub_opNorm_le_of_local_bounds` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R116 -->
+- **R116 — Common-displacement bound from path operator norm:** `AsteroidPairs.physicalNewtonianAcceleration_commonDisplacement_le_of_path_opNorm` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R117 -->
+- **R117 — Triangle variance bound from vertex radius:** `AsteroidPairs.physicalTriangle_weighted_sq_le_of_radius` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R118 -->
+- **R118 — Single-field quadratic remainder:** `AsteroidPairs.physicalNewtonianAcceleration_taylor_remainder_le` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R119 -->
+- **R119 — Common-displacement residual remainder:** `AsteroidPairs.physicalCommonDisplacementResidual_taylor_le` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R120 -->
+- **R120 — Weighted squared triangle distance:** `AsteroidPairs.physicalTriangle_weighted_sq_le_of_center` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R121 -->
+- **R121 — Triangle norm interpolation bound:** `AsteroidPairs.physicalTriangle_norm_le_of_taylor` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R122 -->
+- **R122 — Equal-leg triangle circumradius:** `AsteroidPairs.physicalEqualLegTriangle_circumradius_sq` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R123 -->
+- **R123 — Short-diagonal rhombus circumradius:** `AsteroidPairs.physicalRhombusShortTriangle_circumradius_sq` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R124 -->
+- **R124 — Strict rhombus correction improvement:** `AsteroidPairs.physicalRhombus_radius_sq_lt_square` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R125 -->
+- **R125 — Continuous-domain triangle enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_bracket_of_triangles` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R126 -->
+- **R126 — Silver-ratio enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_bracket_silver` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R127 -->
+- **R127 — Octagonal per-level precision:** `AsteroidPairs.physicalCommonDisplacementResidual_octagonal_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R128 -->
+- **R128 — Universal residual bound from R109:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_le_R109` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R129 -->
+- **R129 — Intersection and midpoint precision:** `AsteroidPairs.certifiedPrecision_intersect_and_midpoint` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R130 -->
+- **R130 — Octagonal width contraction:** `AsteroidPairs.octagonalPrecisionCorrection_succ` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R131 -->
+- **R131 — Octagonal arbitrary positive tolerance:** `AsteroidPairs.octagonalPrecisionCorrection_exists_lt` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R132 -->
+- **R132 — Finite-sample octagonal enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_octagonal_precision_finite` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R133 -->
+- **R133 — Existence of certified interval:** `AsteroidPairs.octagonalPrecision_exists_certified_interval` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R134 -->
+- **R134 — Eventual improvement over a strict bound:** `AsteroidPairs.octagonalPrecision_eventually_improves_bound` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R135 -->
+- **R135 — Angle-parametric self-similar precision:** `AsteroidPairs.physicalCommonDisplacementResidual_selfSimilar_cos_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R136 -->
+- **R136 — Differential-acceleration per-level precision:** `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R137 -->
+- **R137 — Unified multiscale enclosure and contraction:** `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+

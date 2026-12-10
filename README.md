@@ -15,6 +15,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
     - [1.1.1. Newtonian close-approach exclusion on a guarded future window](#111-newtonian-close-approach-exclusion-on-a-guarded-future-window)
       - [1.1.1.1. Visual summary](#1111-visual-summary)
     - [1.1.2. Sharp common-displacement stability of Newtonian differential acceleration](#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration)
+    - [1.1.3. Certified multiscale enclosure of Newtonian differential-acceleration errors](#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors)
   - [1.2. Scientific details and supporting lemmas](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
 - [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
@@ -25,6 +26,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
     - [4.3.1. Newtonian close-approach exclusion on a guarded future window](docs/building-and-verification.md#431-newtonian-close-approach-exclusion-on-a-guarded-future-window)
     - [4.3.2. Historical verification record](docs/building-and-verification.md#432-historical-verification-record)
     - [4.3.3. Sharp common-displacement stability of Newtonian differential acceleration](docs/building-and-verification.md#433-sharp-common-displacement-stability-of-newtonian-differential-acceleration)
+    - [4.3.4. Certified multiscale enclosure of Newtonian differential-acceleration errors](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -35,9 +37,9 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 [↑ Back to table of contents](#table-of-contents)
 
-The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The first principal theorem is a conditional exclusion certificate for a future distance-only window. The second principal theorem provides sharp spatial differential-force estimates that may improve later certificates. Neither supplies validated inputs or excludes a real astronomical encounter; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
+The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The first principal theorem is a conditional exclusion certificate for a future distance-only window. The second principal theorem provides sharp spatial differential-force estimates that may improve later certificates. The third principal theorem provides an arbitrarily accurate certified enclosure of the maximum spatial differential-acceleration error for supplied self-similar covers. None supplies validated inputs or excludes a real astronomical encounter; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**; the second is a sharp common-displacement stability theorem. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
+The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**; the second is a sharp common-displacement stability theorem; the third is a certified multiscale enclosure and contraction theorem. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
 
 ### 1.1. Main scientific results
 
@@ -169,6 +171,95 @@ For comparison, if each individual displacement segment also maintains clearance
 
 [↑ Back to table of contents](#table-of-contents)
 
+#### 1.1.3. Certified multiscale enclosure of Newtonian differential-acceleration errors
+
+<!-- MAIN_RESULT_DESCRIPTION_BEGIN:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
+**Physical situation.** Consider two asteroids subject to the Newtonian gravitational attraction of an external point source, such as the Sun. Their relative separation vector is assumed known, while their common position relative to the source is uncertain. We model this uncertainty by the same displacement vector δ for both asteroids; their relative separation is unchanged. The intended planar application has a circular uncertainty region of radius ε, where ε is a nonnegative bound on the Euclidean length of the common displacement. The gravitational field and the reference positions themselves remain three-dimensional. A finite straight-sided covering of an exact disk requires separate boundary treatment; the theorem below concerns an admitted region satisfying explicit covering hypotheses.
+
+**Scientific objective.** We seek to characterize the largest possible error in the differential gravitational acceleration due to this common positional uncertainty, rather than the errors in the two individual accelerations or a propagated error along a trajectory.
+
+**Physical quantities.** Place the origin at the fixed point source. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, with G the gravitational constant and Mₛ its mass. Let x₁ and x₂ be the source-relative reference positions in real Euclidean three-space, and write ‖·‖₂ for Euclidean length. The point-source acceleration at a nonzero position x is
+
+    g(x) = −μₛ x / ‖x‖₂³.
+
+For any admissible common displacement δ, define the differential acceleration and its error magnitude by
+
+    F(δ) = g(x₂ + δ) − g(x₁ + δ),
+    E(δ) = ‖F(δ) − F(0)‖₂.
+
+Let D be the admitted convex region of displacements. The quantity to enclose is
+
+    S = sup_{δ∈D} E(δ).
+
+Assume a positive source clearance d: both ‖x₁‖₂ and ‖x₂‖₂, and both ‖x₁ + δ‖₂ and ‖x₂ + δ‖₂ for every δ∈D, are at least d. This excludes the singularity. For compact D the supremum is a maximum by continuity.
+
+**Geometric method.** Let h₀ > 0 be the initial equal-leg length, λ > 1 a dimensionless scale factor, θ_max an upper apex-angle bound in [0, π/2], and k a nonnegative integer refinement level. All angles are in radians. At each level assume a nonempty finite vertex set Vₖ ⊆ D. Every δ∈D must be a convex combination of three vertices x, x+e and x+f in Vₖ, with equal leg lengths ‖e‖₂ = ‖f‖₂ = h₀/λ^k and inner product ⟨e,f⟩ = cos(θ)(h₀/λ^k)² for some 0 ≤ θ ≤ θ_max. This is a supplied covering condition, allowing harmless zero-angle degeneracy. No particular substitution generator, disjointness or infinite tiling is assumed. The same D and physical parameters are used at every level.
+
+Evaluate E exactly at the sampled vertices and let
+
+    Lₖ = max_{δ∈Vₖ} E(δ),
+    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1+cos θ_max) λ^(2k)].
+
+The finite sample maximum is defined in Lean as the supremum of its finite nonempty image. The correction has units of acceleration.
+
+**Selected theorem.** Under these assumptions, for every k,
+
+    Lₖ ≤ S ≤ Uₖ.
+
+The interval width Wₖ = Uₖ − Lₖ satisfies
+
+    Wₖ₊₁ = Wₖ/λ².
+
+For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S; the width decreases strictly for μₛ > 0 and is zero for μₛ = 0. The raw intervals need not be nested, but their successive intersections remain certified and are nested. The interval encloses the worst-case error S, not all individual values E(δ) from below.
+
+**Proof idea.** The established Newtonian tidal derivative bound gives a quadratic Taylor remainder for the difference of the two shifted accelerations. Convexity ensures the required displacement paths preserve clearance. For a point in an equal-leg triangle, barycentric weights cancel the linear Taylor term; the weighted squared distances to the vertices are bounded by the squared circumradius. For apex angle θ that radius squared is hₖ²/[2(1+cos θ)], where hₖ = h₀/λ^k. Cosine monotonicity on [0, π/2] bounds this quantity uniformly using θ_max. Combining it with the two-field remainder gives the upper correction, and sampled membership gives the lower bound. Elementary power inequalities give contraction and arbitrary tolerance.
+
+**Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.
+<!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
+
+**Why this is a different question from evaluating gravity.** Once a particular displacement δ is specified, Newton's law determines E(δ). The difficult quantity is the worst admissible error over the entire region D, when the actual displacement is unknown. A large value of E at a sampled point proves that the worst error is at least that large, but a small value at every sampled point is not by itself a proof that no larger value occurs between samples. The enclosure closes precisely that gap. It does not reduce the actual positional uncertainty and does not predict which displacement is realized.
+
+**How to use the result.** Choose an admitted convex region and a valid positive lower bound d for the two reference positions and both displaced positions over the whole region. Supply and check a finite cover at each scale. Evaluate the exact differential field at the vertices and retain the largest residual norm. Add the geometric correction to obtain the upper endpoint. If the width is too large for the intended application, refine the cover of the same region and repeat. No particular orientation of the source, the pair or the displacement plane is needed. A triangular cover of the same region at every level is essential; changing the physical uncertainty set changes the question being answered.
+
+The initial width W₀ is determined by the source parameter, clearance and covering geometry. At level k, Wₖ = W₀/λ^(2k). Both distances from the unknown S to the interval endpoints are bounded by Wₖ. Thus a second procedure to drive Lₖ to the true value is unnecessary: the shrinking interval already forces both endpoints to converge to S. When a single numerical estimate is preferred, the midpoint (Lₖ + Uₖ)/2 has absolute error at most Wₖ/2. For a safety certificate requiring an upper bound, use Uₖ, not the midpoint or Lₖ. If raw intervals are not nested, intersect all certified intervals obtained so far to get a nested enclosure.
+
+**Why the correction has this form.** The established second derivative norm of one Newtonian field is 6μₛ/r⁴ at source distance r. Along a straight path within the convex uncertainty region, the two-body residual has a quadratic remainder bounded by 6μₛ/d⁴ times the squared displacement length. At any point of a covering triangle, express that point as a weighted average of its three vertices. The linear part of the expansion cancels because the weighted displacement vectors sum to zero. The weighted squared distance is at most the squared circumradius, which is hₖ²/[2(1+cos θ)] for the supplied equal-leg triangle. Here hₖ is the leg length at level k and θ the angle between the two equal legs. Combining these estimates yields exactly the correction in the theorem. Figure 2 illustrates the local cancellation and Figure 3 shows one possible recursive covering. This is a geometric error bound, not an assertion that the upper bound or its coefficient is optimal for every configuration.
+
+**An illustrative calculation.** Consider two equal-mass asteroids separated by 10,000 km with midpoint at 2.5 astronomical units (AU) from the Sun, and a common displacement of length at most ε = 1,000 km in the plane perpendicular to the separation vector. For this example only, the separation is tangential (perpendicular to the source-to-midpoint line); these are simplifying assumptions, not conditions of the theorem. Use 1 AU = 149,597,870,700 m, μₛ = 1.3271244 × 10²⁰ m³/s² as an illustrative solar gravitational parameter, and d = 373,993,676,750 m. A square of side h₀ = 2ε in the displacement plane encloses the disk. Its displaced positions and pair segments have clearance at least d. With the silver scale λ = 1 + √2 and θ_max = π/2, a supplied rhomb-triangle refinement of this square has the following approximate widths. The true maximum for the disk and square happens to coincide in this special geometry, at the inward radial displacement; this follows by evaluating the exact scalar force at the minimum and maximum squared source distances and comparing the resulting magnitudes. The disk itself is not covered exactly by the finite triangles.
+
+| Level k | Interval width Wₖ (m/s², approximate) | Width relative to the maximum (approximate) |
+| ---: | ---: | ---: |
+| 0 | 8.14021 × 10⁻¹⁴ | 40.0% |
+| 1 | 1.39664 × 10⁻¹⁴ | 6.86% |
+| 2 | 2.39626 × 10⁻¹⁵ | 1.18% |
+| 3 | 4.11132 × 10⁻¹⁶ | 0.202% |
+| 4 | 7.05392 × 10⁻¹⁷ | 0.0347% |
+
+For the disk, the earlier sharp common-displacement bound is approximately 4.07011 × 10⁻¹³ m/s², whereas the analytic maximum in this particular configuration is approximately 2.03504 × 10⁻¹³ m/s². The square's level-four sample lower and upper values are approximately 2.03504 × 10⁻¹³ and 2.03575 × 10⁻¹³ m/s². Its upper bound also bounds the disk, but its sample lower bound does not generally bound the disk from below. The coincidence of maxima here is a special analytic fact, not a universal improvement factor. These values are high-precision illustrative estimates, not outward-rounded numerical certificates or observational data. For the separate dimensionless exact-rational experiment with checked finite prototile partitions, see the [detailed scientific account](docs/multiscale-scientific-details.md#12107-recursive-prototile-coverage-and-a-quantitative-precision-comparison).
+
+**Scientific meaning and relation to the earlier stability result.** The preceding stability theorem gives a sharp universal upper bound with a factor proportional to pair separation and displacement, when its pair-segment clearance assumptions hold. The present theorem instead provides a configuration-specific enclosure of the supremum. When both sets of assumptions apply, the smaller of the two upper bounds is valid. The general contribution is the ability to improve the estimate of the maximum gravitational differential-acceleration error to any desired absolute precision, conditional on the supplied covers and sufficiently accurate evaluations, without knowing the maximum in advance. The method is applicable to periodic or aperiodicity-inspired finite coverings; it does not depend on global aperiodicity. A complete orbit-family certificate, coverage generation, full circular boundary certification and observational inputs remain separate tasks.
+
+**Formal references and evidence.** The [exact Lean theorem and proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [supporting mathematical details](docs/multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the full proof, intermediate estimates, recursive covering checks and numerical comparisons. The exact description above is identical to the preserved [verified candidate metadata](palomar/multiscale-differential-acceleration-enclosure-v2/formalization.yaml). The substantive proof and exact selected statement passed Lean and independent NanoDa and con-ron verification; see [§4.3.4](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors). The candidate metadata is the immutable preparation-time snapshot, not an updated verification log. No external submission, Registry acceptance, independent specialist review, mathematical priority or computing-time advantage is established.
+
+![General source-relative configuration](docs/figures/multiscale-configuration.svg)
+
+*Figure 1 — The source is fixed at the origin. Both reference positions are arbitrary; the same displacement translates both positions without changing their separation. The inset is an illustrative convex displacement region; no particular alignment, symmetry or orientation is required.*
+
+![Local triangular enclosure](docs/figures/multiscale-triangle.svg)
+
+*Figure 2 — The equal legs meet at angle θ. A point δ is a convex combination of the three vertices. Weighted displacement vectors cancel; the common circumcircle bounds the weighted squared distances. The drawing is not a restriction to a particular physical geometry.*
+
+![Self-similar finite covers](docs/figures/multiscale-refinement.svg)
+
+*Figure 3 — Three levels of the tested rhomb-triangle substitution on a square (2, 10 and 58 prototiles); each rhombus is split along its short diagonal for the triangle estimate. This is a finite covering example, not a proof of infinite matching rules or aperiodicity.*
+
+![Certified convergence of the worst-case error](docs/figures/multiscale-convergence.svg)
+
+*Figure 4 — Nested intersections are drawn schematically around the fixed supremum S. Raw intervals need not be nested or their individual endpoints monotone. Their widths are bounded by the raw widths, which shrink by λ⁻² at every step. Both endpoints converge to S.*
+
+[↑ Back to table of contents](#table-of-contents)
+
+
 ## 7. References
 
 - [Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [historical Comparator configuration](palomar/r059-newtonian-exclusion-description-v2/comparator.json)
@@ -178,4 +269,5 @@ For comparison, if each individual displacement segment also maintains clearance
 - [Differential-stability proof](AsteroidPairs/NewtonianSecondDerivative.lean) and [selected Comparator configuration](palomar/r109-sharp-common-displacement-stability-v2/comparator.json)
 - Stefano Casotto, Elena Fantino, [Gravitational gradients by tensor analysis with application to spherical coordinates](https://doi.org/10.1007/s00190-008-0276-z) — classical gravitational-gradient background, not a proof of the new selected bound.
 - Pavel Novák, Martin Pitoňák, Michal Šprlák, Robert Tenzer, [Higher-order gravitational potential gradients for geoscientific applications](https://doi.org/10.1016/j.earscirev.2019.102937) — classical gravitational-gradient background, not a proof of the new selected bound.
+- [Multiscale enclosure proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [verified candidate configuration](palomar/multiscale-differential-acceleration-enclosure-v2/comparator.json)
 - [Apache License 2.0](LICENSE)
