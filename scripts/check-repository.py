@@ -218,7 +218,7 @@ elif expected == ["AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_co
             "  modifyEnv fun env =>\n"
             "    Lean.setDefHeightOverride env `AsteroidPairs.physicalNewtonianAcceleration 0\n"
             "\n"
-        ) if active.name == "multiscale-differential-acceleration-enclosure-v2" else ""
+        ) if active.name in {"multiscale-differential-acceleration-enclosure-v2", "multiscale-differential-acceleration-enclosure-v3"} else ""
         expected_challenge = (
             "module\n\npublic import Mathlib\n\npublic section\n\n"
             "open scoped InnerProductSpace\n\nnamespace AsteroidPairs\n\n"

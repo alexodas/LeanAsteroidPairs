@@ -187,35 +187,27 @@ For comparison, if each individual displacement segment also maintains clearance
 A finite straight-sided tessellation cannot reproduce an exact disk: a circumscribed polygon gives an upper enclosure, while an inscribed polygon requires a separate bound for the omitted boundary region. The theorem generalizes the method to supplied triangular covers, without requiring disjoint interiors, a particular substitution rule or aperiodicity. Figure 3 shows the finite octagonal-inspired example.
 
 <!-- MAIN_RESULT_DESCRIPTION_BEGIN:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
-**Physical situation.** Consider two asteroids subject to the Newtonian gravitational attraction of an external point source, such as the Sun. Their relative separation vector is assumed known, while their common position relative to the source is uncertain. We model this uncertainty by the same displacement vector δ for both asteroids; their relative separation is unchanged. The intended planar application has a circular uncertainty region of radius ε, where ε is a nonnegative bound on the Euclidean length of the common displacement. The gravitational field and the reference positions themselves remain three-dimensional. A finite straight-sided covering of an exact disk requires separate boundary treatment; the theorem below concerns an admitted region satisfying explicit covering hypotheses.
+**Physical motivation.** Consider two asteroids subject to the Newtonian attraction of a point source, such as the Sun. Their nominal Cartesian positions are known, but their common position relative to the source is uncertain. We model this uncertainty by the same unknown displacement vector δ added to both bodies, preserving the length and direction of their relative separation vector. If the admissible displacements lie in a known plane and have Euclidean length at most ε ≥ 0, they form a disk in displacement space. Its center represents zero displacement. Each point specifies an entire translated pair, not a point between the asteroids. We choose to investigate tessellations of a straight-sided representation of this region that permit self-similar refinement. Planarity is a possible physical approximation; the theorem does not impose a particular plane or its orientation.
 
-**Scientific objective.** We seek to characterize the largest possible error in the differential gravitational acceleration due to this common positional uncertainty, rather than the errors in the two individual accelerations or a propagated error along a trajectory.
+**Mathematical formulation.** Let x₁ and x₂ be the nominal positions in real Euclidean three-space, with the source at the origin. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, where G is the gravitational constant and Mₛ is the source mass. Write ‖·‖₂ for Euclidean length. The acceleration at a nonzero position x is
 
-**Physical quantities.** Place the origin at the fixed point source. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, with G the gravitational constant and Mₛ its mass. Let x₁ and x₂ be the source-relative reference positions in real Euclidean three-space, and write ‖·‖₂ for Euclidean length. The point-source acceleration at a nonzero position x is
+    g(x) = −μₛx/‖x‖₂³.
 
-    g(x) = −μₛ x / ‖x‖₂³.
-
-For any admissible common displacement δ, define the differential acceleration and its error magnitude by
+Define the differential acceleration and its error under a common displacement by
 
     F(δ) = g(x₂ + δ) − g(x₁ + δ),
     E(δ) = ‖F(δ) − F(0)‖₂.
 
-Let D be the admitted convex region of displacements. The quantity to enclose is
+The objective is to enclose the worst-case error S = sup_{δ∈D} E(δ), where D is a fixed convex domain of displacement vectors and sup denotes the least upper bound. Assume that both reference positions and both displaced positions for every δ in D have distance at least d > 0 from the source.
 
-    S = sup_{δ∈D} E(δ).
+**Geometric assumptions.** For every nonnegative integer refinement level k, assume a nonempty finite set Vₖ of sampled vertices contained in D and a covering of D by triangles with vertices in Vₖ. Each triangle has two equal legs of length hₖ = h₀/λ^k, where h₀ > 0 is the initial leg length and λ > 1 is the dimensionless refinement scale factor. The angle θ between these legs satisfies 0 ≤ θ ≤ θ_max ≤ π/2 (radians), where θ_max is fixed. Every point of D is a convex combination of the three vertices of a covering triangle. Equivalently, for some apex x and leg vectors e,f, the vertices x, x+e, x+f belong to Vₖ, ‖e‖₂² = ‖f‖₂² = hₖ², and their Euclidean inner product is ⟨e,f⟩ = hₖ² cos θ. The point equals s x + t(x+e) + u(x+f), with nonnegative weights s,t,u summing to one. Zero-angle degeneracy is permitted. The same D and physical parameters are used at every level.
 
-Assume a positive source clearance d: both ‖x₁‖₂ and ‖x₂‖₂, and both ‖x₁ + δ‖₂ and ‖x₂ + δ‖₂ for every δ∈D, are at least d. This excludes the singularity. For compact D the supremum is a maximum by continuity.
-
-**Geometric method.** Let h₀ > 0 be the initial equal-leg length, λ > 1 a dimensionless scale factor, θ_max an upper apex-angle bound in [0, π/2], and k a nonnegative integer refinement level. All angles are in radians. At each level assume a nonempty finite vertex set Vₖ ⊆ D. Every δ∈D must be a convex combination of three vertices x, x+e and x+f in Vₖ, with equal leg lengths ‖e‖₂ = ‖f‖₂ = h₀/λ^k and inner product ⟨e,f⟩ = cos(θ)(h₀/λ^k)² for some 0 ≤ θ ≤ θ_max. This is a supplied covering condition, allowing harmless zero-angle degeneracy. No particular substitution generator, disjointness or infinite tiling is assumed. The same D and physical parameters are used at every level.
-
-Evaluate E exactly at the sampled vertices and let
+**The theorem.** Define the maximum sampled error and corresponding upper bound by
 
     Lₖ = max_{δ∈Vₖ} E(δ),
-    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1+cos θ_max) λ^(2k)].
+    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)].
 
-The finite sample maximum is defined in Lean as the supremum of its finite nonempty image. The correction has units of acceleration.
-
-**Selected theorem.** Under these assumptions, for every k,
+The finite sample maximum is expressed as a supremum in Lean. The theorem proves, for every k,
 
     Lₖ ≤ S ≤ Uₖ.
 
@@ -223,11 +215,11 @@ The interval width Wₖ = Uₖ − Lₖ satisfies
 
     Wₖ₊₁ = Wₖ/λ².
 
-For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S; the width decreases strictly for μₛ > 0 and is zero for μₛ = 0. The raw intervals need not be nested, but their successive intersections remain certified and are nested. The interval encloses the worst-case error S, not all individual values E(δ) from below.
+For every positive absolute tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S. The interval encloses the worst-case error, not every individual error from below. All error values, interval endpoints, widths and tolerances have acceleration units.
 
-**Proof idea.** The established Newtonian tidal derivative bound gives a quadratic Taylor remainder for the difference of the two shifted accelerations. Convexity ensures the required displacement paths preserve clearance. For a point in an equal-leg triangle, barycentric weights cancel the linear Taylor term; the weighted squared distances to the vertices are bounded by the squared circumradius. For apex angle θ that radius squared is hₖ²/[2(1+cos θ)], where hₖ = h₀/λ^k. Cosine monotonicity on [0, π/2] bounds this quantity uniformly using θ_max. Combining it with the two-field remainder gives the upper correction, and sampled membership gives the lower bound. Elementary power inequalities give contraction and arbitrary tolerance.
+**Proof principle.** An unsampled interior point may have a larger error than all three vertices. Barycentric cancellation removes the linear terms in the vector acceleration-error expansion about that point, bounding the possible excess rather than excluding it. The Newtonian acceleration scales as inverse distance squared, its first derivative as inverse distance cubed, and its second derivative as inverse distance to the fourth power. Convexity preserves clearance along the displacement paths. For a nondegenerate equal-leg triangle the squared circumradius is r² = hₖ²/[2(1 + cos θ)]. The formal geometric identity bounds the weighted squared distances (also in the permitted degenerate case). Multiplying by the Newtonian two-field quadratic-remainder coefficient 6μₛ/d⁴ gives the certified correction 3μₛhₖ²/[d⁴(1 + cos θ)]. The common angle bound gives the global correction; finite sample membership gives the lower bound. Geometric contraction follows from the length scaling.
 
-**Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.
+**Scientific significance and limitations.** The preceding sharp common-displacement stability theorem gives a universal upper bound with no directional restriction, under its own pair-segment clearance assumptions. The present theorem exploits supplied geometric covers to obtain arbitrarily precise, configuration-specific enclosures. When both apply to the same domain and the true maximum is strictly below the universal bound, sufficiently fine refinement guarantees a tighter upper estimate. No particular substitution generator, disjointness or infinite tiling is assumed. The theorem does not construct covers; an exact circular boundary requires separate treatment, and finite-precision implementations require certified rounding-error bounds. The physical common-displacement and planar assumptions require justification in applications. No claim of mathematical priority, observational validation, encounter exclusion, or computational superiority is made.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
 
 **Why sampling the vertices gives a certified bound (Figure 2).** The error at an unsampled point δ inside a triangle may exceed the largest error at its three vertices x, x+e and x+f. Barycentric cancellation does not rule out such an interior maximum. Instead, every point δ is a weighted average of the vertices, with weights chosen for that point. These weights cancel the linear terms in the vector acceleration-error expansion about δ. Only the quadratic remainder needs to be bounded.
@@ -305,9 +297,9 @@ Let B denote the preceding stability bound for the same admitted domain D. Whene
 
 **Physical relevance and limitations.** Orbit determination uses covariance information to describe direction-dependent uncertainties. This motivates investigating cases in which the common positional uncertainty of a pair is concentrated near a known plane. A planar model is appropriate only when the common-displacement assumption and the neglected normal component are justified or separately bounded. Neither covariance information for individual asteroids nor a statistical confidence region by itself establishes a deterministic common-displacement bound. See the [orbital-modelling discussion](docs/multiscale-scientific-details.md#121014-physical-relevance-of-planar-common-uncertainty). The method improves our estimate, not the physical uncertainty; observational validation and complete orbit-family certification remain separate tasks.
 
-[Exact Lean theorem and proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) · [Full mathematical details and supporting results](docs/multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) · [Preserved candidate metadata](palomar/multiscale-differential-acceleration-enclosure-v2/formalization.yaml) · [Independent verification in §4.3.4](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors).
+[Exact Lean theorem and proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) · [Full mathematical details and supporting results](docs/multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) · [Active editorial candidate metadata](palomar/multiscale-differential-acceleration-enclosure-v3/formalization.yaml) · [Independent verification in §4.3.4](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors).
 
-The canonical description above is identical to the immutable metadata snapshot; Lean and NanoDa and con-ron have verified the selected theorem. No external submission, registry acceptance, scientific priority, independent specialist review or computational superiority is claimed.
+The canonical description above is identical to the active editorial metadata. The unchanged theorem passed Lean and independent NanoDa and con-ron in the preserved preceding candidate; fresh verification of the editorial candidate is required. No external submission, registry acceptance, scientific priority, independent specialist review or computational superiority is claimed.
 
 ![Physical configuration and displacement space](docs/figures/multiscale-configuration.svg)
 
@@ -337,5 +329,5 @@ The canonical description above is identical to the immutable metadata snapshot;
 - [Differential-stability proof](AsteroidPairs/NewtonianSecondDerivative.lean) and [selected Comparator configuration](palomar/r109-sharp-common-displacement-stability-v2/comparator.json)
 - Stefano Casotto, Elena Fantino, [Gravitational gradients by tensor analysis with application to spherical coordinates](https://doi.org/10.1007/s00190-008-0276-z) — classical gravitational-gradient background, not a proof of the new selected bound.
 - Pavel Novák, Martin Pitoňák, Michal Šprlák, Robert Tenzer, [Higher-order gravitational potential gradients for geoscientific applications](https://doi.org/10.1016/j.earscirev.2019.102937) — classical gravitational-gradient background, not a proof of the new selected bound.
-- [Multiscale enclosure proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [verified candidate configuration](palomar/multiscale-differential-acceleration-enclosure-v2/comparator.json)
+- [Multiscale enclosure proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [active candidate configuration](palomar/multiscale-differential-acceleration-enclosure-v3/comparator.json)
 - [Apache License 2.0](LICENSE)
