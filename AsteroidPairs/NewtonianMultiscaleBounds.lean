@@ -83,7 +83,7 @@ theorem physicalNewtonianAcceleration_taylor_remainder_le
 /-- Exact differential acceleration change due to common displacement.
 The first body is at a relative to the source before the displacement,
 the second at a+q. -/
-def physicalCommonDisplacementResidual (μ : ℝ) (a q δ : PhysicalVec3) : PhysicalVec3 :=
+noncomputable def physicalCommonDisplacementResidual (μ : ℝ) (a q δ : PhysicalVec3) : PhysicalVec3 :=
   (physicalNewtonianAcceleration μ (a + q + δ) -
     physicalNewtonianAcceleration μ (a + δ)) -
     (physicalNewtonianAcceleration μ (a + q) - physicalNewtonianAcceleration μ a)
@@ -161,7 +161,7 @@ private theorem physical_weighted_norm_le
   calc
     _ ≤ ‖s • x + t • y‖ + ‖u • z‖ := norm_add_le _ _
     _ ≤ (‖s • x‖ + ‖t • y‖) + ‖u • z‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add (norm_add_le _ _) (le_refl _)
     _ = _ := by simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs,
       abs_of_nonneg ht, abs_of_nonneg hu]
 
@@ -254,8 +254,9 @@ theorem physicalEqualLegTriangle_circumradius_sq
     field_simp [hden] <;> ring
   have hfi : ⟪f, o⟫_ℝ = H / 2 := by
     dsimp only [o]
-    rw [real_inner_smul_right, inner_add_right, real_inner_comm f e,
-      real_inner_self_eq_norm_sq, hf, hef]
+    rw [real_inner_smul_right, inner_add_right, real_inner_self_eq_norm_sq, hf]
+    have hfe : ⟪f, e⟫_ℝ = c * H := (real_inner_comm e f).symm.trans hef
+    rw [hfe]
     field_simp [hden] <;> ring
   change ‖o‖ ^ 2 = _ ∧ ‖e-o‖ ^ 2 = _ ∧ ‖f-o‖ ^ 2 = _
   refine ⟨ho, ?_, ?_⟩
