@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **47 substantive Lean files** (the root import module and 46 `AsteroidPairs/` sources) and eight Palomar modules (two active, six historical) listed below make **55 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **47 substantive Lean files** (the root import module and 46 `AsteroidPairs/` sources) and ten Palomar modules (two active, six historical, two in the prepared candidate) listed below make **57 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -34,7 +34,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
-- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (angle-parametric generalization Lean-compiled; general contraction theorem pending)
+- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket, angle-parametric enclosure and general contraction (Lean-compiled)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
@@ -62,6 +62,8 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`palomar/r109-sharp-common-displacement-stability/Solution.lean`](../palomar/r109-sharp-common-displacement-stability/Solution.lean) — historical optimality Solution
 - [`palomar/r109-sharp-common-displacement-stability-v2/Challenge.lean`](../palomar/r109-sharp-common-displacement-stability-v2/Challenge.lean) — active Mathlib-only common-displacement Challenge
 - [`palomar/r109-sharp-common-displacement-stability-v2/Solution.lean`](../palomar/r109-sharp-common-displacement-stability-v2/Solution.lean) — active substantive Solution import
+- [`palomar/multiscale-differential-acceleration-enclosure/Challenge.lean`](../palomar/multiscale-differential-acceleration-enclosure/Challenge.lean) — prepared Mathlib-only unified multiscale Challenge (not active)
+- [`palomar/multiscale-differential-acceleration-enclosure/Solution.lean`](../palomar/multiscale-differential-acceleration-enclosure/Solution.lean) — prepared substantive Solution import (not active)
 
 ### 4.2. Lean toolchain and build commands
 
@@ -122,6 +124,8 @@ The cumulative scientific references in §1.2 are the canonical result-to-source
 **Finite-sample and tolerance corollaries.** The finite-sample octagonal theorem and the four contraction, tolerance, interval and improvement lemmas from §2.2.8 compiled in [Action #426](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48566660719), commit `54657204af8f0f80aa3751a4a9c52d58ace3d30e`. Static checks passed; the Comparator was skipped in draft-development mode. The equal-tolerance numerical comparison is not part of the Lean proof.
 
 **Angle-parametric self-similar precision.** The declarations `physicalCommonDisplacementResidual_selfSimilar_cos_precision` and `physicalDifferentialAcceleration_selfSimilar_precision` compiled in [Action #428](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48570937311), commit `e82c72e9a5191d4b8cf19b2e91735757f15b6de6`. Static checks passed; the Comparator was skipped in draft-development mode. The circular boundary extension is not part of these verified statements.
+
+**Unified enclosure and contraction.** The declaration `physicalDifferentialAcceleration_selfSimilar_contraction` compiled in [Action #430](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48575235644), commit `e0b44eeb38b2802ca64100dfe353030254e6eb80`. Static checks passed, the full Lean build succeeded, and the independent Comparator was skipped in draft-development mode. The project lead requested preparation of a separate four-file candidate package at [`palomar/multiscale-differential-acceleration-enclosure/`](../palomar/multiscale-differential-acceleration-enclosure/formalization.yaml). The Challenge reproduces the exact two field definitions and unified theorem signature, with only the required statement placeholder; the Solution imports the substantive module. The package is prepared but not selected in Lake, and has not been independently compared. The registered R109 package remains active and unchanged. Activation, statement-specific trust-boundary review, independent verification and scientific consolidation are separate steps.
 
 **Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059, R105, R109.
 
