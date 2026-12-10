@@ -191,6 +191,41 @@ elif expected in (["AsteroidPairs.physicalNewtonianAcceleration_translated_commo
             issues.append("Common-displacement Challenge differs from exact source definitions/signature")
     if solution != "module\n\npublic import AsteroidPairs.NewtonianSecondDerivative\n":
         issues.append("Common-displacement Solution must import only the substantive proof module")
+elif expected == ["AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction"]:
+    # Reconstruct the complete trust boundary from the actual source.
+    # No extra commands, definitions or axioms in the Mathlib-only Challenge.
+    alias_source = (root / "AsteroidPairs/EuclideanGeometry.lean").read_text(encoding="utf-8")
+    field_source = (root / "AsteroidPairs/NewtonianRegularity.lean").read_text(encoding="utf-8")
+    proof_source = (root / "AsteroidPairs/NewtonianMultiscaleBounds.lean").read_text(encoding="utf-8")
+    alias = "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"
+    i = field_source.find("noncomputable def physicalNewtonianAcceleration\n")
+    j = field_source.find("\n\n", i) if i >= 0 else -1
+    k = proof_source.find("noncomputable def physicalDifferentialAcceleration\n")
+    m = proof_source.find("\n\n", k) if k >= 0 else -1
+    n = proof_source.find("theorem physicalDifferentialAcceleration_selfSimilar_contraction\n")
+    p = proof_source.find(" := by", n) if n >= 0 else -1
+    if alias not in alias_source or min(i, j, k, m, n, p) < 0:
+        issues.append("Multiscale enclosure source definitions or signature not found")
+    else:
+        expected_challenge = (
+            "module\n\npublic import Mathlib\n\npublic section\n\n"
+            "open scoped InnerProductSpace\n\nnamespace AsteroidPairs\n\n"
+            "/-- Physical three-dimensional real Euclidean space. -/\n"
+            + alias + "\n\n"
+            "/-- Newtonian point-source acceleration at a source-relative position. -/\n"
+            + field_source[i:j] + "\n\n"
+            "/-- Difference of the two source-induced accelerations under a common\n"
+            "displacement. The source is at the coordinate origin. -/\n"
+            + proof_source[k:m] + "\n\n"
+            "/-- Enclosure of the worst-case differential-acceleration error at every\n"
+            "supplied refinement level, with exact width contraction and arbitrary\n"
+            "positive tolerance. Angles are in radians. -/\n"
+            + proof_source[n:p] + " := by\n  sorry\n\nend AsteroidPairs\n"
+        )
+        if challenge != expected_challenge:
+            issues.append("Multiscale Challenge differs from exact source definitions/signature")
+    if solution != "module\n\npublic import AsteroidPairs.NewtonianMultiscaleBounds\n":
+        issues.append("Multiscale Solution must import only the substantive proof module")
 else:
     issues.append("New active theorem requires a reviewed statement-specific Challenge/Solution validation profile")
 

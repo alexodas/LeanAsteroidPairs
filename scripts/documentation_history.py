@@ -106,7 +106,7 @@ def main_result_rows(document, issues, legacy_name=None):
 
 
 def main_result_issues(previous, current, selected, description, scientific_names,
-                       archived_descriptions=()):
+                       archived_descriptions=(), intermediate_descriptions=None):
     issues = []
     for name, old in previous.items():
         new = current.get(name)
@@ -122,8 +122,16 @@ def main_result_issues(previous, current, selected, description, scientific_name
     for name in current:
         if name not in scientific_names:
             issues.append(f"Principal result missing from scientific theorem references: {name}")
-    if len(selected) != 1 or selected[0] not in current:
-        issues.append("Selected Comparator theorem must identify exactly one principal result")
-    elif current[selected[0]]["description"] != description.strip():
-        issues.append("Selected principal result and formalization.yaml project.description differ")
+    # Independent comparison may precede scientific promotion. Only an explicitly
+    # validated Chapter 2 candidate can stand in for the selected description;
+    # all established principal results still obey the same preservation checks.
+    if len(selected) != 1:
+        issues.append("Comparator must select exactly one theorem")
+    elif selected[0] in current:
+        if current[selected[0]]["description"] != description.strip():
+            issues.append("Selected principal result and formalization.yaml project.description differ")
+    elif selected[0] not in (intermediate_descriptions or {}):
+        issues.append("Selected Comparator theorem must identify a principal or explicitly validated intermediate result")
+    elif intermediate_descriptions[selected[0]] != description.strip():
+        issues.append("Selected intermediate result and formalization.yaml project.description differ")
     return issues

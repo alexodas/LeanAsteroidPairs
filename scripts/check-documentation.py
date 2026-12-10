@@ -67,6 +67,26 @@ if [row.get("lean") for row in public_rows] != selected_names:
 if len(selected_names) != 1 or public_alignment.get("namespace") != selected_names[0].rsplit(".", 1)[0]:
     issues.append("formalization.yaml alignment namespace must match the selected theorem")
 modules = {row.get("lean"): row.get("module") for row in results}
+# Explicitly reviewed intermediate selection for comparison before promotion.
+# The WIP description is required verbatim; source and package names are fixed.
+# Once consolidated, the normal principal-result and module checks apply.
+intermediate_descriptions = {}
+intermediate_name = "AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction"
+intermediate_module = "AsteroidPairs.NewtonianMultiscaleBounds"
+if selected_names == [intermediate_name] and intermediate_name not in modules:
+    begin = "<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_BEGIN:" + intermediate_name + " -->"
+    end = "<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_END:" + intermediate_name + " -->"
+    source_path = root / "AsteroidPairs/NewtonianMultiscaleBounds.lean"
+    if (active.name != "multiscale-differential-acceleration-enclosure"
+            or wip_page.count(begin) != 1 or wip_page.count(end) != 1
+            or wip_page.find(begin) >= wip_page.find(end)
+            or not source_path.is_file()
+            or "theorem physicalDifferentialAcceleration_selfSimilar_contraction\n"
+                not in source_path.read_text(encoding="utf-8")):
+        issues.append("Unvalidated intermediate Comparator selection")
+    else:
+        intermediate_descriptions[intermediate_name] = wip_page.split(begin, 1)[1].split(end, 1)[0].strip()
+        modules[intermediate_name] = intermediate_module
 for row in public_rows:
     if row.get("module") != modules.get(row.get("lean")):
         issues.append("formalization.yaml selected theorem/module mapping differs from the scientific chapter")
@@ -92,7 +112,8 @@ if selected_names == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_n
 # The registry description belongs to the selected theorem, not all of §1.1.
 principal_results = main_result_rows(readme, issues)
 issues.extend(main_result_issues({}, principal_results, selected_names,
-    meta.get("project", {}).get("description", ""), {row["lean"] for row in results}))
+    meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
+    intermediate_descriptions=intermediate_descriptions))
 if re.search(r"\bR\d{3}\b", readme):
     issues.append("The scientific README must use a descriptive main theorem title, not an Rxxx identifier")
 for old_literal in ("Action #", "commit c5bf", "run 469"):
@@ -238,7 +259,7 @@ if old_readme is not None:
         previous_principal = {name: row for name, row in previous_principal.items() if name != draft_upper}
     issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
         meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
-        archived_descriptions))
+        archived_descriptions, intermediate_descriptions=intermediate_descriptions))
 
 
 # Preserve actual completed individual checks, not pending selections.

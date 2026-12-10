@@ -417,4 +417,52 @@ For a fixed convex polygonal region D and a supplied sequence of finite triangul
 
 **Scope and limitations.** Both reference and displaced positions must satisfy positive clearance from the source; the admitted region is convex, and each supplied finite triangular cover must satisfy the stated angle, side-length, containment and sample-membership hypotheses. A circular disk motivates the physical model, but cannot be exactly covered by finitely many straight triangles contained in it. The theorem applies directly to the admitted polygonal domain satisfying its hypotheses; certification of the complete circular domain requires a separate boundary enclosure as discussed in §2.2.11. The theorem neither constructs the tiling nor proves computational superiority of a particular geometry, astronomical validity of the shared-displacement assumption, or trajectory-level encounter exclusion. The exact-sample statement also requires outward numerical error control when implemented with finite-precision arithmetic.
 
-**Formal status.** The unified declaration `physicalDifferentialAcceleration_selfSimilar_contraction` in [NewtonianMultiscaleBounds.lean](../AsteroidPairs/NewtonianMultiscaleBounds.lean) extends the previously compiled per-level enclosure by the exact contraction identity and arbitrary positive tolerance. The first compilation attempt exposed a multiplication-order mismatch in the final tolerance proof; the factors were commuted without changing the theorem statement. The corrected proof has compiled successfully; see Chapter 4. The plain-English description above is retained for the scientific assessment and possible future challenge documentation. No new principal result or independent comparison is selected. At the project lead's subsequent request, the four-file [prepared candidate](../palomar/multiscale-differential-acceleration-enclosure/formalization.yaml) was added under its own directory. It is not yet the active Comparator selection. Its metadata expands the plain-English account with exact notation, hypotheses, conclusion and scope.
+**Formal status.** The unified declaration `physicalDifferentialAcceleration_selfSimilar_contraction` in [NewtonianMultiscaleBounds.lean](../AsteroidPairs/NewtonianMultiscaleBounds.lean) extends the previously compiled per-level enclosure by the exact contraction identity and arbitrary positive tolerance. The first compilation attempt exposed a multiplication-order mismatch in the final tolerance proof; the factors were commuted without changing the theorem statement. The corrected proof has compiled successfully; see Chapter 4. The plain-English description above is retained for the scientific assessment and possible future challenge documentation. No new principal result or independent comparison is selected. At the project lead's subsequent request, the four-file [prepared candidate](../palomar/multiscale-differential-acceleration-enclosure/formalization.yaml) was added under its own directory. The project lead subsequently authorized independent verification of this exact theorem before deciding scientific consolidation. Its metadata expands the plain-English account with exact notation, hypotheses, conclusion and scope.
+
+#### 2.2.13. Selected intermediate candidate for independent verification
+
+The project lead has explicitly authorized selection and independent comparison of `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction` in [NewtonianMultiscaleBounds.lean](../AsteroidPairs/NewtonianMultiscaleBounds.lean), without promotion into Chapter 1. The authoritative package is [the multiscale candidate](../palomar/multiscale-differential-acceleration-enclosure/formalization.yaml). The following is its exact scientific description. The independent verification outcome is not yet established; the Chapter 1 result IDs and previous descriptions remain unchanged.
+
+<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_BEGIN:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
+**Physical situation.** Consider two asteroids subject to the Newtonian gravitational attraction of an external point source, such as the Sun. Their relative separation vector is assumed known, while their common position relative to the source is uncertain. We model this uncertainty by the same displacement vector δ for both asteroids; their relative separation is unchanged. The intended planar application has a circular uncertainty region of radius ε, where ε is a nonnegative bound on the Euclidean length of the common displacement. The gravitational field and the reference positions themselves remain three-dimensional. A finite straight-sided covering of an exact disk requires separate boundary treatment; the theorem below concerns an admitted region satisfying explicit covering hypotheses.
+
+**Scientific objective.** We seek to characterize the largest possible error in the differential gravitational acceleration due to this common positional uncertainty, rather than the errors in the two individual accelerations or a propagated error along a trajectory.
+
+**Physical quantities.** Place the origin at the fixed point source. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, with G the gravitational constant and Mₛ its mass. Let x₁ and x₂ be the source-relative reference positions in real Euclidean three-space, and write ‖·‖₂ for Euclidean length. The point-source acceleration at a nonzero position x is
+
+    g(x) = −μₛ x / ‖x‖₂³.
+
+For any admissible common displacement δ, define the differential acceleration and its error magnitude by
+
+    F(δ) = g(x₂ + δ) − g(x₁ + δ),
+    E(δ) = ‖F(δ) − F(0)‖₂.
+
+Let D be the admitted convex region of displacements. The quantity to enclose is
+
+    S = sup_{δ∈D} E(δ).
+
+Assume a positive source clearance d: both ‖x₁‖₂ and ‖x₂‖₂, and both ‖x₁ + δ‖₂ and ‖x₂ + δ‖₂ for every δ∈D, are at least d. This excludes the singularity. For compact D the supremum is a maximum by continuity.
+
+**Geometric method.** Let h₀ > 0 be the initial equal-leg length, λ > 1 a dimensionless scale factor, θ_max an upper apex-angle bound in [0, π/2], and k a nonnegative integer refinement level. All angles are in radians. At each level assume a nonempty finite vertex set Vₖ ⊆ D. Every δ∈D must be a convex combination of three vertices x, x+e and x+f in Vₖ, with equal leg lengths ‖e‖₂ = ‖f‖₂ = h₀/λ^k and inner product ⟨e,f⟩ = cos(θ)(h₀/λ^k)² for some 0 ≤ θ ≤ θ_max. This is a supplied covering condition, allowing harmless zero-angle degeneracy. No particular substitution generator, disjointness or infinite tiling is assumed. The same D and physical parameters are used at every level.
+
+Evaluate E exactly at the sampled vertices and let
+
+    Lₖ = max_{δ∈Vₖ} E(δ),
+    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1+cos θ_max) λ^(2k)].
+
+The finite sample maximum is defined in Lean as the supremum of its finite nonempty image. The correction has units of acceleration.
+
+**Selected theorem.** Under these assumptions, for every k,
+
+    Lₖ ≤ S ≤ Uₖ.
+
+The interval width Wₖ = Uₖ − Lₖ satisfies
+
+    Wₖ₊₁ = Wₖ/λ².
+
+For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S; the width decreases strictly for μₛ > 0 and is zero for μₛ = 0. The raw intervals need not be nested, but their successive intersections remain certified and are nested. The interval encloses the worst-case error S, not all individual values E(δ) from below.
+
+**Proof idea.** The established Newtonian tidal derivative bound gives a quadratic Taylor remainder for the difference of the two shifted accelerations. Convexity ensures the required displacement paths preserve clearance. For a point in an equal-leg triangle, barycentric weights cancel the linear Taylor term; the weighted squared distances to the vertices are bounded by the squared circumradius. For apex angle θ that radius squared is hₖ²/[2(1+cos θ)], where hₖ = h₀/λ^k. Cosine monotonicity on [0, π/2] bounds this quantity uniformly using θ_max. Combining it with the two-field remainder gives the upper correction, and sampled membership gives the lower bound. Elementary power inequalities give contraction and arbitrary tolerance.
+
+**Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.
+<!-- INTERMEDIATE_CANDIDATE_DESCRIPTION_END:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
