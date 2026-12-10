@@ -230,19 +230,21 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 **Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
 
-**The theorem at a glance.** Under the clearance, convexity and covering hypotheses stated above:
+**The theorem at a glance.** Under the clearance, convexity and covering hypotheses stated above, the following table gives the complete enclosure and explains the symbols used in its formulas. All vector quantities are expressed in the same three-dimensional Cartesian frame.
 
-| Quantity | Formula |
-| --- | --- |
-| Differential acceleration | F(δ) = g(x₂ + δ) − g(x₁ + δ) |
-| Error at a displacement | E(δ) = ‖F(δ) − F(0)‖₂ |
-| Worst-case error | S = sup_{δ∈D} E(δ) |
-| **Sample lower bound** | **Lₖ = max_{δ∈Vₖ} E(δ)** |
-| Upper bound | Uₖ = Lₖ + 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)] |
-| **Certified interval** | **Lₖ ≤ S ≤ Uₖ**, or S ∈ [Lₖ, Uₖ] |
-| Interval width | Wₖ = Uₖ − Lₖ = 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)] |
-| Contraction | Wₖ₊₁ = Wₖ/λ² |
-| Arbitrary accuracy | For every τ > 0 there is a finite k with Wₖ < τ. |
+| Quantity | Formula | Meaning of the symbols |
+| --- | --- | --- |
+| Newtonian acceleration | g(x) = −μₛx/‖x‖₂³ | x ≠ 0: position relative to the source; μₛ = GMₛ ≥ 0: gravitational parameter; G: gravitational constant; Mₛ: source mass; ‖·‖₂: Euclidean norm. |
+| Differential acceleration | F(δ) = g(x₂ + δ) − g(x₁ + δ) | x₁, x₂: nominal positions of the two bodies; δ: common displacement vector; F: difference of their accelerations. |
+| Error at a displacement | E(δ) = ‖F(δ) − F(0)‖₂ | F(0): differential acceleration at zero displacement (reference configuration); E: magnitude of the change in differential acceleration. |
+| Worst-case error | S = sup_{δ∈D} E(δ) | D: fixed admitted convex domain of displacement vectors; S: least upper bound (supremum) of E over D; ∈ denotes set membership. |
+| **Sample lower bound** | **Lₖ = max_{δ∈Vₖ} E(δ)** | k = 0, 1, 2, …: refinement level; Vₖ: nonempty finite set of vertices in D at level k; max: largest sampled value. |
+| Refinement geometry | hₖ = h₀/λ^k | h₀ > 0: initial equal-leg length of the covering triangles; hₖ: equal-leg length at level k; λ > 1: dimensionless refinement scale factor. |
+| Upper bound | Uₖ = Lₖ + 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)] | Uₖ: certified upper bound; d > 0: guaranteed minimum distance of both nominal and all admitted displaced positions from the source; θ_max: maximum allowed angle between the equal legs, in [0, π/2] radians; cos: cosine; π: circle constant. |
+| **Certified interval** | **Lₖ ≤ S ≤ Uₖ**, or S ∈ [Lₖ, Uₖ] | The unknown supremum S belongs to the closed interval with lower endpoint Lₖ and upper endpoint Uₖ. |
+| Interval width | Wₖ = Uₖ − Lₖ = 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)] | Wₖ: width of the certified interval, in acceleration units, as are S, Lₖ and Uₖ. |
+| Contraction | Wₖ₊₁ = Wₖ/λ² | Wₖ₊₁: width at the next refinement level; λ² determines the reduction factor. |
+| Arbitrary accuracy | For every τ > 0 there is a finite k with Wₖ < τ. | τ: any prescribed positive absolute tolerance, in acceleration units. |
 
 **Notation.** All positions, displacement vectors and accelerations belong to real Euclidean three-space; the uncertainty region may lie in a plane. The subscript k identifies a refinement level, and the subscripts 1 and 2 identify the bodies.
 
