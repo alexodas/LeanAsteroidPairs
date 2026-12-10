@@ -8,14 +8,14 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Current status.** No new target is designated. Further quantitative work remains open under M002. Selection requires explicit designation.
+**Current status.** The direct conditional bridge between the two principal theorems under M002 is the designated research target. Its proposed statement and scope are recorded in [Chapter 2](work-in-progress.md#21-current-research-target). Other open objectives remain undesignated.
 
 ### Priorities and dependencies
 
 | Milestone | Unresolved objective | Priority and dependency |
 | --- | --- | --- |
-| M002 | Certified residuals, response operators and numerical bounds | Remaining mathematical work alongside M001 |
-| M001 | Coupled physical model, weighted block certificate and whole-interval existence | Next proposed mathematical priority; no new designation implied |
+| M002 | Certified residuals, response operators and numerical bounds | Direct conditional bridge designated; further work alongside M001 |
+| M001 | Coupled physical model, weighted block certificate and whole-interval existence | Parallel foundation; whole-interval existence remains open |
 | M003 | Nonvacuous end-to-end examples and a rigorous checker | Incrementally integrate M001–M002 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
 | M006 | Uniform certification of correlated scenario families | Design the mathematics for families from the outset; validate the implementation progressively |
@@ -57,7 +57,7 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 - [ ] Compare the proposed differential certificate with cheaper kinetic, angular-momentum, energy and eccentricity-based tests. Develop only those additional estimates justified by the quantitative need. Keep fixed-ball acceleration and Lipschitz certificates available as an alternative route; prove the applicable norm and domain bridge before importing any external sharp constant.
 - [ ] Investigate longer intervals through suitable reference dynamics, certified local concatenation or adaptive subdivisions. Treat excessively conservative error growth and inconclusive bounds as limitations, not evidence of an encounter.
 
-**Candidate objective — Direct bridge between the two principal theorems (not designated).**
+**Designated objective — Direct bridge between the two principal theorems.**
 
 Investigate a conditional close-encounter exclusion certificate that explicitly incorporates the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) into the [guarded-window exclusion theorem](../README.md#111-newtonian-close-approach-exclusion-on-a-guarded-future-window).
 
@@ -65,7 +65,7 @@ Initially assume certified barycentric uncertainty bounds and source clearances 
 
 Assess whether the resulting certificate provides strictly better exclusion margins than both independent-error estimates and direct tidal-acceleration bounds under comparable hypotheses. Seek a nonvacuous example in which the improved certificate succeeds while simpler alternatives are inconclusive. Record negative or inconclusive comparisons as well. This conditional bridge would not itself establish full-interval trajectory existence or validate observational inputs.
 
-Designation as a new formalization target should follow quantitative feasibility and specialist-literature assessment under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+The precise designated scope is in [§2.1](work-in-progress.md#21-current-research-target). Quantitative feasibility and further specialist-literature assessment under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness) remain part of the development.
 
 <!-- ROADMAP:M003 -->
 ### M003 — End-to-end certification and reproducible evaluator
