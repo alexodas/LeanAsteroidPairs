@@ -469,4 +469,119 @@ theorem certifiedPrecision_intersect_and_midpoint
   rw [abs_le]
   constructor <;> linarith
 
+/-- Geometric correction for a side length deflated k times by the
+silver ratio. This abbreviation is separate from the selected statement. -/
+noncomputable def octagonalPrecisionCorrection (μ d h0 κ : ℝ) (k : ℕ) : ℝ :=
+  (3 * μ / d ^ 4) * (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / (1+κ)
+
+/-- The guaranteed width contracts exactly by the squared deflation
+factor from one level to the next, at fixed physical parameters. -/
+theorem octagonalPrecisionCorrection_succ (μ d h0 κ : ℝ) (k : ℕ) :
+    octagonalPrecisionCorrection μ d h0 κ (k+1) =
+      octagonalPrecisionCorrection μ d h0 κ k / (1+Real.sqrt 2)^2 := by
+  have hλ : (1 + Real.sqrt 2 : ℝ) ≠ 0 := by positivity
+  simp only [octagonalPrecisionCorrection, pow_succ, div_pow]
+  rw [mul_pow]
+  field_simp [hλ] <;> ring
+
+/-- For every positive tolerance there is a sufficient deflation level.
+This controls the geometric width, not the cost or existence of a cover. -/
+theorem octagonalPrecisionCorrection_exists_lt
+    (μ d h0 κ τ : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d) (hκ : 0 ≤ κ) (hτ : 0 < τ) :
+    ∃ k : ℕ, octagonalPrecisionCorrection μ d h0 κ k < τ := by
+  let λ : ℝ := 1+Real.sqrt 2
+  let C : ℝ := (3*μ/d^4)*h0^2/(1+κ)
+  have hλ : 1 < λ := by
+    dsimp only [λ]
+    have hs : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.2 (by norm_num)
+    linarith
+  have hλp : 0 < λ := by linarith
+  have hλ2 : 1 < λ^2 := by nlinarith
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (C/τ) hλ2
+  have hk' : C < (λ^2)^k * τ := (div_lt_iff₀ hτ).mp hk
+  have hpow : (λ^2)^k = (λ^k)^2 := by
+    calc
+      _ = λ^(2*k) := (pow_mul λ 2 k).symm
+      _ = λ^(k*2) := by rw [Nat.mul_comm 2 k]
+      _ = _ := pow_mul λ k 2
+  rw [hpow, mul_comm ((λ^k)^2) τ] at hk'
+  have hsmall : C / (λ^k)^2 < τ := (div_lt_iff₀ (by positivity)).2 hk'
+  have heq : octagonalPrecisionCorrection μ d h0 κ k = C / (λ^k)^2 := by
+    change (3*μ/d^4)*(h0/λ^k)^2/(1+κ) = _
+    dsimp only [C]
+    rw [div_pow]
+    ring
+  refine ⟨k, ?_⟩
+  rw [heq]
+  exact hsmall
+
+/-- A finite nonempty set of sampled vertices has an attained maximum.
+Thus sample attainment need not be separately supplied for finite covers. -/
+theorem physicalCommonDisplacementResidual_octagonal_precision_finite
+    (μ d h0 κ : ℝ) (k : ℕ) (a q : PhysicalVec3)
+    (U : Set PhysicalVec3) (V : Finset PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hh0 : 0 < h0) (hκ : 0 ≤ κ)
+    (hconv : Convex ℝ U) (hVU : (V : Set PhysicalVec3) ⊆ U) (hne : V.Nonempty)
+    (hclear : ∀ v ∈ U, d ≤ ‖a+v‖ ∧ d ≤ ‖a+q+v‖)
+    (hcover : ∀ p ∈ U, ∃ (x e f : PhysicalVec3) (c s t u : ℝ),
+      x ∈ V ∧ x+e ∈ V ∧ x+f ∈ V ∧
+      (c = 0 ∨ c = Real.sqrt 2 / 2) ∧ κ ≤ c ∧
+      ‖e‖ ^ 2 = (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      ‖f‖ ^ 2 = (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      ⟪e, f⟫_ℝ = c * (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧
+      s • x + t • (x+e) + u • (x+f) = p) :
+    ∃ v ∈ V,
+      (∀ w ∈ V, ‖physicalCommonDisplacementResidual μ a q w‖ ≤
+        ‖physicalCommonDisplacementResidual μ a q v‖) ∧
+      ‖physicalCommonDisplacementResidual μ a q v‖ ≤
+        sSup ((fun w => ‖physicalCommonDisplacementResidual μ a q w‖) '' U) ∧
+      sSup ((fun w => ‖physicalCommonDisplacementResidual μ a q w‖) '' U) ≤
+        ‖physicalCommonDisplacementResidual μ a q v‖ +
+          octagonalPrecisionCorrection μ d h0 κ k := by
+  classical
+  obtain ⟨v,hv,hmax⟩ := Finset.exists_max_image V
+    (fun w => ‖physicalCommonDisplacementResidual μ a q w‖) hne
+  refine ⟨v,hv,hmax,?_⟩
+  exact physicalCommonDisplacementResidual_octagonal_precision μ d h0 κ
+    ‖physicalCommonDisplacementResidual μ a q v‖ k a q U (V : Set PhysicalVec3)
+    hμ hd hh0 hκ hconv hVU hclear hmax ⟨v,hv,rfl⟩ hcover
+
+/-- If suitable covers are supplied at every scale, an arbitrarily
+narrow certified interval exists. The upper endpoint can also be
+intersected with any independently justified upper bound B. -/
+theorem octagonalPrecision_exists_certified_interval
+    (μ d h0 κ S B τ : ℝ) (L : ℕ → ℝ)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hκ : 0 ≤ κ) (hτ : 0 < τ)
+    (hB : S ≤ B)
+    (hbracket : ∀ k : ℕ, L k ≤ S ∧
+      S ≤ L k + octagonalPrecisionCorrection μ d h0 κ k) :
+    ∃ k : ℕ, let U := min B (L k + octagonalPrecisionCorrection μ d h0 κ k)
+      L k ≤ S ∧ S ≤ U ∧ U-L k < τ ∧
+      |S-(L k+U)/2| < τ/2 := by
+  obtain ⟨k,hk⟩ := octagonalPrecisionCorrection_exists_lt μ d h0 κ τ hμ hd hκ hτ
+  obtain ⟨hl,hu⟩ := hbracket k
+  have h := certifiedPrecision_intersect_and_midpoint S (L k) (L k) (L k)
+    (octagonalPrecisionCorrection μ d h0 κ k) B (le_refl _) (le_refl _) hl hu hB
+  let U := min B (L k + octagonalPrecisionCorrection μ d h0 κ k)
+  change L k ≤ S ∧ S ≤ U ∧ U-L k ≤ L k-L k+octagonalPrecisionCorrection μ d h0 κ k ∧
+    |S-(L k+U)/2| ≤ (U-L k)/2 at h
+  refine ⟨k,h.1,h.2.1,?_,?_⟩
+  · linarith [h.2.2.1]
+  · linarith [h.2.2.1,h.2.2.2]
+
+/-- Every strictly conservative previous bound can eventually be
+improved, conditional on brackets at every deflation scale. This
+is a strict reduction of the upper bound itself, not just its width. -/
+theorem octagonalPrecision_eventually_improves_bound
+    (μ d h0 κ S B : ℝ) (L : ℕ → ℝ)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hκ : 0 ≤ κ) (hSB : S < B)
+    (hbracket : ∀ k : ℕ, L k ≤ S ∧
+      S ≤ L k + octagonalPrecisionCorrection μ d h0 κ k) :
+    ∃ k : ℕ, S ≤ L k + octagonalPrecisionCorrection μ d h0 κ k ∧
+      L k + octagonalPrecisionCorrection μ d h0 κ k < B := by
+  obtain ⟨k,hk⟩ := octagonalPrecisionCorrection_exists_lt μ d h0 κ
+    (B-S) hμ hd hκ (sub_pos.mpr hSB)
+  exact ⟨k,(hbracket k).2,by linarith [(hbracket k).1]⟩
+
 end AsteroidPairs

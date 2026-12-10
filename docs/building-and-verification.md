@@ -34,7 +34,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
-- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (core Lean-compiled; new interval corollaries pending)
+- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (core and interval corollaries Lean-compiled; finite-sample and tolerance results pending)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
@@ -116,6 +116,8 @@ The cumulative scientific references in §1.2 are the canonical result-to-source
 **Local-geometry intermediate declarations.** The four declarations in [NewtonianLocalTidalBounds.lean](../AsteroidPairs/NewtonianLocalTidalBounds.lean) compiled in [Action #419](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48541876215), commit `b1b580d3da78b49d0c3683d0391c1722fe412978`. The static checks and independent comparison of the unchanged selected R109 statement succeeded. The four new declarations were not individually Comparator-selected.
 
 **Multiscale precision intermediate theorem.** All supporting declarations and `physicalCommonDisplacementResidual_octagonal_precision` in [NewtonianMultiscaleBounds.lean](../AsteroidPairs/NewtonianMultiscaleBounds.lean) compiled in [Action #422](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48556615131), commit `99767529965fe680ed8927578d5f070e7f9c5dd0`. Static checks passed. The independent Comparator was deliberately skipped under the approved draft-development policy; this run is not an independent comparison. No new principal result or candidate package was selected.
+
+**Intersection and midpoint corollaries.** The declarations `physicalCommonDisplacementResidual_sSup_le_R109` and `certifiedPrecision_intersect_and_midpoint` compiled in [Action #423](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48560270132), commit `c2134b430acf4363cba41c0933600e4ad0c2b4d9`. Static checks passed; the Comparator was skipped in draft-development mode. The experiment is a separate exact-arithmetic calculation, not part of the Lean proof.
 
 **Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059, R105, R109.
 
