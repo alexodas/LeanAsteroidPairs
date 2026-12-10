@@ -704,8 +704,7 @@ theorem physicalDifferentialAcceleration_selfSimilar_precision
     funext δ
     dsimp only [E, F, G, physicalDifferentialAcceleration,
       physicalCommonDisplacementResidual]
-    rw [hq]
-    simp only [add_zero]
+    simp only [hq, add_zero]
   obtain ⟨v,hv,hmax⟩ := Finset.exists_max_image V_k E hne
   have hmem : E v ∈ E '' (V_k : Set PhysicalVec3) := ⟨v,hv,rfl⟩
   have hbound : ∀ b ∈ E '' (V_k : Set PhysicalVec3), b ≤ E v := by
@@ -720,20 +719,21 @@ theorem physicalDifferentialAcceleration_selfSimilar_precision
     exact hclear δ hδ
   have hmaxG : ∀ w ∈ (V_k : Set PhysicalVec3), ‖G w‖ ≤ E v := by
     intro w hw
-    have hh := hmax w hw
-    rw [hEG] at hh
-    exact hh
+    calc
+      ‖G w‖ = E w := (congrFun hEG w).symm
+      _ ≤ E v := hmax w hw
   have hattG : ∃ w ∈ (V_k : Set PhysicalVec3), ‖G w‖ = E v :=
-    ⟨v,hv,by rw [hEG]⟩
+    ⟨v,hv,(congrFun hEG v).symm⟩
   obtain ⟨hl,hu⟩ := physicalCommonDisplacementResidual_selfSimilar_cos_precision
     μ_s d h0 θmax scale (E v) k x₁ q D (V_k : Set PhysicalVec3)
     hμ hd hh0 hθmax hθupper hscale hconv hV hsafe hmaxG hattG hcover
+  have himage : E '' D = (fun w => ‖G w‖) '' D := congrArg (fun f => f '' D) hEG
   have hl' : E v ≤ sSup (E '' D) := by
-    rw [hEG]
+    rw [himage]
     exact hl
   have hu' : sSup (E '' D) ≤ E v +
       (3*μ_s/d^4)*(h0/scale^k)^2/(1+Real.cos θmax) := by
-    rw [hEG]
+    rw [himage]
     exact hu
   have heq : (3*μ_s/d^4)*(h0/scale^k)^2/(1+Real.cos θmax) =
       3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k)) := by
@@ -742,10 +742,9 @@ theorem physicalDifferentialAcceleration_selfSimilar_precision
     have hn : (1+Real.cos θmax : ℝ) ≠ 0 := by positivity
     have hs : scale ≠ 0 := by linarith
     have hd0 : d ≠ 0 := ne_of_gt hd
-    rw [pow_mul, div_pow]
-    have hpow : (scale^2)^k = (scale^k)^2 := by
-      rw [← pow_mul, Nat.mul_comm 2 k, pow_mul]
-    rw [hpow]
+    have hpow : scale^(2*k) = (scale^k)^2 := by
+      rw [Nat.mul_comm 2 k, pow_mul]
+    rw [hpow, div_pow]
     field_simp [hn, hs, hd0] <;> ring
   change sSup (E '' (V_k : Set PhysicalVec3)) ≤ sSup (E '' D) ∧
     sSup (E '' D) ≤ sSup (E '' (V_k : Set PhysicalVec3)) +
