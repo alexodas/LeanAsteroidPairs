@@ -34,7 +34,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
-- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (octagonal core, interval and tolerance results Lean-compiled; angle-parametric generalization pending)
+- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (angle-parametric generalization Lean-compiled; general contraction theorem pending)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
@@ -120,6 +120,8 @@ The cumulative scientific references in §1.2 are the canonical result-to-source
 **Intersection and midpoint corollaries.** The declarations `physicalCommonDisplacementResidual_sSup_le_R109` and `certifiedPrecision_intersect_and_midpoint` compiled in [Action #423](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48560270132), commit `c2134b430acf4363cba41c0933600e4ad0c2b4d9`. Static checks passed; the Comparator was skipped in draft-development mode. The experiment is a separate exact-arithmetic calculation, not part of the Lean proof.
 
 **Finite-sample and tolerance corollaries.** The finite-sample octagonal theorem and the four contraction, tolerance, interval and improvement lemmas from §2.2.8 compiled in [Action #426](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48566660719), commit `54657204af8f0f80aa3751a4a9c52d58ace3d30e`. Static checks passed; the Comparator was skipped in draft-development mode. The equal-tolerance numerical comparison is not part of the Lean proof.
+
+**Angle-parametric self-similar precision.** The declarations `physicalCommonDisplacementResidual_selfSimilar_cos_precision` and `physicalDifferentialAcceleration_selfSimilar_precision` compiled in [Action #428](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48570937311), commit `e82c72e9a5191d4b8cf19b2e91735757f15b6de6`. Static checks passed; the Comparator was skipped in draft-development mode. The circular boundary extension is not part of these verified statements.
 
 **Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059, R105, R109.
 

@@ -752,4 +752,66 @@ theorem physicalDifferentialAcceleration_selfSimilar_precision
   rw [hL]
   exact ⟨hl',hu'.trans_eq (congrArg (fun z : ℝ => E v + z) heq)⟩
 
+/-- A supplied family of geometrically similar-scale coverings of the
+same admitted region certifies the supremum at every level. The interval
+width is exactly the geometric correction, contracts by scale^(-2), and
+can be made smaller than any positive prescribed tolerance.
+This does not construct the covers or imply nested endpoints. -/
+theorem physicalDifferentialAcceleration_selfSimilar_contraction
+    (μ_s d h0 θmax scale : ℝ) (x₁ x₂ : PhysicalVec3)
+    (D : Set PhysicalVec3) (V : ℕ → Finset PhysicalVec3)
+    (hμ : 0 ≤ μ_s) (hd : 0 < d) (hh0 : 0 < h0)
+    (hθmax : 0 ≤ θmax) (hθupper : θmax ≤ Real.pi / 2)
+    (hscale : 1 < scale)
+    (hconv : Convex ℝ D)
+    (hV : ∀ k, (V k : Set PhysicalVec3) ⊆ D)
+    (hne : ∀ k, (V k).Nonempty)
+    (href : d ≤ ‖x₁‖ ∧ d ≤ ‖x₂‖)
+    (hclear : ∀ δ ∈ D, d ≤ ‖x₁+δ‖ ∧ d ≤ ‖x₂+δ‖)
+    (hcover : ∀ k : ℕ, ∀ δ ∈ D, ∃ (x e f : PhysicalVec3) (θ s t u : ℝ),
+      x ∈ V k ∧ x+e ∈ V k ∧ x+f ∈ V k ∧
+      0 ≤ θ ∧ θ ≤ θmax ∧
+      ‖e‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ‖f‖ ^ 2 = (h0 / scale ^ k) ^ 2 ∧
+      ⟪e, f⟫_ℝ = Real.cos θ * (h0 / scale ^ k) ^ 2 ∧
+      0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧
+      s • x + t • (x+e) + u • (x+f) = δ) :
+    let F := physicalDifferentialAcceleration μ_s x₁ x₂
+    let E := fun δ : PhysicalVec3 => ‖F δ - F 0‖
+    let L := fun k : ℕ => sSup (E '' (V k : Set PhysicalVec3))
+    let S := sSup (E '' D)
+    let U := fun k : ℕ => L k + 3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k))
+    (∀ k, L k ≤ S ∧ S ≤ U k) ∧
+    (∀ k : ℕ, U (k+1)-L (k+1) = (U k-L k)/scale^2) ∧
+    (∀ τ : ℝ, 0 < τ → ∃ k : ℕ, U k-L k < τ) := by
+  let F := physicalDifferentialAcceleration μ_s x₁ x₂
+  let E := fun δ : PhysicalVec3 => ‖F δ - F 0‖
+  let L := fun k : ℕ => sSup (E '' (V k : Set PhysicalVec3))
+  let S := sSup (E '' D)
+  let C := 3*μ_s*h0^2/(d^4*(1+Real.cos θmax))
+  let U := fun k : ℕ => L k + 3*μ_s*h0^2/(d^4*(1+Real.cos θmax)*scale^(2*k))
+  have hwidth : ∀ k : ℕ, U k-L k = C/scale^(2*k) := by
+    intro k
+    dsimp only [U, C]
+    rw [add_sub_cancel_left, div_mul_eq_div_div]
+  refine ⟨?_,?_,?_⟩
+  · intro k
+    exact physicalDifferentialAcceleration_selfSimilar_precision
+      μ_s d h0 θmax scale k x₁ x₂ D (V k)
+      hμ hd hh0 hθmax hθupper hscale hconv (hV k) (hne k) href hclear (hcover k)
+  · intro k
+    change U (k+1)-L (k+1) = (U k-L k)/scale^2
+    rw [hwidth, hwidth]
+    have hn : 2*(k+1) = 2*k+2 := by omega
+    rw [hn, pow_add, div_mul_eq_div_div]
+  · intro τ hτ
+    have hs : 0 < scale := by linarith
+    have hs2 : 1 < scale^2 := by nlinarith [sq_nonneg (scale-1)]
+    obtain ⟨k,hk⟩ := pow_unbounded_of_one_lt (C/τ) hs2
+    have hh : C < (scale^2)^k * τ := (div_lt_iff₀ hτ).mp hk
+    refine ⟨k,?_⟩
+    change U k-L k < τ
+    rw [hwidth, pow_mul]
+    exact (div_lt_iff₀ (by positivity)).2 hh
+
 end AsteroidPairs
