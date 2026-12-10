@@ -45,3 +45,4 @@ public import AsteroidPairs.QuantitativeNewtonianLipschitz
 public import AsteroidPairs.NewtonianSecondDerivative
 public import AsteroidPairs.NewtonianEndpointBounds
 public import AsteroidPairs.NewtonianLocalTidalBounds
+public import AsteroidPairs.NewtonianMultiscaleBounds

@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **46 substantive Lean files** (the root import module and 45 `AsteroidPairs/` sources) and eight Palomar modules (two active, six historical) listed below make **54 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **47 substantive Lean files** (the root import module and 46 `AsteroidPairs/` sources) and eight Palomar modules (two active, six historical) listed below make **55 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -33,7 +33,8 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalMotionBridge.lean`](../AsteroidPairs/LocalMotionBridge.lean)
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
-- [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (verification pending)
+- [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
+- [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket (verification pending)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
@@ -112,6 +113,8 @@ The cumulative scientific references in §1.2 are the canonical result-to-source
 
 **Endpoint-force intermediate declarations.** The four declarations in [NewtonianEndpointBounds.lean](../AsteroidPairs/NewtonianEndpointBounds.lean) compiled in the full Lean build in [Action #417](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48531901756), commit `e84338b60bd6e041215441b1d655034d727db246`. Static checks and independent NanoDa and con-ron comparison of the unchanged selected R109 statement also succeeded. These new declarations have not individually been Comparator-selected or consolidated into Chapter 1.
 
+**Local-geometry intermediate declarations.** The four declarations in [NewtonianLocalTidalBounds.lean](../AsteroidPairs/NewtonianLocalTidalBounds.lean) compiled in [Action #419](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48541876215), commit `b1b580d3da78b49d0c3683d0391c1722fe412978`. The static checks and independent comparison of the unchanged selected R109 statement succeeded. The four new declarations were not individually Comparator-selected.
+
 **Individually Comparator-checked results (cumulative):** R001, R002, R004, R005, R007, R009, R011, R015, R053, R058, R059, R105, R109.
 
 At this consolidation the remaining 96 indexed results have compilation records but were not individually selected for Comparator. The cumulative list records completed individual checks only; update it only after successful verification.
@@ -169,7 +172,7 @@ bash scripts/verify-comparator.sh
 
 [`scripts/verify-comparator.sh`](../scripts/verify-comparator.sh) checks that `bwrap`, `lake`, `lean`, `leanexport`, `leanchecker`, `nanoda_bin` and `con-ron` are available. It then generates a **temporary Comparator configuration**, adding the external NanoDa and con-ron checkers without editing the tracked `comparator.json`, and invokes `lake comparator`. An exported-declaration diagnostic is printed if comparison fails; **a failure is not a successful verification**, irrespective of whether the substantive Lean code compiles.
 
-The [GitHub Actions workflow](../.github/workflows/comparator.yml) performs the static repository/documentation/proof-hole checks and documentation and package-history regression tests on **every PR run**. It compares the PR head to its merge base with `main`; if **any** proof-relevant input changes in the full PR (including Lean files, metadata, scripts or workflow), it compiles `AsteroidPairs`, `Challenge` and `Solution`, installs the sandbox and runs the independent Comparator. Documentation-only PRs may perform only static checks. A manual workflow run can request the complete build and optionally omit the independent comparison; such a manual omission must not be reported as a Comparator pass.
+The [GitHub Actions workflow](../.github/workflows/comparator.yml) performs the static repository/documentation/proof-hole checks and documentation and package-history regression tests on **every PR run**. It compares the PR head to its merge base with `main`; if **any** proof-relevant input changes in the full PR (including Lean files, metadata, scripts or workflow), it compiles `AsteroidPairs`, `Challenge` and `Solution`. The normal verification mode installs the sandbox and runs the independent Comparator. During the explicitly authorized draft development of the multiscale theorem on `roadmap-direct-theorem-bridge`, independent comparison of the unchanged selected candidate is omitted while all static checks and the full Lean build remain mandatory. This exception is limited to that draft branch and does not apply when Palomar packages, pinned dependencies, metadata, scripts or other workflow files change. Transition to ready for review triggers a fresh full build and independent comparison, even if the draft's Lean checks passed. A manual workflow run can request the complete build and optionally omit the independent comparison. No omitted comparison is a pass, and full independent verification of the finalized selected theorem remains required before promotion or merge. Documentation-only PRs may perform only static checks.
 
 The workflow restores cached **pinned** Lake/Mathlib artifacts when available and otherwise fetches the official Mathlib cache. Reuse of compiled dependency files reduces repeated downloads but does **not replace** the requested source build, the checked source closure, or the independent statement comparison. The current head's completed [GitHub Actions results](https://github.com/alexodas/LeanAsteroidPairs/actions) and the historical verification record in §4.3.2 are the appropriate evidence for specific claims, not the general existence of a green badge on an unrelated commit.
 

@@ -1,0 +1,358 @@
+module
+
+public import AsteroidPairs.NewtonianLocalTidalBounds
+import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.MeanValue
+
+public section
+
+/-!
+# Certified vertex bounds for the common-displacement force residual
+
+Use the established sharp endpoint bound on the Newtonian derivative
+to prove a quadratic Taylor remainder. Triangular interpolation then
+provides a certified interval for the supremum of the common-displacement
+residual. The geometry is separated from the covering generator.
+-/
+
+open scoped InnerProductSpace Topology
+
+namespace AsteroidPairs
+
+/-- A second-order Taylor remainder for the actual Newtonian field.
+The displacement segment, not just its endpoints, must be safe. -/
+theorem physicalNewtonianAcceleration_taylor_remainder_le
+    (μ d : ℝ) (x v : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hclear : ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖x + t • v‖) :
+    ‖physicalNewtonianAcceleration μ (x + v) -
+        physicalNewtonianAcceleration μ x -
+        (fderiv ℝ (physicalNewtonianAcceleration μ) x) v‖ ≤
+      (3 * μ / d ^ 4) * ‖v‖ ^ 2 := by
+  let g := physicalNewtonianAcceleration μ
+  let C : ℝ := (6 * μ / d ^ 4) * ‖v‖ ^ 2
+  let H : ℝ → PhysicalVec3 := fun t => g (x + t • v) - g x -
+    t • ((fderiv ℝ g x) v)
+  let H' : ℝ → PhysicalVec3 := fun t =>
+    (fderiv ℝ g (x + t • v) - fderiv ℝ g x) v
+  have hx : d ≤ ‖x‖ := by
+    simpa only [zero_smul, add_zero] using hclear 0 (by constructor <;> norm_num)
+  have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt H (H' t) t := by
+    intro t ht
+    have hne : x + t • v ≠ 0 :=
+      norm_ne_zero_iff.mp (ne_of_gt (hd.trans_le (hclear t ht)))
+    have hlin : HasDerivAt (fun u : ℝ => u • ((fderiv ℝ g x) v))
+        ((fderiv ℝ g x) v) t := by
+      simpa only [id_eq, one_smul] using (hasDerivAt_id t).smul_const ((fderiv ℝ g x) v)
+    change HasDerivAt _ ((fderiv ℝ g (x + t • v) - fderiv ℝ g x) v) t
+    rw [ContinuousLinearMap.sub_apply]
+    exact ((physicalNewtonianAcceleration_segment_hasDerivAt μ x v t hne).sub_const
+      (g x)).sub hlin
+  have hb : ∀ t ∈ Set.Ico (0 : ℝ) 1, ‖H' t‖ ≤ C * t := by
+    intro t ht
+    let B : PhysicalVec3 →L[ℝ] PhysicalVec3 :=
+      fderiv ℝ g (x + t • v) - fderiv ℝ g x
+    have hB := physicalNewtonianAcceleration_fderiv_sub_opNorm_le μ d
+      (x + t • v) x hμ hd (hclear t ⟨ht.1, ht.2.le⟩) hx
+    have heq : x + t • v - x = t • v := by abel
+    rw [heq, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht.1] at hB
+    change ‖B v‖ ≤ C * t
+    calc
+      _ ≤ ‖B‖ * ‖v‖ := B.le_opNorm v
+      _ ≤ ((6 * μ / d ^ 4) * (t * ‖v‖)) * ‖v‖ :=
+        mul_le_mul_of_nonneg_right hB (norm_nonneg v)
+      _ = _ := by dsimp only [C]; ring
+  have hpoly : ∀ t : ℝ, HasDerivAt (fun u : ℝ => (C / 2) * u ^ 2) (C * t) t := by
+    intro t
+    convert ((hasDerivAt_id t).pow 2).const_mul (C / 2) using 1 <;> simp <;> ring
+  have hcont : ContinuousOn H (Set.Icc (0 : ℝ) 1) :=
+    fun t ht => (hderiv t ht).continuousAt.continuousWithinAt
+  have hright : ∀ t ∈ Set.Ico (0 : ℝ) 1,
+      HasDerivWithinAt H (H' t) (Set.Ici t) t :=
+    fun t ht => (hderiv t ⟨ht.1, ht.2.le⟩).hasDerivWithinAt
+  have hzero : ‖H 0‖ ≤ (C / 2) * (0 : ℝ) ^ 2 := by
+    simp [H]
+  have h := image_norm_le_of_norm_deriv_right_le_deriv_boundary hcont hright
+    hzero hpoly hb (show (1 : ℝ) ∈ Set.Icc 0 1 by constructor <;> norm_num)
+  dsimp only [H] at h
+  simp only [one_smul, one_pow, mul_one] at h
+  change _ ≤ (3 * μ / d ^ 4) * ‖v‖ ^ 2
+  calc
+    _ ≤ C / 2 := h
+    _ = _ := by dsimp only [C]; ring
+
+/-- Exact differential acceleration change due to common displacement.
+The first body is at a relative to the source before the displacement,
+the second at a+q. -/
+def physicalCommonDisplacementResidual (μ : ℝ) (a q δ : PhysicalVec3) : PhysicalVec3 :=
+  (physicalNewtonianAcceleration μ (a + q + δ) -
+    physicalNewtonianAcceleration μ (a + δ)) -
+    (physicalNewtonianAcceleration μ (a + q) - physicalNewtonianAcceleration μ a)
+
+/-- Taylor remainder of the differential residual. The two endpoint
+displacement segments have clearance; the pair segment is not required. -/
+theorem physicalCommonDisplacementResidual_taylor_le
+    (μ d : ℝ) (a q p v : PhysicalVec3) (hμ : 0 ≤ μ) (hd : 0 < d)
+    (hclear : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + p + t • (v - p)‖)
+    (hclearq : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + q + p + t • (v - p)‖) :
+    ‖physicalCommonDisplacementResidual μ a q v -
+        physicalCommonDisplacementResidual μ a q p -
+        (fderiv ℝ (physicalNewtonianAcceleration μ) (a + q + p) -
+          fderiv ℝ (physicalNewtonianAcceleration μ) (a + p)) (v - p)‖ ≤
+      (6 * μ / d ^ 4) * ‖v - p‖ ^ 2 := by
+  let g := physicalNewtonianAcceleration μ
+  let E₁ := g (a + v) - g (a + p) - (fderiv ℝ g (a + p)) (v - p)
+  let E₂ := g (a + q + v) - g (a + q + p) -
+    (fderiv ℝ g (a + q + p)) (v - p)
+  have h1 := physicalNewtonianAcceleration_taylor_remainder_le μ d (a + p)
+    (v - p) hμ hd hclear
+  have h2 := physicalNewtonianAcceleration_taylor_remainder_le μ d (a + q + p)
+    (v - p) hμ hd hclearq
+  have he1 : a + p + (v - p) = a + v := by abel
+  have he2 : a + q + p + (v - p) = a + q + v := by abel
+  rw [he1] at h1
+  rw [he2] at h2
+  have heq : physicalCommonDisplacementResidual μ a q v -
+        physicalCommonDisplacementResidual μ a q p -
+        (fderiv ℝ g (a + q + p) - fderiv ℝ g (a + p)) (v - p) = E₂ - E₁ := by
+    rw [ContinuousLinearMap.sub_apply]
+    dsimp only [physicalCommonDisplacementResidual, E₁, E₂, g]
+    abel
+  change ‖physicalCommonDisplacementResidual μ a q v -
+        physicalCommonDisplacementResidual μ a q p -
+        (fderiv ℝ g (a + q + p) - fderiv ℝ g (a + p)) (v - p)‖ ≤ _
+  rw [heq]
+  calc
+    _ ≤ ‖E₂‖ + ‖E₁‖ := norm_sub_le _ _
+    _ ≤ (3 * μ / d ^ 4) * ‖v - p‖ ^ 2 +
+        (3 * μ / d ^ 4) * ‖v - p‖ ^ 2 := add_le_add h2 h1
+    _ = _ := by ring
+
+/-- Weighted Euclidean variance about an arbitrary circumcenter. -/
+theorem physicalTriangle_weighted_sq_le_of_center
+    (x y z c p : PhysicalVec3) (s t u R2 : ℝ)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hu : 0 ≤ u) (hsum : s + t + u = 1)
+    (hp : s • x + t • y + u • z = p)
+    (hx : ‖x - c‖ ^ 2 ≤ R2) (hy : ‖y - c‖ ^ 2 ≤ R2)
+    (hz : ‖z - c‖ ^ 2 ≤ R2) :
+    s * ‖x - p‖ ^ 2 + t * ‖y - p‖ ^ 2 + u * ‖z - p‖ ^ 2 ≤ R2 := by
+  have hsc : s • c + t • c + u • c = c := by
+    rw [← add_smul, ← add_smul, hsum, one_smul]
+  have hp' : s • (x - c) + t • (y - c) + u • (z - c) = p - c := by
+    calc
+      _ = (s • x + t • y + u • z) - (s • c + t • c + u • c) := by
+        simp only [smul_sub]
+        abel
+      _ = _ := by rw [hp, hsc]
+  have h := physicalTriangle_weighted_sq_le_of_radius (x-c) (y-c) (z-c)
+    s t u R2 hs ht hu hsum hx hy hz
+  dsimp only at h
+  rw [hp'] at h
+  have hxe : x - c - (p - c) = x - p := by abel
+  have hye : y - c - (p - c) = y - p := by abel
+  have hze : z - c - (p - c) = z - p := by abel
+  simpa only [hxe, hye, hze] using h
+
+private theorem physical_weighted_norm_le
+    (x y z : PhysicalVec3) (s t u : ℝ)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hu : 0 ≤ u) :
+    ‖s • x + t • y + u • z‖ ≤ s * ‖x‖ + t * ‖y‖ + u * ‖z‖ := by
+  calc
+    _ ≤ ‖s • x + t • y‖ + ‖u • z‖ := norm_add_le _ _
+    _ ≤ (‖s • x‖ + ‖t • y‖) + ‖u • z‖ :=
+      add_le_add_right (norm_add_le _ _) _
+    _ = _ := by simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs,
+      abs_of_nonneg ht, abs_of_nonneg hu]
+
+/-- Interpolation with a common linear Taylor term. The weights cancel
+that term exactly; only the squared geometric variance remains. -/
+theorem physicalTriangle_norm_le_of_taylor
+    (G : PhysicalVec3 → PhysicalVec3) (A : PhysicalVec3 →L[ℝ] PhysicalVec3)
+    (x y z c p : PhysicalVec3) (s t u K R2 L : ℝ)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hu : 0 ≤ u) (hsum : s + t + u = 1)
+    (hp : s • x + t • y + u • z = p) (hK : 0 ≤ K)
+    (hx : ‖x - c‖ ^ 2 ≤ R2) (hy : ‖y - c‖ ^ 2 ≤ R2) (hz : ‖z - c‖ ^ 2 ≤ R2)
+    (hLx : ‖G x‖ ≤ L) (hLy : ‖G y‖ ≤ L) (hLz : ‖G z‖ ≤ L)
+    (hRx : ‖G x - G p - A (x - p)‖ ≤ K * ‖x - p‖ ^ 2)
+    (hRy : ‖G y - G p - A (y - p)‖ ≤ K * ‖y - p‖ ^ 2)
+    (hRz : ‖G z - G p - A (z - p)‖ ≤ K * ‖z - p‖ ^ 2) :
+    ‖G p‖ ≤ L + K * R2 := by
+  let e₁ := G x - G p - A (x - p)
+  let e₂ := G y - G p - A (y - p)
+  let e₃ := G z - G p - A (z - p)
+  have hsp : s • p + t • p + u • p = p := by
+    rw [← add_smul, ← add_smul, hsum, one_smul]
+  have hsg : s • G p + t • G p + u • G p = G p := by
+    rw [← add_smul, ← add_smul, hsum, one_smul]
+  have hzero : s • (x - p) + t • (y - p) + u • (z - p) = 0 := by
+    calc
+      _ = (s • x + t • y + u • z) - (s • p + t • p + u • p) := by
+        simp only [smul_sub]
+        abel
+      _ = _ := by rw [hp, hsp, sub_self]
+  have hlin : s • A (x - p) + t • A (y - p) + u • A (z - p) = 0 := by
+    calc
+      _ = A (s • (x-p) + t • (y-p) + u • (z-p)) := by
+        simp only [map_add, map_smul]
+      _ = _ := by rw [hzero, map_zero]
+  have hG : G p = (s • G x + t • G y + u • G z) -
+      (s • e₁ + t • e₂ + u • e₃) := by
+    symm
+    dsimp only [e₁, e₂, e₃]
+    simp only [smul_sub]
+    calc
+      _ = (s • G p + t • G p + u • G p) +
+          (s • A (x-p) + t • A (y-p) + u • A (z-p)) := by abel
+      _ = _ := by rw [hsg, hlin, add_zero]
+  have hvertex : ‖s • G x + t • G y + u • G z‖ ≤ L := by
+    calc
+      _ ≤ s * ‖G x‖ + t * ‖G y‖ + u * ‖G z‖ :=
+        physical_weighted_norm_le _ _ _ s t u hs ht hu
+      _ ≤ s * L + t * L + u * L := add_le_add
+        (add_le_add (mul_le_mul_of_nonneg_left hLx hs) (mul_le_mul_of_nonneg_left hLy ht))
+        (mul_le_mul_of_nonneg_left hLz hu)
+      _ = (s + t + u) * L := by ring
+      _ = _ := by rw [hsum, one_mul]
+  have hvar := physicalTriangle_weighted_sq_le_of_center x y z c p s t u R2
+    hs ht hu hsum hp hx hy hz
+  have herr : ‖s • e₁ + t • e₂ + u • e₃‖ ≤ K * R2 := by
+    calc
+      _ ≤ s * ‖e₁‖ + t * ‖e₂‖ + u * ‖e₃‖ :=
+        physical_weighted_norm_le _ _ _ s t u hs ht hu
+      _ ≤ s * (K * ‖x-p‖ ^ 2) + t * (K * ‖y-p‖ ^ 2) + u * (K * ‖z-p‖ ^ 2) :=
+        add_le_add
+          (add_le_add (mul_le_mul_of_nonneg_left hRx hs) (mul_le_mul_of_nonneg_left hRy ht))
+          (mul_le_mul_of_nonneg_left hRz hu)
+      _ = K * (s * ‖x-p‖ ^ 2 + t * ‖y-p‖ ^ 2 + u * ‖z-p‖ ^ 2) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hvar hK
+  rw [hG]
+  exact (norm_sub_le _ _).trans (add_le_add hvertex herr)
+
+/-- Exact squared circumradius of an equal-leg triangle, expressed
+through the cosine of its apex angle. The apex is the origin. -/
+theorem physicalEqualLegTriangle_circumradius_sq
+    (e f : PhysicalVec3) (H c : ℝ) (hc : 0 < 1 + c)
+    (he : ‖e‖ ^ 2 = H) (hf : ‖f‖ ^ 2 = H)
+    (hef : ⟪e, f⟫_ℝ = c * H) :
+    let o : PhysicalVec3 := (1 / (2 * (1+c)) : ℝ) • (e+f)
+    ‖o‖ ^ 2 = H / (2 * (1+c)) ∧
+      ‖e-o‖ ^ 2 = H / (2 * (1+c)) ∧
+      ‖f-o‖ ^ 2 = H / (2 * (1+c)) := by
+  let o : PhysicalVec3 := (1 / (2 * (1+c)) : ℝ) • (e+f)
+  have hden : (2 * (1+c) : ℝ) ≠ 0 := ne_of_gt (by positivity)
+  have hsum : ‖e+f‖ ^ 2 = 2 * (1+c) * H := by
+    rw [norm_add_sq_real, he, hf, hef]
+    ring
+  have ho : ‖o‖ ^ 2 = H / (2 * (1+c)) := by
+    dsimp only [o]
+    rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hsum]
+    field_simp [hden] <;> ring
+  have hei : ⟪e, o⟫_ℝ = H / 2 := by
+    dsimp only [o]
+    rw [real_inner_smul_right, inner_add_right, real_inner_self_eq_norm_sq, he, hef]
+    field_simp [hden] <;> ring
+  have hfi : ⟪f, o⟫_ℝ = H / 2 := by
+    dsimp only [o]
+    rw [real_inner_smul_right, inner_add_right, real_inner_comm f e,
+      real_inner_self_eq_norm_sq, hf, hef]
+    field_simp [hden] <;> ring
+  change ‖o‖ ^ 2 = _ ∧ ‖e-o‖ ^ 2 = _ ∧ ‖f-o‖ ^ 2 = _
+  refine ⟨ho, ?_, ?_⟩
+  · rw [norm_sub_sq_real, he, ho, hei]
+    ring
+  · rw [norm_sub_sq_real, hf, ho, hfi]
+    ring
+
+/-- Short-diagonal half of a 45-degree rhombus. The squared
+circumradius is strictly smaller than the square's at equal positive side. -/
+theorem physicalRhombusShortTriangle_circumradius_sq
+    (e f : PhysicalVec3) (h : ℝ)
+    (he : ‖e‖ ^ 2 = h ^ 2) (hf : ‖f‖ ^ 2 = h ^ 2)
+    (hef : ⟪e, f⟫_ℝ = (Real.sqrt 2 / 2) * h ^ 2) :
+    let o : PhysicalVec3 := (1 / (2 + Real.sqrt 2) : ℝ) • (e+f)
+    ‖o‖ ^ 2 = h ^ 2 / (2 + Real.sqrt 2) ∧
+      ‖e-o‖ ^ 2 = h ^ 2 / (2 + Real.sqrt 2) ∧
+      ‖f-o‖ ^ 2 = h ^ 2 / (2 + Real.sqrt 2) := by
+  have hden : (2 : ℝ) * (1 + Real.sqrt 2 / 2) = 2 + Real.sqrt 2 := by ring
+  simpa only [hden] using physicalEqualLegTriangle_circumradius_sq e f
+    (h ^ 2) (Real.sqrt 2 / 2) (by positivity) he hf hef
+
+/-- The rhombic squared-radius correction is strictly smaller than
+the square correction for any nonzero side length. -/
+theorem physicalRhombus_radius_sq_lt_square (h : ℝ) (hh : h ≠ 0) :
+    h ^ 2 / (2 + Real.sqrt 2) < h ^ 2 / 2 := by
+  have hs : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.2 (by norm_num)
+  exact div_lt_div_of_pos_left (sq_pos_of_ne_zero hh) (by norm_num) (by linarith)
+
+/-- A certified continuous-domain bracket. V contains sampled
+vertices in U, L is an attained maximum over V, and every p in U
+has a triangle of vertices in V with the given squared-radius budget.
+For this first version, every segment between U and V is safe at
+both displaced endpoints. This is stronger than cell-local clearance. -/
+theorem physicalCommonDisplacementResidual_sSup_bracket_of_triangles
+    (μ d R2 L : ℝ) (a q : PhysicalVec3) (U V : Set PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hVU : V ⊆ U)
+    (hL : ∀ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ ≤ L)
+    (hatt : ∃ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ = L)
+    (hcover : ∀ p ∈ U, ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V,
+      ∃ (c : PhysicalVec3) (s t u : ℝ),
+        0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧ s • x + t • y + u • z = p ∧
+          ‖x-c‖ ^ 2 ≤ R2 ∧ ‖y-c‖ ^ 2 ≤ R2 ∧ ‖z-c‖ ^ 2 ≤ R2)
+    (hclear : ∀ p ∈ U, ∀ v ∈ V, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + p + t • (v-p)‖ ∧ d ≤ ‖a + q + p + t • (v-p)‖) :
+    L ≤ sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ∧
+    sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ≤
+      L + (6 * μ / d ^ 4) * R2 := by
+  let G := physicalCommonDisplacementResidual μ a q
+  have hb : ∀ p ∈ U, ‖G p‖ ≤ L + (6 * μ / d ^ 4) * R2 := by
+    intro p hp
+    obtain ⟨x, hx, y, hy, z, hz, c, s, t, u, hs, ht, hu, hsum, hmean, hxc, hyc, hzc⟩ :=
+      hcover p hp
+    let A : PhysicalVec3 →L[ℝ] PhysicalVec3 :=
+      fderiv ℝ (physicalNewtonianAcceleration μ) (a+q+p) -
+        fderiv ℝ (physicalNewtonianAcceleration μ) (a+p)
+    have hrem : ∀ v ∈ V, ‖G v - G p - A (v-p)‖ ≤
+        (6 * μ / d ^ 4) * ‖v-p‖ ^ 2 := by
+      intro v hv
+      exact physicalCommonDisplacementResidual_taylor_le μ d a q p v hμ hd
+        (fun τ hτ => (hclear p hp v hv τ hτ).1)
+        (fun τ hτ => (hclear p hp v hv τ hτ).2)
+    exact physicalTriangle_norm_le_of_taylor G A x y z c p s t u (6 * μ / d ^ 4)
+      R2 L hs ht hu hsum hmean (by positivity) hxc hyc hzc
+      (hL x hx) (hL y hy) (hL z hz) (hrem x hx) (hrem y hy) (hrem z hz)
+  let S : Set ℝ := (fun v => ‖G v‖) '' U
+  have hbound : ∀ b ∈ S, b ≤ L + (6 * μ / d ^ 4) * R2 := by
+    rintro b ⟨p, hp, rfl⟩
+    exact hb p hp
+  obtain ⟨v, hv, heq⟩ := hatt
+  have hmem : L ∈ S := ⟨v, hVU hv, heq⟩
+  change L ≤ sSup S ∧ sSup S ≤ _
+  exact ⟨le_csSup ⟨_, hbound⟩ hmem, csSup_le ⟨L, hmem⟩ hbound⟩
+
+/-- Silver-ratio specialization: a supplied cover of triangles whose
+squared circumradii are bounded by half the squared deflated side.
+This is a conditional precision theorem, not a tiling existence theorem. -/
+theorem physicalCommonDisplacementResidual_sSup_bracket_silver
+    (μ d h0 L : ℝ) (k : ℕ) (a q : PhysicalVec3) (U V : Set PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hVU : V ⊆ U)
+    (hL : ∀ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ ≤ L)
+    (hatt : ∃ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ = L)
+    (hcover : ∀ p ∈ U, ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V,
+      ∃ (c : PhysicalVec3) (s t u : ℝ),
+        0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧ s • x + t • y + u • z = p ∧
+          ‖x-c‖ ^ 2 ≤ (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / 2 ∧
+          ‖y-c‖ ^ 2 ≤ (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / 2 ∧
+          ‖z-c‖ ^ 2 ≤ (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / 2)
+    (hclear : ∀ p ∈ U, ∀ v ∈ V, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + p + t • (v-p)‖ ∧ d ≤ ‖a + q + p + t • (v-p)‖) :
+    L ≤ sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ∧
+    sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ≤
+      L + (3 * μ / d ^ 4) * (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 := by
+  obtain ⟨hl, hu⟩ := physicalCommonDisplacementResidual_sSup_bracket_of_triangles
+    μ d ((h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / 2) L a q U V
+    hμ hd hVU hL hatt hcover hclear
+  refine ⟨hl, hu.trans_eq ?_⟩
+  ring
+
+end AsteroidPairs
