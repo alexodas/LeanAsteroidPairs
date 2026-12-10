@@ -255,7 +255,7 @@ theorem physicalEqualLegTriangle_circumradius_sq
   have hfi : ⟪f, o⟫_ℝ = H / 2 := by
     dsimp only [o]
     rw [real_inner_smul_right, inner_add_right, real_inner_self_eq_norm_sq, hf]
-    have hfe : ⟪f, e⟫_ℝ = c * H := (real_inner_comm e f).symm.trans hef
+    have hfe : ⟪f, e⟫_ℝ = c * H := (real_inner_comm e f).trans hef
     rw [hfe]
     field_simp [hden] <;> ring
   change ‖o‖ ^ 2 = _ ∧ ‖e-o‖ ^ 2 = _ ∧ ‖f-o‖ ^ 2 = _
@@ -355,5 +355,76 @@ theorem physicalCommonDisplacementResidual_sSup_bracket_silver
     hμ hd hVU hL hatt hcover hclear
   refine ⟨hl, hu.trans_eq ?_⟩
   ring
+
+/-- Certified quadratic precision for the exact Newtonian common-displacement
+residual on a convex region covered by triangles from the square and
+short-diagonal 45-degree rhombus prototypes. The covering is supplied,
+not constructed. Choose κ = 0 for mixed covers, or κ = √2/2 for
+all short-diagonal rhombic triangles. -/
+theorem physicalCommonDisplacementResidual_octagonal_precision
+    (μ d h0 κ L : ℝ) (k : ℕ) (a q : PhysicalVec3) (U V : Set PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hh0 : 0 < h0) (hκ : 0 ≤ κ)
+    (hconv : Convex ℝ U) (hVU : V ⊆ U)
+    (hclear : ∀ v ∈ U, d ≤ ‖a+v‖ ∧ d ≤ ‖a+q+v‖)
+    (hL : ∀ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ ≤ L)
+    (hatt : ∃ v ∈ V, ‖physicalCommonDisplacementResidual μ a q v‖ = L)
+    (hcover : ∀ p ∈ U, ∃ (x e f : PhysicalVec3) (c s t u : ℝ),
+      x ∈ V ∧ x+e ∈ V ∧ x+f ∈ V ∧
+      (c = 0 ∨ c = Real.sqrt 2 / 2) ∧ κ ≤ c ∧
+      ‖e‖ ^ 2 = (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      ‖f‖ ^ 2 = (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      ⟪e, f⟫_ℝ = c * (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 ∧
+      0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧
+      s • x + t • (x+e) + u • (x+f) = p) :
+    L ≤ sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ∧
+    sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ≤
+      L + (3 * μ / d ^ 4) * (h0 / (1 + Real.sqrt 2) ^ k) ^ 2 / (1+κ) := by
+  let h : ℝ := h0 / (1 + Real.sqrt 2) ^ k
+  let R2 : ℝ := h ^ 2 / (2 * (1+κ))
+  have hpaths : ∀ p ∈ U, ∀ v ∈ V, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      d ≤ ‖a + p + t • (v-p)‖ ∧ d ≤ ‖a+q+p+t • (v-p)‖ := by
+    intro p hp v hv t ht
+    have hpv : p + (v-p) ∈ U := by
+      have heq : p+(v-p) = v := by abel
+      rw [heq]
+      exact hVU hv
+    have htU : p + t • (v-p) ∈ U := hconv.add_smul_mem hp hpv ht
+    have hsafe := hclear _ htU
+    constructor
+    · simpa only [add_assoc] using hsafe.1
+    · simpa only [add_assoc] using hsafe.2
+  have htri : ∀ p ∈ U, ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V,
+      ∃ (o : PhysicalVec3) (s t u : ℝ),
+        0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ s+t+u = 1 ∧ s • x + t • y + u • z = p ∧
+          ‖x-o‖ ^ 2 ≤ R2 ∧ ‖y-o‖ ^ 2 ≤ R2 ∧ ‖z-o‖ ^ 2 ≤ R2 := by
+    intro p hp
+    obtain ⟨x, e, f, c, s, t, u, hx, hxe, hxf, hcshape, hκc,
+      he, hf, hef, hs, ht, hu, hsum, hmean⟩ := hcover p hp
+    have hc : 0 < 1+c := by linarith
+    let o : PhysicalVec3 := (1 / (2 * (1+c)) : ℝ) • (e+f)
+    have hrad := physicalEqualLegTriangle_circumradius_sq e f (h ^ 2) c hc he hf hef
+    change ‖o‖ ^ 2 = h ^ 2 / (2*(1+c)) ∧
+      ‖e-o‖ ^ 2 = h ^ 2 / (2*(1+c)) ∧
+      ‖f-o‖ ^ 2 = h ^ 2 / (2*(1+c)) at hrad
+    have hR : h ^ 2 / (2*(1+c)) ≤ R2 := by
+      dsimp only [R2]
+      exact div_le_div_of_nonneg_left (sq_nonneg h) (by linarith) (by linarith)
+    refine ⟨x, hx, x+e, hxe, x+f, hxf, x+o, s, t, u, hs, ht, hu, hsum, hmean, ?_, ?_, ?_⟩
+    · have h0e : x - (x+o) = -o := by abel
+      rw [h0e, norm_neg, hrad.1]
+      exact hR
+    · have heq : x+e-(x+o) = e-o := by abel
+      rw [heq, hrad.2.1]
+      exact hR
+    · have heq : x+f-(x+o) = f-o := by abel
+      rw [heq, hrad.2.2]
+      exact hR
+  obtain ⟨hl, hu⟩ := physicalCommonDisplacementResidual_sSup_bracket_of_triangles
+    μ d R2 L a q U V hμ hd hVU hL hatt htri hpaths
+  refine ⟨hl, hu.trans_eq ?_⟩
+  change L + (6*μ/d^4) * (h^2/(2*(1+κ))) = L + (3*μ/d^4)*h^2/(1+κ)
+  have hn : (1+κ : ℝ) ≠ 0 := by positivity
+  have hd0 : d ≠ 0 := ne_of_gt hd
+  field_simp [hn, hd0] <;> ring
 
 end AsteroidPairs
