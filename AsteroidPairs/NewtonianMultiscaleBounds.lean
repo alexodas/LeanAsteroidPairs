@@ -479,10 +479,10 @@ factor from one level to the next, at fixed physical parameters. -/
 theorem octagonalPrecisionCorrection_succ (μ d h0 κ : ℝ) (k : ℕ) :
     octagonalPrecisionCorrection μ d h0 κ (k+1) =
       octagonalPrecisionCorrection μ d h0 κ k / (1+Real.sqrt 2)^2 := by
-  have hsilver : (1 + Real.sqrt 2 : ℝ) ≠ 0 := by positivity
   unfold octagonalPrecisionCorrection
-  rw [pow_succ]
-  rw [div_pow, div_pow, mul_pow]
+  rw [pow_succ (1 + Real.sqrt 2 : ℝ) k]
+  rw [div_mul_eq_div_div h0 ((1 + Real.sqrt 2) ^ k) (1 + Real.sqrt 2)]
+  rw [div_pow]
   ring
 
 /-- For every positive tolerance there is a sufficient deflation level.
@@ -497,7 +497,7 @@ theorem octagonalPrecisionCorrection_exists_lt
     have hs : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.2 (by norm_num)
     linarith
   have hsilverp : 0 < silver := by linarith
-  have hsilver2 : 1 < silver^2 := by nlinarith
+  have hsilver2 : 1 < silver^2 := by nlinarith [sq_nonneg (silver-1)]
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (C/τ) hsilver2
   have hk' : C < (silver^2)^k * τ := (div_lt_iff₀ hτ).mp hk
   have hpow : (silver^2)^k = (silver^k)^2 := by
