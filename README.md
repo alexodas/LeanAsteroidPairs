@@ -173,11 +173,16 @@ For comparison, if each individual displacement segment also maintains clearance
 
 #### 1.1.3. Certified multiscale enclosure of Newtonian differential-acceleration errors
 
-**From circular positional uncertainty to a geometric tessellation.** Distinguish the physical configuration from the space of possible displacements (Figure 1). In physical space, the two reference positions x₁ and x₂ define the pair separation q = x₂ − x₁. A common displacement δ translates the entire pair to x₁ + δ and x₂ + δ, preserving q. The original and translated pair segments are parallel and have equal length (or coincide when the displacement is along their line).
+**Physical model and positional uncertainty.** We start from known nominal Cartesian positions x₁ and x₂ in three-dimensional space, with the gravitational source at the origin. We model the unknown positional error through the following assumptions (Figure 1).
 
-In displacement space, the motivating circular region is the set of vectors δ of length at most ε in a chosen plane. Its center 0 means no displacement: the pair remains at its reference positions and E(0) = 0, where E is the differential-acceleration error defined below. This center does not represent the gravitational source or either asteroid. Each point δ represents one complete pair configuration (x₁ + δ, x₂ + δ). We seek the largest error over these configurations.
+1. **Common displacement.** The same unknown vector δ is added to both reference positions, giving x₁ + δ and x₂ + δ.
+2. **Preserved relative geometry.** As a consequence, the pair undergoes a rigid translation: (x₂ + δ) − (x₁ + δ) = q = x₂ − x₁. Both the Euclidean separation ‖q‖₂ and the direction of the separation vector (when nonzero) remain unchanged.
+3. **Planar approximation.** We assume the common displacement lies in a fixed, known two-dimensional linear plane Π in three-space. Its orientation is specified by the physical uncertainty model, but is unrestricted by the theorem. This approximation must be justified for the intended application; any neglected out-of-plane uncertainty requires separate control.
+4. **Bounded displacement.** We assume ‖δ‖₂ ≤ ε. The admissible displacement vectors therefore form a disk of radius ε in Π. The actual δ is unknown in both magnitude and direction.
 
-**Our methodological choice is to tessellate displacement space, not the segment joining the asteroids.** We divide a straight-sided representation of the uncertainty region into geometric cells with no gaps or overlapping interiors, investigating self-similar patterns. Each cell represents a family of translated pair configurations. Suitable triangles let us estimate the maximum error from vertex evaluations and a rigorous size- and shape-dependent correction. Squares and rhombi can also be split into suitable triangles. Refinement reduces the correction quadratically while the physical uncertainty remains fixed.
+**From the displacement disk to a tessellation.** The disk's center 0 denotes no displacement, not the gravitational source or either asteroid. Each point represents a complete hypothetical pair configuration (x₁ + δ, x₂ + δ). For a known orthonormal basis p₁, p₂ of Π, a sampled point with planar coordinates (a,b) specifies the full three-dimensional vector δ = a p₁ + b p₂. Its magnitude is √(a² + b²); its direction is also known for a nonzero sample. We can thus evaluate the Newtonian differential-acceleration error at sampled configurations without knowing the actual displacement.
+
+**Our methodological choice is to tessellate displacement space, not the segment joining the asteroids.** We divide a straight-sided representation of the uncertainty region into cells with no gaps or overlapping interiors, investigating patterns with self-similar refinement. Each cell represents a family of translated pairs. Suitable triangles let us bound the continuous maximum using vertex evaluations and a rigorous size- and shape-dependent correction. Squares and rhombi can be split into suitable triangles; refinement reduces the correction quadratically while the physical uncertainty remains fixed.
 
 A finite straight-sided tessellation cannot reproduce an exact disk: a circumscribed polygon gives an upper enclosure, while an inscribed polygon requires a separate bound for the omitted boundary region. The theorem generalizes the method to supplied triangular covers, without requiring disjoint interiors, a particular substitution rule or aperiodicity. Figure 3 shows the finite octagonal-inspired example.
 
@@ -246,6 +251,8 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 | x, x₁, x₂ | Source-relative position; reference positions of bodies 1 and 2 |
 | q | Fixed pair separation vector x₂ − x₁, unchanged by a common displacement |
 | δ, 0, ε | Common displacement, zero displacement (reference pair), and radius of the motivating disk |
+| Π | Known two-dimensional linear displacement plane; arbitrary orientation in three-space (planar application) |
+| p₁, p₂; a, b | Known orthonormal basis vectors of Π and planar coordinates of a sample; δ = a p₁ + b p₂ |
 | G, Mₛ, μₛ | Gravitational constant, source mass, and gravitational parameter μₛ = GMₛ ≥ 0 (length³/time²) |
 | g(x) | Newtonian acceleration −μₛx/‖x‖₂³ at a nonzero x |
 | F(δ), F(0) | Differential acceleration after displacement and at the reference configuration |
@@ -286,7 +293,7 @@ The canonical description above is identical to the immutable metadata snapshot;
 
 ![Physical configuration and displacement space](docs/figures/multiscale-configuration.svg)
 
-*Figure 1 — Left: the reference and translated pair in physical space. Right: the motivating disk of common displacement vectors in a plane. Its center is the zero displacement, not the source or a body. Each vector δ selects one complete translated pair; no particular alignment or symmetry of the bodies is required. The exact disk is a physical motivation, not the finite triangular domain assumed by the theorem.*
+*Figure 1 — Left: a common rigid translation of the reference pair in three-dimensional physical space. Right: the disk of possible displacement vectors in a known plane Π of arbitrary orientation. The orthonormal basis p₁, p₂ maps planar sample coordinates (a,b) to the three-dimensional vector δ. The center 0 means no displacement; it is not the gravitational source or a body. The actual displacement is unknown. The exact disk motivates the method but requires separate boundary control.*
 
 ![Local triangular enclosure](docs/figures/multiscale-triangle.svg)
 
