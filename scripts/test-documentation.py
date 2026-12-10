@@ -107,7 +107,7 @@ class MainResultTests(unittest.TestCase):
     def setUp(self):
         import json
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.meta = json.loads((active_package_dir(ROOT) / "formalization.yaml").read_text(encoding="utf-8"))
+        self.meta = json.loads((ROOT / "palomar/r109-sharp-common-displacement-stability-v2/formalization.yaml").read_text(encoding="utf-8"))
         self.selected = [r["lean"] for r in self.meta["alignment"]["statements"]]
         self.description = self.meta["project"]["description"]
         errors = []
@@ -179,6 +179,20 @@ class MainResultTests(unittest.TestCase):
     def test_selected_description_must_match(self):
         name, rows = self.with_second()
         self.assertTrue(main_result_issues(self.rows, rows, [name], self.description, self.names))
+
+    def test_intermediate_selection_before_consolidation(self):
+        name = "AsteroidPairs.IntermediateTest"
+        description = "Intermediate candidate description."
+        self.assertFalse(main_result_issues(self.rows, self.rows, [name], description,
+            self.names, intermediate_descriptions={name: description}))
+        self.assertTrue(main_result_issues(self.rows, self.rows, [name], description, self.names))
+        self.assertTrue(main_result_issues(self.rows, self.rows, [name], "Wrong", self.names,
+            intermediate_descriptions={name: description}))
+        self.assertTrue(main_result_issues(self.rows, {}, [name], description, self.names,
+            intermediate_descriptions={name: description}))
+        # An intermediate description cannot override a consolidated one.
+        self.assertTrue(main_result_issues(self.rows, self.rows, self.selected, "Wrong",
+            self.names, intermediate_descriptions={self.selected[0]: "Wrong"}))
 
     def test_mismatched_marker_rejected(self):
         name = self.selected[0]

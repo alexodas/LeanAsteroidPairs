@@ -8,17 +8,17 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Current status.** No new target is designated. Further quantitative work remains open under M002. Selection requires explicit designation.
+**Current status.** The acquired multiscale enclosure theorem and supporting mathematics have been consolidated in Chapter 1. The end-to-end M006 programme, integrating M002 and M003, remains open. No new research target has been designated; the project lead controls the next designation.
 
 ### Priorities and dependencies
 
 | Milestone | Unresolved objective | Priority and dependency |
 | --- | --- | --- |
-| M002 | Certified residuals, response operators and numerical bounds | Remaining mathematical work alongside M001 |
-| M001 | Coupled physical model, weighted block certificate and whole-interval existence | Next proposed mathematical priority; no new designation implied |
-| M003 | Nonvacuous end-to-end examples and a rigorous checker | Incrementally integrate M001–M002 |
+| M006 | Uniform certification of correlated scenario families by adaptive geometric coverings | Open algorithm-centered programme; first test case Ammann–Beenker |
+| M002 | Certified residuals, response operators and numerical bounds | Direct conditional bridge and force/torque envelopes are core components |
+| M001 | Coupled physical model, weighted block certificate and whole-interval existence | Parallel foundation; whole-interval existence remains open |
+| M003 | Nonvacuous end-to-end examples and a rigorous checker | Algorithm implementation and soundness interface; integrate M006 and M002, then M001 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
-| M006 | Uniform certification of correlated scenario families | Design the mathematics for families from the outset; validate the implementation progressively |
 | M004 | Existential encounter witnesses | Deferred, logically independent |
 
 The priorities are not a fixed execution schedule. Test decisive quantitative assumptions early, before committing to extensive formalization. If an approach fails to provide useful margins or a meaningful advantage over prior work, reassess it under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness). Retain alternative analytic certificates when they provide a cheaper or stronger check; do not require a more elaborate certificate merely because it is available.
@@ -57,6 +57,16 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 - [ ] Compare the proposed differential certificate with cheaper kinetic, angular-momentum, energy and eccentricity-based tests. Develop only those additional estimates justified by the quantitative need. Keep fixed-ball acceleration and Lipschitz certificates available as an alternative route; prove the applicable norm and domain bridge before importing any external sharp constant.
 - [ ] Investigate longer intervals through suitable reference dynamics, certified local concatenation or adaptive subdivisions. Treat excessively conservative error growth and inconclusive bounds as limitations, not evidence of an encounter.
 
+**Core open component — Direct bridge between the two principal theorems.**
+
+Investigate a conditional close-encounter exclusion certificate that explicitly incorporates the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) into the [guarded-window exclusion theorem](../README.md#111-newtonian-close-approach-exclusion-on-a-guarded-future-window).
+
+Initially assume certified barycentric uncertainty bounds and source clearances over the entire connecting interval and the relevant relative-position domain, without requiring the complete coupled dynamical existence theory of M001. Derive uniform external acceleration and spatial Lipschitz bounds while preserving common-mode gravitational cancellation. In particular, bound the nominal differential acceleration at the fixed initial relative position uniformly in time, not only at the initial epoch. Extend the construction to multiple sources and distinguish common displacement uncertainty from relative-position uncertainty; include other force and parameter uncertainties explicitly.
+
+Assess whether the resulting certificate provides strictly better exclusion margins than both independent-error estimates and direct tidal-acceleration bounds under comparable hypotheses. Seek a nonvacuous example in which the improved certificate succeeds while simpler alternatives are inconclusive. Record negative or inconclusive comparisons as well. This conditional bridge would not itself establish full-interval trajectory existence or validate observational inputs.
+
+The original bridge remains an open component of the [previous designated scope](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md#21-current-research-target). Quantitative feasibility and further specialist-literature assessment under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness) remain part of the development.
+
 <!-- ROADMAP:M003 -->
 ### M003 — End-to-end certification and reproducible evaluator
 
@@ -91,6 +101,20 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 - [ ] Investigate verified adaptive covering of correlated domains, with explicit coverage and strict margins for each cell. Analyze termination only relative to the chosen sufficient tests and convergent bound construction, not as completeness for all physically safe trajectories.
 - [ ] Quantify the reuse of reference trajectories and response operators across the family. Compare computational cost and exclusion coverage with validated propagation and report when subdivision or direct rigorous propagation is necessary.
 - [ ] Consider probabilistic common-origin inference only with a justified likelihood, prior and unrelated-pair null model. Clone frequencies alone are not posterior probabilities.
+
+**Open objective — Adaptive multiscale Newtonian close-encounter exclusion via self-similar geometric coverings.**
+
+Investigate hierarchical geometric representations of correlated uncertainty, distinguishing common positional displacement from relative-position uncertainty, including Ammann–Beenker octagonal quasiperiodic tilings and their silver-ratio scaling. Study the applicability of B-plane coordinates to different encounter regimes, including slow and temporarily bound encounters, and establish the conditions under which common observational displacements cancel in a shared reference frame. Distinguish cancellation by relative subtraction from any additional benefit of the geometric covering.
+
+Derive rigorous geometric error enclosures from hierarchical cell addresses, including boundary effects and the distinction between tile types and individual cells. A first difference in symbolic addresses does not in general imply a positive lower bound on distance; nearby points may lie on opposite sides of a boundary. Establish coverage and valid cell-diameter bounds for the chosen hierarchy.
+
+Investigate whether directional and multiscale transition statistics can identify or constrain covariance matrices under explicit statistical and sampling assumptions. Account for unobservability of true positions, possible symmetry-induced ambiguities and the difference between statistical confidence regions and deterministic certified enclosures.
+
+Explore direction-dependent gravitational sensitivity estimates that exploit anisotropic uncertainty while preserving the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration). Do not assume tangential errors are harmless or discard covariance directions without a justified bound. Coordinate this investigation with M002 and distinguish projected relative-position uncertainty from three-dimensional common-displacement uncertainty.
+
+Compare quasiperiodic coverings with conventional Cartesian grids, adaptive quadtrees, triangular or hexagonal coverings and direct ellipsoidal enclosures. Assess their mathematical distinctiveness, certification accuracy and computational cost under comparable assumptions; prioritize the abstract coverage checker and common cell interpolation before a large tiling-specific proof development. No improvement, covariance reconstruction theorem or astronomical exclusion is assumed.
+
+**Algorithm development.** Establish the abstract soundness theorem for finite covers and sound local predicates; instantiate it with the Newtonian bridge and other proved tests. Specify a checkable refinement certificate, including closed boundaries, actual subset relations for inherited envelopes, and unresolved-cell semantics. The conditional triangular interpolation enclosure and exact width contraction are established; evaluate tighter correlated remainders only when useful. Develop an independently checkable or Lean-verified coverage certificate for the already constructed finite rhomb-triangle substitution templates, including general domain and boundary handling. Extend the existing same-domain equal-tolerance silver-ratio/dyadic comparison to nonsymmetric scenarios, certified coverage, total evaluation and checking cost, and negative outcomes; the existing symmetric benchmark showed no advantage in vertex evaluations. Analyze convergence and termination under explicit uniform-margin and regularity hypotheses. See [§1.2.10.4](multiscale-scientific-details.md#12104-cell-interpolation-self-similarity-and-a-first-adaptive-benchmark) for the analytical motivation and initial prototile experiment. The finite square dissection and radial-angular/triangular comparisons in [§1.2.10.5](multiscale-scientific-details.md#12105-local-radial-angular-bounds-and-a-silver-ratio-dissection) provide further analytical and exact-arithmetic motivation. Use the exact recursive rhomb-triangle coverage argument and checked substitution templates from [§1.2.10.7](multiscale-scientific-details.md#12107-recursive-prototile-coverage-and-a-quantitative-precision-comparison), as the basis of the coverage certificate; global matching rules are not necessary for the finite-cover theorem. Extend the Lean-compiled conditional continuous-domain precision bracket in [§1.2.10.6](multiscale-scientific-details.md#12106-towards-a-certified-multiscale-precision-theorem) and the finite-sample and tolerance development in [§1.2.10.8](multiscale-scientific-details.md#12108-finite-samples-target-precision-and-strict-improvement) to checked cell-local coverage, certified numerical widths and a possible higher-order correlated remainder. The established angle-parametric self-similar precision result in [§1.2.10.10](multiscale-scientific-details.md#121010-generalized-self-similar-precision-with-an-explicit-angle) generalizes the octagonal result to other supplied geometric covers. Remaining work concerns cover construction, certified finite-precision implementations, disk boundary treatment and computational performance. The finite recursive experiment checks exact geometric partitions, but is not a Lean-verified Ammann–Beenker generator. No claim of superiority, novelty or real-data exclusion is made.
 
 <!-- ROADMAP:M004 -->
 ### M004 — Existential encounter witnesses

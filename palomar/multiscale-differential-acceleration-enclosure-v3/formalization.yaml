@@ -1,0 +1,132 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Certified Multiscale Bounds for Newtonian Differential Acceleration under Common Positional Uncertainty",
+    "description": "**Physical motivation.** Consider two asteroids subject to the Newtonian attraction of a point source, such as the Sun. Their nominal Cartesian positions are known, but their common position relative to the source is uncertain. We model this uncertainty by the same unknown displacement vector δ added to both bodies, preserving the length and direction of their relative separation vector. If the admissible displacements lie in a known plane and have Euclidean length at most ε ≥ 0, they form a disk in displacement space. Its center represents zero displacement. Each point specifies an entire translated pair, not a point between the asteroids. We choose to investigate tessellations of a straight-sided representation of this region that permit self-similar refinement. Planarity is a possible physical approximation; the theorem does not impose a particular plane or its orientation.\n\n**Mathematical formulation.** Let x₁ and x₂ be the nominal positions in real Euclidean three-space, with the source at the origin. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, where G is the gravitational constant and Mₛ is the source mass. Write ‖·‖₂ for Euclidean length. The acceleration at a nonzero position x is\n\n    g(x) = −μₛx/‖x‖₂³.\n\nDefine the differential acceleration and its error under a common displacement by\n\n    F(δ) = g(x₂ + δ) − g(x₁ + δ),\n    E(δ) = ‖F(δ) − F(0)‖₂.\n\nThe objective is to enclose the worst-case error S = sup_{δ∈D} E(δ), where D is a fixed convex domain of displacement vectors and sup denotes the least upper bound. Assume that both reference positions and both displaced positions for every δ in D have distance at least d > 0 from the source.\n\n**Geometric assumptions.** For every nonnegative integer refinement level k, assume a nonempty finite set Vₖ of sampled vertices contained in D and a covering of D by triangles with vertices in Vₖ. Each triangle has two equal legs of length hₖ = h₀/λ^k, where h₀ > 0 is the initial leg length and λ > 1 is the dimensionless refinement scale factor. The angle θ between these legs satisfies 0 ≤ θ ≤ θ_max ≤ π/2 (radians), where θ_max is fixed. Every point of D is a convex combination of the three vertices of a covering triangle. Equivalently, for some apex x and leg vectors e,f, the vertices x, x+e, x+f belong to Vₖ, ‖e‖₂² = ‖f‖₂² = hₖ², and their Euclidean inner product is ⟨e,f⟩ = hₖ² cos θ. The point equals s x + t(x+e) + u(x+f), with nonnegative weights s,t,u summing to one. Zero-angle degeneracy is permitted. The same D and physical parameters are used at every level.\n\n**The theorem.** Define the maximum sampled error and corresponding upper bound by\n\n    Lₖ = max_{δ∈Vₖ} E(δ),\n    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1 + cos θ_max) λ^(2k)].\n\nThe finite sample maximum is expressed as a supremum in Lean. The theorem proves, for every k,\n\n    Lₖ ≤ S ≤ Uₖ.\n\nThe interval width Wₖ = Uₖ − Lₖ satisfies\n\n    Wₖ₊₁ = Wₖ/λ².\n\nFor every positive absolute tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S. The interval encloses the worst-case error, not every individual error from below. All error values, interval endpoints, widths and tolerances have acceleration units.\n\n**Proof principle.** An unsampled interior point may have a larger error than all three vertices. Barycentric cancellation removes the linear terms in the vector acceleration-error expansion about that point, bounding the possible excess rather than excluding it. The Newtonian acceleration scales as inverse distance squared, its first derivative as inverse distance cubed, and its second derivative as inverse distance to the fourth power. Convexity preserves clearance along the displacement paths. For a nondegenerate equal-leg triangle the squared circumradius is r² = hₖ²/[2(1 + cos θ)]. The formal geometric identity bounds the weighted squared distances (also in the permitted degenerate case). Multiplying by the Newtonian two-field quadratic-remainder coefficient 6μₛ/d⁴ gives the certified correction 3μₛhₖ²/[d⁴(1 + cos θ)]. The common angle bound gives the global correction; finite sample membership gives the lower bound. Geometric contraction follows from the length scaling.\n\n**Scientific significance and limitations.** The preceding sharp common-displacement stability theorem gives a universal upper bound with no directional restriction, under its own pair-segment clearance assumptions. The present theorem exploits supplied geometric covers to obtain arbitrarily precise, configuration-specific enclosures. When both apply to the same domain and the true maximum is strictly below the universal bound, sufficiently fine refinement guarantees a tighter upper estimate. No particular substitution generator, disjointness or infinite tiling is assumed. The theorem does not construct covers; an exact circular boundary requires separate treatment, and finite-precision implementations require certified rounding-error bounds. The physical common-displacement and planar assumptions require justification in applications. No claim of mathematical priority, observational validation, encounter exclusion, or computational superiority is made.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NA",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "65D05",
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Certified Multiscale Bounds for Newtonian Differential Acceleration under Common Positional Uncertainty — Lean proof",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/e0b44eeb38b2802ca64100dfe353030254e6eb80/AsteroidPairs/NewtonianMultiscaleBounds.lean",
+      "note": "Original AI-generated mathematical formulation and Lean proof under the research direction of Alessandro Odasso. The same selected statement passed independent NanoDa and con-ron comparison in the preserved preceding candidate. Fresh verification of this editorial snapshot is required.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, scientific director of the research programme and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "authors": [
+        "D. Vokrouhlický",
+        "P. Fatka",
+        "M. Micheli",
+        "P. Pravec",
+        "E. J. Christensen"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1051/0004-6361/202244589",
+      "note": "Observational and dynamical motivation for studying asteroid pairs, including backward numerical integrations and mutual gravity. This formalization does not reproduce its orbital data, model its specific pair, certify its numerical results or claim a different observed history."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Formal analysis, differential calculus, Euclidean spaces and proof-checking infrastructure. Pinned dependencies and exact toolchain are maintained by the repository rather than duplicated in these metadata."
+    }
+  ],
+  "status": {
+    "scope": "Exact Newtonian differential-acceleration residual for a common displacement in a convex admitted region, finite sampled vertex sets and supplied equal-leg triangular covers at each scale. Per-level certified enclosure, exact width contraction and arbitrary positive tolerance. No construction of covers or exact circular boundary certificate.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "main_results": [
+      {
+        "declaration": "AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction",
+        "file": "AsteroidPairs/NewtonianMultiscaleBounds.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "comparator_config": "palomar/multiscale-differential-acceleration-enclosure-v3/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated the mathematical formulations, formal proof development and Lean code under Alessandro Odasso's research direction, using connected GitHub for source management and GitHub Actions for Lean/Mathlib and independent Comparator verification.",
+        "prompting_notes": "Alessandro Odasso originated the scientific questions, defined the scientific objectives and directed the progressive development of the common-displacement model, geometric tessellation approach and multiscale refinement strategy. OpenAI ChatGPT generated the mathematical formulations and Lean proofs under his direction. This is not a claim that Odasso independently authored or human-verified the formal mathematics."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "The substantive proof and exact selected statement passed Lean/Mathlib and independent NanoDa and con-ron comparison in the preceding candidate. Fresh verification of this editorial snapshot is required."
+  },
+  "fidelity": {
+    "divergences": "The selected statement includes the exact Newtonian field, finite-sample enclosure at every supplied scale, width contraction, and arbitrary tolerance. Circular uncertainty is physical motivation, not an exact finite triangular covering theorem. The Lean symbol scale denotes λ. No separate proof of tiling existence, relative-orbit dynamics, numerical performance or observational application is selected."
+  },
+  "review": {
+    "status": "Substantive Lean/Mathlib compilation and independent NanoDa and con-ron comparison succeeded for the preceding candidate with the same mathematical statement. Fresh verification of this editorial snapshot is required. No independent human peer review or Registry acceptance of the present theorem.",
+    "reviewers": [],
+    "notes": "Scientific novelty, geometric boundary certification and applications remain subject to further assessment."
+  },
+  "acknowledgements": "Alessandro Odasso is the originator and scientific director of the research programme and the responsible maintainer of the repository. He defined the scientific objectives and directed the development of the common-displacement model, geometric tessellation approach and multiscale refinement strategy. OpenAI ChatGPT generated the mathematical formulations, formal proof development and Lean code under his research direction. The preceding candidate passed Lean/Mathlib and independent NanoDa and con-ron comparison. Fresh verification of this editorial snapshot is required. No independent specialist review, mathematical priority or Registry acceptance of the present theorem is claimed.",
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "source": "README §1.1.3; formalization.yaml project.description",
+        "lean": "AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction",
+        "module": "AsteroidPairs.NewtonianMultiscaleBounds",
+        "status": "Substantive proof compiled and exact selected statement independently compared in the preceding candidate; fresh verification of this editorial snapshot is required.",
+        "note": "Single theorem with finite sample supremum, continuous-domain enclosure, exact contraction and existence of a refinement level meeting any positive tolerance."
+      }
+    ]
+  },
+  "related_formalizations": [
+    {
+      "id": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000030&version=1",
+      "relationship": "builds-on",
+      "note": "Sharp Common-Displacement Stability of Newtonian Differential Acceleration. The second-derivative and stability results of that research development support the present error analysis; the selected sharp universal bound is complementary to the present multiscale enclosure. Registration identifier as recorded in the repository."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000007&version=1",
+      "relationship": "other",
+      "note": "Earlier registered sharp Newtonian Cartesian maximum-norm endpoint estimate in the same research programme. Related background, not a premise of the present Euclidean theorem. Registration identifier as recorded in the repository."
+    }
+  ]
+}

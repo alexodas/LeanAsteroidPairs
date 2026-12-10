@@ -234,7 +234,7 @@ For one source with gravitational parameter μₛ, this reduces to L = C · μ�
 
 Here i ranges over all sources, Σᵢ denotes their finite sum, and each clearance must satisfy the hypotheses for the same selected norm. The common-cap formula follows from μᵢ ≤ M and dᵢ ≥ d for every i. These are admissible choices of L, not necessarily the optimal dimensional bound for each fixed configuration.
 
-The Euclidean estimate above requires certified segment clearance; the registered Cartesian estimate requires certified endpoint clearance in its own norm.
+The classical mean-value derivation above requires certified segment clearance; the later Lean-compiled endpoint-only Euclidean coefficient-2 result (R113, §1.2.10) removes that segment premise for the field inequality. The registered Cartesian estimate requires certified endpoint clearance in its own norm.
 
 For a differential tide, a source-field term evaluated at a position fixed with respect to the spatial variable cancels from the difference. Selected time-only NG histories likewise cancel. Applying either estimate still requires the correct source geometry, uniform bounds at every relevant time, and matching model, norm and domain. The external registered Cartesian theorem does not automatically supply the physical Euclidean L of R059. The current Lean proof assumes that full external Lipschitz premise; a verified bridge or a separate Euclidean certificate remains to be established. Retain the general abstract nonnegative L with its explicit Lipschitz property, not an unconditional axiom for a numerical constant.
 
@@ -276,7 +276,7 @@ The force certificates and full-interval trajectory existence remain premises. V
 
 ### 1.2.8. Mathematical conclusion and physical application
 
-All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §1.2.9. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
+All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §§1.2.9–1.2.10. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
 
 ### 1.2.9. Newtonian second derivative and differential stability
 
@@ -701,8 +701,96 @@ Here μ ≥ 0 is the gravitational parameter, d > 0 is clearance, a is a source-
 <!-- RESULT:R108 -->
 - **R108 — Universal optimality of the common-displacement coefficient:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_sharp` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
 
-**C.9 — Combined upper bound and universal optimality.** For every μ ≥ 0, d > 0 and fixed source z, combine the upper bound of C.5 for every admissible configuration with the counterexample of C.8 for every C < 6 when μ > 0. This single theorem is the selected independent-comparison statement. The two pair-segment clearance assumptions are unchanged.
+**C.9 — Combined upper bound and universal optimality.** For every μ ≥ 0, d > 0 and fixed source z, combine the upper bound of C.5 for every admissible configuration with the counterexample of C.8 for every C < 6 when μ > 0. This single theorem was the independently compared and subsequently registered selection of that research cycle. The two pair-segment clearance assumptions are unchanged.
 
 <!-- RESULT:R109 -->
 - **R109 — Combined upper bound and universal optimality:** `AsteroidPairs.physicalNewtonianAcceleration_translated_commonDisplacement_optimal` · [source](../AsteroidPairs/NewtonianSecondDerivative.lean).
+
+### 1.2.10. Multiscale Newtonian force bounds and certified precision
+
+The full [scientific detail chapter](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) explains the conditional force bridge, endpoint and local tidal estimates, triangle interpolation, exact recursive geometry, numerical experiments, interval operations and the unified contraction result. The following stable references index its established Lean theorems; no experimental observation or unproved geometric construction is assigned a formal theorem ID. The principal result is developed in [§1.1.3](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors).
+
+<!-- RESULT:R110 -->
+- **R110 — Ordered inverse-square difference:** `AsteroidPairs.newtonianInverseSquare_sub_le_of_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R111 -->
+- **R111 — Absolute inverse-square difference:** `AsteroidPairs.newtonianInverseSquare_abs_sub_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R112 -->
+- **R112 — Inverse-square radial factor:** `AsteroidPairs.newtonianInverseSquare_le_radius_mul` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R113 -->
+- **R113 — Endpoint-only Euclidean acceleration stability:** `AsteroidPairs.physicalNewtonianAcceleration_endpoint_le` · [source](../AsteroidPairs/NewtonianEndpointBounds.lean).
+
+<!-- RESULT:R114 -->
+- **R114 — Weighted tidal map from local bounds:** `AsteroidPairs.physicalWeightedTidal_le_of_local_bounds` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R115 -->
+- **R115 — Local radial-angular tidal operator bound:** `AsteroidPairs.physicalNewtonianAcceleration_fderiv_sub_opNorm_le_of_local_bounds` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R116 -->
+- **R116 — Common-displacement bound from path operator norm:** `AsteroidPairs.physicalNewtonianAcceleration_commonDisplacement_le_of_path_opNorm` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R117 -->
+- **R117 — Triangle variance bound from vertex radius:** `AsteroidPairs.physicalTriangle_weighted_sq_le_of_radius` · [source](../AsteroidPairs/NewtonianLocalTidalBounds.lean).
+
+<!-- RESULT:R118 -->
+- **R118 — Single-field quadratic remainder:** `AsteroidPairs.physicalNewtonianAcceleration_taylor_remainder_le` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R119 -->
+- **R119 — Common-displacement residual remainder:** `AsteroidPairs.physicalCommonDisplacementResidual_taylor_le` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R120 -->
+- **R120 — Weighted squared triangle distance:** `AsteroidPairs.physicalTriangle_weighted_sq_le_of_center` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R121 -->
+- **R121 — Triangle norm interpolation bound:** `AsteroidPairs.physicalTriangle_norm_le_of_taylor` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R122 -->
+- **R122 — Equal-leg triangle circumradius:** `AsteroidPairs.physicalEqualLegTriangle_circumradius_sq` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R123 -->
+- **R123 — Short-diagonal rhombus circumradius:** `AsteroidPairs.physicalRhombusShortTriangle_circumradius_sq` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R124 -->
+- **R124 — Strict rhombus correction improvement:** `AsteroidPairs.physicalRhombus_radius_sq_lt_square` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R125 -->
+- **R125 — Continuous-domain triangle enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_bracket_of_triangles` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R126 -->
+- **R126 — Silver-ratio enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_bracket_silver` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R127 -->
+- **R127 — Octagonal per-level precision:** `AsteroidPairs.physicalCommonDisplacementResidual_octagonal_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R128 -->
+- **R128 — Universal residual bound from R109:** `AsteroidPairs.physicalCommonDisplacementResidual_sSup_le_R109` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R129 -->
+- **R129 — Intersection and midpoint precision:** `AsteroidPairs.certifiedPrecision_intersect_and_midpoint` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R130 -->
+- **R130 — Octagonal width contraction:** `AsteroidPairs.octagonalPrecisionCorrection_succ` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R131 -->
+- **R131 — Octagonal arbitrary positive tolerance:** `AsteroidPairs.octagonalPrecisionCorrection_exists_lt` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R132 -->
+- **R132 — Finite-sample octagonal enclosure:** `AsteroidPairs.physicalCommonDisplacementResidual_octagonal_precision_finite` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R133 -->
+- **R133 — Existence of certified interval:** `AsteroidPairs.octagonalPrecision_exists_certified_interval` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R134 -->
+- **R134 — Eventual improvement over a strict bound:** `AsteroidPairs.octagonalPrecision_eventually_improves_bound` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R135 -->
+- **R135 — Angle-parametric self-similar precision:** `AsteroidPairs.physicalCommonDisplacementResidual_selfSimilar_cos_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R136 -->
+- **R136 — Differential-acceleration per-level precision:** `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_precision` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
+
+<!-- RESULT:R137 -->
+- **R137 — Unified multiscale enclosure and contraction:** `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
 

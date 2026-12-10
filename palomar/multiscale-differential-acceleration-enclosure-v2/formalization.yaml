@@ -1,0 +1,107 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Certified Multiscale Enclosure of Newtonian Differential Acceleration Errors on Self-Similar Geometric Coverings",
+    "description": "**Physical situation.** Consider two asteroids subject to the Newtonian gravitational attraction of an external point source, such as the Sun. Their relative separation vector is assumed known, while their common position relative to the source is uncertain. We model this uncertainty by the same displacement vector δ for both asteroids; their relative separation is unchanged. The intended planar application has a circular uncertainty region of radius ε, where ε is a nonnegative bound on the Euclidean length of the common displacement. The gravitational field and the reference positions themselves remain three-dimensional. A finite straight-sided covering of an exact disk requires separate boundary treatment; the theorem below concerns an admitted region satisfying explicit covering hypotheses.\n\n**Scientific objective.** We seek to characterize the largest possible error in the differential gravitational acceleration due to this common positional uncertainty, rather than the errors in the two individual accelerations or a propagated error along a trajectory.\n\n**Physical quantities.** Place the origin at the fixed point source. Let μₛ = GMₛ ≥ 0 be its gravitational parameter, with G the gravitational constant and Mₛ its mass. Let x₁ and x₂ be the source-relative reference positions in real Euclidean three-space, and write ‖·‖₂ for Euclidean length. The point-source acceleration at a nonzero position x is\n\n    g(x) = −μₛ x / ‖x‖₂³.\n\nFor any admissible common displacement δ, define the differential acceleration and its error magnitude by\n\n    F(δ) = g(x₂ + δ) − g(x₁ + δ),\n    E(δ) = ‖F(δ) − F(0)‖₂.\n\nLet D be the admitted convex region of displacements. The quantity to enclose is\n\n    S = sup_{δ∈D} E(δ).\n\nAssume a positive source clearance d: both ‖x₁‖₂ and ‖x₂‖₂, and both ‖x₁ + δ‖₂ and ‖x₂ + δ‖₂ for every δ∈D, are at least d. This excludes the singularity. For compact D the supremum is a maximum by continuity.\n\n**Geometric method.** Let h₀ > 0 be the initial equal-leg length, λ > 1 a dimensionless scale factor, θ_max an upper apex-angle bound in [0, π/2], and k a nonnegative integer refinement level. All angles are in radians. At each level assume a nonempty finite vertex set Vₖ ⊆ D. Every δ∈D must be a convex combination of three vertices x, x+e and x+f in Vₖ, with equal leg lengths ‖e‖₂ = ‖f‖₂ = h₀/λ^k and inner product ⟨e,f⟩ = cos(θ)(h₀/λ^k)² for some 0 ≤ θ ≤ θ_max. This is a supplied covering condition, allowing harmless zero-angle degeneracy. No particular substitution generator, disjointness or infinite tiling is assumed. The same D and physical parameters are used at every level.\n\nEvaluate E exactly at the sampled vertices and let\n\n    Lₖ = max_{δ∈Vₖ} E(δ),\n    Uₖ = Lₖ + 3μₛh₀²/[d⁴(1+cos θ_max) λ^(2k)].\n\nThe finite sample maximum is defined in Lean as the supremum of its finite nonempty image. The correction has units of acceleration.\n\n**Selected theorem.** Under these assumptions, for every k,\n\n    Lₖ ≤ S ≤ Uₖ.\n\nThe interval width Wₖ = Uₖ − Lₖ satisfies\n\n    Wₖ₊₁ = Wₖ/λ².\n\nFor every positive tolerance τ there exists a finite k with Wₖ < τ. Thus both endpoints converge to S; the width decreases strictly for μₛ > 0 and is zero for μₛ = 0. The raw intervals need not be nested, but their successive intersections remain certified and are nested. The interval encloses the worst-case error S, not all individual values E(δ) from below.\n\n**Proof idea.** The established Newtonian tidal derivative bound gives a quadratic Taylor remainder for the difference of the two shifted accelerations. Convexity ensures the required displacement paths preserve clearance. For a point in an equal-leg triangle, barycentric weights cancel the linear Taylor term; the weighted squared distances to the vertices are bounded by the squared circumradius. For apex angle θ that radius squared is hₖ²/[2(1+cos θ)], where hₖ = h₀/λ^k. Cosine monotonicity on [0, π/2] bounds this quantity uniformly using θ_max. Combining it with the two-field remainder gives the upper correction, and sampled membership gives the lower bound. Elementary power inequalities give contraction and arbitrary tolerance.\n\n**Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NA",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "65D05",
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Certified multiscale enclosure of Newtonian differential acceleration errors — Lean proof",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/e0b44eeb38b2802ca64100dfe353030254e6eb80/AsteroidPairs/NewtonianMultiscaleBounds.lean",
+      "note": "AI-generated statement and Lean proof under the research direction of Alessandro Odasso. The complete unified theorem compiled in Lean/Mathlib. Independent statement comparison of this package is pending.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "authors": [
+        "D. Vokrouhlický",
+        "P. Fatka",
+        "M. Micheli",
+        "P. Pravec",
+        "E. J. Christensen"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1051/0004-6361/202244589",
+      "note": "Observational and dynamical motivation for studying asteroid pairs, including backward numerical integrations and mutual gravity. This formalization does not reproduce its orbital data, model its specific pair, certify its numerical results or claim a different observed history."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Formal analysis, differential calculus, Euclidean spaces and proof-checking infrastructure. Pinned dependencies and exact toolchain are maintained by the repository rather than duplicated in these metadata."
+    }
+  ],
+  "status": {
+    "scope": "Exact Newtonian differential-acceleration residual for a common displacement in a convex admitted region, finite sampled vertex sets and supplied equal-leg triangular covers at each scale. Per-level certified enclosure, exact width contraction and arbitrary positive tolerance. No construction of covers or exact circular boundary certificate.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT developed the mathematical statement and Lean proof in an iterative research programme directed by Alessandro Odasso, using connected GitHub for source management and GitHub Actions for Lean/Mathlib compilation. The independent Comparator is a separate verification step.",
+        "prompting_notes": "Alessandro Odasso originated and directs the scientific research questions, including the general scale and explicit angle formulation. The mathematical formulation and Lean proof development were AI-generated under his direction. Independent scientific review and mathematical priority are not established."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "Substantive proof compiled successfully. The new Challenge/Solution pair has not yet been independently compared."
+  },
+  "fidelity": {
+    "divergences": "The selected statement includes the exact Newtonian field, finite-sample enclosure at every supplied scale, width contraction, and arbitrary tolerance. Circular uncertainty is physical motivation, not an exact finite triangular covering theorem. The Lean symbol scale denotes λ. No separate proof of tiling existence, relative-orbit dynamics, numerical performance or observational application is selected."
+  },
+  "review": {
+    "status": "Substantive Lean/Mathlib compilation succeeded; independent comparison of this package is pending. No independent human peer review or Registry acceptance.",
+    "reviewers": [],
+    "notes": "Scientific novelty, geometric boundary certification and applications remain subject to further assessment."
+  },
+  "acknowledgements": "Alessandro Odasso originated and directs the research programme and maintains the repository. OpenAI ChatGPT generated the mathematical formulation and Lean proof under his direction. Substantive Lean compilation succeeded. No independent comparison of this package, mathematical priority or Palomar Registry acceptance is claimed.",
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "source": "formalization.yaml project.description; work-in-progress §§2.2.10–2.2.12",
+        "lean": "AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction",
+        "module": "AsteroidPairs.NewtonianMultiscaleBounds",
+        "status": "Substantive Lean/Mathlib proof compiled; independent comparison of this package pending.",
+        "note": "Single theorem with finite sample supremum, continuous-domain enclosure, exact contraction and existence of a refinement level meeting any positive tolerance."
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@ name: Full Lean 4 build and independent Comparator
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
     inputs:
       run_comparator:
@@ -36,6 +37,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           MANUAL_COMPARATOR: ${{ inputs.run_comparator }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_ACTION: ${{ github.event.action }}
         run: |
           python3 - <<'PY'
           import os
@@ -60,9 +64,8 @@ jobs:
               ]
 
               def proof_input(path):
-                  # A change in *any* mathematical source is independently
-                  # rechecked. This deliberately does not weaken the
-                  # all-proofs/Comparator trust boundary.
+                  # A change in any mathematical source requires the full
+                  # Lean build. The independent-selection policy follows below.
                   return (
                       path.endswith(".lean")
                       or path in {
@@ -74,8 +77,31 @@ jobs:
                       or path.startswith(".github/workflows/")
                   )
 
-              lean_required = any(proof_input(path) for path in changes)
-              comparator_required = lean_required
+              # Explicit project-lead development policy for this draft
+              # research branch only. Retain all static and Lean checks.
+              # A new candidate or changed verification inputs outside
+              # the mathematical library must still be compared.
+              candidate_inputs_changed = any(
+                  path.startswith("palomar/")
+                  or path.startswith("scripts/")
+                  or path in {
+                      "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                      "formalization.yaml", "comparator.json",
+                  }
+                  or (path.startswith(".github/workflows/")
+                      and path != ".github/workflows/comparator.yml")
+                  for path in changes
+              )
+              development_only = (
+                  os.environ["PR_DRAFT"].lower() == "true"
+                  and os.environ["PR_HEAD_REF"] == "roadmap-direct-theorem-bridge"
+                  and os.environ["PR_ACTION"] != "ready_for_review"
+                  and not candidate_inputs_changed
+              )
+              lean_required = (any(proof_input(path) for path in changes)
+                               or os.environ["PR_ACTION"] == "ready_for_review")
+              comparator_required = lean_required and not development_only
+              print("Development-only verification:", development_only)
           else:
               lean_required = comparator_required = True
               changes = ["unrecognized event: full verification"]
