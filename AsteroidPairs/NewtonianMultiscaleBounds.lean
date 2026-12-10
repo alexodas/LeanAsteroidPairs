@@ -812,6 +812,7 @@ theorem physicalDifferentialAcceleration_selfSimilar_contraction
     refine ⟨k,?_⟩
     change U k-L k < τ
     rw [hwidth, pow_mul]
-    exact (div_lt_iff₀ (by positivity)).2 hh
+    apply (div_lt_iff₀ (by positivity)).2
+    simpa only [mul_comm] using hh
 
 end AsteroidPairs
