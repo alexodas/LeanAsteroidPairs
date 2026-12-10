@@ -479,35 +479,36 @@ factor from one level to the next, at fixed physical parameters. -/
 theorem octagonalPrecisionCorrection_succ (μ d h0 κ : ℝ) (k : ℕ) :
     octagonalPrecisionCorrection μ d h0 κ (k+1) =
       octagonalPrecisionCorrection μ d h0 κ k / (1+Real.sqrt 2)^2 := by
-  have hλ : (1 + Real.sqrt 2 : ℝ) ≠ 0 := by positivity
-  simp only [octagonalPrecisionCorrection, pow_succ, div_pow]
-  rw [mul_pow]
-  field_simp [hλ] <;> ring
+  have hsilver : (1 + Real.sqrt 2 : ℝ) ≠ 0 := by positivity
+  unfold octagonalPrecisionCorrection
+  rw [pow_succ]
+  rw [div_pow, div_pow, mul_pow]
+  ring
 
 /-- For every positive tolerance there is a sufficient deflation level.
 This controls the geometric width, not the cost or existence of a cover. -/
 theorem octagonalPrecisionCorrection_exists_lt
     (μ d h0 κ τ : ℝ) (hμ : 0 ≤ μ) (hd : 0 < d) (hκ : 0 ≤ κ) (hτ : 0 < τ) :
     ∃ k : ℕ, octagonalPrecisionCorrection μ d h0 κ k < τ := by
-  let λ : ℝ := 1+Real.sqrt 2
+  let silver : ℝ := 1+Real.sqrt 2
   let C : ℝ := (3*μ/d^4)*h0^2/(1+κ)
-  have hλ : 1 < λ := by
-    dsimp only [λ]
+  have hsilver : 1 < silver := by
+    dsimp only [silver]
     have hs : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.2 (by norm_num)
     linarith
-  have hλp : 0 < λ := by linarith
-  have hλ2 : 1 < λ^2 := by nlinarith
-  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (C/τ) hλ2
-  have hk' : C < (λ^2)^k * τ := (div_lt_iff₀ hτ).mp hk
-  have hpow : (λ^2)^k = (λ^k)^2 := by
+  have hsilverp : 0 < silver := by linarith
+  have hsilver2 : 1 < silver^2 := by nlinarith
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (C/τ) hsilver2
+  have hk' : C < (silver^2)^k * τ := (div_lt_iff₀ hτ).mp hk
+  have hpow : (silver^2)^k = (silver^k)^2 := by
     calc
-      _ = λ^(2*k) := (pow_mul λ 2 k).symm
-      _ = λ^(k*2) := by rw [Nat.mul_comm 2 k]
-      _ = _ := pow_mul λ k 2
-  rw [hpow, mul_comm ((λ^k)^2) τ] at hk'
-  have hsmall : C / (λ^k)^2 < τ := (div_lt_iff₀ (by positivity)).2 hk'
-  have heq : octagonalPrecisionCorrection μ d h0 κ k = C / (λ^k)^2 := by
-    change (3*μ/d^4)*(h0/λ^k)^2/(1+κ) = _
+      _ = silver^(2*k) := (pow_mul silver 2 k).symm
+      _ = silver^(k*2) := by rw [Nat.mul_comm 2 k]
+      _ = _ := pow_mul silver k 2
+  rw [hpow, mul_comm ((silver^k)^2) τ] at hk'
+  have hsmall : C / (silver^k)^2 < τ := (div_lt_iff₀ (by positivity)).2 hk'
+  have heq : octagonalPrecisionCorrection μ d h0 κ k = C / (silver^k)^2 := by
+    change (3*μ/d^4)*(h0/silver^k)^2/(1+κ) = _
     dsimp only [C]
     rw [div_pow]
     ring
