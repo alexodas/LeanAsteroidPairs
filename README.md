@@ -173,9 +173,11 @@ For comparison, if each individual displacement segment also maintains clearance
 
 #### 1.1.3. Certified multiscale enclosure of Newtonian differential-acceleration errors
 
-**From circular positional uncertainty to a geometric tessellation.** The physical starting point is a disk of possible common displacement vectors, not the shape of either asteroid. We seek the largest change in their differential gravitational acceleration over this uncertainty region.
+**From circular positional uncertainty to a geometric tessellation.** Distinguish the physical configuration from the space of possible displacements (Figure 1). In physical space, the two reference positions x₁ and x₂ define the pair separation q = x₂ − x₁. A common displacement δ translates the entire pair to x₁ + δ and x₂ + δ, preserving q. The original and translated pair segments are parallel and have equal length (or coincide when the displacement is along their line).
 
-**Our methodological choice is to tessellate the uncertainty region.** We divide a straight-sided representation of the region into geometric cells with no gaps or overlapping interiors, investigating patterns that admit self-similar refinement. Suitable triangles let us estimate the maximum error from vertex evaluations and a rigorous size- and shape-dependent correction. Squares and rhombi can also be split into suitable triangles. Repeating the geometry at smaller scales reduces the correction quadratically while the physical uncertainty remains fixed.
+In displacement space, the motivating circular region is the set of vectors δ of length at most ε in a chosen plane. Its center 0 means no displacement: the pair remains at its reference positions and E(0) = 0, where E is the differential-acceleration error defined below. This center does not represent the gravitational source or either asteroid. Each point δ represents one complete pair configuration (x₁ + δ, x₂ + δ). We seek the largest error over these configurations.
+
+**Our methodological choice is to tessellate displacement space, not the segment joining the asteroids.** We divide a straight-sided representation of the uncertainty region into geometric cells with no gaps or overlapping interiors, investigating self-similar patterns. Each cell represents a family of translated pair configurations. Suitable triangles let us estimate the maximum error from vertex evaluations and a rigorous size- and shape-dependent correction. Squares and rhombi can also be split into suitable triangles. Refinement reduces the correction quadratically while the physical uncertainty remains fixed.
 
 A finite straight-sided tessellation cannot reproduce an exact disk: a circumscribed polygon gives an upper enclosure, while an inscribed polygon requires a separate bound for the omitted boundary region. The theorem generalizes the method to supplied triangular covers, without requiring disjoint interiors, a particular substitution rule or aperiodicity. Figure 3 shows the finite octagonal-inspired example.
 
@@ -242,15 +244,16 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 | Symbol | Meaning |
 | --- | --- |
 | x, x₁, x₂ | Source-relative position; reference positions of bodies 1 and 2 |
-| δ, 0, ε | Common displacement, zero displacement, and radius of the motivating disk |
+| q | Fixed pair separation vector x₂ − x₁, unchanged by a common displacement |
+| δ, 0, ε | Common displacement, zero displacement (reference pair), and radius of the motivating disk |
 | G, Mₛ, μₛ | Gravitational constant, source mass, and gravitational parameter μₛ = GMₛ ≥ 0 (length³/time²) |
 | g(x) | Newtonian acceleration −μₛx/‖x‖₂³ at a nonzero x |
 | F(δ), F(0) | Differential acceleration after displacement and at the reference configuration |
 | E(δ) | Euclidean magnitude of the change in differential acceleration |
-| D | Fixed admitted convex region of displacements |
+| D | Fixed admitted convex region in displacement space; each point represents a translated pair |
 | d | Positive guaranteed minimum source clearance for both reference and all admitted displaced positions (length) |
 | Vₖ | Nonempty finite set of sampled vertices contained in D at level k |
-| x, e, f | Triangle apex and its two equal-length leg vectors; vertices x, x+e, x+f |
+| x, e, f | In displacement space: triangle apex and equal-length leg vectors; vertices x, x+e, x+f |
 | s, t, u | Nonnegative barycentric weights summing to one, with δ = sx + t(x+e) + u(x+f) |
 | h₀, hₖ | Initial and level-k equal-leg lengths, hₖ = h₀/λ^k (length) |
 | θ, θ_max | Triangle apex angle and its fixed upper bound: 0 ≤ θ ≤ θ_max ≤ π/2 (radians) |
@@ -281,21 +284,21 @@ The earlier sharp stability bound for the disk is approximately 4.07011 × 10⁻
 
 The canonical description above is identical to the immutable metadata snapshot; Lean and NanoDa and con-ron have verified the selected theorem. No external submission, registry acceptance, scientific priority, independent specialist review or computational superiority is claimed.
 
-![General source-relative configuration](docs/figures/multiscale-configuration.svg)
+![Physical configuration and displacement space](docs/figures/multiscale-configuration.svg)
 
-*Figure 1 — The source is fixed at the origin. Both reference positions are arbitrary; the same displacement translates both positions without changing their separation. The inset is an illustrative convex displacement region; no particular alignment, symmetry or orientation is required.*
+*Figure 1 — Left: the reference and translated pair in physical space. Right: the motivating disk of common displacement vectors in a plane. Its center is the zero displacement, not the source or a body. Each vector δ selects one complete translated pair; no particular alignment or symmetry of the bodies is required. The exact disk is a physical motivation, not the finite triangular domain assumed by the theorem.*
 
 ![Local triangular enclosure](docs/figures/multiscale-triangle.svg)
 
-*Figure 2 — The equal legs meet at angle θ. A point δ is a convex combination of the three vertices. Weighted displacement vectors cancel; the common circumcircle bounds the weighted squared distances. The drawing is not a restriction to a particular physical geometry.*
+*Figure 2 — Every point of this triangle in displacement space represents a possible common translation of both asteroids. Its vertices are sampled pair configurations. The equal legs meet at angle θ; barycentric weights cancel the linear variation, and the circumcircle bounds the weighted squared distances. The circumcircle is not the physical uncertainty disk.*
 
 ![Self-similar finite covers](docs/figures/multiscale-refinement.svg)
 
-*Figure 3 — Three levels of the tested rhomb-triangle substitution on a square (2, 10 and 58 prototiles); each rhombus is split along its short diagonal for the triangle estimate. This is a finite covering example, not a proof of infinite matching rules or aperiodicity.*
+*Figure 3 — The same square displacement domain D is refined at three levels (2, 10 and 58 prototiles), with each rhombus split along its short diagonal. The dashed circle illustrates a disk inscribed in the square, not an exactly tessellated disk. Each cell represents a family of translated pairs; the square upper bound also bounds the disk, but its sampled lower bound need not. No asteroid segment or orbit is tessellated, and no infinite matching rule or aperiodicity is proved.*
 
 ![Certified convergence of the worst-case error](docs/figures/multiscale-convergence.svg)
 
-*Figure 4 — Nested intersections are drawn schematically around the fixed supremum S. Raw intervals need not be nested or their individual endpoints monotone. Their widths are bounded by the raw widths, which shrink by λ⁻² at every step. Both endpoints converge to S.*
+*Figure 4 — S is the fixed but unknown supremum of the differential-acceleration error over the admitted displacement domain D. The narrowing intervals estimate this one quantity, not the asteroid positions or the radius of uncertainty. Nested intersections are drawn schematically; raw intervals need not be nested. Their widths shrink by λ⁻² at each step, forcing both endpoints to converge to S.*
 
 [↑ Back to table of contents](#table-of-contents)
 
