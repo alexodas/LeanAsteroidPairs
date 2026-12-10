@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **45 substantive Lean files** (the root import module and 44 `AsteroidPairs/` sources) and eight Palomar modules (two active, six historical) listed below make **53 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **46 substantive Lean files** (the root import module and 45 `AsteroidPairs/` sources) and eight Palomar modules (two active, six historical) listed below make **54 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -33,6 +33,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalMotionBridge.lean`](../AsteroidPairs/LocalMotionBridge.lean)
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
+- [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (verification pending)
 - [`AsteroidPairs/NewtonianGuardedWindow.lean`](../AsteroidPairs/NewtonianGuardedWindow.lean) — R059 substantive proof
 - [`AsteroidPairs/NewtonianPointSourceTide.lean`](../AsteroidPairs/NewtonianPointSourceTide.lean)
 - [`AsteroidPairs/NewtonianRegularity.lean`](../AsteroidPairs/NewtonianRegularity.lean)
