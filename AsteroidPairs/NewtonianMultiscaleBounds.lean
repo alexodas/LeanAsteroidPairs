@@ -427,4 +427,46 @@ theorem physicalCommonDisplacementResidual_octagonal_precision
   have hd0 : d ≠ 0 := ne_of_gt hd
   field_simp [hn, hd0] <;> ring
 
+/-- The universal R109 bound on the same continuous-domain supremum.
+It is an optional additional upper bound, under the original safe
+pair-segment hypotheses and a supplied displacement radius. -/
+theorem physicalCommonDisplacementResidual_sSup_le_R109
+    (μ d ε : ℝ) (a q : PhysicalVec3) (U : Set PhysicalVec3)
+    (hμ : 0 ≤ μ) (hd : 0 < d) (hU : U.Nonempty)
+    (hε : ∀ v ∈ U, ‖v‖ ≤ ε)
+    (href : ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖a+t • q‖)
+    (hshift : ∀ v ∈ U, ∀ t ∈ Set.Icc (0 : ℝ) 1, d ≤ ‖a+v+t • q‖) :
+    sSup ((fun v => ‖physicalCommonDisplacementResidual μ a q v‖) '' U) ≤
+      (6 * μ / d ^ 4) * ‖q‖ * ε := by
+  obtain ⟨p, hp⟩ := hU
+  refine csSup_le ⟨_, ⟨p, hp, rfl⟩⟩ ?_
+  rintro b ⟨v, hv, rfl⟩
+  have h := physicalNewtonianAcceleration_commonDisplacement_le μ d a q v
+    hμ hd href (hshift v hv)
+  have heq : a+v+q = a+q+v := by abel
+  rw [heq] at h
+  change _ ≤ (6 * μ / d ^ 4) * ‖q‖ * ε
+  exact h.trans (mul_le_mul_of_nonneg_left (hε v hv) (by positivity))
+
+/-- Certified numerical sample intervals and an independent upper bound
+may be intersected without losing soundness. The midpoint has a
+certified absolute error; the upper endpoint remains the safe bound. -/
+theorem certifiedPrecision_intersect_and_midpoint
+    (S L ℓ u E B : ℝ)
+    (hℓ : ℓ ≤ L) (hu : L ≤ u) (hSL : L ≤ S)
+    (hSE : S ≤ L+E) (hSB : S ≤ B) :
+    let U := min B (u+E)
+    ℓ ≤ S ∧ S ≤ U ∧ U-ℓ ≤ u-ℓ+E ∧
+      |S-(ℓ+U)/2| ≤ (U-ℓ)/2 := by
+  let U := min B (u+E)
+  have hlo : ℓ ≤ S := hℓ.trans hSL
+  have hhi : S ≤ U := le_min hSB (hSE.trans (add_le_add hu (le_refl E)))
+  have hwidth : U-ℓ ≤ u-ℓ+E := by
+    have h := min_le_right B (u+E)
+    change U ≤ u+E at h
+    linarith
+  refine ⟨hlo, hhi, hwidth, ?_⟩
+  rw [abs_le]
+  constructor <;> linarith
+
 end AsteroidPairs
