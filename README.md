@@ -230,6 +230,16 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 **Examples and limitations.** A dyadic square cover split into right isosceles triangles uses λ=2 and θ_max=π/2. Ammann–Beenker square and rhombus coverings use the silver ratio 1+√2 and the same maximum angle. Short-diagonal halves of Penrose rhombi motivate the golden ratio (1+√5)/2 and θ_max=2π/5. These are conditional choices of parameters: suitable covers of the same region must actually exist at every level. In particular, a finite union of straight triangles with all vertices in a positive-radius disk cannot equal the disk, and certification of the full circular domain needs an additional boundary argument. Finite-precision evaluations also need certified outward error bounds. No claim is made of computational superiority, mathematical priority, observational validation, or encounter exclusion. The substantive theorem has compiled in Lean/Mathlib; independent statement comparison and scientific assessment are separate steps.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction -->
 
+**Why sampling the vertices gives a certified bound (Figure 2).** The error at an unsampled point δ inside a triangle may exceed the largest error at its three vertices x, x+e and x+f. Barycentric cancellation does not rule out such an interior maximum. Instead, every point δ is a weighted average of the vertices, with weights chosen for that point. These weights cancel the linear terms in the vector acceleration-error expansion about δ. Only the quadratic remainder needs to be bounded.
+
+The two ingredients are the squared circumradius r² of the triangle and the Newtonian quadratic-remainder coefficient 6μₛ/d⁴. Their product bounds the possible excess over the sampled maximum:
+
+    r² = hₖ² / [2(1 + cos θ)],
+    (6μₛ/d⁴) r² = 3μₛhₖ² / [d⁴(1 + cos θ)],
+    E(δ) ≤ max{E(x), E(x+e), E(x+f)} + 3μₛhₖ² / [d⁴(1 + cos θ)].
+
+Thus the factor 2 in the first formula comes from triangle geometry, while d⁴ comes from the Newtonian field bound. The circumcircle is a local geometric tool, not the physical uncertainty disk. Applying this bound throughout the cover and replacing θ by the common upper bound θ_max gives the theorem's global correction.
+
 **The theorem at a glance.** Under the clearance, convexity and covering hypotheses stated above, the following table gives the complete enclosure and explains the symbols used in its formulas. All vector quantities are expressed in the same three-dimensional Cartesian frame.
 
 | Quantity | Formula | Meaning of the symbols |
@@ -266,6 +276,7 @@ For every positive tolerance τ there exists a finite k with Wₖ < τ. Thus bot
 | s, t, u | Nonnegative barycentric weights summing to one, with δ = sx + t(x+e) + u(x+f) |
 | h₀, hₖ | Initial and level-k equal-leg lengths, hₖ = h₀/λ^k (length) |
 | θ, θ_max | Triangle apex angle and its fixed upper bound: 0 ≤ θ ≤ θ_max ≤ π/2 (radians) |
+| c, r | Circumcenter and circumradius of a nondegenerate covering triangle in Figure 2; r² = hₖ²/[2(1 + cos θ)] (length²) |
 | λ, k | Dimensionless scale factor λ > 1 and nonnegative integer refinement level |
 | S, Lₖ, Uₖ | True worst-case error, sampled lower bound, and certified upper bound (acceleration) |
 | B | Universal upper bound from the preceding stability theorem, when applicable to the same domain (acceleration) |
@@ -304,7 +315,7 @@ The canonical description above is identical to the immutable metadata snapshot;
 
 ![Local triangular enclosure](docs/figures/multiscale-triangle.svg)
 
-*Figure 2 — Every point of this triangle in displacement space represents a possible common translation of both asteroids. Its vertices are sampled pair configurations. The equal legs meet at angle θ; barycentric weights cancel the linear variation, and the circumcircle bounds the weighted squared distances. The circumcircle is not the physical uncertainty disk.*
+*Figure 2 — The vertices are sampled pair configurations; the interior point δ is not necessarily sampled and its error may exceed all three sampled errors. Barycentric cancellation removes the linear terms, and the squared circumradius r² bounds the weighted squared distances. Multiplication by the Newtonian remainder coefficient 6μₛ/d⁴ gives the certified correction. The result bounds the possible excess at every point of the triangle, without assuming that the maximum occurs at a vertex. The circumcircle is not the physical uncertainty disk.*
 
 ![Self-similar finite covers](docs/figures/multiscale-refinement.svg)
 
