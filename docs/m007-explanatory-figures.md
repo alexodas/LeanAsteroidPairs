@@ -18,7 +18,7 @@ For r = 3 and ε = 1, k = 8, C = −10n/64 and ρ = 6/64 when μ = 1. The endpoi
 
 ![T1 — center penalty](figures/m007/theorem1-center-penalty.svg)
 
-**Figure 2.** The two antipodal contact accelerations enforce the quadratic center penalty. The displayed perpendicular displacement is illustrative; the inequality applies to every candidate center.
+**Figure 2.** The two antipodal contact accelerations enforce the quadratic center penalty. The orange ball passes through both contacts; it is not asserted to enclose the full acceleration image. The displayed perpendicular displacement is illustrative; the inequality applies to every candidate center.
 
 Write a₋ = C−ρn and a₊ = C+ρn. Averaging the squared distances from a₋ and a₊ to Z yields ρ²+‖C−Z‖². If both contacts belong to a candidate ball with radius s, the average is at most s². The result also applies to a singleton with ρ = 0.
 
