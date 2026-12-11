@@ -872,6 +872,9 @@ theorem physicalNewtonianAccelerationBall_ne_zero
   rw [zero_sub, norm_neg] at hy
   exact (not_le_of_gt her) hy
 
+-- The compact-product proof uses several finite-dimensional Euclidean
+-- instances; give this declaration a finite, local elaboration budget.
+set_option maxHeartbeats 2000000 in
 /-- The maximum differential error over the full product of two
 admissible closed positional balls is attained. The proof uses
 compactness in finite-dimensional physical Euclidean space and
@@ -893,14 +896,14 @@ theorem physicalIndependentDifferentialAccelerationError_exists_max
   have hne : K.Nonempty := by
     refine ⟨(x₁, x₂), ?_⟩
     change x₁ ∈ Metric.closedBall x₁ ε₁ ∧ x₂ ∈ Metric.closedBall x₂ ε₂
-    simpa [Metric.mem_closedBall] using And.intro he₁ he₂
+    simpa only [Metric.mem_closedBall, dist_self] using And.intro he₁ he₂
   have hf : ContinuousOn f K := by
     intro p hp
     change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
     have h₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
-      simpa [Metric.mem_closedBall, dist_eq_norm] using hp.1
+      simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.1
     have h₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
-      simpa [Metric.mem_closedBall, dist_eq_norm] using hp.2
+      simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.2
     have hn₁ := physicalNewtonianAccelerationBall_ne_zero x₁ p.1 ε₁ hr₁ h₁
     have hn₂ := physicalNewtonianAccelerationBall_ne_zero x₂ p.2 ε₂ hr₂ h₂
     have hg₁ : ContinuousAt (physicalNewtonianAcceleration μ) p.1 :=
@@ -919,14 +922,14 @@ theorem physicalIndependentDifferentialAccelerationError_exists_max
   obtain ⟨p, hp, hmax⟩ := hc.exists_isMaxOn hne hf
   change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
   have hp₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
-    simpa [Metric.mem_closedBall, dist_eq_norm] using hp.1
+    simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.1
   have hp₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
-    simpa [Metric.mem_closedBall, dist_eq_norm] using hp.2
+    simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.2
   refine ⟨p.1, p.2, hp₁, hp₂, ?_⟩
   intro z₁ z₂ hz₁ hz₂
   have hz : (z₁, z₂) ∈ K := by
     change z₁ ∈ Metric.closedBall x₁ ε₁ ∧ z₂ ∈ Metric.closedBall x₂ ε₂
-    simpa [Metric.mem_closedBall, dist_eq_norm] using And.intro hz₁ hz₂
+    simpa only [Metric.mem_closedBall, dist_eq_norm] using And.intro hz₁ hz₂
   exact hmax hz
 
 /-- Explicit geometry-dependent upper bound, named for use in maximum
