@@ -109,12 +109,39 @@ jobs:
               lean_required = comparator_required = True
               changes = ["unrecognized event: full verification"]
 
+          # Project-lead-authorized comparator-only diagnostic retry on the
+          # exact previously Lean-compiled M007 candidate. No mathematical
+          # inputs may differ from that successful compilation. Normal PRs
+          # and any later proof/package edit retain the full build policy.
+          comparator_only = False
+          if (event == "pull_request"
+                  and os.environ["PR_DRAFT"].lower() == "true"
+                  and os.environ["PR_HEAD_REF"] == "m007-newtonian-acceleration-enclosing-balls"
+                  and os.environ["PR_ACTION"] == "synchronize"):
+              verified = "2d6af0b477b86edbf5a19ed70196d8d14fc98b12"
+              current = os.environ["HEAD_SHA"]
+              ancestor_ok = subprocess.run(
+                  ["git", "merge-base", "--is-ancestor", verified, current]
+              ).returncode == 0
+              if ancestor_ok:
+                  retry_changes = set(subprocess.check_output(
+                      ["git", "diff", "--name-only", "--no-renames", verified, current],
+                      text=True).splitlines())
+                  comparator_only = retry_changes == {
+                      ".github/workflows/comparator.yml",
+                      "scripts/verify-comparator.sh",
+                      "docs/building-and-verification.md",
+                  }
+          if comparator_only:
+              lean_required = comparator_required = True
+          print("Comparator-only cached diagnostic retry:", comparator_only)
           print("Changed paths:", changes)
           print("Lean required:", lean_required)
           print("Independent Comparator required:", comparator_required)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               print(f"lean={str(lean_required).lower()}", file=out)
               print(f"comparator={str(comparator_required).lower()}", file=out)
+              print(f"comparator_only={str(comparator_only).lower()}", file=out)
           PY
 
       - name: Check documentation, metadata, source closure and proof holes
@@ -184,8 +211,15 @@ jobs:
           echo "Disk usage after Mathlib preparation"
           df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
 
+      - name: Require cached compiled candidate for comparator-only retry
+        if: steps.scope.outputs.comparator_only == 'true'
+        run: |
+          test -f .lake/build/lib/lean/AsteroidPairs/NewtonianEnclosingBall.olean
+          test -f .lake/build/lib/lean/Challenge.olean
+          test -f .lake/build/lib/lean/Solution.olean
+
       - name: Compile all substantive Lean proofs and Comparator modules
-        if: steps.scope.outputs.lean == 'true'
+        if: steps.scope.outputs.lean == 'true' && steps.scope.outputs.comparator_only != 'true'
         id: lean-build
         run: lake build AsteroidPairs Challenge Solution
 

@@ -37,7 +37,7 @@ else
 fi
 
 echo "Comparator failed (exit ${comparator_status}). Inspecting the exact" >&2
-echo "exported selected theorem and physical Newtonian field definitions on each side:" >&2
+echo "exported selected theorems and all candidate field/enclosure definitions on each side:" >&2
 debug_file=$(mktemp "${TMPDIR:-/tmp}/asteroid-const-debug.XXXXXX.lean")
 trap 'rm -f "$tmp" "$debug_file"' EXIT
 for module in Challenge Solution; do
@@ -53,10 +53,18 @@ for module in Challenge Solution; do
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
-  let targets : List Lean.Name := [
-    `AsteroidPairs.physicalNewtonianAcceleration
-  ] ++ (if (env.find? `AsteroidPairs.physicalDifferentialAcceleration).isSome then
-    [`AsteroidPairs.physicalDifferentialAcceleration] else [])
+  let candidates : List Lean.Name := [
+    `AsteroidPairs.physicalNewtonianAcceleration,
+    `AsteroidPairs.physicalDifferentialAcceleration,
+    `AsteroidPairs.newtonianAccelerationBallCenter,
+    `AsteroidPairs.newtonianAccelerationBallRadius,
+    `AsteroidPairs.newtonianAccelerationErrorBallShift,
+    `AsteroidPairs.physicalIndependentDifferentialAccelerationError,
+    `AsteroidPairs.newtonianDifferentialErrorUpper,
+    `AsteroidPairs.radialContactLower,
+    `AsteroidPairs.newtonianDifferentialErrorLower
+  ]
+  let targets := candidates.filter (fun n => (env.find? n).isSome)
   for target in targets do
     match env.find? target with
     | some (.defnInfo info) =>
@@ -69,9 +77,11 @@ run_cmd do
         | .unsafe => "unsafe"
         | .partial => "partial"
       logInfo m!"Comparator DEBUG {target}: {hintsText}, {safetyText}, universes={repr info.levelParams}"
-      if target == `AsteroidPairs.physicalDifferentialAcceleration then
-        logInfo m!"Comparator DEBUG {target} TYPE: {info.type}"
-        logInfo m!"Comparator DEBUG {target} BODY: {info.value}"
+      logInfo m!"Comparator DEBUG {target} TYPE: {info.type}"
+      logInfo m!"Comparator DEBUG {target} BODY: {info.value}"
+      logInfo m!"Comparator DEBUG {target} TYPE HASH: {hash info.type}"
+      logInfo m!"Comparator DEBUG {target} BODY HASH: {hash info.value}"
+      logInfo m!"Comparator DEBUG {target} ALL: {repr info.all}"
     | some _ => logInfo m!"R059 DEBUG {target}: not a definition"
     | none => throwError "R059 debug: declaration unavailable: {target}"
 LEAN
