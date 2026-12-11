@@ -16,7 +16,15 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
       - [1.1.1.1. Visual summary](#1111-visual-summary)
     - [1.1.2. Sharp common-displacement stability of Newtonian differential acceleration](#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration)
     - [1.1.3. Certified multiscale enclosure of Newtonian differential-acceleration errors](#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors)
+    - [1.1.4. Sharp minimum enclosing balls for Newtonian acceleration images and exact collinear differential-error maxima](#114-sharp-minimum-enclosing-balls-for-newtonian-acceleration-images-and-exact-collinear-differential-error-maxima)
+      - [1.1.4.1. Physical model and notation](#1141-physical-model-and-notation)
+      - [1.1.4.2. Theorem 1 — The exact minimum enclosing ball](#1142-theorem-1--the-exact-minimum-enclosing-ball)
+      - [1.1.4.3. Theorem 2 — Exactly which points touch the enclosing sphere?](#1143-theorem-2--exactly-which-points-touch-the-enclosing-sphere)
+      - [1.1.4.4. Theorem 3 — An attained differential maximum and exact collinear cases](#1144-theorem-3--an-attained-differential-maximum-and-exact-collinear-cases)
+      - [1.1.4.5. Theorem 4 — A four-contact enclosure and explicit precision](#1145-theorem-4--a-four-contact-enclosure-and-explicit-precision)
+      - [1.1.4.6. Scope, interpretation and formal evidence](#1146-scope-interpretation-and-formal-evidence)
   - [1.2. Scientific details and supporting lemmas](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas)
+    - [1.2.11. Exact Newtonian acceleration image geometry and independent differential errors](docs/main-result-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
 - [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
 - [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
@@ -27,6 +35,7 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
     - [4.3.2. Historical verification record](docs/building-and-verification.md#432-historical-verification-record)
     - [4.3.3. Sharp common-displacement stability of Newtonian differential acceleration](docs/building-and-verification.md#433-sharp-common-displacement-stability-of-newtonian-differential-acceleration)
     - [4.3.4. Certified multiscale enclosure of Newtonian differential-acceleration errors](docs/building-and-verification.md#434-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors)
+    - [4.3.5. Sharp enclosing balls and exact collinear differential-error maxima](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -37,13 +46,13 @@ The framework is intentionally general: the bodies can be **asteroid–asteroid*
 
 [↑ Back to table of contents](#table-of-contents)
 
-The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The first principal theorem is a conditional exclusion certificate for a future distance-only window. The second principal theorem provides sharp spatial differential-force estimates that may improve later certificates. The third principal theorem provides an arbitrarily accurate certified enclosure of the maximum spatial differential-acceleration error for supplied self-similar covers. None supplies validated inputs or excludes a real astronomical encounter; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
+The research aims to produce a verifiable **Exclusion Certificate Demonstrated** for specified retrospective or prospective encounter windows and a declared physical model, using initial orbital states and rigorous analytic and numerical bounds. The intended scope includes distance-only and close-and-slow encounters. The first principal theorem is a conditional exclusion certificate for a future distance-only window. The second principal theorem provides sharp spatial differential-force estimates that may improve later certificates. The third principal theorem provides an arbitrarily accurate certified enclosure of the maximum spatial differential-acceleration error for supplied self-similar covers. The fourth principal result determines the exact minimum enclosing ball of a Newtonian acceleration image, its contacts, exact collinear differential-error maxima and a four-contact enclosure for independent positional uncertainty. None supplies validated inputs or excludes a real astronomical encounter; the broader dynamical and observational objectives remain open. A failed sufficient-condition test means **Not Established**, never proof that an encounter occurs.
 
-The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**; the second is a sharp common-displacement stability theorem; the third is a certified multiscale enclosure and contraction theorem. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
+The first consolidated principal result is a formally verified **Newtonian close-approach exclusion theorem**; the second is a sharp common-displacement stability theorem; the third is a certified multiscale enclosure and contraction theorem; the fourth is a four-statement result on sharp Newtonian image geometry and independent differential errors. The [roadmap](docs/research-roadmap.md) presents the outstanding scientific objectives.
 
 ### 1.1. Main scientific results
 
-This section is cumulative: each formally established result promoted by the project lead has its own permanent numbered subsection. The selection of a theorem for independent Comparator checking or a Palomar candidate does not replace earlier principal results. Supporting mathematics remains in [§1.2](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas).
+This section is cumulative: each formally established result promoted by the project lead has its own permanent numbered subsection; the four complementary Newtonian geometry statements are presented together in §1.1.4 with individually identified formal references. The selection of a theorem for independent Comparator checking or a Palomar candidate does not replace earlier principal results. Supporting mathematics remains in [§1.2](docs/main-result-details.md#12-scientific-details-and-supporting-lemmas).
 
 #### 1.1.1. Newtonian close-approach exclusion on a guarded future window
 
@@ -320,6 +329,280 @@ The canonical description above is identical to the preserved editorial metadata
 [↑ Back to table of contents](#table-of-contents)
 
 
+#### 1.1.4. Sharp minimum enclosing balls for Newtonian acceleration images and exact collinear differential-error maxima
+
+[↑ Back to table of contents](#table-of-contents)
+
+**Four complementary theorems, one exact geometric construction.** The problem is to bound the acceleration error caused by finite uncertainty in the positions of two bodies, rather than by a common translation of both bodies as in §1.1.2 and §1.1.3. We first determine the smallest possible ball containing the acceleration image of a single positional ball. Its exact geometry then gives an explicit upper bound on the differential error. We characterize precisely when that bound is attained and obtain a lower bound from only four radial configurations. The proofs use the exact Newtonian field, not a linearization.
+
+All four statements were compiled in Lean/Mathlib and checked together by the independent NanoDa and con-ron kernels. The [full scientific derivations and supporting results](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) provide the details of the 39 declarations in this block; the [verification record](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) identifies the exact revision and limits of the checks.
+
+##### 1.1.4.1. Physical model and notation
+
+Let the source be at the origin O of three-dimensional Euclidean space and let μ = GMₛ be its gravitational parameter, with G the gravitational constant and Mₛ the source mass. For a nonzero source-relative position y, the acceleration is
+
+    g(y) = −μ y/‖y‖³.
+
+The norm is the usual Euclidean norm. The acceleration points toward O; its magnitude is μ/‖y‖² for μ ≥ 0. No particular orbit, inclination, time evolution or planar motion is assumed. The position and acceleration vectors have units of length and acceleration respectively.
+
+For a nominal position x, write r = ‖x‖ > 0 and n = x/r, so ‖n‖ = 1 and x = rn. A deterministic positional uncertainty of radius ε means that the actual position y belongs to the entire closed ball B(x,ε) = {y : ‖y−x‖ ≤ ε}. Require 0 ≤ ε < r. This strict clearance condition excludes the source from the uncertainty ball and gives r−ε ≤ ‖y‖ ≤ r+ε. Nothing is assumed about the probability of positions in this ball. The result covers all possible positions allowed by the stated deterministic model.
+
+Define k = r²−ε² > 0. The image of B(x,ε) under g is the set of all possible acceleration vectors, denoted Gₓ. An enclosing ball of Gₓ is a Euclidean ball in acceleration space, not in physical position space. A position-space ball has a radius measured in length; an acceleration-space ball has a radius measured in acceleration.
+
+##### 1.1.4.2. Theorem 1 — The exact minimum enclosing ball
+
+**Statement.** For μ ≥ 0 and the positional ball above, define an acceleration vector C and an acceleration magnitude ρ by
+
+    C = −μ(r²+ε²)n/k²,
+    ρ = 2μεr/k².
+
+Every acceleration in Gₓ satisfies ‖g(y)−C‖ ≤ ρ. Moreover, if any ball of center Z and radius s contains Gₓ, then
+
+    s² ≥ ρ²+‖C−Z‖²,
+    s ≥ ρ,
+    s = ρ  implies  Z = C.
+
+Thus B(C,ρ) has the smallest possible radius among all enclosing balls of Gₓ, with a unique center. The image has diameter exactly 2ρ: every two admissible positions have acceleration distance at most 2ρ, and two admissible positions attain it. The theorem does not assert that the acceleration image itself is a ball, or that it is convex.
+
+![Actual Newtonian image and its minimum enclosing ball](docs/figures/m007/theorem1-acceleration-image.svg)
+
+*Figure 1 — The teal meridional section of the image is generally not a disk. The dashed blue circle is a section of the enclosing sphere. The inward and outward radial positions give the two antipodal contact accelerations. Position and acceleration panels have separate scales.*
+
+
+**Why this is exact.** The radial endpoints y₋=(r−ε)n and y₊=(r+ε)n have accelerations −μn/(r−ε)² and −μn/(r+ε)². Their midpoint is exactly C and their half-distance is ρ. Therefore any enclosing ball must have radius at least ρ. This alone does not establish that the ball with center C actually contains every oblique displacement. That is the important inclusion step.
+
+Write R=‖y‖ and t=⟨x,y⟩, the real Euclidean inner product. Expanding ‖y−x‖² ≤ ε² gives 2t ≥ R²+k. Expanding the squared distance to C in acceleration space and using that inequality gives, for μ>0,
+
+    r k² R⁴ (‖g(y)−C‖²−ρ²)/μ²
+      ≤ (r−ε−R)(r+ε−R)(rR²+kR+rk) ≤ 0.
+
+The first factor is nonpositive, the second is nonnegative, and the third is positive. All factors used to multiply the squared-distance difference are positive. Hence the claimed containment holds. The zero-field case μ=0 is a singleton. This argument is algebraic and covers the entire positional ball, not merely its surface or finitely many samples.
+
+**Uniqueness and diameter.** The two contact accelerations are a₋=C−ρn and a₊=C+ρn. If they lie in another ball B(Z,s), the average of their squared distances to Z is at most s². The cross terms cancel exactly, leaving
+
+    (‖a₋−Z‖²+‖a₊−Z‖²)/2 = ρ²+‖C−Z‖².
+
+This is the stated center penalty, and forces Z=C when s=ρ. It is a necessary bound for a competing ball, not a sufficient test that the competing ball contains Gₓ. The triangle inequality around C gives the diameter upper bound; the two radial contacts attain it. If ε=0 or μ=0 then ρ=0, the image is a singleton, and the center is still unique.
+
+![Antipodal contact constraints and center penalty](docs/figures/m007/theorem1-center-penalty.svg)
+
+*Figure 2 — Any enclosing ball must contain both attained contacts. The orange ball illustrates the necessary contact constraint at an offset center; it is not asserted to contain the entire image. The general squared-center penalty holds for every Z.*
+
+
+**Scientific meaning.** This is an exact finite-uncertainty enclosure, with no Taylor remainder or numerical optimization. Its sharpness concerns the smallest enclosing Euclidean ball and the image diameter, not every directional support value.
+
+Formal statement: [`AsteroidPairs.physicalNewtonianAccelerationBall_sharp`](AsteroidPairs/NewtonianEnclosingBall.lean).
+
+##### 1.1.4.3. Theorem 2 — Exactly which points touch the enclosing sphere?
+
+**Statement.** Assume μ>0 and r>ε≥0. For every admissible position y,
+
+    ‖g(y)−C‖ = ρ
+      if and only if y = (r−ε)n or y = (r+ε)n.
+
+In particular, for positive ε there are exactly two contact positions, both radial. Their accelerations are C−ρn and C+ρn, respectively. If ε=0 there is one position, since the endpoints coincide. For μ=0 every position maps to zero, so the positive-mass contact characterization must not be used in that case.
+
+The strict inequality in the proof of Theorem 1 is the key. If r−ε<R<r+ε, the product of the first two factors in the polynomial expression is strictly negative. Consequently ‖g(y)−C‖<ρ. Equality is possible only at the two endpoint source distances. At either endpoint, write y=Rm for a unit vector m. The exact radial distance identity is
+
+    ‖Rm−rn‖² = (R−r)² + Rr‖m−n‖².
+
+Since (R−r)²=ε² and the total squared distance is at most ε², the last nonnegative term must vanish. With Rr>0, m=n. Conversely, direct evaluation of the radial accelerations shows that each endpoint gives equality. These arguments prove necessity and sufficiency, not just the existence of two contact points.
+
+![Strictly positive squared gap at intermediate source distances](docs/figures/m007/theorem2-contact-gap.svg)
+
+*Figure 3 — At each fixed R the plotted curve gives the smallest normalized squared gap to the enclosing sphere for the illustrative parameters. The exact algebraic inequality proves strict positivity in the interior, not the numerical sampling of the curve.*
+
+
+**Why the characterization matters.** The enclosing ball is a relaxation of the true image: most points on its boundary are unattainable. Knowing exactly which contacts are attainable makes it possible to decide when the upper bound obtained by comparing two enclosing balls can actually be sharp.
+
+Formal statement: [`AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff`](AsteroidPairs/NewtonianEnclosingBall.lean).
+
+##### 1.1.4.4. Theorem 3 — An attained differential maximum and exact collinear cases
+
+Consider two nominal positions xᵢ=rᵢnᵢ (i=1,2), with unit directions nᵢ, and actual positions yᵢ satisfying ‖yᵢ−xᵢ‖≤εᵢ<rᵢ. Use the same μ for the point source and the single-body quantities Cᵢ and ρᵢ for each body. The individual errors are
+
+    Aᵢ = g(yᵢ)−g(xᵢ).
+
+The error in the differential acceleration of body 2 relative to body 1 is A₂−A₁. In contrast to a common displacement, the two position changes yᵢ−xᵢ can have different magnitudes and directions. For the maximum below, independent uncertainty means that every combination of positions in the two balls is admitted. It does not mean a probabilistic independence assumption.
+
+Subtracting the nominal acceleration translates the enclosing ball. Its center becomes −bᵢnᵢ, where
+
+    bᵢ = μεᵢ²(3rᵢ²−εᵢ²)/(rᵢ²(rᵢ²−εᵢ²)²),
+    ‖Aᵢ+bᵢnᵢ‖ ≤ ρᵢ.
+
+The nonnegative scalar bᵢ is the inward shift of the error-ball center, not a position shift. For positive μ and εᵢ it is positive and less than ρᵢ. The radial contact errors are
+
+    Aᵢ⁻ = −(ρᵢ+bᵢ)nᵢ,
+    Aᵢ⁺ = (ρᵢ−bᵢ)nᵢ.
+
+The superscripts refer to inward and outward positions respectively. The individual errors are not assumed to be radial except at these contacts.
+
+**Universal upper bound.** For any admitted pair, including any pair in a correlated subset of the product, one has
+
+    ‖A₂−A₁‖ ≤ U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.
+
+Indeed, put vᵢ=Aᵢ+bᵢnᵢ. Then ‖vᵢ‖≤ρᵢ, and A₂−A₁=v₂−v₁+b₁n₁−b₂n₂. The triangle inequality gives U. This bound retains the difference of the two center vectors rather than replacing it by the sum of their magnitudes. It also permits μ=0 and zero individual uncertainty.
+
+**Attainment and exact equality classification.** Assume now μ>0 and 0<εᵢ<rᵢ for both bodies. Let S be the greatest value of ‖A₂−A₁‖ over the entire product of the two positional balls. Each ball is nonempty, compact and separated from the source. The error norm is continuous on the product, hence a maximizing pair exists. The theorem proves
+
+    S ≤ U,
+    S = U if and only if n₂=n₁ or n₂=−n₁,
+    S < U otherwise.
+
+The collinearity condition concerns the instantaneous source-relative directions, not the two orbital planes. In the two collinear cases the exact maximum is particularly simple:
+
+| Nominal geometry | Exact maximum |
+| --- | --- |
+| Same ray, n₂=n₁ | ρ₁+ρ₂+|b₁−b₂| |
+| Opposite rays, n₂=−n₁ | ρ₁+ρ₂+b₁+b₂ |
+
+![Actual acceleration-error images in same-ray, opposite-ray and noncollinear cases](docs/figures/m007/theorem3-collinear-classification.svg)
+
+*Figure 4 — Filled regions are actual meridional error-image sections. Dashed circles enclose them. The outer-ball extremizers (green segment) are attainable in the two collinear cases; in the noncollinear example the extremal endpoints of the outer balls are not radial contacts of the actual images.*
+
+
+**Why only collinearity permits equality.** If the bound U is attained, all inequalities in the chain
+
+    ‖(v₂−v₁)+(b₁n₁−b₂n₂)‖
+      ≤ ‖v₂−v₁‖+‖b₁n₁−b₂n₂‖
+      ≤ ‖v₂‖+‖v₁‖+‖b₁n₁−b₂n₂‖
+      ≤ U
+
+must be equalities. Thus each centered error vᵢ has magnitude ρᵢ. By Theorem 2 it must point along nᵢ or −nᵢ. Equality in the middle triangle inequality, with both radii positive, forces the two centered error vectors to point in opposite directions. That requires n₂=±n₁. Compact attainment is what converts impossibility of equality at any pair into the strict inequality S<U.
+
+Conversely, the required radial positions exist explicitly. For the same ray and b₁≤b₂, choose body 1 outward and body 2 inward; if b₂≤b₁, reverse the choices. For opposite rays, choose both inward. In each case the error difference has exactly the stated norm U. These configurations need not be allowed on a smaller correlated domain. Consequently the equality classification for S is a theorem for the full independent product, whereas the upper bound is universal within the respective individual balls.
+
+**Relation to the independent triangle bound.** For each body the largest possible individual error magnitude is Mᵢ=ρᵢ+bᵢ, since the translated ball bounds it and the inward contact attains it. Thus the usual sum bound M₁+M₂ is always at least U. The improvement is exactly b₁+b₂−‖b₁n₁−b₂n₂‖. This follows directly from the proved formulas; it is not a separate independently selected statement. With both shifts positive it is strictly positive except on opposite rays. This comparison does not imply a computational speedup in a real orbit problem.
+
+Formal statement: [`AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification`](AsteroidPairs/NewtonianEnclosingBall.lean). The closed scalar collinear formulas and pointwise bound are also proved in the supporting declarations.
+
+##### 1.1.4.5. Theorem 4 — A four-contact enclosure and explicit precision
+
+Retain the positive parameters and full independent product of Theorem 3. We do not generally know the exact S in a noncollinear configuration. However, the four pairs formed by choosing either radial endpoint for each body are admissible. Define
+
+    L = max(‖A₂⁻−A₁⁻‖, ‖A₂⁺−A₁⁻‖,
+            ‖A₂⁻−A₁⁺‖, ‖A₂⁺−A₁⁺‖).
+
+Then L≤S≤U. This needs just four differences of explicit radial errors and the closed upper expression. There is no assumption that the maximizing pair is radial at a general angle; L is a lower bound, not an asserted exact maximum.
+
+![Four radial endpoint combinations defining L](docs/figures/m007/theorem4-four-contact-pairs.svg)
+
+*Figure 5 — Each arrow is one possible A₂−A₁. The green panel gives the largest of the four norms in this illustrative configuration. All four pairs are admitted only when the relevant endpoint combinations belong to the joint domain.*
+
+
+**The relative-width certificate.** Let
+
+    Q = ρ₁+ρ₂+|b₁−b₂|,
+    c = ‖n₁+n₂‖/2,
+    t = ‖n₁−n₂‖/2,
+    d = 2 min(b₁,b₂)t.
+
+The two half-chords c and t are dimensionless and between zero and one. Q and d have acceleration units. The theorem establishes
+
+    Q > 0,   Qc ≤ L ≤ S ≤ U ≤ Q+d.
+
+If the directions are not opposite (n₁+n₂≠0), then c>0, L>0 and
+
+    (U−L)/L ≤ (1+d/Q)/c − 1.
+
+The left side is the relative width of a mathematically certified enclosure, normalized by its positive lower endpoint. It also bounds (S−L)/L and (U−S)/L. It is not a statistical confidence interval. If a desired relative width is τ>0 and the right side is at most τ, the enclosure has met that tolerance under the stated hypotheses.
+
+![Half-chords and ordered enclosure of the unknown maximum](docs/figures/m007/theorem4-chords-and-enclosure.svg)
+
+*Figure 6 — The vector sum and difference measure alignment without selecting an orbital plane. The interval is schematic: only its ordering is known, and no numerical location of S between L and U is assumed.*
+
+
+The lower chord estimate follows by considering the two mixed radial pairs. Their norms are those of sums of nonnegative multiples of n₁ and n₂. For nonnegative real a,b and unit n,m,
+
+    4‖an+bm‖²−(a+b)²‖n+m‖²
+      = (a−b)²‖n−m‖² ≥ 0.
+
+Hence ‖an+bm‖≥(a+b)‖n+m‖/2. Of the two mixed pairs, one has coefficient sum Q, because 0≤bᵢ<ρᵢ. Its norm is therefore at least Qc. For the upper chord estimate, split the center difference using the smaller shift. For example, if b₁≥b₂,
+
+    b₁n₁−b₂n₂ = (b₁−b₂)n₁ + b₂(n₁−n₂).
+
+The triangle inequality gives the desired bound by |b₁−b₂|+d; the other order of shifts is symmetric. Combining these estimates and dividing by positive Qc proves the relative-width certificate.
+
+At alignment, c=1 and d=0, so L=S=U=Q. For fixed positive radial parameters and directions approaching alignment, c tends to one and d to zero; hence the bound tends to zero. At opposite directions c=0, the displayed relative-width bound is not asserted, but the explicit inward pair gives L=S=U by Theorem 3. No monotonic dependence of the width on angle is claimed for arbitrary parameters.
+
+The exact dimensionless ratio
+
+    bᵢ/ρᵢ = εᵢ(3rᵢ²−εᵢ²)/(2rᵢ³)
+
+also shows that the shift is small compared with the radius when εᵢ/rᵢ is small. This is a finite-uncertainty identity, not an approximation; the formal inequality bᵢ<ρᵢ follows because (rᵢ−εᵢ)²(2rᵢ+εᵢ)>0.
+
+**Illustrative numerical example.** Choose consistent scaled units with μ=1, r₁=r₂=3, ε₁=1 and ε₂=0.65. Keep the two uncertainty radii fixed and vary the instantaneous angle between n₁ and n₂. The table evaluates L and U from the formulas (rounded); the relative-width ceiling is the analytic expression above evaluated numerically.
+
+| Angle | L | U | Relative width (U−L)/L | Analytic ceiling |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 0.1749390 | 0.1749390 | 0.0000% | 0.0000% |
+| 5° | 0.1748301 | 0.1750422 | 0.1213% | 0.9417% |
+| 20° | 0.1732043 | 0.1765321 | 1.9213% | 4.9612% |
+| 40° | 0.1681096 | 0.1807042 | 7.4919% | 13.4742% |
+| 90° | 0.1555166 | 0.1949775 | 25.3741% | 60.8088% |
+| 180° | 0.2088552 | 0.2088552 | 0.0000% | not stated |
+
+![Illustrative computed enclosure widths and analytic ceiling](docs/figures/m007/theorem4-relative-width.svg)
+
+*Figure 7 — The solid curve is the computed enclosure width divided by L; the dashed curve evaluates the analytic ceiling. Both vanish at alignment in this example. The plot is not a numerical maximization of S and does not establish monotonicity.*
+
+
+The example illustrates an inexpensive enclosure with controlled precision near alignment. The displayed decimal values are floating-point illustrations, not outward-rounded interval endpoints. For a physical certificate the input uncertainties must first be justified and the formulas evaluated with rigorous arithmetic. No claim is made about a particular observed asteroid pair.
+
+Formal statement: [`AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure`](AsteroidPairs/NewtonianEnclosingBall.lean). In Lean this statement takes an admissible maximizing pair as input; Theorem 3 supplies its existence, and the enclosure holds for every such pair.
+
+##### 1.1.4.6. Scope, interpretation and formal evidence
+
+The four results concern one instantaneous, exact point-source Newtonian field. They permit three-dimensional individual positional balls with different radii and nominal distances. They are complementary to the common-displacement and multiscale results, not replacements for them. The upper bound U remains valid for correlated subsets; the full-product maximum, equality classification and four-contact lower bound must not automatically be transferred to those subsets. In particular a common displacement may exclude the chosen mixed radial pairs. Neither a probability model, an actual orbit, a collision exclusion, a coupled solution over a time interval, nor scientific priority follows from these theorems.
+
+The selected statements are the sharp enclosing-ball theorem, contact characterization, attained maximum classification and quantitative four-contact enclosure. The Lean proof uses half-chords; interpreting them through half-angle sine and cosine is standard Euclidean geometry, but a separate explicit trigonometric bridge is not part of this verified selection. Degenerate two-body parameters are covered by the pointwise bound and the supporting collinear attainment theorem; the positive-parameter iff statement must not be extended to them without separate reasoning.
+
+The [complete mathematical detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) contains the algebra, topology, proof dependencies, boundary cases and exact formal references. The [figure companion](docs/m007-explanatory-figures.md) explains every diagram. The [verified candidate package](palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml) retains its original preparation-time scientific description and metadata; the [completed verification](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) establishes the successful comparison at the recorded revision. Independent human specialist review, scientific distinctiveness, comparative performance and Registry acceptance remain separate matters. No new submission is claimed.
+
+<details>
+<summary>Preserved joint candidate description (verbatim preparation-time metadata)</summary>
+
+The following abstract is preserved exactly to maintain agreement with the immutable v2 metadata. Its final sentence about comparison status refers to preparation time; all four declarations subsequently passed independent comparison as recorded above.
+
+<!-- MAIN_RESULT_GROUP:AsteroidPairs.physicalNewtonianAccelerationBall_sharp,AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff,AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification,AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure -->
+<!-- MAIN_RESULT_DESCRIPTION_BEGIN:AsteroidPairs.physicalNewtonianAccelerationBall_sharp -->
+**Scientific question and model.** Consider the instantaneous Newtonian acceleration g(y) = −μ y/‖y‖³ from a point source at the origin, with gravitational parameter μ = GMₛ, in real three-dimensional Euclidean space. For a nominal position x = rn, where ‖n‖ = 1 and r > ε ≥ 0, the entire positional uncertainty ball is ‖y−x‖ ≤ ε. The source is outside the ball. No restriction on orbital planes or displacement directions is imposed.
+
+**Theorem 1 — Sharp minimum enclosing ball and diameter.** For μ ≥ 0, put k = r²−ε² and define
+
+    C = −μ(r²+ε²)n/k²,
+    ρ = 2μεr/k².
+
+Every acceleration g(y) from the positional ball satisfies ‖g(y)−C‖ ≤ ρ. If another ball of center Z and radius s contains all these accelerations, then s² ≥ ρ²+‖C−Z‖², ρ ≤ s, and s = ρ implies Z = C. Thus the enclosing ball has minimum radius and unique center, including singleton cases. The diameter of the image is exactly 2ρ: every pair of accelerations has distance at most 2ρ and an admissible pair attains equality. The image itself is not asserted to be a ball or convex.
+
+**Theorem 2 — Exact contact characterization.** For μ > 0 and r > ε ≥ 0, an admissible y satisfies ‖g(y)−C‖ = ρ if and only if y = (r−ε)n or y = (r+ε)n. The two positions coincide when ε = 0. The elementary proof uses the radial source distance R = ‖y‖ and k above; the scaled squared-distance remainder is bounded by a positive factor times (r−ε−R)(r+ε−R)(rR²+kR+rk), strictly negative for intermediate R. The endpoint geometry then forces the nominal unit direction. The actual radial accelerations at the two endpoints are C−ρn and C+ρn, which also explain the sharp diameter and center penalty.
+
+**Theorem 3 — Attained differential-error maximum and exact collinear equality.** For i = 1,2 take nominal xᵢ = rᵢnᵢ with unit nᵢ, μ > 0 and 0 < εᵢ < rᵢ. The actual positions yᵢ range independently over their full closed positional balls; the error vectors are Aᵢ = g(yᵢ)−g(xᵢ). Use each individual ρᵢ as above and define
+
+    bᵢ = μεᵢ²(3rᵢ²−εᵢ²)/(rᵢ²(rᵢ²−εᵢ²)²),
+    U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.
+
+The theorem supplies an admissible pair attaining the maximum S of ‖A₂−A₁‖ over the entire product. It proves S ≤ U and S = U if and only if n₂ = n₁ or n₂ = −n₁, with S < U otherwise. In the two collinear cases substitution into U yields respectively ρ₁+ρ₂+|b₁−b₂| and ρ₁+ρ₂+b₁+b₂. The maximum exists by continuity on the compact product. Translation of each acceleration-image ball gives ‖Aᵢ+bᵢnᵢ‖ ≤ ρᵢ; equality in the resulting triangle inequalities requires both centered errors to be radial contacts and their directions to be opposite. Conversely appropriate radial endpoint choices attain U in the collinear cases. Collinearity refers to instantaneous nominal source-relative directions, not orbital planes.
+
+**Theorem 4 — Four-contact enclosure and explicit relative precision.** Retain the nondegenerate parameters of Theorem 3 and let S be the value at any admissible maximizing pair, whose existence is supplied by Theorem 3. Define L as the greatest of the four norms of differences of the radial errors −(ρᵢ+bᵢ)nᵢ and (ρᵢ−bᵢ)nᵢ. Define
+
+    Q = ρ₁+ρ₂+|b₁−b₂|,
+    c = ‖n₁+n₂‖/2,
+    d = min(b₁,b₂)‖n₁−n₂‖.
+
+The theorem proves L ≤ S ≤ U, Q > 0, L ≥ Qc and U ≤ Q+d. If n₁+n₂ ≠ 0, then L > 0 and
+
+    (U−L)/L ≤ (1+d/Q)/c − 1.
+
+The proof uses the mixed radial contacts and an exact weighted squared-distance identity for two unit directions, and decomposes the center difference using the smaller shift. The chord expression avoids trigonometric assumptions: as the directions approach alignment with fixed positive radial parameters, c approaches one and d approaches zero. All bounds L,S,U,Q,d are acceleration magnitudes; c and the relative width are dimensionless.
+
+**Scope and evidence.** The pointwise upper bound remains valid on correlated subsets of the product, but independent admissibility of the endpoint pairs is needed for the sharpness and four-contact lower bound. Degenerate parameters are not included in the two-body equality characterization. This is a finite-uncertainty geometric result for one Newtonian source, not a trajectory or encounter certificate, observational uncertainty model, or proof of mathematical priority. The component proofs have passed the pinned Lean build; the four-declaration package is prepared for independent comparison, which is not yet claimed successful. Scientific distinctiveness and external assessment remain open.
+<!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalNewtonianAccelerationBall_sharp -->
+
+</details>
+
+[↑ Back to table of contents](#table-of-contents)
+
 ## 7. References
 
 - [Lean proof source](AsteroidPairs/NewtonianGuardedWindow.lean) and [historical Comparator configuration](palomar/r059-newtonian-exclusion-description-v2/comparator.json)
@@ -331,3 +614,5 @@ The canonical description above is identical to the preserved editorial metadata
 - Pavel Novák, Martin Pitoňák, Michal Šprlák, Robert Tenzer, [Higher-order gravitational potential gradients for geoscientific applications](https://doi.org/10.1016/j.earscirev.2019.102937) — classical gravitational-gradient background, not a proof of the new selected bound.
 - [Multiscale enclosure proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [preserved candidate configuration](palomar/multiscale-differential-acceleration-enclosure-v3/comparator.json)
 - [Apache License 2.0](LICENSE)
+
+- [Exact Newtonian acceleration-image geometry and independent differential errors](AsteroidPairs/NewtonianEnclosingBall.lean) · [four-statement candidate metadata](palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml) · [full scientific detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors).

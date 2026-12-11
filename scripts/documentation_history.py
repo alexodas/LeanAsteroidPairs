@@ -99,7 +99,18 @@ def main_result_rows(document, issues, legacy_name=None):
             issues.append(f"Empty or duplicate main result: {name} / 1.1.{number}")
             continue
         numbers.add(number)
+        # A coherent multi-statement principal result has one permanent
+        # subsection and one exact joint scientific description. The member
+        # declaration list must be explicit, unique and anchored by its first.
+        groups = re.findall(r"(?m)^<!-- MAIN_RESULT_GROUP:([A-Za-z0-9_.,]+) -->[ \\t]*$", subsection)
+        members = groups[0].split(",") if len(groups) == 1 else [name]
+        if (len(groups) > 1 or (groups and (len(members) < 2 or members[0] != name
+                or len(set(members)) != len(members)
+                or any(not re.fullmatch(r"[A-Za-z0-9_.]+", member) for member in members)))):
+            issues.append("Invalid principal-result declaration group: " + name)
         rows[name] = {"number": number, "title": title, "description": description}
+        if groups:
+            rows[name]["members"] = members
     if not rows or len(list(re.finditer(begin, document))) != len(rows) or len(list(re.finditer(end, document))) != len(rows) or len(headings) != len(rows):
         issues.append("Each principal result needs its own numbered subsection and exactly one matching description pair")
     return rows
@@ -114,23 +125,38 @@ def main_result_issues(previous, current, selected, description, scientific_name
             issues.append(f"Previous principal result removed: {name}")
         elif new.get("number") != old.get("number"):
             issues.append(f"Previous principal result number changed: {name}")
+        elif new.get("members", [name]) != old.get("members", [name]):
+            issues.append(f"Previous principal result declaration group changed: {name}")
         elif new.get("description") != old.get("description"):
             # A selected candidate may receive an editorial revision, but its
             # exact former account must be preserved in a pre-existing archive.
             if name not in selected or (name, old["description"]) not in archived_descriptions:
                 issues.append(f"Previous principal result description changed without preserved candidate: {name}")
-    for name in current:
-        if name not in scientific_names:
-            issues.append(f"Principal result missing from scientific theorem references: {name}")
+    members_seen = set()
+    for name, row in current.items():
+        members = row.get("members", [name])
+        for member in members:
+            if member in members_seen:
+                issues.append("Duplicate principal result declaration: " + member)
+            members_seen.add(member)
+            if member not in scientific_names:
+                issues.append(f"Principal result missing from scientific theorem references: {member}")
     # Independent comparison may precede scientific promotion. Only an explicitly
     # validated Chapter 2 candidate can stand in for the selected description;
     # all established principal results still obey the same preservation checks.
     if len(selected) != 1:
-        if (len(selected) < 2 or list(selected) != list(reviewed_multi_selection)
-                or len(set(selected)) != len(selected)
-                or any(name in current or (intermediate_descriptions or {}).get(name) != description.strip()
-                       for name in selected)):
-            issues.append("Comparator must select one theorem or an exact reviewed intermediate group with matching description")
+        if len(selected) < 2 or list(selected) != list(reviewed_multi_selection) or len(set(selected)) != len(selected):
+            issues.append("Comparator multi-selection must be the exact reviewed group")
+        elif selected[0] in current:
+            row = current[selected[0]]
+            if (row.get("members") != list(selected)
+                    or row["description"] != description.strip()
+                    or any(name in current for name in selected[1:])
+                    or any(name not in scientific_names for name in selected)):
+                issues.append("Selected principal declaration group and formalization description or source mapping differ")
+        elif (any(name in members_seen or (intermediate_descriptions or {}).get(name) != description.strip()
+                  for name in selected)):
+            issues.append("Comparator must select an exact reviewed intermediate group with matching description")
     elif selected[0] in current:
         if current[selected[0]]["description"] != description.strip():
             issues.append("Selected principal result and formalization.yaml project.description differ")

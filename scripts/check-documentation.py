@@ -89,7 +89,7 @@ if selected_names == [intermediate_name] and intermediate_name not in modules:
     else:
         intermediate_descriptions[intermediate_name] = wip_page.split(begin, 1)[1].split(end, 1)[0].strip()
         modules[intermediate_name] = intermediate_module
-if m007:
+if m007 and not all(name in modules for name in selected_names):
     begin = "<!-- M007_CANDIDATE_DESCRIPTION_BEGIN -->"
     end = "<!-- M007_CANDIDATE_DESCRIPTION_END -->"
     source_path = root / "AsteroidPairs/NewtonianEnclosingBall.lean"
