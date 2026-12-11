@@ -343,7 +343,7 @@ Let the source be at the origin O of three-dimensional Euclidean space and let �
 
     g(y) = −μ y/‖y‖³.
 
-The norm is the usual Euclidean norm. The acceleration points toward O; its magnitude is μ/‖y‖² for μ ≥ 0. No particular orbit, inclination, time evolution or planar motion is assumed. The position and acceleration vectors have units of length and acceleration respectively.
+The norm is the usual Euclidean norm. For μ > 0 the acceleration points toward O; its magnitude is μ/‖y‖² for μ ≥ 0. For μ = 0 the acceleration is zero. No particular orbit, inclination, time evolution or planar motion is assumed. The position and acceleration vectors have units of length and acceleration respectively.
 
 For a nominal position x, write r = ‖x‖ > 0 and n = x/r, so ‖n‖ = 1 and x = rn. A deterministic positional uncertainty of radius ε means that the actual position y belongs to the entire closed ball B(x,ε) = {y : ‖y−x‖ ≤ ε}. Require 0 ≤ ε < r. This strict clearance condition excludes the source from the uncertainty ball and gives r−ε ≤ ‖y‖ ≤ r+ε. Nothing is assumed about the probability of positions in this ball. The result covers all possible positions allowed by the stated deterministic model.
 
@@ -419,7 +419,7 @@ Formal statement: [`AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff`
 
 ##### 1.1.4.4. Theorem 3 — An attained differential maximum and exact collinear cases
 
-Consider two nominal positions xᵢ=rᵢnᵢ (i=1,2), with unit directions nᵢ, and actual positions yᵢ satisfying ‖yᵢ−xᵢ‖≤εᵢ<rᵢ. Use the same μ for the point source and the single-body quantities Cᵢ and ρᵢ for each body. The individual errors are
+Consider two nominal positions xᵢ=rᵢnᵢ (i=1,2), with unit directions nᵢ, and actual positions yᵢ satisfying ‖yᵢ−xᵢ‖≤εᵢ<rᵢ. Use the same μ ≥ 0 for the point source and the single-body quantities Cᵢ and ρᵢ for each body. The individual errors are
 
     Aᵢ = g(yᵢ)−g(xᵢ).
 
@@ -557,7 +557,7 @@ The four results concern one instantaneous, exact point-source Newtonian field. 
 
 The selected statements are the sharp enclosing-ball theorem, contact characterization, attained maximum classification and quantitative four-contact enclosure. The Lean proof uses half-chords; interpreting them through half-angle sine and cosine is standard Euclidean geometry, but a separate explicit trigonometric bridge is not part of this verified selection. Degenerate two-body parameters are covered by the pointwise bound and the supporting collinear attainment theorem; the positive-parameter iff statement must not be extended to them without separate reasoning.
 
-The [complete mathematical detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) contains the algebra, topology, proof dependencies, boundary cases and exact formal references. The [figure companion](docs/m007-explanatory-figures.md) explains every diagram. The [verified candidate package](palomar/newtonian-enclosing-balls-and-differential-maxima-v3/formalization.yaml) contains the current joint scientific description; the [completed verification](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) establishes the successful comparison at the recorded revision. Independent human specialist review, scientific distinctiveness, comparative performance and Registry acceptance remain separate matters. No new submission is claimed.
+The [complete mathematical detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) contains the algebra, topology, proof dependencies, boundary cases and exact formal references. The [figure companion](docs/m007-explanatory-figures.md) explains every diagram. The [editorial candidate package](palomar/newtonian-enclosing-balls-and-differential-maxima-v3/formalization.yaml) contains the current joint scientific description and preserves the verified mathematical inputs; the [completed verification](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) establishes the successful comparison at the recorded revision. Independent human specialist review, scientific distinctiveness, comparative performance and Registry acceptance remain separate matters. No new submission is claimed.
 
 <details>
 <summary>Joint scientific description (verbatim active Palomar metadata)</summary>

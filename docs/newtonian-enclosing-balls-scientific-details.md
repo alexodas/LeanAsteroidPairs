@@ -6,7 +6,7 @@ This chapter provides the full plain-English mathematical account of the M007 fi
 
 ### A. Physical Euclidean setting and the exact nonlinear image
 
-The real physical space is PhysicalVec3 = EuclideanSpace ℝ (Fin 3). The Euclidean norm of a vector u is the square root of the sum of the squares of its three coordinates; ⟨u,v⟩ is the real Euclidean inner product. Write B(x,ε) for the closed ball of radius ε about x. For μ=GMₛ, the exact source-relative point-source acceleration at y≠0 is g(y)=−μy/‖y‖³. The Lean definition is totalized at zero, but all positional-ball results used physically have a strict clearance condition. We neither integrate an orbit nor impose a common displacement or coplanar trajectory.
+The real physical space is PhysicalVec3 = EuclideanSpace ℝ (Fin 3). The Euclidean norm of a vector u is the square root of the sum of the squares of its three coordinates; ⟨u,v⟩ is the real Euclidean inner product. Write B(x,ε) for the closed ball of radius ε about x. For μ=GMₛ, where G is the gravitational constant and Mₛ is the source mass, the exact source-relative point-source acceleration at y≠0 is g(y)=−μy/‖y‖³. The Lean definition is totalized at zero, but all positional-ball results used physically have a strict clearance condition. We neither integrate an orbit nor impose a common displacement or coplanar trajectory.
 
 Let x≠0, r=‖x‖, n=x/r, 0≤ε<r, k=r²−ε². Then r>0, k>0 and ‖n‖=1. For y∈B(x,ε) put R=‖y‖ and t=⟨y,x⟩. The triangle inequality and reverse-triangle inequality imply 0<r−ε≤R≤r+ε. Expanding the positional inequality yields
 
@@ -105,7 +105,7 @@ A useful direct consequence is the exact individual worst-case norm M=ρ+b: the 
 
 ### C. Differential error, compact maximum and exact equality cases
 
-Let xᵢ=rᵢnᵢ with unit nᵢ, and define Kᵢ=B(xᵢ,εᵢ) where 0≤εᵢ<rᵢ. The actual yᵢ range over Kᵢ. Use one common source parameter μ. Define
+Let xᵢ=rᵢnᵢ with unit nᵢ, and define Kᵢ=B(xᵢ,εᵢ) where 0≤εᵢ<rᵢ. The actual yᵢ range over Kᵢ. Use one common nonnegative source parameter μ, except where the continuity statement explicitly allows arbitrary real μ. Define
 
     D(y₁,y₂) = [g(y₂)−g(x₂)]−[g(y₁)−g(x₁)],
     Aᵢ = g(yᵢ)−g(xᵢ),

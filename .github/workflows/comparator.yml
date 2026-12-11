@@ -77,8 +77,8 @@ jobs:
                       or path.startswith(".github/workflows/")
                   )
 
-              # Explicit project-lead development policy for the named draft
-              # research branches only. Retain all static and Lean checks.
+              # Explicit project-lead development policy for this draft
+              # research branch only. Retain all static and Lean checks.
               # A new candidate or changed verification inputs outside
               # the mathematical library must still be compared.
               candidate_inputs_changed = any(
@@ -94,10 +94,7 @@ jobs:
               )
               development_only = (
                   os.environ["PR_DRAFT"].lower() == "true"
-                  and os.environ["PR_HEAD_REF"] in {
-                      "roadmap-direct-theorem-bridge",
-                      "m007-newtonian-acceleration-enclosing-balls",
-                  }
+                  and os.environ["PR_HEAD_REF"] == "roadmap-direct-theorem-bridge"
                   and os.environ["PR_ACTION"] != "ready_for_review"
                   and not candidate_inputs_changed
               )
@@ -109,46 +106,12 @@ jobs:
               lean_required = comparator_required = True
               changes = ["unrecognized event: full verification"]
 
-          # Authorized focused retry of the M007 numeral-elaboration correction.
-          # Only this exact draft delta may use the narrower Lake target.
-          # Lake must rebuild every changed dependency of Challenge and Solution.
-          focused = False
-          if (event == "pull_request"
-                  and os.environ["PR_DRAFT"].lower() == "true"
-                  and os.environ["PR_HEAD_REF"] == "m007-newtonian-acceleration-enclosing-balls"
-                  and os.environ["PR_ACTION"] == "synchronize"):
-              diagnostic = "dbb1190df32f738ba9d4cf87c10fa07917f12041"
-              current = os.environ["HEAD_SHA"]
-              if subprocess.run(["git", "merge-base", "--is-ancestor", diagnostic, current]).returncode == 0:
-                  delta = set(subprocess.check_output(
-                      ["git", "diff", "--name-only", "--no-renames", diagnostic, current],
-                      text=True).splitlines())
-                  focused = delta == {
-                      "AsteroidPairs/NewtonianEnclosingBall.lean",
-                      "palomar/newtonian-enclosing-balls-and-differential-maxima-v2/Challenge.lean",
-                      "palomar/newtonian-enclosing-balls-and-differential-maxima-v2/Solution.lean",
-                      "palomar/newtonian-enclosing-balls-and-differential-maxima-v2/comparator.json",
-                      "palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml",
-                      "lakefile.toml",
-                      "scripts/package_history.py",
-                      "docs/building-and-verification.md",
-                      ".github/workflows/comparator.yml",
-                  }
-                  if focused:
-                      source_path = "AsteroidPairs/NewtonianEnclosingBall.lean"
-                      before = subprocess.check_output(["git", "show", f"{diagnostic}:{source_path}"], text=True)
-                      after = subprocess.check_output(["git", "show", f"{current}:{source_path}"], text=True)
-                      focused = after == before.replace("  2 * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", "  (Nat.cast (2 : ℕ) : ℝ) * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", 1).replace("  μ * ε ^ 2 * (3 * r ^ 2 - ε ^ 2) /", "  μ * ε ^ 2 * ((Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2) /", 1).replace("  have hcoef : 0 < 3 * r ^ 2 - ε ^ 2 := by\n    nlinarith [sq_nonneg r]\n  unfold newtonianAccelerationErrorBallShift\n  refine ⟨?_, ?_⟩\n  · positivity\n  · intro hm he\n    positivity", "  have hcoef : 0 < (Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2 := by\n    change 0 < 3 * r ^ 2 - ε ^ 2\n    nlinarith [sq_nonneg r]\n  have hden : 0 < r ^ 2 * (r ^ 2 - ε ^ 2) ^ 2 :=\n    mul_pos (pow_pos hr _) (pow_pos hk _)\n  unfold newtonianAccelerationErrorBallShift\n  refine ⟨?_, ?_⟩\n  · exact div_nonneg (mul_nonneg (mul_nonneg hμ (sq_nonneg ε)) hcoef.le) hden.le\n  · intro hm he\n    exact div_pos (mul_pos (mul_pos hm (pow_pos he _)) hcoef) hden", 1)
-          if focused:
-              lean_required = comparator_required = True
-          print("Focused M007 candidate build:", focused)
           print("Changed paths:", changes)
           print("Lean required:", lean_required)
           print("Independent Comparator required:", comparator_required)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               print(f"lean={str(lean_required).lower()}", file=out)
               print(f"comparator={str(comparator_required).lower()}", file=out)
-              print(f"focused={str(focused).lower()}", file=out)
           PY
 
       - name: Check documentation, metadata, source closure and proof holes
@@ -206,7 +169,6 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('AsteroidPairs.lean', 'AsteroidPairs/**/*.lean', 'palomar/**/*.lean') }}
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-asteroid-lake-v1-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
-            ${{ steps.scope.outputs.focused == 'true' && 'Linux-X64-asteroid-lake-v1-018e11a40ba06f3aad445792b27690db20ec2d1f2a8e7d7866f7357221e016af-34aff1c6af3dd672719a7dca46c7153232382436d5d92990cfb51c2761db4ed7' || 'no-focused-cache-fallback' }}
 
       - name: Ensure compiled Mathlib artifacts
         if: steps.scope.outputs.lean == 'true'
@@ -222,12 +184,7 @@ jobs:
       - name: Compile all substantive Lean proofs and Comparator modules
         if: steps.scope.outputs.lean == 'true'
         id: lean-build
-        run: |
-          if test "${{ steps.scope.outputs.focused }}" = true; then
-            lake build Challenge Solution
-          else
-            lake build AsteroidPairs Challenge Solution
-          fi
+        run: lake build AsteroidPairs Challenge Solution
 
       - name: Cache successful Lean build for future runs
         if: steps.scope.outputs.lean == 'true' && steps.lake-cache.outputs.cache-hit != 'true' && steps.lean-build.outcome == 'success'
