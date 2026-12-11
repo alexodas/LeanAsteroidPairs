@@ -872,9 +872,75 @@ theorem physicalNewtonianAccelerationBall_ne_zero
   rw [zero_sub, norm_neg] at hy
   exact (not_le_of_gt her) hy
 
--- The compact-product proof uses several finite-dimensional Euclidean
--- instances; give this declaration a finite, local elaboration budget.
-set_option maxHeartbeats 2000000 in
+/-- Compactness of the physical positional ball, with the finite-dimensional
+proper-space instance chosen explicitly rather than inferred through a product. -/
+theorem physicalNewtonianAccelerationBall_isCompact
+    (x : PhysicalVec3) (ε : ℝ) :
+    IsCompact (Metric.closedBall x ε) := by
+  letI : ProperSpace PhysicalVec3 := FiniteDimensional.proper ℝ PhysicalVec3
+  exact isCompact_closedBall x ε
+
+/-- Continuity of the actual field on each admissible closed ball.
+The proof is independent of the product-space construction. -/
+theorem physicalNewtonianAccelerationBall_continuousOn
+    (μ ε : ℝ) (x : PhysicalVec3) (her : ε < ‖x‖) :
+    ContinuousOn (physicalNewtonianAcceleration μ) (Metric.closedBall x ε) := by
+  intro y hy
+  have hb : ‖y - x‖ ≤ ε := by
+    simpa only [Metric.mem_closedBall, dist_eq_norm] using hy
+  have hy0 : y ≠ 0 :=
+    physicalNewtonianAccelerationBall_ne_zero x y ε her hb
+  exact (physicalNewtonianAcceleration_contDiffAt μ y hy0).continuousAt.continuousWithinAt
+
+/-- Abstract continuity lemma: separate continuous field restrictions
+produce a continuous norm of the differential residual on their product.
+This proof does not unfold the physical Euclidean representation. -/
+theorem continuousOn_differentialResidual_norm
+    {E V : Type*} [TopologicalSpace E] [NormedAddCommGroup V]
+    (g : E → V) (s t : Set E) (a b : V)
+    (hs : ContinuousOn g s) (ht : ContinuousOn g t) :
+    ContinuousOn (fun p : E × E => ‖(g p.2 - b) - (g p.1 - a)‖)
+      (s ×ˢ t) := by
+  have hfst : Set.MapsTo (Prod.fst : E × E → E) (s ×ˢ t) s :=
+    fun p hp => hp.1
+  have hsnd : Set.MapsTo (Prod.snd : E × E → E) (s ×ˢ t) t :=
+    fun p hp => hp.2
+  have h₁ : ContinuousOn (fun p : E × E => g p.1) (s ×ˢ t) :=
+    hs.comp' continuous_fst.continuousOn hfst
+  have h₂ : ContinuousOn (fun p : E × E => g p.2) (s ×ˢ t) :=
+    ht.comp' continuous_snd.continuousOn hsnd
+  exact ((h₂.sub continuousOn_const).sub (h₁.sub continuousOn_const)).norm
+
+/-- Extreme-value principle for the norm of a differential residual.
+The two compact sets and the two continuity hypotheses are explicit;
+no finite-dimensional norm representation is used in this proof. -/
+theorem compact_differentialResidual_norm_exists_max
+    {E V : Type*} [TopologicalSpace E] [NormedAddCommGroup V]
+    (g : E → V) (s t : Set E) (a b : V)
+    (hs : IsCompact s) (ht : IsCompact t)
+    (hns : s.Nonempty) (hnt : t.Nonempty)
+    (hcs : ContinuousOn g s) (hct : ContinuousOn g t) :
+    ∃ y₁ ∈ s, ∃ y₂ ∈ t, ∀ z₁ ∈ s, ∀ z₂ ∈ t,
+      ‖(g z₂ - b) - (g z₁ - a)‖ ≤ ‖(g y₂ - b) - (g y₁ - a)‖ := by
+  obtain ⟨u, hu⟩ := hns
+  obtain ⟨v, hv⟩ := hnt
+  have hne : (s ×ˢ t).Nonempty := ⟨(u, v), ⟨hu, hv⟩⟩
+  have hc : IsCompact (s ×ˢ t) := hs.prod ht
+  have hf := continuousOn_differentialResidual_norm g s t a b hcs hct
+  obtain ⟨p, hp, hmax⟩ := hc.exists_isMaxOn hne hf
+  refine ⟨p.1, hp.1, p.2, hp.2, ?_⟩
+  intro z₁ hz₁ z₂ hz₂
+  exact hmax (show (z₁, z₂) ∈ s ×ˢ t from ⟨hz₁, hz₂⟩)
+
+/-- Membership in a positional ball in the physical norm, isolated to
+avoid repeatedly reducing the metric representation in the final proof. -/
+theorem physicalNewtonianAccelerationBall_mem_iff
+    (x y : PhysicalVec3) (ε : ℝ) :
+    y ∈ Metric.closedBall x ε ↔ ‖y - x‖ ≤ ε := by
+  rw [Metric.mem_closedBall, dist_eq_norm]
+
+-- A finite local elaboration allowance for the specialization only.
+set_option maxHeartbeats 1000000 in
 /-- The maximum differential error over the full product of two
 admissible closed positional balls is attained. The proof uses
 compactness in finite-dimensional physical Euclidean space and
@@ -887,50 +953,28 @@ theorem physicalIndependentDifferentialAccelerationError_exists_max
       ∀ z₁ z₂ : PhysicalVec3, ‖z₁ - x₁‖ ≤ ε₁ → ‖z₂ - x₂‖ ≤ ε₂ →
         ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ z₁ z₂‖ ≤
         ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ y₁ y₂‖ := by
-  let K : Set (PhysicalVec3 × PhysicalVec3) :=
-    (Metric.closedBall x₁ ε₁) ×ˢ (Metric.closedBall x₂ ε₂)
-  let f : PhysicalVec3 × PhysicalVec3 → ℝ := fun p =>
-    ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ p.1 p.2‖
-  have hc : IsCompact K :=
-    (isCompact_closedBall x₁ ε₁).prod (isCompact_closedBall x₂ ε₂)
-  have hne : K.Nonempty := by
-    refine ⟨(x₁, x₂), ?_⟩
-    change x₁ ∈ Metric.closedBall x₁ ε₁ ∧ x₂ ∈ Metric.closedBall x₂ ε₂
-    simpa only [Metric.mem_closedBall, dist_self] using And.intro he₁ he₂
-  have hf : ContinuousOn f K := by
-    intro p hp
-    change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
-    have h₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
-      simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.1
-    have h₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
-      simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.2
-    have hn₁ := physicalNewtonianAccelerationBall_ne_zero x₁ p.1 ε₁ hr₁ h₁
-    have hn₂ := physicalNewtonianAccelerationBall_ne_zero x₂ p.2 ε₂ hr₂ h₂
-    have hg₁ : ContinuousAt (physicalNewtonianAcceleration μ) p.1 :=
-      (physicalNewtonianAcceleration_contDiffAt μ p.1 hn₁).continuousAt
-    have hg₂ : ContinuousAt (physicalNewtonianAcceleration μ) p.2 :=
-      (physicalNewtonianAcceleration_contDiffAt μ p.2 hn₂).continuousAt
-    have hh₁ : ContinuousAt
-        (fun z : PhysicalVec3 × PhysicalVec3 => physicalNewtonianAcceleration μ z.1) p :=
-      hg₁.comp continuous_fst.continuousAt
-    have hh₂ : ContinuousAt
-        (fun z : PhysicalVec3 × PhysicalVec3 => physicalNewtonianAcceleration μ z.2) p :=
-      hg₂.comp continuous_snd.continuousAt
-    apply ContinuousAt.continuousWithinAt
-    dsimp only [f, physicalIndependentDifferentialAccelerationError]
-    exact ((hh₂.sub continuousAt_const).sub (hh₁.sub continuousAt_const)).norm
-  obtain ⟨p, hp, hmax⟩ := hc.exists_isMaxOn hne hf
-  change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
-  have hp₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
-    simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.1
-  have hp₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
-    simpa only [Metric.mem_closedBall, dist_eq_norm] using hp.2
-  refine ⟨p.1, p.2, hp₁, hp₂, ?_⟩
+  let s : Set PhysicalVec3 := Metric.closedBall x₁ ε₁
+  let t : Set PhysicalVec3 := Metric.closedBall x₂ ε₂
+  have hns : s.Nonempty := by
+    exact ⟨x₁, Metric.mem_closedBall_self he₁⟩
+  have hnt : t.Nonempty := by
+    exact ⟨x₂, Metric.mem_closedBall_self he₂⟩
+  have hcs : ContinuousOn (physicalNewtonianAcceleration μ) s :=
+    physicalNewtonianAccelerationBall_continuousOn μ ε₁ x₁ hr₁
+  have hct : ContinuousOn (physicalNewtonianAcceleration μ) t :=
+    physicalNewtonianAccelerationBall_continuousOn μ ε₂ x₂ hr₂
+  obtain ⟨y₁, hy₁, y₂, hy₂, hmax⟩ :=
+    compact_differentialResidual_norm_exists_max
+      (physicalNewtonianAcceleration μ) s t
+      (physicalNewtonianAcceleration μ x₁) (physicalNewtonianAcceleration μ x₂)
+      (physicalNewtonianAccelerationBall_isCompact x₁ ε₁)
+      (physicalNewtonianAccelerationBall_isCompact x₂ ε₂) hns hnt hcs hct
+  refine ⟨y₁, y₂, (physicalNewtonianAccelerationBall_mem_iff x₁ y₁ ε₁).mp hy₁,
+    (physicalNewtonianAccelerationBall_mem_iff x₂ y₂ ε₂).mp hy₂, ?_⟩
   intro z₁ z₂ hz₁ hz₂
-  have hz : (z₁, z₂) ∈ K := by
-    change z₁ ∈ Metric.closedBall x₁ ε₁ ∧ z₂ ∈ Metric.closedBall x₂ ε₂
-    simpa only [Metric.mem_closedBall, dist_eq_norm] using And.intro hz₁ hz₂
-  exact hmax hz
+  unfold physicalIndependentDifferentialAccelerationError
+  exact hmax z₁ ((physicalNewtonianAccelerationBall_mem_iff x₁ z₁ ε₁).mpr hz₁)
+    z₂ ((physicalNewtonianAccelerationBall_mem_iff x₂ z₂ ε₂).mpr hz₂)
 
 /-- Explicit geometry-dependent upper bound, named for use in maximum
 and enclosure statements. -/
