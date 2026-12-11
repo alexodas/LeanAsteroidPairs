@@ -57,6 +57,33 @@ Here products are ordinary matrix-vector products and the strict inequalities ho
 - [ ] Compare the proposed differential certificate with cheaper kinetic, angular-momentum, energy and eccentricity-based tests. Develop only those additional estimates justified by the quantitative need. Keep fixed-ball acceleration and Lipschitz certificates available as an alternative route; prove the applicable norm and domain bridge before importing any external sharp constant.
 - [ ] Investigate longer intervals through suitable reference dynamics, certified local concatenation or adaptive subdivisions. Treat excessively conservative error growth and inconclusive bounds as limitations, not evidence of an encounter.
 
+**Open mathematical objective — Sharp Newtonian finite-difference bounds of arbitrary derivative order under common and relative positional uncertainty.**
+
+Investigate a sharp four-point stability inequality for the Newtonian field and its derivatives, with no restriction to a fixed plane, no requirement that the two displacements have equal magnitudes or directions, and no source-clearance hypothesis along intervening segments. This is a proposed research result, not an acquired theorem, a designated research target or an established originality claim.
+
+**Candidate statement.** Fix a gravitational source at the origin with gravitational parameter μ = GMₛ ≥ 0, where G is the gravitational constant and Mₛ is the source mass. Let g(x) = −μx/‖x‖³ for nonzero x in three-dimensional Euclidean space. Let m be any nonnegative integer, and write Dᵐg for the m-th Fréchet derivative, with D⁰g = g. Use the induced multilinear operator norm for m ≥ 1 and the Euclidean vector norm for m = 0.
+
+Let A and B be the nominal Cartesian positions of the pair, and let C = A + δ₁ and D = B + δ₂ be the perturbed positions, where δ₁ and δ₂ are arbitrary three-dimensional displacement vectors. Assume d₀ > 0 and ‖A‖, ‖B‖, ‖C‖, ‖D‖ ≥ d₀. Define the nominal and perturbed separation lengths p = ‖B − A‖ and p′ = ‖D − C‖, the mean displacement magnitude ε̄ = (‖δ₁‖ + ‖δ₂‖)/2, and the relative-displacement magnitude η = ‖δ₂ − δ₁‖. Define the four-point residual tensor
+
+    Rₘ = Dᵐg(D) − Dᵐg(C) − Dᵐg(B) + Dᵐg(A).
+
+Prove or disprove the proposed inequality, simultaneously for every m ≥ 0:
+
+    ‖Rₘ‖ ≤ (m + 3)! μ min(p, p′) ε̄ / d₀^(m + 4)
+           + (m + 2)! μ η / d₀^(m + 3).
+
+The first term exploits the cancellation associated with nearby pair configurations; the second controls a change in relative position that need not vanish for arbitrarily small nominal separation. For m = 0 the residual is the error in differential gravitational acceleration. When δ₁ = δ₂, η = 0 and p′ = p, recovering the sharp common-displacement coefficient 6 at order zero, but with a proposed weaker endpoint-only clearance assumption than the established theorem. At order two the candidate two-point derivative bound below would give a separation-dependent interpolation correction. Each term in the four-point inequality has units of acceleration divided by length to the power m.
+
+**Criteria for mathematical success.**
+
+- [ ] Establish the exact statement, or identify counterexamples and revise its hypotheses transparently. Show that the two factorial coefficients are individually optimal among universal bounds of the displayed form, using suitable radial limiting configurations with μ > 0 and d₀ > 0. Individual optimality does not imply equality of the combined bound for arbitrary fixed configurations.
+- [ ] Investigate an endpoint-only two-point inequality for the derivatives: for ‖x‖, ‖y‖ ≥ d₀, prove or disprove ‖Dᵐg(y) − Dᵐg(x)‖ ≤ (m + 2)! μ ‖y − x‖ / d₀^(m + 3). Seek refinements retaining both radii, and finite-separation equality cases.
+- [ ] Investigate inversion x ↦ x/‖x‖², algebraic identities for inverse differences, the Legendre representation of directional potential derivatives and symmetric multilinear norms as a unified proof route. Justify regularity and derivative estimates in the inverted domain, including segments passing through its origin. These are proposed proof methods, not assumptions that their required bounds already hold.
+- [ ] Derive consequences for correlated Newtonian Taylor remainders and multiscale enclosures, retaining a separation factor whenever justified. Distinguish the sharpness of a derivative estimate from the sharpness of the resulting enclosure of a maximum. Investigate three-dimensional uncertainty and unequal displacements without assuming that arbitrary correlated domains are products of independent regions.
+- [ ] Compare the exact proposed inequalities and proof techniques against specialist literature on Newtonian and Coulomb kernel derivatives, finite differences, inversion and sharp norm inequalities under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness). Assess which consequences are mathematically distinctive and which are standard applications; no originality, numerical validation or computational advantage is assumed.
+
+Coordinate this investigation with M006 where tighter residual estimates support certified coverings. Retain the established [common-displacement theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) and [multiscale theorem](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) unchanged. The project lead retains control of research designation under [§6.6](maintenance-rules.md#66-research-workflow).
+
 **Core open component — Direct bridge between the two principal theorems.**
 
 Investigate a conditional close-encounter exclusion certificate that explicitly incorporates the [sharp common-displacement stability theorem](../README.md#112-sharp-common-displacement-stability-of-newtonian-differential-acceleration) into the [guarded-window exclusion theorem](../README.md#111-newtonian-close-approach-exclusion-on-a-guarded-future-window).
