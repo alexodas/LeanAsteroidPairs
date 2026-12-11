@@ -48,7 +48,7 @@ The [previous designated research scope](https://github.com/alexodas/LeanAsteroi
 
 ### 2.2. Intermediate results
 
-The first two intermediate theorems have compiled successfully with the pinned Lean and Mathlib versions. The remaining conclusions in §2.1 are research objectives, not acquired theorems.
+The scalar certificate, acceleration-image inclusion, strict interior inequality and radial endpoint geometry have compiled successfully with the pinned Lean and Mathlib versions. The remaining conclusions in §2.1 are research objectives, not acquired theorems.
 
 #### 2.2.1. Scalar certificate and inclusion of the entire acceleration image
 
@@ -75,5 +75,30 @@ The scalar certificate A.1 makes the right side nonpositive. The positive scalin
 Formal reference: `AsteroidPairs.physicalNewtonianAcceleration_enclosingBall_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean). The center and radius are defined by `newtonianAccelerationBallCenter` and `newtonianAccelerationBallRadius` in the same namespace.
 
 **Verification and limitations.** Both statements compiled successfully; see [§4.3.2](building-and-verification.md#432-historical-verification-record). They have not been individually selected for independent comparison. Inclusion alone does not establish optimality or characterize contact points; these remain the next steps. No astronomical uncertainty or trajectory has been certified.
+
+#### 2.2.2. Strict inequality and radial contact geometry
+
+**A.3 — Strict scalar and field inequalities.** Retain r, R, ε, k, μ, x, y, C and ρ from §2.2.1. In addition to the non-strict inequalities, if r−ε < R < r+ε, the product (r−ε−R)(r+ε−R)(rR²+kR+rk) is strictly negative. For μ > 0, the positive factor μ² in the scaled squared-distance identity therefore gives ‖g(y)−C‖ < ρ. No contact with the acceleration sphere can occur at an intermediate perturbed source distance. The original non-strict statements are retained as projections of the strengthened statements.
+
+Formal references: `AsteroidPairs.newtonianAccelerationBall_polynomial_bounds` and `AsteroidPairs.physicalNewtonianAcceleration_enclosingBall_bounds` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**A.4 — Radial geometry at either endpoint.** Let n and m be unit physical Euclidean vectors in the nominal and perturbed directions, respectively, and write x = rn, y = Rm with r,R > 0. Assume ε ≥ 0, ‖y−x‖ ≤ ε and R = r−ε or R = r+ε. The acquired radial-angular identity (R082) gives
+
+    ‖Rm−rn‖² = (R−r)² + Rr‖m−n‖².
+
+At either radial endpoint the first term is ε². The other term is nonnegative, and its coefficient Rr is positive. Thus the chord norm must vanish and m = n. In particular, reaching an extreme source radius forces a radial displacement, although the positional domain itself is three-dimensional.
+
+Formal reference: `AsteroidPairs.physicalNewtonianAccelerationBall_radial_of_endpoint` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**A.5 — Exact antipodal accelerations at the radial endpoints.** For a unit n, r > ε ≥ 0 and any real μ, let x = rn and define C and ρ as in A.2. The two positions y₋ = (r−ε)n and y₊ = (r+ε)n have distance ε from x. Reusing the actual radial Newtonian field identity (R106) and simplifying the scalar rational expressions gives
+
+    g(y₋) = C−ρn,
+    g(y₊) = C+ρn.
+
+For μ ≥ 0, the radius ρ is nonnegative, and these two acceleration vectors are antipodal in the enclosing ball; they coincide in the singleton cases μ = 0 or ε = 0. The Lean declaration proves the two positional norm equalities and both vector identities simultaneously.
+
+Formal reference: `AsteroidPairs.physicalNewtonianAccelerationBall_radial_contacts` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**Verification and limitations.** All four new declarations in A.3–A.5 compiled successfully in the pinned full Lean build. The independent Comparator was skipped under the explicitly authorized M007 draft policy. See [§4.3.2](building-and-verification.md#432-historical-verification-record). The combined contact characterization, exact diameter and minimality/uniqueness are the next proof obligations, not yet recorded as verified conclusions.
 
 All results from the preceding cycle remain consolidated: the [third principal result](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) and [supporting mathematics](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the acquired scientific statements, experiments and limitations. The [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) preserves the exact earlier narrative, including every intermediate stage. Verification evidence is in [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification).

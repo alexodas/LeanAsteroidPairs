@@ -247,4 +247,201 @@ theorem physicalNewtonianAccelerationBall_radial_contacts
     congr 1
     field_simp [ne_of_gt hr, ne_of_gt hminus, ne_of_gt hplus, hk] <;> ring
 
+/-- Nonnegative radius for every admissible positional ball. -/
+theorem newtonianAccelerationBallRadius_nonneg
+    (μ ε : ℝ) (x : PhysicalVec3) (hμ : 0 ≤ μ) (hε : 0 ≤ ε) :
+    0 ≤ newtonianAccelerationBallRadius μ ε x := by
+  unfold newtonianAccelerationBallRadius
+  positivity
+
+/-- For positive source mass, precisely the two radial endpoints of the
+positional ball give contact with the enclosing acceleration sphere.
+When ε = 0 the two endpoints coincide. -/
+theorem physicalNewtonianAccelerationBall_contact_iff
+    (μ r ε : ℝ) (n y : PhysicalVec3)
+    (hμ : 0 < μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1)
+    (hy : ‖y - r • n‖ ≤ ε) :
+    ‖physicalNewtonianAcceleration μ y -
+      newtonianAccelerationBallCenter μ ε (r • n)‖ =
+      newtonianAccelerationBallRadius μ ε (r • n) ↔
+      y = (r - ε) • n ∨ y = (r + ε) • n := by
+  have hr : 0 < r := hε.trans_lt her
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  let C := newtonianAccelerationBallCenter μ ε (r • n)
+  let ρ := newtonianAccelerationBallRadius μ ε (r • n)
+  have hρ : 0 ≤ ρ :=
+    newtonianAccelerationBallRadius_nonneg μ ε _ hμ.le hε
+  change ‖physicalNewtonianAcceleration μ y - C‖ = ρ ↔ _
+  constructor
+  · intro heq
+    have hab := abs_le.mp (abs_norm_sub_norm_le y (r • n))
+    rw [hx] at hab
+    have hlo : r - ε ≤ ‖y‖ := by linarith [hab.1]
+    have hhi : ‖y‖ ≤ r + ε := by linarith [hab.2]
+    have hR : 0 < ‖y‖ := (sub_pos.mpr her).trans_le hlo
+    have hy0 : y ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hR)
+    have hsafe : ε < ‖r • n‖ := by rw [hx]; exact her
+    have hb := (physicalNewtonianAcceleration_enclosingBall_bounds
+      μ ε (r • n) y hμ.le hε hsafe hy).2
+    rw [hx] at hb
+    have hend : ‖y‖ = r - ε ∨ ‖y‖ = r + ε := by
+      rcases eq_or_lt_of_le hlo with h | h
+      · exact Or.inl h.symm
+      rcases eq_or_lt_of_le hhi with h' | h'
+      · exact Or.inr h'
+      · exfalso
+        have hstrict : ‖physicalNewtonianAcceleration μ y - C‖ < ρ :=
+          hb hμ h h'
+        exact (ne_of_lt hstrict) heq
+    let m : PhysicalVec3 := ‖y‖⁻¹ • y
+    have hm : ‖m‖ = 1 := physicalUnitDirection_norm y hy0
+    have hym : ‖y‖ • m = y := by
+      dsimp only [m]
+      rw [smul_smul, mul_inv_cancel₀ (ne_of_gt hR), one_smul]
+    have hm_eq : m = n :=
+      physicalNewtonianAccelerationBall_radial_of_endpoint r ε ‖y‖ n m
+        hr hR hε hn hm (by rw [hym]; exact hy) hend
+    rcases hend with h | h
+    · left
+      calc
+        y = ‖y‖ • m := hym.symm
+        _ = (r - ε) • n := by rw [hm_eq, h]
+    · right
+      calc
+        y = ‖y‖ • m := hym.symm
+        _ = (r + ε) • n := by rw [hm_eq, h]
+  · intro h
+    have hc := physicalNewtonianAccelerationBall_radial_contacts μ r ε n hε her hn
+    have hc₁ : physicalNewtonianAcceleration μ ((r - ε) • n) = C - ρ • n :=
+      hc.2.2.1
+    have hc₂ : physicalNewtonianAcceleration μ ((r + ε) • n) = C + ρ • n :=
+      hc.2.2.2
+    rcases h with h | h
+    · rw [h, hc₁, show C - ρ • n - C = -(ρ • n) by abel,
+        norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg hρ, hn, mul_one]
+    · rw [h, hc₂, show C + ρ • n - C = ρ • n by abel,
+        norm_smul, Real.norm_eq_abs, abs_of_nonneg hρ, hn, mul_one]
+
+/-- Quantitative penalty for changing the center of a ball that must
+contain two antipodal points. This elementary geometric lemma does
+not assume any Newtonian field. -/
+theorem physicalAntipodalBall_center_penalty
+    (C Z n : PhysicalVec3) (ρ s : ℝ)
+    (hn : ‖n‖ = 1) (hρ : 0 ≤ ρ)
+    (hminus : ‖C - ρ • n - Z‖ ≤ s)
+    (hplus : ‖C + ρ • n - Z‖ ≤ s) :
+    ρ ^ 2 + ‖C - Z‖ ^ 2 ≤ s ^ 2 := by
+  have hs : 0 ≤ s := (norm_nonneg _).trans hminus
+  have h₁ : ‖C - ρ • n - Z‖ ^ 2 ≤ s ^ 2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hminus)
+      (add_nonneg hs (norm_nonneg (C - ρ • n - Z)))]
+  have h₂ : ‖C + ρ • n - Z‖ ^ 2 ≤ s ^ 2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hplus)
+      (add_nonneg hs (norm_nonneg (C + ρ • n - Z)))]
+  rw [show C - ρ • n - Z = (C - Z) - ρ • n by abel] at h₁
+  rw [show C + ρ • n - Z = (C - Z) + ρ • n by abel] at h₂
+  have hv : ‖ρ • n‖ = ρ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hρ, hn, mul_one]
+  rw [norm_sub_sq_real, hv] at h₁
+  rw [norm_add_sq_real, hv] at h₂
+  linarith only [h₁, h₂]
+
+/-- Any ball enclosing the entire Newtonian image has radius at least
+the explicit radius. In addition the squared radius must pay the
+squared displacement of its center from the unique optimal center.
+This includes the singleton cases μ = 0 and ε = 0. -/
+theorem physicalNewtonianAccelerationBall_minimal
+    (μ r ε s : ℝ) (n Z : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1)
+    (hcover : ∀ y : PhysicalVec3, ‖y - r • n‖ ≤ ε →
+      ‖physicalNewtonianAcceleration μ y - Z‖ ≤ s) :
+    let C := newtonianAccelerationBallCenter μ ε (r • n)
+    let ρ := newtonianAccelerationBallRadius μ ε (r • n)
+    ρ ^ 2 + ‖C - Z‖ ^ 2 ≤ s ^ 2 ∧
+    ρ ≤ s ∧ (s = ρ → Z = C) := by
+  dsimp only
+  let C := newtonianAccelerationBallCenter μ ε (r • n)
+  let ρ := newtonianAccelerationBallRadius μ ε (r • n)
+  change ρ ^ 2 + ‖C - Z‖ ^ 2 ≤ s ^ 2 ∧ ρ ≤ s ∧ (s = ρ → Z = C)
+  have hρ : 0 ≤ ρ :=
+    newtonianAccelerationBallRadius_nonneg μ ε _ hμ hε
+  have hc := physicalNewtonianAccelerationBall_radial_contacts μ r ε n hε her hn
+  have hp₁ : ‖(r - ε) • n - r • n‖ = ε := hc.1
+  have hp₂ : ‖(r + ε) • n - r • n‖ = ε := hc.2.1
+  have hc₁ : physicalNewtonianAcceleration μ ((r - ε) • n) = C - ρ • n :=
+    hc.2.2.1
+  have hc₂ : physicalNewtonianAcceleration μ ((r + ε) • n) = C + ρ • n :=
+    hc.2.2.2
+  have h₁ := hcover ((r - ε) • n) hp₁.le
+  have h₂ := hcover ((r + ε) • n) hp₂.le
+  rw [hc₁] at h₁
+  rw [hc₂] at h₂
+  have hs : 0 ≤ s := (norm_nonneg _).trans h₁
+  have hsq := physicalAntipodalBall_center_penalty C Z n ρ s hn hρ h₁ h₂
+  refine ⟨hsq, ?_, ?_⟩
+  · by_contra! h
+    have hp := mul_pos (sub_pos.mpr h) (show 0 < ρ + s by linarith)
+    nlinarith only [hp, hsq, sq_nonneg ‖C - Z‖]
+  · intro h
+    rw [h] at hsq
+    have hz : ‖C - Z‖ = 0 := by
+      by_contra hne
+      have hpos : 0 < ‖C - Z‖ :=
+        lt_of_le_of_ne (norm_nonneg _) (Ne.symm hne)
+      nlinarith only [hsq, mul_pos hpos hpos]
+    exact (sub_eq_zero.mp (norm_eq_zero.mp hz)).symm
+
+/-- Exact diameter in the form of a universal pairwise upper bound
+and two admissible positions attaining that upper bound. -/
+theorem physicalNewtonianAccelerationBall_diameter
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    let x := r • n
+    let ρ := newtonianAccelerationBallRadius μ ε x
+    (∀ y z : PhysicalVec3, ‖y - x‖ ≤ ε → ‖z - x‖ ≤ ε →
+      ‖physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ z‖ ≤ 2 * ρ) ∧
+    (∃ y z : PhysicalVec3, ‖y - x‖ ≤ ε ∧ ‖z - x‖ ≤ ε ∧
+      ‖physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ z‖ = 2 * ρ) := by
+  dsimp only
+  let x : PhysicalVec3 := r • n
+  let C := newtonianAccelerationBallCenter μ ε x
+  let ρ := newtonianAccelerationBallRadius μ ε x
+  have hr : 0 < r := hε.trans_lt her
+  have hx : ‖x‖ = r := by
+    dsimp only [x]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  have hsafe : ε < ‖x‖ := by rw [hx]; exact her
+  have hρ : 0 ≤ ρ :=
+    newtonianAccelerationBallRadius_nonneg μ ε x hμ hε
+  refine ⟨?_, ?_⟩
+  · intro y z hy hz
+    have hy' : ‖physicalNewtonianAcceleration μ y - C‖ ≤ ρ :=
+      physicalNewtonianAcceleration_enclosingBall_le μ ε x y hμ hε hsafe hy
+    have hz' : ‖physicalNewtonianAcceleration μ z - C‖ ≤ ρ :=
+      physicalNewtonianAcceleration_enclosingBall_le μ ε x z hμ hε hsafe hz
+    calc
+      ‖physicalNewtonianAcceleration μ y - physicalNewtonianAcceleration μ z‖ =
+          ‖(physicalNewtonianAcceleration μ y - C) -
+            (physicalNewtonianAcceleration μ z - C)‖ := by
+              congr 1 <;> abel
+      _ ≤ ‖physicalNewtonianAcceleration μ y - C‖ +
+          ‖physicalNewtonianAcceleration μ z - C‖ := norm_sub_le _ _
+      _ ≤ 2 * ρ := by linarith
+  · have hc := physicalNewtonianAccelerationBall_radial_contacts μ r ε n hε her hn
+    have hp₁ : ‖(r - ε) • n - x‖ = ε := hc.1
+    have hp₂ : ‖(r + ε) • n - x‖ = ε := hc.2.1
+    have hc₁ : physicalNewtonianAcceleration μ ((r - ε) • n) = C - ρ • n :=
+      hc.2.2.1
+    have hc₂ : physicalNewtonianAcceleration μ ((r + ε) • n) = C + ρ • n :=
+      hc.2.2.2
+    refine ⟨(r + ε) • n, (r - ε) • n, hp₂.le, hp₁.le, ?_⟩
+    rw [hc₂, hc₁, show C + ρ • n - (C - ρ • n) = (2 * ρ) • n by
+      rw [mul_smul, two_smul]
+      abel]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity : 0 ≤ 2 * ρ),
+      hn, mul_one]
+
 end AsteroidPairs

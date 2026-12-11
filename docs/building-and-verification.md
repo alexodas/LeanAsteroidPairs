@@ -32,7 +32,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalExistence.lean`](../AsteroidPairs/LocalExistence.lean)
 - [`AsteroidPairs/LocalMotionBridge.lean`](../AsteroidPairs/LocalMotionBridge.lean)
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
-- [`AsteroidPairs/NewtonianEnclosingBall.lean`](../AsteroidPairs/NewtonianEnclosingBall.lean) — M007 enclosing-ball geometry — first inclusion theorems Lean-compiled; contact geometry under development
+- [`AsteroidPairs/NewtonianEnclosingBall.lean`](../AsteroidPairs/NewtonianEnclosingBall.lean) — M007 enclosing-ball geometry — inclusion, strict inequality and radial contacts Lean-compiled; optimality under development
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
 - [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket, angle-parametric enclosure and general contraction (Lean-compiled)
@@ -115,6 +115,8 @@ The active candidate is kept in [`palomar/multiscale-differential-acceleration-e
 The conditional theorem assumes a full-interval differentiable Newtonian relative solution, time-uniform *Euclidean* external force and spatial Lipschitz bounds, and geometric clearance. Two strict sufficient inequalities yield a guarded first-exit window and an angular-momentum exclusion of every separation at or below the selected radius. Mutual central Newtonian gravity contributes no torque. No specific observed asteroid pair, fully certified ephemeris or speed advantage follows automatically. The candidate is **formally proved and independently compared, but not accepted or registered by Palomar**, and no independent human scientific review is claimed.
 
 #### 4.3.2. Historical verification record
+
+**M007 strict inequality and radial geometry.** The four new declarations `newtonianAccelerationBall_polynomial_bounds`, `physicalNewtonianAcceleration_enclosingBall_bounds`, `physicalNewtonianAccelerationBall_radial_of_endpoint` and `physicalNewtonianAccelerationBall_radial_contacts` compiled in [Action run 48778911225](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48778911225), commit `55ce2cfcb1c7ac94a8e7df0f50286914248c39e6`. Static checks and full Lean build passed; independent comparison was skipped in authorized draft-development mode. The original two inclusion statements remain present. See [§2.2.2](work-in-progress.md#222-strict-inequality-and-radial-contact-geometry).
 
 **M007 initial inclusion.** The declarations `newtonianAccelerationBall_polynomial_le` and `physicalNewtonianAcceleration_enclosingBall_le` in [NewtonianEnclosingBall.lean](../AsteroidPairs/NewtonianEnclosingBall.lean) compiled successfully in [Action run 48777188238](https://github.com/alexodas/LeanAsteroidPairs/actions/runs/48777188238), commit `bb0f9d4cfb97904fdbc5d17682a17995d7fb5454`. Static checks and the full build succeeded, as did independent comparison of the unchanged previous selection. The two new declarations were not individually Comparator-selected. See [§2.2.1](work-in-progress.md#221-scalar-certificate-and-inclusion-of-the-entire-acceleration-image).
 
