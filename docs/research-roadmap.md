@@ -8,7 +8,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Current status.** The acquired multiscale enclosure theorem and supporting mathematics have been consolidated in Chapter 1. The end-to-end M006 programme, integrating M002 and M003, remains open. No new research target has been designated; the project lead controls the next designation.
+**Current status.** The acquired multiscale enclosure theorem and supporting mathematics have been consolidated in Chapter 1. The end-to-end M006 programme, integrating M002 and M003, remains open. The project lead designated the first M007 theorem on 11 December 2026; its exact scope is recorded in [§2.1](work-in-progress.md#21-current-research-target). The remaining milestones stay open.
 
 ### Priorities and dependencies
 
@@ -16,7 +16,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 | --- | --- | --- |
 | M006 | Uniform certification of correlated scenario families by adaptive geometric coverings | Open algorithm-centered programme; first test case Ammann–Beenker |
 | M002 | Certified residuals, response operators and numerical bounds | Direct conditional bridge and force/torque envelopes are core components |
-| M007 | Exact extremal geometry and dimension-reduced certification of Newtonian differential-acceleration errors | Exploratory mathematical direction; uses M002 bounds, supplies M006 local predicates |
+| M007 | Exact extremal geometry and dimension-reduced certification of Newtonian differential-acceleration errors | First theorem designated; sharp enclosing-ball geometry and exact collinear maxima; supplies M006 local predicates |
 | M001 | Coupled physical model, weighted block certificate and whole-interval existence | Parallel foundation; whole-interval existence remains open |
 | M003 | Nonvacuous end-to-end examples and a rigorous checker | Algorithm implementation and soundness interface; integrate M006 and M002, then M001 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
@@ -198,7 +198,7 @@ Compare quasiperiodic coverings with conventional Cartesian grids, adaptive quad
 <!-- ROADMAP:M007 -->
 ### M007 — Exact extremal geometry of Newtonian differential-acceleration errors
 
-**Open mathematical direction.** Determine when the maximum error in a Newtonian differential acceleration can be characterized exactly or certified through a lower-dimensional extremal problem. Unlike M002, which investigates sharp derivative and finite-difference inequalities, the central question here is the location and value of the maximum over an admitted uncertainty set. Unlike M006, this objective is not an end-to-end dynamical exclusion algorithm. It can supply sharper local predicates to that programme. No new research target is designated by adding this milestone.
+**Open mathematical direction.** Determine when the maximum error in a Newtonian differential acceleration can be characterized exactly or certified through a lower-dimensional extremal problem. Unlike M002, which investigates sharp derivative and finite-difference inequalities, the central question here is the location and value of the maximum over an admitted uncertainty set. Unlike M006, this objective is not an end-to-end dynamical exclusion algorithm. It can supply sharper local predicates to that programme. The first theorem below is now the designated target in [§2.1](work-in-progress.md#21-current-research-target); the broader extremal-geometry programme remains open.
 
 Let g(x) = −μx/‖x‖³, with μ = GMₛ ≥ 0, and let x₁ and x₂ be nominal nonzero Cartesian positions. For a nonempty compact joint displacement set K in Euclidean six-space, assume xᵢ + δᵢ remains nonzero throughout K (i = 1,2). Define Aᵢ(δᵢ) = g(xᵢ + δᵢ) − g(xᵢ) and the target maximum
 
@@ -242,7 +242,7 @@ The numerator is strictly increasing for positive R. Thus no local maximum on th
 
 If established, the outer maximization becomes a single periodic angular problem. Choose an orthonormal basis v₁,v₂ of the nominal plane, set u(φ)=cos(φ)v₁+sin(φ)v₂, and maximize H₂(u(φ))+H₁(−u(φ)) for 0 ≤ φ ≤ 2π. The inner support evaluations remain the quartic candidate above. Investigate certified evaluation with N ≥ 3 uniformly spaced output directions: their in-plane angular covering radius is π/N, giving the candidate enclosure L ≤ S ≤ L/cos(π/N). For prescribed relative width τ > 0 relative to positive L, N ≥ max(3, ceil(π/arccos(1/(1+τ)))) suffices with exact support values. Distinguish this outer discretization guarantee from numerical errors in evaluating the inner support values.
 
-**Candidate first theorem — Sharp minimum enclosing ball of the Newtonian acceleration image and exact collinear differential-error maxima.** This is a proposed first formalization scope for M007, subject to explicit research designation. Let μ > 0, x be a nonzero Euclidean three-vector, r = ‖x‖, n = x/r, and 0 < ε < r. Define G = {g(y) : ‖y−x‖ ≤ ε}, and k = r²−ε² > 0. Investigate the following exact geometric characterization:
+**Candidate first theorem — Sharp minimum enclosing ball of the Newtonian acceleration image and exact collinear differential-error maxima.** This proposed theorem is the designated first formalization scope for M007; see [§2.1](work-in-progress.md#21-current-research-target). Its conclusions remain open until verified. Let μ > 0, x be a nonzero Euclidean three-vector, r = ‖x‖, n = x/r, and 0 < ε < r. Define G = {g(y) : ‖y−x‖ ≤ ε}, and k = r²−ε² > 0. Investigate the following exact geometric characterization:
 
     C = −[μ(r²+ε²)/k²] n,
     ρ = 2μεr/k²,
