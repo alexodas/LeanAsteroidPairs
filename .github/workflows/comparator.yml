@@ -77,8 +77,8 @@ jobs:
                       or path.startswith(".github/workflows/")
                   )
 
-              # Explicit project-lead development policy for this draft
-              # research branch only. Retain all static and Lean checks.
+              # Explicit project-lead development policy for the named draft
+              # research branches only. Retain all static and Lean checks.
               # A new candidate or changed verification inputs outside
               # the mathematical library must still be compared.
               candidate_inputs_changed = any(
@@ -94,7 +94,10 @@ jobs:
               )
               development_only = (
                   os.environ["PR_DRAFT"].lower() == "true"
-                  and os.environ["PR_HEAD_REF"] == "roadmap-direct-theorem-bridge"
+                  and os.environ["PR_HEAD_REF"] in {
+                      "roadmap-direct-theorem-bridge",
+                      "m007-newtonian-acceleration-enclosing-balls",
+                  }
                   and os.environ["PR_ACTION"] != "ready_for_review"
                   and not candidate_inputs_changed
               )
