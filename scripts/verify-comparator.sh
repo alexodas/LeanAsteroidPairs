@@ -45,8 +45,10 @@ for module in Challenge Solution; do
   # The module name is the *only* shell-expanded input. The Lean script
   # must be literal: a backtick in Lean name syntax is not shell syntax.
   printf 'import %s\n' "$module" > "$debug_file"
-  selected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["theorem_names"][0])' "$active/comparator.json")
-  printf 'set_option pp.all true\n#print %s\n' "$selected" >> "$debug_file"
+  printf 'set_option pp.all true\n' >> "$debug_file"
+  while IFS= read -r selected; do
+    printf '#print %s\n' "$selected" >> "$debug_file"
+  done < <(python3 -c 'import json,sys; print("\\n".join(json.load(open(sys.argv[1]))["theorem_names"]))' "$active/comparator.json")
   cat >> "$debug_file" <<'LEAN'
 open Lean Elab Command
 run_cmd do

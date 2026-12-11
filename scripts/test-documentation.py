@@ -194,6 +194,19 @@ class MainResultTests(unittest.TestCase):
         self.assertTrue(main_result_issues(self.rows, self.rows, self.selected, "Wrong",
             self.names, intermediate_descriptions={self.selected[0]: "Wrong"}))
 
+    def test_reviewed_intermediate_group_requires_exact_coverage(self):
+        names = ["AsteroidPairs.TestA", "AsteroidPairs.TestB"]
+        desc = "Joint scientific account."
+        mapping = {n: desc for n in names}
+        self.assertFalse(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions=mapping, reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions=mapping))
+        self.assertTrue(main_result_issues(self.rows, self.rows, list(reversed(names)), desc, self.names,
+            intermediate_descriptions=mapping, reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions={names[0]: desc}, reviewed_multi_selection=names))
+
     def test_mismatched_marker_rejected(self):
         name = self.selected[0]
         errors = []

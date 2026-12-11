@@ -1338,4 +1338,37 @@ theorem physicalIndependentDifferentialAccelerationError_fourContact_enclosure
     exact mul_nonneg (le_min hb₁ hb₂) (norm_nonneg _)
   exact differentialEnclosure_relative_width_le L U Q c d hQ hc hd hLc hUc
 
+/-- Selected single-body geometry: actual inclusion, quantitative
+minimality and uniqueness, and an attained diameter. -/
+theorem physicalNewtonianAccelerationBall_sharp
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    let x := r • n
+    let C := newtonianAccelerationBallCenter μ ε x
+    let ρ := newtonianAccelerationBallRadius μ ε x
+    (∀ y : PhysicalVec3, ‖y - x‖ ≤ ε →
+      ‖physicalNewtonianAcceleration μ y - C‖ ≤ ρ) ∧
+    (∀ Z : PhysicalVec3, ∀ s : ℝ,
+      (∀ y : PhysicalVec3, ‖y - x‖ ≤ ε →
+        ‖physicalNewtonianAcceleration μ y - Z‖ ≤ s) →
+      ρ ^ 2 + ‖C - Z‖ ^ 2 ≤ s ^ 2 ∧ ρ ≤ s ∧ (s = ρ → Z = C)) ∧
+    (∀ y z : PhysicalVec3, ‖y - x‖ ≤ ε → ‖z - x‖ ≤ ε →
+      ‖physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ z‖ ≤ 2 * ρ) ∧
+    (∃ y z : PhysicalVec3, ‖y - x‖ ≤ ε ∧ ‖z - x‖ ≤ ε ∧
+      ‖physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ z‖ = 2 * ρ) := by
+  dsimp only
+  have hr : 0 < r := hε.trans_lt her
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  have hsafe : ε < ‖r • n‖ := by rw [hx]; exact her
+  have hdiam := physicalNewtonianAccelerationBall_diameter μ r ε n hμ hε her hn
+  refine ⟨?_, ?_, hdiam.1, hdiam.2⟩
+  · intro y hy
+    exact physicalNewtonianAcceleration_enclosingBall_le
+      μ ε (r • n) y hμ hε hsafe hy
+  · intro Z s hcover
+    exact physicalNewtonianAccelerationBall_minimal μ r ε s n Z hμ hε her hn hcover
+
 end AsteroidPairs

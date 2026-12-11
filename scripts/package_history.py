@@ -7,6 +7,17 @@ import tomllib
 
 REQUIRED = ("Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml")
 
+# Explicitly reviewed four-declaration M007 draft selection; other candidates
+# keep their existing exact statement-specific profiles.
+M007_PACKAGE = "newtonian-enclosing-balls-and-differential-maxima"
+M007_SELECTION = [
+    "AsteroidPairs.physicalNewtonianAccelerationBall_sharp",
+    "AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff",
+    "AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification",
+    "AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure"
+]
+
+
 # Explicit project-lead authorization: this exact unpublished draft was
 # superseded by a description-only revision. Keep its Git history, not a
 # redundant working-tree package. No other package is exempted.

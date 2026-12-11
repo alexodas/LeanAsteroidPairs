@@ -106,7 +106,7 @@ def main_result_rows(document, issues, legacy_name=None):
 
 
 def main_result_issues(previous, current, selected, description, scientific_names,
-                       archived_descriptions=(), intermediate_descriptions=None):
+                       archived_descriptions=(), intermediate_descriptions=None, reviewed_multi_selection=()):
     issues = []
     for name, old in previous.items():
         new = current.get(name)
@@ -126,7 +126,11 @@ def main_result_issues(previous, current, selected, description, scientific_name
     # validated Chapter 2 candidate can stand in for the selected description;
     # all established principal results still obey the same preservation checks.
     if len(selected) != 1:
-        issues.append("Comparator must select exactly one theorem")
+        if (len(selected) < 2 or list(selected) != list(reviewed_multi_selection)
+                or len(set(selected)) != len(selected)
+                or any(name in current or (intermediate_descriptions or {}).get(name) != description.strip()
+                       for name in selected)):
+            issues.append("Comparator must select one theorem or an exact reviewed intermediate group with matching description")
     elif selected[0] in current:
         if current[selected[0]]["description"] != description.strip():
             issues.append("Selected principal result and formalization.yaml project.description differ")

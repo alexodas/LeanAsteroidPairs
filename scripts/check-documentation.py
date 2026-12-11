@@ -11,7 +11,7 @@ import subprocess
 import sys
 from package_history import (
     previous_package_entries, current_package_entries, authorized_draft_retirements, package_name,
-    active_package_dir, active_package_path,
+    active_package_dir, active_package_path, M007_PACKAGE, M007_SELECTION,
 )
 from documentation_history import (
     result_rows, mapping_issues, comparator_checked_ids,
@@ -64,7 +64,8 @@ public_rows = public_alignment.get("statements", [])
 selected_names = comparator.get("theorem_names", [])
 if [row.get("lean") for row in public_rows] != selected_names:
     issues.append("formalization.yaml alignment must contain exactly the selected Comparator theorem")
-if len(selected_names) != 1 or public_alignment.get("namespace") != selected_names[0].rsplit(".", 1)[0]:
+m007 = active.name == M007_PACKAGE and selected_names == M007_SELECTION
+if (not m007 and len(selected_names) != 1) or any(public_alignment.get("namespace") != name.rsplit(".", 1)[0] for name in selected_names):
     issues.append("formalization.yaml alignment namespace must match the selected theorem")
 modules = {row.get("lean"): row.get("module") for row in results}
 # Explicitly reviewed intermediate selection for comparison before promotion.
@@ -88,6 +89,21 @@ if selected_names == [intermediate_name] and intermediate_name not in modules:
     else:
         intermediate_descriptions[intermediate_name] = wip_page.split(begin, 1)[1].split(end, 1)[0].strip()
         modules[intermediate_name] = intermediate_module
+if m007:
+    begin = "<!-- M007_CANDIDATE_DESCRIPTION_BEGIN -->"
+    end = "<!-- M007_CANDIDATE_DESCRIPTION_END -->"
+    source_path = root / "AsteroidPairs/NewtonianEnclosingBall.lean"
+    if (wip_page.count(begin) != 1 or wip_page.count(end) != 1
+            or wip_page.find(begin) >= wip_page.find(end)
+            or not source_path.is_file()
+            or any("theorem " + n.rsplit(".", 1)[-1] + "\n" not in source_path.read_text(encoding="utf-8")
+                   for n in selected_names)):
+        issues.append("Unvalidated four-statement M007 intermediate selection")
+    else:
+        account = wip_page.split(begin, 1)[1].split(end, 1)[0].strip()
+        for name in selected_names:
+            intermediate_descriptions[name] = account
+            modules[name] = "AsteroidPairs.NewtonianEnclosingBall"
 for row in public_rows:
     if row.get("module") != modules.get(row.get("lean")):
         issues.append("formalization.yaml selected theorem/module mapping differs from the scientific chapter")
@@ -114,7 +130,8 @@ if selected_names == ["AsteroidPairs.RelativeModel.euclidean_excludes_close_of_n
 principal_results = main_result_rows(readme, issues)
 issues.extend(main_result_issues({}, principal_results, selected_names,
     meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
-    intermediate_descriptions=intermediate_descriptions))
+    intermediate_descriptions=intermediate_descriptions,
+        reviewed_multi_selection=M007_SELECTION if m007 else ()))
 if re.search(r"\bR\d{3}\b", readme):
     issues.append("The scientific README must use a descriptive main theorem title, not an Rxxx identifier")
 for old_literal in ("Action #", "commit c5bf", "run 469"):
@@ -260,7 +277,8 @@ if old_readme is not None:
         previous_principal = {name: row for name, row in previous_principal.items() if name != draft_upper}
     issues.extend(main_result_issues(previous_principal, principal_results, selected_names,
         meta.get("project", {}).get("description", ""), {row["lean"] for row in results},
-        archived_descriptions, intermediate_descriptions=intermediate_descriptions))
+        archived_descriptions, intermediate_descriptions=intermediate_descriptions,
+        reviewed_multi_selection=M007_SELECTION if m007 else ()))
 
 
 # Preserve actual completed individual checks, not pending selections.
