@@ -863,4 +863,162 @@ theorem physicalIndependentDifferentialAccelerationError_collinear_attains
       abs_of_nonneg (add_nonneg hb₁ hb₂)]
     ring
 
+/-- Every position in an admissible positional ball avoids the source. -/
+theorem physicalNewtonianAccelerationBall_ne_zero
+    (x y : PhysicalVec3) (ε : ℝ) (her : ε < ‖x‖)
+    (hy : ‖y - x‖ ≤ ε) : y ≠ 0 := by
+  intro h
+  subst y
+  rw [zero_sub, norm_neg] at hy
+  exact (not_le_of_gt her) hy
+
+/-- The maximum differential error over the full product of two
+admissible closed positional balls is attained. The proof uses
+compactness in finite-dimensional physical Euclidean space and
+continuity away from the source, not a supplied maximizer. -/
+theorem physicalIndependentDifferentialAccelerationError_exists_max
+    (μ ε₁ ε₂ : ℝ) (x₁ x₂ : PhysicalVec3)
+    (he₁ : 0 ≤ ε₁) (he₂ : 0 ≤ ε₂)
+    (hr₁ : ε₁ < ‖x₁‖) (hr₂ : ε₂ < ‖x₂‖) :
+    ∃ y₁ y₂ : PhysicalVec3, ‖y₁ - x₁‖ ≤ ε₁ ∧ ‖y₂ - x₂‖ ≤ ε₂ ∧
+      ∀ z₁ z₂ : PhysicalVec3, ‖z₁ - x₁‖ ≤ ε₁ → ‖z₂ - x₂‖ ≤ ε₂ →
+        ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ z₁ z₂‖ ≤
+        ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ y₁ y₂‖ := by
+  let K : Set (PhysicalVec3 × PhysicalVec3) :=
+    (Metric.closedBall x₁ ε₁) ×ˢ (Metric.closedBall x₂ ε₂)
+  let f : PhysicalVec3 × PhysicalVec3 → ℝ := fun p =>
+    ‖physicalIndependentDifferentialAccelerationError μ x₁ x₂ p.1 p.2‖
+  have hc : IsCompact K :=
+    (isCompact_closedBall x₁ ε₁).prod (isCompact_closedBall x₂ ε₂)
+  have hne : K.Nonempty := by
+    refine ⟨(x₁, x₂), ?_⟩
+    change x₁ ∈ Metric.closedBall x₁ ε₁ ∧ x₂ ∈ Metric.closedBall x₂ ε₂
+    simpa [Metric.mem_closedBall] using And.intro he₁ he₂
+  have hf : ContinuousOn f K := by
+    intro p hp
+    change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
+    have h₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
+      simpa [Metric.mem_closedBall, dist_eq_norm] using hp.1
+    have h₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
+      simpa [Metric.mem_closedBall, dist_eq_norm] using hp.2
+    have hn₁ := physicalNewtonianAccelerationBall_ne_zero x₁ p.1 ε₁ hr₁ h₁
+    have hn₂ := physicalNewtonianAccelerationBall_ne_zero x₂ p.2 ε₂ hr₂ h₂
+    have hg₁ : ContinuousAt (physicalNewtonianAcceleration μ) p.1 :=
+      (physicalNewtonianAcceleration_contDiffAt μ p.1 hn₁).continuousAt
+    have hg₂ : ContinuousAt (physicalNewtonianAcceleration μ) p.2 :=
+      (physicalNewtonianAcceleration_contDiffAt μ p.2 hn₂).continuousAt
+    have hh₁ : ContinuousAt
+        (fun z : PhysicalVec3 × PhysicalVec3 => physicalNewtonianAcceleration μ z.1) p :=
+      hg₁.comp continuous_fst.continuousAt
+    have hh₂ : ContinuousAt
+        (fun z : PhysicalVec3 × PhysicalVec3 => physicalNewtonianAcceleration μ z.2) p :=
+      hg₂.comp continuous_snd.continuousAt
+    apply ContinuousAt.continuousWithinAt
+    dsimp only [f, physicalIndependentDifferentialAccelerationError]
+    exact ((hh₂.sub continuousAt_const).sub (hh₁.sub continuousAt_const)).norm
+  obtain ⟨p, hp, hmax⟩ := hc.exists_isMaxOn hne hf
+  change p.1 ∈ Metric.closedBall x₁ ε₁ ∧ p.2 ∈ Metric.closedBall x₂ ε₂ at hp
+  have hp₁ : ‖p.1 - x₁‖ ≤ ε₁ := by
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hp.1
+  have hp₂ : ‖p.2 - x₂‖ ≤ ε₂ := by
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hp.2
+  refine ⟨p.1, p.2, hp₁, hp₂, ?_⟩
+  intro z₁ z₂ hz₁ hz₂
+  have hz : (z₁, z₂) ∈ K := by
+    change z₁ ∈ Metric.closedBall x₁ ε₁ ∧ z₂ ∈ Metric.closedBall x₂ ε₂
+    simpa [Metric.mem_closedBall, dist_eq_norm] using And.intro hz₁ hz₂
+  exact hmax hz
+
+/-- Explicit geometry-dependent upper bound, named for use in maximum
+and enclosure statements. -/
+noncomputable def newtonianDifferentialErrorUpper
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ : PhysicalVec3) : ℝ :=
+  newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁) +
+    newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂) +
+    ‖newtonianAccelerationErrorBallShift μ r₁ ε₁ • n₁ -
+      newtonianAccelerationErrorBallShift μ r₂ ε₂ • n₂‖
+
+/-- Existence of an attained maximum with the exact equality
+classification for the full independent product. In noncollinear
+configurations the maximum itself is strictly smaller than U. -/
+theorem physicalIndependentDifferentialAccelerationError_max_classification
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ : PhysicalVec3)
+    (hμ : 0 < μ) (he₁ : 0 < ε₁) (he₂ : 0 < ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1) :
+    let U := newtonianDifferentialErrorUpper μ r₁ r₂ ε₁ ε₂ n₁ n₂
+    ∃ y₁ y₂ : PhysicalVec3, ‖y₁ - r₁ • n₁‖ ≤ ε₁ ∧
+      ‖y₂ - r₂ • n₂‖ ≤ ε₂ ∧
+      let S := ‖physicalIndependentDifferentialAccelerationError μ
+        (r₁ • n₁) (r₂ • n₂) y₁ y₂‖
+      (∀ z₁ z₂ : PhysicalVec3, ‖z₁ - r₁ • n₁‖ ≤ ε₁ →
+        ‖z₂ - r₂ • n₂‖ ≤ ε₂ →
+        ‖physicalIndependentDifferentialAccelerationError μ
+          (r₁ • n₁) (r₂ • n₂) z₁ z₂‖ ≤ S) ∧
+      S ≤ U ∧
+      (S = U ↔ n₂ = n₁ ∨ n₂ = -n₁) ∧
+      (n₂ ≠ n₁ → n₂ ≠ -n₁ → S < U) := by
+  dsimp only
+  have hs₁ : ε₁ < ‖r₁ • n₁‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (he₁.trans hr₁), hn₁, mul_one]
+    exact hr₁
+  have hs₂ : ε₂ < ‖r₂ • n₂‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (he₂.trans hr₂), hn₂, mul_one]
+    exact hr₂
+  obtain ⟨y₁, y₂, hy₁, hy₂, hmax⟩ :=
+    physicalIndependentDifferentialAccelerationError_exists_max μ ε₁ ε₂
+      (r₁ • n₁) (r₂ • n₂) he₁.le he₂.le hs₁ hs₂
+  let S := ‖physicalIndependentDifferentialAccelerationError μ
+    (r₁ • n₁) (r₂ • n₂) y₁ y₂‖
+  let U := newtonianDifferentialErrorUpper μ r₁ r₂ ε₁ ε₂ n₁ n₂
+  have hSU : S ≤ U :=
+    physicalIndependentDifferentialAccelerationError_le μ r₁ r₂ ε₁ ε₂
+      n₁ n₂ y₁ y₂ hμ.le he₁.le he₂.le hr₁ hr₂ hn₁ hn₂ hy₁ hy₂
+  have hiff : S = U ↔ n₂ = n₁ ∨ n₂ = -n₁ := by
+    constructor
+    · intro heq
+      exact physicalIndependentDifferentialAccelerationError_eq_imp_collinear
+        μ r₁ r₂ ε₁ ε₂ n₁ n₂ y₁ y₂ hμ he₁ he₂ hr₁ hr₂ hn₁ hn₂ hy₁ hy₂ heq
+    · intro hcol
+      obtain ⟨z₁, z₂, hz₁, hz₂, heq⟩ :=
+        physicalIndependentDifferentialAccelerationError_collinear_attains
+          μ r₁ r₂ ε₁ ε₂ n₁ n₂ hμ.le he₁.le he₂.le hr₁ hr₂ hn₁ hn₂ hcol
+      have hh := hmax z₁ z₂ hz₁ hz₂
+      rw [heq] at hh
+      exact le_antisymm hSU hh
+  refine ⟨y₁, y₂, hy₁, hy₂, hmax, hSU, hiff, ?_⟩
+  intro h₁ h₂
+  exact lt_of_le_of_ne hSU (fun h => (hiff.mp h).elim h₁ h₂)
+
+/-- The upper expression has its two closed collinear forms. -/
+theorem newtonianDifferentialErrorUpper_collinear_forms
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ : PhysicalVec3)
+    (hμ : 0 ≤ μ) (he₁ : 0 ≤ ε₁) (he₂ : 0 ≤ ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) :
+    let U := newtonianDifferentialErrorUpper μ r₁ r₂ ε₁ ε₂ n₁ n₂
+    let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+    let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+    let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+    let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+    (n₂ = n₁ → U = ρ₁ + ρ₂ + |b₁ - b₂|) ∧
+      (n₂ = -n₁ → U = ρ₁ + ρ₂ + b₁ + b₂) := by
+  dsimp only
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  have hb₁ : 0 ≤ b₁ := (newtonianAccelerationErrorBallShift_sign μ r₁ ε₁ hμ he₁ hr₁).1
+  have hb₂ : 0 ≤ b₂ := (newtonianAccelerationErrorBallShift_sign μ r₂ ε₂ hμ he₂ hr₂).1
+  unfold newtonianDifferentialErrorUpper
+  constructor
+  · intro h
+    have hd : b₁ • n₁ - b₂ • n₂ = (b₁ - b₂) • n₁ := by rw [h, sub_smul]
+    change _ + _ + ‖b₁ • n₁ - b₂ • n₂‖ = _ + _ + |b₁ - b₂|
+    rw [hd, norm_smul, Real.norm_eq_abs, hn₁, mul_one]
+  · intro h
+    have hd : b₁ • n₁ - b₂ • n₂ = (b₁ + b₂) • n₁ := by
+      rw [h, smul_neg, sub_neg_eq_add, add_smul]
+    change _ + _ + ‖b₁ • n₁ - b₂ • n₂‖ = _ + _ + b₁ + b₂
+    rw [hd, norm_smul, Real.norm_eq_abs, hn₁, mul_one, abs_of_nonneg (add_nonneg hb₁ hb₂)]
+    ring
+
 end AsteroidPairs

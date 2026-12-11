@@ -48,7 +48,7 @@ The [previous designated research scope](https://github.com/alexodas/LeanAsteroi
 
 ### 2.2. Intermediate results
 
-The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The pointwise two-body upper bound and the individual radial error vectors have also compiled successfully. The attainment and quantitative enclosure conclusions in §2.1 remain research objectives until verified.
+The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The pointwise two-body upper bound and the individual radial error vectors have also compiled successfully. The necessary collinearity condition and constructive attainment in collinear configurations have also compiled successfully. The general maximum-existence and quantitative enclosure conclusions in §2.1 remain research objectives until verified.
 
 #### 2.2.1. Scalar certificate and inclusion of the entire acceleration image
 
@@ -152,5 +152,30 @@ All terms have acceleration units. The inequality is pointwise for arbitrary thr
 Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean). The definition `physicalIndependentDifferentialAccelerationError` takes the nominal and actual positions separately; its value is the exact difference of individual acceleration errors, irrespective of statistical independence.
 
 **Verification and limitations.** All five new theorems in B.1–B.3 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized M007 draft policy. Neither the equality classification nor a quantitative two-sided enclosure is yet recorded as verified. No statistical coverage or dynamical exclusion is established.
+
+#### 2.2.5. Pointwise equality classification and constructive collinear attainment
+
+**B.4 — Positive radius and centered contact directions.** Under μ > 0 and 0 < ε < r = ‖x‖ the explicit enclosing radius ρ is strictly positive. For μ > 0, r > ε ≥ 0, x = rn, ‖n‖ = 1, and an admissible y, put A = g(y)−g(x), with b from B.1. If ‖A+bn‖ = ρ, A.6 and A.5 imply A+bn = ρm for some m = n or m = −n. Thus all centered error contacts have radial directions, without assuming that other errors are radial.
+
+Formal references: `AsteroidPairs.newtonianAccelerationBallRadius_pos` and `AsteroidPairs.physicalNewtonianAcceleration_errorBall_contact_direction` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.5 — Equality in a scaled radial distance.** For positive real a,b and unit physical vectors n,m, if ‖an−bm‖ = a+b then n = −m. Indeed R082 gives (a+b)² = (a−b)² + ab‖n−m‖², hence ‖n−m‖² = 4 and the Euclidean parallelogram identity gives ‖n+m‖² = 0. This elementary lemma isolates the exact equality condition needed for the differential error.
+
+Formal reference: `AsteroidPairs.physicalPositiveRadial_sub_norm_eq_imp_neg` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.6 — Necessity of nominal collinearity for upper-bound attainment.** Retain B.3 with μ > 0 and both εᵢ > 0. Put vᵢ = Aᵢ+bᵢnᵢ and D = b₁n₁−b₂n₂. If an admissible pair satisfies ‖A₂−A₁‖ = U, equality must hold in the chain
+
+    ‖(v₂−v₁)+D‖ ≤ ‖v₂−v₁‖+‖D‖
+       ≤ ‖v₂‖+‖v₁‖+‖D‖ ≤ ρ₁+ρ₂+‖D‖.
+
+Thus ‖vᵢ‖ = ρᵢ and ‖v₂−v₁‖ = ρ₂+ρ₁. By B.4 each vᵢ = ρᵢmᵢ with mᵢ = ±nᵢ, and B.5 gives m₂ = −m₁. Therefore n₂ = n₁ or n₂ = −n₁. This is a pointwise necessary condition even on correlated subsets; it does not yet invoke compact attainment.
+
+Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_eq_imp_collinear` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.7 — Constructive sufficiency of nominal collinearity.** Under B.3 (allowing μ = 0 or εᵢ = 0), if n₂ = n₁ or n₂ = −n₁, the full independent product contains an explicit pair of radial endpoints attaining U. When n₂ = n₁ and b₁ ≤ b₂ choose y₁ = (r₁+ε₁)n₁ and y₂ = (r₂−ε₂)n₂; when b₂ ≤ b₁ reverse the inward/outward choices. When n₂ = −n₁ choose both inward endpoints. The exact vector identities in B.2 and nonnegativity of the radii and shifts give equality in each case. With B.3 this proves the collinear maximum is attained and equals U; the same-ray scalar expression is ρ₁+ρ₂+|b₁−b₂| and the opposite-ray expression is ρ₁+ρ₂+b₁+b₂. The construction does not assert that the endpoint pair belongs to a smaller correlated domain.
+
+Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_collinear_attains` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**Verification and limitations.** All five new declarations in B.4–B.7 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized M007 draft policy. The remaining general compact attainment argument is needed to conclude strictness of the maximum in noncollinear configurations. The quantitative four-contact enclosure is still open.
 
 All results from the preceding cycle remain consolidated: the [third principal result](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) and [supporting mathematics](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the acquired scientific statements, experiments and limitations. The [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) preserves the exact earlier narrative, including every intermediate stage. Verification evidence is in [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification).
