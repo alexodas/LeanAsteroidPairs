@@ -469,13 +469,16 @@ theorem newtonianAccelerationErrorBallShift_sign
   have hk : 0 < r ^ 2 - ε ^ 2 := by
     have hh := mul_pos (sub_pos.mpr her) (show 0 < r + ε by linarith)
     nlinarith
-  have hcoef : 0 < 3 * r ^ 2 - ε ^ 2 := by
+  have hcoef : 0 < (Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2 := by
+    change 0 < 3 * r ^ 2 - ε ^ 2
     nlinarith [sq_nonneg r]
+  have hden : 0 < r ^ 2 * (r ^ 2 - ε ^ 2) ^ 2 :=
+    mul_pos (pow_pos hr _) (pow_pos hk _)
   unfold newtonianAccelerationErrorBallShift
   refine ⟨?_, ?_⟩
-  · positivity
+  · exact div_nonneg (mul_nonneg (mul_nonneg hμ (sq_nonneg ε)) hcoef.le) hden.le
   · intro hm he
-    positivity
+    exact div_pos (mul_pos (mul_pos hm (pow_pos he _)) hcoef) hden
 
 /-- Translation of the acceleration-image center by the nominal field.
 The explicit scalar shift retains the actual heliocentric radius. -/

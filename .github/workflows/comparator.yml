@@ -138,7 +138,7 @@ jobs:
                       source_path = "AsteroidPairs/NewtonianEnclosingBall.lean"
                       before = subprocess.check_output(["git", "show", f"{diagnostic}:{source_path}"], text=True)
                       after = subprocess.check_output(["git", "show", f"{current}:{source_path}"], text=True)
-                      focused = after == before.replace("  2 * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", "  (Nat.cast (2 : ℕ) : ℝ) * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", 1).replace("  μ * ε ^ 2 * (3 * r ^ 2 - ε ^ 2) /", "  μ * ε ^ 2 * ((Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2) /", 1)
+                      focused = after == before.replace("  2 * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", "  (Nat.cast (2 : ℕ) : ℝ) * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2", 1).replace("  μ * ε ^ 2 * (3 * r ^ 2 - ε ^ 2) /", "  μ * ε ^ 2 * ((Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2) /", 1).replace("  have hcoef : 0 < 3 * r ^ 2 - ε ^ 2 := by\n    nlinarith [sq_nonneg r]\n  unfold newtonianAccelerationErrorBallShift\n  refine ⟨?_, ?_⟩\n  · positivity\n  · intro hm he\n    positivity", "  have hcoef : 0 < (Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2 := by\n    change 0 < 3 * r ^ 2 - ε ^ 2\n    nlinarith [sq_nonneg r]\n  have hden : 0 < r ^ 2 * (r ^ 2 - ε ^ 2) ^ 2 :=\n    mul_pos (pow_pos hr _) (pow_pos hk _)\n  unfold newtonianAccelerationErrorBallShift\n  refine ⟨?_, ?_⟩\n  · exact div_nonneg (mul_nonneg (mul_nonneg hμ (sq_nonneg ε)) hcoef.le) hden.le\n  · intro hm he\n    exact div_pos (mul_pos (mul_pos hm (pow_pos he _)) hcoef) hden", 1)
           if focused:
               lean_required = comparator_required = True
           print("Focused M007 candidate build:", focused)
