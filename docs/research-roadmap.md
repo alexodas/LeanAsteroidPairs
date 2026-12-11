@@ -74,8 +74,40 @@ Prove or disprove the proposed inequality, simultaneously for every m ≥ 0:
 
 The first term exploits the cancellation associated with nearby pair configurations; the second controls a change in relative position that need not vanish for arbitrarily small nominal separation. For m = 0 the residual is the error in differential gravitational acceleration. When δ₁ = δ₂, η = 0 and p′ = p, recovering the sharp common-displacement coefficient 6 at order zero, but with a proposed weaker endpoint-only clearance assumption than the established theorem. At order two the candidate two-point derivative bound below would give a separation-dependent interpolation correction. Each term in the four-point inequality has units of acceleration divided by length to the power m.
 
+**Candidate refinements — Four-point symmetry and finite-radius sharpness.** Keep the preceding universal inequality as the baseline. Write e₁ = ‖δ₁‖ and e₂ = ‖δ₂‖. The residual Rₘ is invariant under exchange of B and C, which interchanges the roles of the two pairs of opposite edges without changing η = ‖D − C − B + A‖. If the baseline holds for arbitrary quadruples, it therefore implies the stronger candidate with
+
+    P = min{min(p, p′)(e₁ + e₂)/2, min(e₁, e₂)(p + p′)/2},
+
+    ‖Rₘ‖ ≤ (m + 3)! μ P / d₀^(m + 4)
+           + (m + 2)! μ η / d₀^(m + 3).
+
+The minimum can be strictly smaller than the original geometric factor; it is unchanged for a parallelogram (equal displacements). This is a conditional algebraic refinement of the proposed theorem, not an independently established stability result.
+
+For the two-point problem, set n = m + 1, r = ‖x‖ > 0, s = ‖y‖ > 0 and h = ‖y − x‖. Investigate the finite-radius candidate
+
+    ‖Dᵐg(y) − Dᵐg(x)‖ ≤ n! μ h/(rs) · Σ_(j=0)^n [1/(r^(n−j) s^j)].
+
+The proposed equality case is x and y on the same radial half-line. For equal radii the sum has n + 1 equal terms. Replacing both radii by d₀ would recover the universal two-point factorial coefficient. Investigate equality for nonradial configurations separately.
+
+For equal displacements (δ₁ = δ₂ = δ), at order m = 0, write a = 1/‖A‖, b = 1/‖B‖, c = 1/‖C‖ and d = 1/‖D‖ (reciprocal lengths, distinct from the clearance d₀). Investigate the four-radius candidate
+
+    K = (a + b + c + d)/2 · min{ad(b + c), bc(a + d)}
+        + (ab + cd)(ac + bd)/2,
+
+    ‖R₀‖ ≤ μ p ‖δ‖ K.
+
+Here K has units of inverse length to the fourth power. This candidate is no larger than the universal coefficient 6/d₀⁴. Test equality for finite radial parallelograms on one half-line, and seek corresponding finite-radius bounds for arbitrary derivative order and unequal displacements. In the general four-point case, distinguish bounds using only the radii and edge lengths from ones that also use angular information; do not identify a tight example with a proof of optimality at every fixed geometry.
+
+**Candidate proof mechanism.** With inversion I(x) = x/‖x‖², use the exact identity ‖I(x) − I(y)‖ = ‖x − y‖/(‖x‖‖y‖). Investigate quaternion inverse-difference identities in three dimensions and a Legendre integral representation of the directional derivatives of the scalar potential. For n ≥ 1 and a real-linear map ℓ from Euclidean three-space to the complex plane with operator norm at most one, the transformed scalar building block is fₙ(z) = ‖z‖ ℓ(z)^n. Establish the proposed bounds on a ball of radius ρ > 0:
+
+    ‖Dfₙ(z)‖ ≤ (n + 1)ρ^n,
+    ‖Dfₙ(z) − Dfₙ(w)‖ ≤ n(n + 1)ρ^(n−1) ‖z − w‖.
+
+Here z and w lie in the closed ball centered at zero in the inverted space. For z ≠ 0 and a unit direction v, differentiation suggests a diagonal second-derivative bound with factor 1 − t² + 2nt + n(n − 1) ≤ n(n + 1), where t = |⟨z,v⟩|/‖z‖. Justify the passage to the full operator norm, including complex-valued outputs by real duality, the continuous extension of Dfₙ at zero, and integration across zero. Investigate how these estimates combine with the inverse-difference identities to produce n! (n + 1)(n + 2) = (m + 3)! and n! (n + 1) = (m + 2)! without imposing physical-segment clearance. For the finite-radius order-zero bound, investigate bilinear interpolation of the four inverted positions using the derivative estimates for f₁ (or the real-vector map z ↦ ‖z‖z).
+
 **Criteria for mathematical success.**
 
+- [ ] Verify the baseline and its symmetry refinement, the finite-radius two-point inequality and the four-radius order-zero candidate. Establish the claimed equality and sharpness regimes rigorously; seek counterexamples to stronger fixed-geometry claims and generalizations of the four-radius coefficient to higher orders and distinct displacements.
 - [ ] Establish the exact statement, or identify counterexamples and revise its hypotheses transparently. Show that the two factorial coefficients are individually optimal among universal bounds of the displayed form, using suitable radial limiting configurations with μ > 0 and d₀ > 0. Individual optimality does not imply equality of the combined bound for arbitrary fixed configurations.
 - [ ] Investigate an endpoint-only two-point inequality for the derivatives: for ‖x‖, ‖y‖ ≥ d₀, prove or disprove ‖Dᵐg(y) − Dᵐg(x)‖ ≤ (m + 2)! μ ‖y − x‖ / d₀^(m + 3). Seek refinements retaining both radii, and finite-separation equality cases.
 - [ ] Investigate inversion x ↦ x/‖x‖², algebraic identities for inverse differences, the Legendre representation of directional potential derivatives and symmetric multilinear norms as a unified proof route. Justify regularity and derivative estimates in the inverted domain, including segments passing through its origin. These are proposed proof methods, not assumptions that their required bounds already hold.
