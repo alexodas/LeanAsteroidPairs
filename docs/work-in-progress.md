@@ -48,7 +48,7 @@ The [previous designated research scope](https://github.com/alexodas/LeanAsteroi
 
 ### 2.2. Intermediate results
 
-The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The pointwise two-body upper bound and the individual radial error vectors have also compiled successfully. The necessary collinearity condition and constructive attainment in collinear configurations have also compiled successfully. The general maximum-existence and quantitative enclosure conclusions in §2.1 remain research objectives until verified.
+The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The pointwise two-body upper bound and the individual radial error vectors have also compiled successfully. The necessary collinearity condition and constructive attainment in collinear configurations have also compiled successfully. The general maximum exists, its equality classification is complete, and both collinear formulas have compiled successfully. The quantitative enclosure conclusions in §2.1 remain research objectives until verified.
 
 #### 2.2.1. Scalar certificate and inclusion of the entire acceleration image
 
@@ -177,5 +177,32 @@ Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationErro
 Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_collinear_attains` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
 
 **Verification and limitations.** All five new declarations in B.4–B.7 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized M007 draft policy. The remaining general compact attainment argument is needed to conclude strictness of the maximum in noncollinear configurations. The quantitative four-contact enclosure is still open.
+
+#### 2.2.6. Attained maximum and exact collinear classification
+
+**B.8 — Compactness and continuity on the independent product.** For nominal positions xᵢ with 0 ≤ εᵢ < ‖xᵢ‖, each positional ball Kᵢ = {y : ‖y−xᵢ‖ ≤ εᵢ} is nonempty (it contains xᵢ), compact in finite-dimensional physical Euclidean space and avoids zero. In fact y = 0 would imply ‖xᵢ‖ ≤ εᵢ. The actual field g is continuous on Kᵢ by the acquired nonsingular Newtonian regularity theorem. More generally, for a continuous field on each of two compact sets, the norm of the difference of two translated field values is continuous on their product. The proof explicitly composes the two field restrictions with the product projections, subtracts constant vectors, and takes the norm. The extreme-value theorem then supplies an attained maximum on the nonempty compact product. The abstract product-continuity and maximum lemmas work for any topological domain and normed additive commutative target group, independently of the physical Euclidean representation.
+
+Formal references: `AsteroidPairs.physicalNewtonianAccelerationBall_ne_zero`, `AsteroidPairs.physicalNewtonianAccelerationBall_isCompact`, `AsteroidPairs.physicalNewtonianAccelerationBall_continuousOn`, `AsteroidPairs.physicalNewtonianAccelerationBall_mem_iff`, `AsteroidPairs.continuousOn_differentialResidual_norm`, `AsteroidPairs.compact_differentialResidual_norm_exists_max`, and `AsteroidPairs.physicalIndependentDifferentialAccelerationError_exists_max` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.9 — Exact equality classification for the attained maximum.** Retain B.3 with μ > 0 and 0 < εᵢ < rᵢ. Let S be the attained maximum of ‖A₂−A₁‖ over K₁ × K₂, whose existence follows from B.8, and let U be the explicit geometry-dependent bound of B.3. Then
+
+    S ≤ U,
+    S = U if and only if n₂ = n₁ or n₂ = −n₁,
+    S < U if n₂ ≠ n₁ and n₂ ≠ −n₁.
+
+Necessity follows by applying B.6 to an actual maximizer. Sufficiency follows from the constructive pair in B.7 and the universal bound in B.3. Attainment is essential to deduce a strict inequality for the maximum rather than only at every individual point. The Lean statement constructs an admissible maximizing pair and proves all of these conclusions simultaneously; no maximizer is assumed in the hypotheses.
+
+Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.10 — Closed formulas for collinear maxima.** With the same notation, when n₂ = n₁ the center-difference norm is |b₁−b₂|; when n₂ = −n₁ it is b₁+b₂ because both shifts are nonnegative. Hence the exact maxima are respectively
+
+    S = ρ₁+ρ₂+|b₁−b₂|,
+    S = ρ₁+ρ₂+b₁+b₂.
+
+The upper-expression identities hold also for μ ≥ 0 and nonnegative εᵢ < rᵢ; B.7 supplies attainment in those collinear cases. The iff classification in B.9 does not extend to degenerate parameters without a separate argument.
+
+Formal references: `AsteroidPairs.newtonianDifferentialErrorUpper_collinear_forms`, together with B.7 and B.9; the explicit upper expression is defined by `newtonianDifferentialErrorUpper` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**Verification and limitations.** All nine new theorem declarations in B.8–B.10 compiled in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Two earlier attempts exhausted the elaboration budget; decomposing the proof into abstract topology and physical specialization resolved the obstruction without changing the target. Independent comparison was skipped under the authorized M007 draft policy. Only the full product is asserted to contain the constructive maximizers; instantaneous collinearity does not imply coplanar orbits. The quantitative four-contact enclosure remains the next task. Scientific novelty and observational applicability remain separate questions.
 
 All results from the preceding cycle remain consolidated: the [third principal result](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) and [supporting mathematics](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the acquired scientific statements, experiments and limitations. The [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) preserves the exact earlier narrative, including every intermediate stage. Verification evidence is in [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification).
