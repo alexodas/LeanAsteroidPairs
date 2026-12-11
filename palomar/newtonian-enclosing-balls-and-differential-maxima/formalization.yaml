@@ -1,0 +1,174 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Sharp Minimum Enclosing Balls for Newtonian Acceleration Images and Exact Collinear Differential-Error Maxima",
+    "description": "**Scientific question and model.** Consider the instantaneous Newtonian acceleration g(y) = −μ y/‖y‖³ from a point source at the origin, with gravitational parameter μ = GMₛ, in real three-dimensional Euclidean space. For a nominal position x = rn, where ‖n‖ = 1 and r > ε ≥ 0, the entire positional uncertainty ball is ‖y−x‖ ≤ ε. The source is outside the ball. No restriction on orbital planes or displacement directions is imposed.\n\n**Theorem 1 — Sharp minimum enclosing ball and diameter.** For μ ≥ 0, put k = r²−ε² and define\n\n    C = −μ(r²+ε²)n/k²,\n    ρ = 2μεr/k².\n\nEvery acceleration g(y) from the positional ball satisfies ‖g(y)−C‖ ≤ ρ. If another ball of center Z and radius s contains all these accelerations, then s² ≥ ρ²+‖C−Z‖², ρ ≤ s, and s = ρ implies Z = C. Thus the enclosing ball has minimum radius and unique center, including singleton cases. The diameter of the image is exactly 2ρ: every pair of accelerations has distance at most 2ρ and an admissible pair attains equality. The image itself is not asserted to be a ball or convex.\n\n**Theorem 2 — Exact contact characterization.** For μ > 0 and r > ε ≥ 0, an admissible y satisfies ‖g(y)−C‖ = ρ if and only if y = (r−ε)n or y = (r+ε)n. The two positions coincide when ε = 0. The elementary proof uses the radial source distance R = ‖y‖ and k above; the scaled squared-distance remainder is bounded by a positive factor times (r−ε−R)(r+ε−R)(rR²+kR+rk), strictly negative for intermediate R. The endpoint geometry then forces the nominal unit direction. The actual radial accelerations at the two endpoints are C−ρn and C+ρn, which also explain the sharp diameter and center penalty.\n\n**Theorem 3 — Attained differential-error maximum and exact collinear equality.** For i = 1,2 take nominal xᵢ = rᵢnᵢ with unit nᵢ, μ > 0 and 0 < εᵢ < rᵢ. The actual positions yᵢ range independently over their full closed positional balls; the error vectors are Aᵢ = g(yᵢ)−g(xᵢ). Use each individual ρᵢ as above and define\n\n    bᵢ = μεᵢ²(3rᵢ²−εᵢ²)/(rᵢ²(rᵢ²−εᵢ²)²),\n    U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.\n\nThe theorem supplies an admissible pair attaining the maximum S of ‖A₂−A₁‖ over the entire product. It proves S ≤ U and S = U if and only if n₂ = n₁ or n₂ = −n₁, with S < U otherwise. In the two collinear cases substitution into U yields respectively ρ₁+ρ₂+|b₁−b₂| and ρ₁+ρ₂+b₁+b₂. The maximum exists by continuity on the compact product. Translation of each acceleration-image ball gives ‖Aᵢ+bᵢnᵢ‖ ≤ ρᵢ; equality in the resulting triangle inequalities requires both centered errors to be radial contacts and their directions to be opposite. Conversely appropriate radial endpoint choices attain U in the collinear cases. Collinearity refers to instantaneous nominal source-relative directions, not orbital planes.\n\n**Theorem 4 — Four-contact enclosure and explicit relative precision.** Retain the nondegenerate parameters of Theorem 3 and let S be the value at any admissible maximizing pair, whose existence is supplied by Theorem 3. Define L as the greatest of the four norms of differences of the radial errors −(ρᵢ+bᵢ)nᵢ and (ρᵢ−bᵢ)nᵢ. Define\n\n    Q = ρ₁+ρ₂+|b₁−b₂|,\n    c = ‖n₁+n₂‖/2,\n    d = min(b₁,b₂)‖n₁−n₂‖.\n\nThe theorem proves L ≤ S ≤ U, Q > 0, L ≥ Qc and U ≤ Q+d. If n₁+n₂ ≠ 0, then L > 0 and\n\n    (U−L)/L ≤ (1+d/Q)/c − 1.\n\nThe proof uses the mixed radial contacts and an exact weighted squared-distance identity for two unit directions, and decomposes the center difference using the smaller shift. The chord expression avoids trigonometric assumptions: as the directions approach alignment with fixed positive radial parameters, c approaches one and d approaches zero. All bounds L,S,U,Q,d are acceleration magnitudes; c and the relative width are dimensionless.\n\n**Scope and evidence.** The pointwise upper bound remains valid on correlated subsets of the product, but independent admissibility of the endpoint pairs is needed for the sharpness and four-contact lower bound. Degenerate parameters are not included in the two-body equality characterization. This is a finite-uncertainty geometric result for one Newtonian source, not a trajectory or encounter certificate, observational uncertainty model, or proof of mathematical priority. The component proofs have passed the pinned Lean build; the four-declaration package is prepared for independent comparison, which is not yet claimed successful. Scientific distinctiveness and external assessment remain open.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "astro-ph.EP"
+    ],
+    "msc2020": [
+      "51M16",
+      "70F15",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sharp Minimum Enclosing Balls for Newtonian Acceleration Images and Exact Collinear Differential-Error Maxima — Lean proof",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/LeanAsteroidPairs/blob/8604e5fb92735be3fd5aeb4f7d9550d86244fc77/AsteroidPairs/NewtonianEnclosingBall.lean",
+      "note": "Pinned source of the verified component proofs. The candidate adds a selected single-body wrapper combining the already compiled inclusion, minimality and diameter declarations. AI-generated mathematics and Lean development under the research direction of Alessandro Odasso.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, scientific director of the research programme and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Extremely young asteroid pair (458271) 2010 UM26 and 2010 RN221",
+      "authors": [
+        "D. Vokrouhlický",
+        "P. Fatka",
+        "M. Micheli",
+        "P. Pravec",
+        "E. J. Christensen"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1051/0004-6361/202244589",
+      "note": "Scientific background for asteroid-pair dynamics. This instantaneous geometric theorem does not reproduce or certify the observational or trajectory results in that paper."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Formal analysis, differential calculus, Euclidean spaces and proof-checking infrastructure. Pinned dependencies and exact toolchain are maintained by the repository rather than duplicated in these metadata."
+    }
+  ],
+  "status": {
+    "scope": "Three-dimensional Newtonian positional balls; explicit sharp single-body enclosure and contact characterization, exact collinear differential-error maxima, and quantitative four-contact enclosure for independent positional uncertainty.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "main_results": [
+      {
+        "declaration": "AsteroidPairs.physicalNewtonianAccelerationBall_sharp",
+        "file": "AsteroidPairs/NewtonianEnclosingBall.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "comparator_config": "palomar/newtonian-enclosing-balls-and-differential-maxima/comparator.json"
+      },
+      {
+        "declaration": "AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff",
+        "file": "AsteroidPairs/NewtonianEnclosingBall.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "comparator_config": "palomar/newtonian-enclosing-balls-and-differential-maxima/comparator.json"
+      },
+      {
+        "declaration": "AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification",
+        "file": "AsteroidPairs/NewtonianEnclosingBall.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "comparator_config": "palomar/newtonian-enclosing-balls-and-differential-maxima/comparator.json"
+      },
+      {
+        "declaration": "AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure",
+        "file": "AsteroidPairs/NewtonianEnclosingBall.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "comparator_config": "palomar/newtonian-enclosing-balls-and-differential-maxima/comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated the mathematics and Lean code under Alessandro Odasso's research direction using GitHub and pinned Lean/Mathlib builds.",
+        "prompting_notes": "The project lead designated the exact extremal geometry problem, directed the development and authorized preparation of the four-statement comparison package."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "The component proofs passed Lean compilation. The new selected wrapper and four-statement package require fresh full verification."
+  },
+  "fidelity": {
+    "divergences": "The selected quantitative theorem uses unit-direction half-chords, not an explicit angle function, and assumes an admissible maximizer; the selected maximum-classification theorem proves its existence. The collinear scalar formulas follow by substitution into U. The single-body contact theorem assumes an admissible position and positive source parameter. The image is not assumed convex."
+  },
+  "review": {
+    "status": "Prepared for four-statement Lean and independent Comparator verification; no completed comparison of this package is claimed.",
+    "reviewers": [],
+    "notes": "No independent specialist peer review, mathematical priority or Registry acceptance is claimed."
+  },
+  "alignment": {
+    "namespace": "AsteroidPairs",
+    "statements": [
+      {
+        "source": "Chapter 2 candidate description, Theorem 1",
+        "lean": "AsteroidPairs.physicalNewtonianAccelerationBall_sharp",
+        "module": "AsteroidPairs.NewtonianEnclosingBall",
+        "status": "Selected wrapper awaiting compilation and independent comparison.",
+        "note": "Actual inclusion, minimum radius, unique center with a quantitative squared-center penalty, and exact attained diameter."
+      },
+      {
+        "source": "Chapter 2 candidate description, Theorem 2",
+        "lean": "AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff",
+        "module": "AsteroidPairs.NewtonianEnclosingBall",
+        "status": "Substantive proof compiled; independent comparison of this package pending.",
+        "note": "Necessary and sufficient radial endpoint condition for contact with the acceleration sphere."
+      },
+      {
+        "source": "Chapter 2 candidate description, Theorem 3",
+        "lean": "AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification",
+        "module": "AsteroidPairs.NewtonianEnclosingBall",
+        "status": "Substantive proof compiled; independent comparison of this package pending.",
+        "note": "Existence of a maximizing pair, geometry-dependent upper bound and equality exactly for collinear nominal directions."
+      },
+      {
+        "source": "Chapter 2 candidate description, Theorem 4",
+        "lean": "AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure",
+        "module": "AsteroidPairs.NewtonianEnclosingBall",
+        "status": "Substantive proof compiled; independent comparison of this package pending.",
+        "note": "Four-contact lower bound, upper bound and explicit half-chord relative-width estimate at any maximizing pair supplied by the preceding theorem."
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso originated and directs the scientific research programme and is the responsible maintainer. OpenAI ChatGPT generated the mathematical formulations, formal proof development and Lean code under his direction. Independent specialist assessment and registry acceptance are not claimed."
+}

@@ -298,3 +298,9 @@ The project lead subsequently designated the first M002 target, sharp differenti
 ## Multiscale consolidation — 10 December 2026
 
 The project lead authorized consolidation of the acquired M006 results after independent comparison of the unified enclosure theorem. The exact [preceding roadmap](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/research-roadmap.md) and [designated research cycle](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) remain preserved. All milestone identifiers and unresolved objectives are retained; completed conditional enclosure and contraction obligations are now in Chapter 1. No new target is designated and no external submission is authorized.
+
+---
+
+## M007 first geometry consolidation — 11 December 2026
+
+The project lead authorized consolidation of the four independently checked Newtonian image-geometry statements and 39 compiled theorem declarations. The [exact preceding roadmap](https://github.com/alexodas/LeanAsteroidPairs/blob/55d7686f0461b621f460972305a9145c6c9c4ae3/docs/research-roadmap.md) and [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/55d7686f0461b621f460972305a9145c6c9c4ae3/docs/work-in-progress.md) preserve the original candidate algebra, planned hypotheses, and every intermediate result. The single-body ball and contact theorems, exact collinear differential maxima and verified half-chord enclosure move to Chapter 1. M007 remains open for general noncollinear optimization, explicit trigonometric formalization, correlated or anisotropic uncertainties, support reduction and scientific assessment. The stable seven milestone IDs remain unchanged. No new research target, merge or external submission is authorized by this consolidation.

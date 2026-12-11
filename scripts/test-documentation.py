@@ -194,6 +194,43 @@ class MainResultTests(unittest.TestCase):
         self.assertTrue(main_result_issues(self.rows, self.rows, self.selected, "Wrong",
             self.names, intermediate_descriptions={self.selected[0]: "Wrong"}))
 
+    def test_reviewed_intermediate_group_requires_exact_coverage(self):
+        names = ["AsteroidPairs.TestA", "AsteroidPairs.TestB"]
+        desc = "Joint scientific account."
+        mapping = {n: desc for n in names}
+        self.assertFalse(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions=mapping, reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions=mapping))
+        self.assertTrue(main_result_issues(self.rows, self.rows, list(reversed(names)), desc, self.names,
+            intermediate_descriptions=mapping, reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, self.rows, names, desc, self.names,
+            intermediate_descriptions={names[0]: desc}, reviewed_multi_selection=names))
+
+    def test_reviewed_consolidated_group_requires_matching_members_and_description(self):
+        names = ["AsteroidPairs.TestA", "AsteroidPairs.TestB"]
+        desc = "Joint scientific account."
+        number = max(int(r["number"]) for r in self.rows.values()) + 1
+        doc = self.readme.replace("## 7. References",
+            f"#### 1.1.{number}. Synthetic principal group\n\n"
+            f"<!-- MAIN_RESULT_GROUP:{','.join(names)} -->\n"
+            f"<!-- MAIN_RESULT_DESCRIPTION_BEGIN:{names[0]} -->\n{desc}\n"
+            f"<!-- MAIN_RESULT_DESCRIPTION_END:{names[0]} -->\n\n## 7. References", 1)
+        errors = []
+        rows = main_result_rows(doc, errors)
+        self.assertFalse(errors, errors)
+        self.assertEqual(rows[names[0]]["members"], names)
+        science = self.names | set(names)
+        self.assertFalse(main_result_issues(self.rows, rows, names, desc, science,
+            reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, rows, names, "Wrong", science,
+            reviewed_multi_selection=names))
+        self.assertTrue(main_result_issues(self.rows, rows, names, desc, science - {names[1]},
+            reviewed_multi_selection=names))
+        changed = {**rows, names[0]: {**rows[names[0]], "members": [names[0]]}}
+        self.assertTrue(main_result_issues(rows, changed, names, desc, science,
+            reviewed_multi_selection=names))
+
     def test_mismatched_marker_rejected(self):
         name = self.selected[0]
         errors = []

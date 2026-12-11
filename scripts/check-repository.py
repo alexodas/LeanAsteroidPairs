@@ -8,6 +8,7 @@ import subprocess
 from package_history import (
     previous_package_entries, current_package_entries, archive_issues,
     package_layout_issues, active_package_dir, candidate_metadata_issues,
+    M007_PACKAGE, M007_SELECTION,
 )
 
 root = Path(__file__).resolve().parent.parent
@@ -45,8 +46,9 @@ if not meta.get("project", {}).get("authors") or not meta.get("sources") or not 
 # The active Comparator selection is declared in the active metadata.
 # Keep a reviewed statement-specific trust-boundary check for each candidate.
 expected = [row.get("lean") for row in meta.get("alignment", {}).get("statements", [])]
-if len(expected) != 1 or not isinstance(expected[0], str) or not re.fullmatch(r"[A-Za-z0-9_.]+", expected[0]):
-    issues.append("Palomar alignment must select exactly one valid substantive declaration")
+m007 = active.name == M007_PACKAGE and expected == M007_SELECTION
+if (not m007 and len(expected) != 1) or not all(isinstance(n, str) and re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in expected):
+    issues.append("Palomar alignment must select one valid declaration or the exact reviewed M007 group")
     expected = []
 if (config.get("challenge_module"), config.get("solution_module")) != ("Challenge", "Solution"):
     issues.append("wrong Comparator module names")
@@ -94,8 +96,8 @@ if not challenge.startswith("module\n"):
     issues.append("Challenge must begin with the Lean module header")
 if len(challenge.splitlines()) > 1000 or len(challenge.encode("utf-8")) > 100 * 1024:
     issues.append("Palomar Challenge exceeds the 1000-line / 100 KiB cap")
-if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != 1:
-    issues.append("Challenge must contain exactly one theorem placeholder")
+if len(re.findall(r"(?m)^\s*sorry\s*$", challenge)) != len(expected):
+    issues.append("Challenge must contain exactly one placeholder per selected theorem")
 # Candidate-specific checks are deliberately fail-closed. A new active theorem
 # needs a reviewed profile of its actual trusted definitions and signature;
 # the independent Comparator is still mandatory. The archive discovery and
@@ -239,6 +241,41 @@ elif expected == ["AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_co
             issues.append("Multiscale Challenge differs from exact source definitions/signature")
     if solution != "module\n\npublic import AsteroidPairs.NewtonianMultiscaleBounds\n":
         issues.append("Multiscale Solution must import only the substantive proof module")
+elif m007:
+    # Reconstruct the entire trusted four-statement Challenge. No unchecked
+    # field definitions, additional declarations or extra commands are allowed.
+    field_source = (root / "AsteroidPairs/NewtonianRegularity.lean").read_text(encoding="utf-8")
+    alias_source = (root / "AsteroidPairs/EuclideanGeometry.lean").read_text(encoding="utf-8")
+    proof_source = (root / "AsteroidPairs/NewtonianEnclosingBall.lean").read_text(encoding="utf-8")
+    alias = "abbrev PhysicalVec3 := EuclideanSpace ℝ (Fin 3)"
+    def exact_block(source, marker, stop):
+        i = source.find(marker)
+        j = source.find(stop, i) if i >= 0 else -1
+        if min(i, j) < 0:
+            issues.append("M007 exact declaration not found: " + marker)
+            return ""
+        return source[i:j]
+    if alias not in alias_source:
+        issues.append("M007 physical vector alias missing")
+    field = exact_block(field_source, "noncomputable def physicalNewtonianAcceleration\n", "\n\n")
+    definitions = ["newtonianAccelerationBallCenter","newtonianAccelerationBallRadius","newtonianAccelerationErrorBallShift","physicalIndependentDifferentialAccelerationError","newtonianDifferentialErrorUpper","radialContactLower","newtonianDifferentialErrorLower"]
+    height_bridge = "-- Mirror the imported-definition reducer-height boundary of the physical field.\n-- This changes only reducer metadata for subsequent definitions.\nopen Lean in\nrun_cmd do\n  modifyEnv fun env =>\n    Lean.setDefHeightOverride env `AsteroidPairs.physicalNewtonianAcceleration 0\n\n"
+    expected_challenge = (
+        "module\n\npublic import Mathlib\n\npublic section\n\n"
+        "open scoped InnerProductSpace\n\nnamespace AsteroidPairs\n\n"
+        + alias + "\n\n" + field + "\n\n" + height_bridge
+        + "\n\n".join(exact_block(proof_source, "noncomputable def " + n + "\n", "\n\n") for n in definitions)
+        + "\n\n" + "\n\n".join(
+            exact_block(proof_source, "theorem " + n.rsplit(".", 1)[-1] + "\n", " := by")
+            + " := by\n  sorry" for n in expected)
+        + "\n\nend AsteroidPairs\n"
+    )
+    if challenge != expected_challenge:
+        issues.append("M007 Challenge differs from exact reviewed definitions and four signatures")
+    if solution != "module\n\npublic import AsteroidPairs.NewtonianEnclosingBall\n":
+        issues.append("M007 Solution must import only the substantive proof module")
+    if [r.get("declaration") for r in meta.get("status", {}).get("main_results", [])] != expected:
+        issues.append("M007 metadata main_results must match all four selected declarations")
 else:
     issues.append("New active theorem requires a reviewed statement-specific Challenge/Solution validation profile")
 

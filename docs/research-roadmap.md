@@ -8,7 +8,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 
 **One physical theory.** Use the same equations, certificate semantics and verification interface for asteroid–asteroid and asteroid–planet systems. Choose reference trajectories and bounds according to the dynamical regime, not the type of pair. Support both retrospective and prospective windows. For a retrospective application, reverse the time argument of the force histories and the sign of the initial velocities consistently; verify the entire connecting interval, even when the target window is disjoint from the initial epoch.
 
-**Current status.** The acquired multiscale enclosure theorem and supporting mathematics have been consolidated in Chapter 1. The end-to-end M006 programme, integrating M002 and M003, remains open. The project lead designated the first M007 theorem on 11 December 2026; its exact scope is recorded in [§2.1](work-in-progress.md#21-current-research-target). The remaining milestones stay open.
+**Current status.** The acquired multiscale enclosure theorem and supporting mathematics have been consolidated in Chapter 1. The end-to-end M006 programme, integrating M002 and M003, remains open. The first M007 geometry block has been consolidated in Chapter 1; the remaining M007 optimization, correlation and validation objectives stay open. No new research target is designated.
 
 ### Priorities and dependencies
 
@@ -16,7 +16,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 | --- | --- | --- |
 | M006 | Uniform certification of correlated scenario families by adaptive geometric coverings | Open algorithm-centered programme; first test case Ammann–Beenker |
 | M002 | Certified residuals, response operators and numerical bounds | Direct conditional bridge and force/torque envelopes are core components |
-| M007 | Exact extremal geometry and dimension-reduced certification of Newtonian differential-acceleration errors | First theorem designated; sharp enclosing-ball geometry and exact collinear maxima; supplies M006 local predicates |
+| M007 | Exact extremal geometry and dimension-reduced certification of Newtonian differential-acceleration errors | General noncollinear optimization, correlated domains and validated comparisons remain open; supplies M006 local predicates |
 | M001 | Coupled physical model, weighted block certificate and whole-interval existence | Parallel foundation; whole-interval existence remains open |
 | M003 | Nonvacuous end-to-end examples and a rigorous checker | Algorithm implementation and soundness interface; integrate M006 and M002, then M001 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
@@ -198,7 +198,7 @@ Compare quasiperiodic coverings with conventional Cartesian grids, adaptive quad
 <!-- ROADMAP:M007 -->
 ### M007 — Exact extremal geometry of Newtonian differential-acceleration errors
 
-**Open mathematical direction.** Determine when the maximum error in a Newtonian differential acceleration can be characterized exactly or certified through a lower-dimensional extremal problem. Unlike M002, which investigates sharp derivative and finite-difference inequalities, the central question here is the location and value of the maximum over an admitted uncertainty set. Unlike M006, this objective is not an end-to-end dynamical exclusion algorithm. It can supply sharper local predicates to that programme. The first theorem below is now the designated target in [§2.1](work-in-progress.md#21-current-research-target); the broader extremal-geometry programme remains open.
+**Open mathematical direction.** Determine when the maximum error in a Newtonian differential acceleration can be characterized exactly or certified through a lower-dimensional extremal problem. Unlike M002, which investigates sharp derivative and finite-difference inequalities, the central question here is the location and value of the maximum over an admitted uncertainty set. Unlike M006, this objective is not an end-to-end dynamical exclusion algorithm. It can supply sharper local predicates to that programme. The broader extremal-geometry programme remains open beyond the consolidated [four-statement independent-ball result](../README.md#114-sharp-minimum-enclosing-balls-for-newtonian-acceleration-images-and-exact-collinear-differential-error-maxima).
 
 Let g(x) = −μx/‖x‖³, with μ = GMₛ ≥ 0, and let x₁ and x₂ be nominal nonzero Cartesian positions. For a nonempty compact joint displacement set K in Euclidean six-space, assume xᵢ + δᵢ remains nonzero throughout K (i = 1,2). Define Aᵢ(δᵢ) = g(xᵢ + δᵢ) − g(xᵢ) and the target maximum
 
@@ -242,43 +242,7 @@ The numerator is strictly increasing for positive R. Thus no local maximum on th
 
 If established, the outer maximization becomes a single periodic angular problem. Choose an orthonormal basis v₁,v₂ of the nominal plane, set u(φ)=cos(φ)v₁+sin(φ)v₂, and maximize H₂(u(φ))+H₁(−u(φ)) for 0 ≤ φ ≤ 2π. The inner support evaluations remain the quartic candidate above. Investigate certified evaluation with N ≥ 3 uniformly spaced output directions: their in-plane angular covering radius is π/N, giving the candidate enclosure L ≤ S ≤ L/cos(π/N). For prescribed relative width τ > 0 relative to positive L, N ≥ max(3, ceil(π/arccos(1/(1+τ)))) suffices with exact support values. Distinguish this outer discretization guarantee from numerical errors in evaluating the inner support values.
 
-**Candidate first theorem — Sharp minimum enclosing ball of the Newtonian acceleration image and exact collinear differential-error maxima.** This proposed theorem is the designated first formalization scope for M007; see [§2.1](work-in-progress.md#21-current-research-target). Its conclusions remain open until verified. Let μ > 0, x be a nonzero Euclidean three-vector, r = ‖x‖, n = x/r, and 0 < ε < r. Define G = {g(y) : ‖y−x‖ ≤ ε}, and k = r²−ε² > 0. Investigate the following exact geometric characterization:
-
-    C = −[μ(r²+ε²)/k²] n,
-    ρ = 2μεr/k²,
-    G ⊆ closedBall(C, ρ).
-
-Prove that the only contact points of G with the boundary of this ball are g((r−ε)n) and g((r+ε)n), which are C−ρn and C+ρn, respectively. Their distance is 2ρ. Consequently the diameter of G is exactly 2ρ, and closedBall(C,ρ) is its unique minimum-radius enclosing Euclidean ball: any other enclosing ball must contain both antipodal contact points, and the parallelogram identity proves uniqueness at the minimum radius. The zero-mass and zero-uncertainty cases reduce to singleton images and should be handled separately. No convexity or equality of G with the enclosing ball is asserted.
-
-**Candidate elementary proof.** For y in the positional ball, put R = ‖y‖. The triangle and reverse-triangle inequalities give 0 < r−ε ≤ R ≤ r+ε. The squared positional distance gives 2⟨x,y⟩ ≥ R²+k. Expanding the squared acceleration distance and using this inner-product inequality yields
-
-    r k² R⁴ (‖g(y)−C‖²−ρ²)/μ²
-      ≤ r k² + r R⁴ − (r²+ε²)R(R²+k)
-      = (r−ε−R)(r+ε−R)(rR²+kR+rk) ≤ 0.
-
-The polynomial factorization is an algebraic identity. The last factor is strictly positive, so equality requires an endpoint radial value; characterize y at those endpoints using equality in the positional norm inequalities. This argument uses only Euclidean inner products and real algebra, not a discretization, a Taylor approximation or an assumed convex acceleration image. Investigate formalizing it on the existing PhysicalVec3 and physicalNewtonianAcceleration definitions, with a possible generalization to real inner-product spaces as supporting mathematics.
-
-**Candidate two-body consequences.** For each nonzero nominal xᵢ with 0 < εᵢ < rᵢ = ‖xᵢ‖, let nᵢ = xᵢ/rᵢ, let ρᵢ be the preceding radius, and define the inward center shift magnitude
-
-    bᵢ = μ εᵢ²(3rᵢ²−εᵢ²)/(rᵢ²(rᵢ²−εᵢ²)²).
-
-Then Aᵢ(δᵢ) is enclosed by the ball with center −bᵢ nᵢ and radius ρᵢ, and the two radial contact errors are −(ρᵢ+bᵢ)nᵢ and (ρᵢ−bᵢ)nᵢ. For any nonempty compact K contained in the product of the two displacement balls, investigate the upper bound
-
-    S ≤ U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.
-
-The upper bound does not require independent displacements. For the full independent product, investigate exact equality S = U if and only if the nominal radial unit vectors are collinear, assuming μ > 0 and both εᵢ > 0. In particular S = ρ₁+ρ₂+|b₁−b₂| for n₁ = n₂ and S = ρ₁+ρ₂+b₁+b₂ for n₁ = −n₂. For noncollinear nominal directions, compact attainment, the contact-point characterization and equality in the triangle inequality should imply S < U. For zero individual uncertainty or zero μ, handle the equality statement separately. No coplanarity of orbital trajectories is assumed: only the instantaneous Cartesian positions enter the result.
-
-For the full product, let L be the maximum norm of the four differences of the two radial contact errors (two choices per body), so L ≤ S ≤ U. For θ = arccos⟨n₁,n₂⟩ in [0,π), define Q = ρ₁+ρ₂+|b₁−b₂|. Investigate the explicit near-alignment estimates
-
-    L ≥ Q cos(θ/2),
-    U ≤ Q + 2 min(b₁,b₂) sin(θ/2),
-    U/L − 1 ≤ [1 + (2 min(b₁,b₂)/Q) sin(θ/2)]/cos(θ/2) − 1.
-
-The lower bound uses the radial pole combination with magnitudes whose sum is Q and the identity for the norm of the sum of two vectors at angle θ. The upper bound follows by decomposing the difference of the center shifts and using ‖n₁−n₂‖ = 2 sin(θ/2). Since bᵢ/ρᵢ = εᵢ(3rᵢ²−εᵢ²)/(2rᵢ³), investigate the resulting joint small-angle and small-relative-uncertainty width estimates, without assuming that independent uncertainty represents a common displacement. For correlated domains, the four radial combinations may not be admitted, so the lower bound is not asserted unless admissibility is established.
-
-**Assessment and verification plan.** Prioritize the single-image inclusion, the two contact points and the sharp minimum-radius property as elementary supporting results; then prove the two-body universal bound, exact collinear cases, strict noncollinear inequality and explicit four-evaluation near-alignment enclosure. Determine whether the full two-body statement with sharp geometry and a quantitative enclosure is a scientifically distinctive contribution; compare against the original independent-error triangle bound, linearized tidal estimates with rigorously controlled nonlinear errors, and validated support optimization. Investigate relevant literature on radial power maps, inversion, geometric range enclosures and gravitational uncertainty. A preliminary derivation or numerical experiment does not establish originality, a verified Lean theorem, or astronomical performance. Retain the planar support-reduction programme as a complementary higher-precision objective when the elementary enclosure is insufficient.
-
-**Candidate exact independent-error benchmark.** For the same independent balls, define Mᵢ = μ[(rᵢ−εᵢ)^(−2)−rᵢ^(−2)], with Mᵢ = 0 if εᵢ = 0. Establish that each individual maximum error norm equals Mᵢ, using the radial inward displacement for equality and integration of the field Jacobian norm along a displacement for the upper bound. For μ > 0 and εᵢ > 0, investigate uniqueness of that inward maximizer by the strict reverse-triangle inequality along non-inward paths. Consequently S ≤ M₁+M₂, with equality for nominal unit radial directions that are opposite. For both radii of uncertainty positive and μ > 0, investigate the converse using compact attainment, uniqueness of the individual norm maxima and equality in the triangle inequality. If a body has zero uncertainty, the remaining individual maximum is exact for any nominal orientation. These finite-uncertainty cases provide benchmarks for the support solver, not claims about physical asteroid populations.
+**Remaining geometric extensions and assessment.** Develop an explicit Lean bridge between the verified half-chord expressions and the half-angle sine/cosine formulas, and, if useful for later algorithms, a separate exact classification statement for degenerate parameters and the independent individual triangle benchmark. Investigate sharper noncollinear enclosures, including direction-dependent supports and possible exact special cases. Extend to correlated or anisotropic joint domains only with justified admissibility and retain common-mode cancellation where applicable. Compare the exact formulas and more refined certified optimizations on identical domains with rigorous linearized tidal estimates, interval root isolation and validated numerical methods. Investigate specialist literature on radial maps, inversion, geometric range enclosures and gravitational uncertainty. The proved ball and contact formulas, exact collinear classification and half-chord enclosure are recorded in [Chapter 1.2](main-result-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors); they are not repeated as pending tasks. No unproved numerical or observational superiority is presumed.
 
 **Candidate angular certification.** For a finite nonempty set U of unit output directions with angular covering radius at most α < π/2 (α measured in radians), define L = max_(u ∈ U) [H₂(u) + H₁(−u)]. When the support values are exact, investigate
 

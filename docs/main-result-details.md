@@ -276,7 +276,7 @@ The force certificates and full-interval trajectory existence remain premises. V
 
 ### 1.2.8. Mathematical conclusion and physical application
 
-All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §§1.2.9–1.2.10. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
+All 59 results in §§1.2.1–1.2.8 have recorded Lean compilation. The additional results are consolidated in §§1.2.9–1.2.11. Several have also passed individual independent statement comparisons; these historical checks and the currently selected result are distinct. See [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification) for the evidence and exact selection. Proof checking establishes conditional mathematical implications, not observational truth, mathematical novelty, human peer review, Palomar acceptance or a measured speed advantage. A physical application must justify the actual model, a solution on the whole connecting interval, nonempty target, source/NG force enclosures and the numerical strict margins. The [roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) keeps outstanding work separate; [Chapter 2](work-in-progress.md#2-work-in-progress) is reserved for an explicitly designated research target and verified intermediate work.
 
 ### 1.2.9. Newtonian second derivative and differential stability
 
@@ -794,3 +794,126 @@ The full [scientific detail chapter](multiscale-scientific-details.md#1210-multi
 <!-- RESULT:R137 -->
 - **R137 — Unified multiscale enclosure and contraction:** `AsteroidPairs.physicalDifferentialAcceleration_selfSimilar_contraction` · [source](../AsteroidPairs/NewtonianMultiscaleBounds.lean).
 
+
+### 1.2.11. Exact Newtonian acceleration image geometry and independent differential errors
+
+The [four-statement principal result](../README.md#114-sharp-minimum-enclosing-balls-for-newtonian-acceleration-images-and-exact-collinear-differential-error-maxima) establishes the sharp geometry of a Newtonian acceleration image and its consequences for independent two-body positional uncertainty. The full [scientific detail chapter](newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) explains the polynomial certificate, contact geometry, optimal enclosing ball, translated errors, compactness, exact equality cases, relative-width estimates, numerical illustration and scope limitations. The [seven explanatory figures](m007-explanatory-figures.md) distinguish the actual nonlinear image from its enclosing ball. All 39 theorem declarations in this block have recorded Lean compilation; the four selected statements have passed independent comparison together (see [§4.3.5](building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima)). The index below includes every theorem declaration, not just those selected. Definitions and experiments are not assigned theorem IDs.
+
+<!-- RESULT:R138 -->
+- **R138 — Scalar polynomial certificate including strictness:** `AsteroidPairs.newtonianAccelerationBall_polynomial_bounds` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R139 -->
+- **R139 — Non-strict polynomial certificate:** `AsteroidPairs.newtonianAccelerationBall_polynomial_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R140 -->
+- **R140 — Whole-image enclosure and interior strictness:** `AsteroidPairs.physicalNewtonianAcceleration_enclosingBall_bounds` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R141 -->
+- **R141 — Whole-image enclosure:** `AsteroidPairs.physicalNewtonianAcceleration_enclosingBall_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R142 -->
+- **R142 — Radial direction at extremal radius:** `AsteroidPairs.physicalNewtonianAccelerationBall_radial_of_endpoint` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R143 -->
+- **R143 — Exact antipodal radial accelerations:** `AsteroidPairs.physicalNewtonianAccelerationBall_radial_contacts` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R144 -->
+- **R144 — Nonnegative enclosing radius:** `AsteroidPairs.newtonianAccelerationBallRadius_nonneg` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R145 -->
+- **R145 — Exact characterization of contacts:** `AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R146 -->
+- **R146 — Antipodal center penalty:** `AsteroidPairs.physicalAntipodalBall_center_penalty` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R147 -->
+- **R147 — Minimal radius and unique center:** `AsteroidPairs.physicalNewtonianAccelerationBall_minimal` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R148 -->
+- **R148 — Attained image diameter:** `AsteroidPairs.physicalNewtonianAccelerationBall_diameter` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R149 -->
+- **R149 — Sign of the inward shift:** `AsteroidPairs.newtonianAccelerationErrorBallShift_sign` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R150 -->
+- **R150 — Explicit translated center:** `AsteroidPairs.physicalNewtonianAccelerationBall_errorCenter` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R151 -->
+- **R151 — Individual error enclosure:** `AsteroidPairs.physicalNewtonianAcceleration_errorBall_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R152 -->
+- **R152 — Attainable radial error vectors:** `AsteroidPairs.physicalNewtonianAcceleration_errorBall_radial_contacts` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R153 -->
+- **R153 — Pointwise differential upper bound:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R154 -->
+- **R154 — Positive enclosing radius:** `AsteroidPairs.newtonianAccelerationBallRadius_pos` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R155 -->
+- **R155 — Centered contact directions:** `AsteroidPairs.physicalNewtonianAcceleration_errorBall_contact_direction` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R156 -->
+- **R156 — Equality in a positive scaled radial distance:** `AsteroidPairs.physicalPositiveRadial_sub_norm_eq_imp_neg` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R157 -->
+- **R157 — Necessity of collinearity for equality:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_eq_imp_collinear` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R158 -->
+- **R158 — Constructive collinear attainment:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_collinear_attains` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R159 -->
+- **R159 — Exclusion of the source:** `AsteroidPairs.physicalNewtonianAccelerationBall_ne_zero` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R160 -->
+- **R160 — Compact Euclidean closed ball:** `AsteroidPairs.physicalNewtonianAccelerationBall_isCompact` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R161 -->
+- **R161 — Continuity away from the source:** `AsteroidPairs.physicalNewtonianAccelerationBall_continuousOn` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R162 -->
+- **R162 — Abstract continuity of differential residual norm:** `AsteroidPairs.continuousOn_differentialResidual_norm` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R163 -->
+- **R163 — Abstract compact-product maximum:** `AsteroidPairs.compact_differentialResidual_norm_exists_max` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R164 -->
+- **R164 — Metric ball membership equivalence:** `AsteroidPairs.physicalNewtonianAccelerationBall_mem_iff` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R165 -->
+- **R165 — Existence of the physical maximum:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_exists_max` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R166 -->
+- **R166 — Attained maximum and exact collinear classification:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R167 -->
+- **R167 — Closed collinear upper expressions:** `AsteroidPairs.newtonianDifferentialErrorUpper_collinear_forms` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R168 -->
+- **R168 — Exact shift-to-radius ratio:** `AsteroidPairs.newtonianAccelerationErrorBallShift_div_radius` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R169 -->
+- **R169 — Shift strictly smaller than radius:** `AsteroidPairs.newtonianAccelerationErrorBallShift_lt_radius` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R170 -->
+- **R170 — Weighted sum lower bound:** `AsteroidPairs.physicalWeightedRadial_sum_lower` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R171 -->
+- **R171 — Difference of two radial shifts:** `AsteroidPairs.physicalRadialShift_sub_norm_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R172 -->
+- **R172 — Four-contact lower chord bound:** `AsteroidPairs.radialContactLower_ge_aligned_mul_halfChord` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R173 -->
+- **R173 — Four-contact values below a universal bound:** `AsteroidPairs.newtonianDifferentialErrorLower_le_of_forall` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R174 -->
+- **R174 — Abstract relative-width algebra:** `AsteroidPairs.differentialEnclosure_relative_width_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R175 -->
+- **R175 — Four-contact enclosure and relative precision:** `AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+<!-- RESULT:R176 -->
+- **R176 — Unified sharp single-image theorem:** `AsteroidPairs.physicalNewtonianAccelerationBall_sharp` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+[↑ Back to table of contents](../README.md#table-of-contents)
