@@ -48,7 +48,7 @@ for module in Challenge Solution; do
   printf 'set_option pp.all true\n' >> "$debug_file"
   while IFS= read -r selected; do
     printf '#print %s\n' "$selected" >> "$debug_file"
-  done < <(python3 -c 'import json,sys; print("\\n".join(json.load(open(sys.argv[1]))["theorem_names"]))' "$active/comparator.json")
+  done < <(python3 -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"], sep=chr(10))' "$active/comparator.json")
   cat >> "$debug_file" <<'LEAN'
 open Lean Elab Command
 run_cmd do
