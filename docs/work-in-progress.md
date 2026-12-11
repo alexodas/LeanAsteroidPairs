@@ -48,7 +48,7 @@ The [previous designated research scope](https://github.com/alexodas/LeanAsteroi
 
 ### 2.2. Intermediate results
 
-The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The two-body conclusions in §2.1 remain research objectives until verified.
+The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The pointwise two-body upper bound and the individual radial error vectors have also compiled successfully. The attainment and quantitative enclosure conclusions in §2.1 remain research objectives until verified.
 
 #### 2.2.1. Scalar certificate and inclusion of the entire acceleration image
 
@@ -128,5 +128,29 @@ This follows from A.2 and the triangle inequality about C. The two admissible ra
 Formal reference: `AsteroidPairs.physicalNewtonianAccelerationBall_diameter` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
 
 **Verification and limitations.** All five new declarations in A.6–A.8 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized draft-development policy. The single-body geometry is now established in Lean, not individually Comparator-selected or consolidated into Chapter 1. No convexity, orbital exclusion or observational validity follows. The next development transfers the optimal balls to differential-acceleration errors.
+
+#### 2.2.4. Translated error balls and the differential upper bound
+
+**B.1 — Explicit inward shift of the error-ball center.** For nominal x = rn, ‖n‖ = 1, r > ε ≥ 0 and gravitational parameter μ ≥ 0, define the acceleration magnitude
+
+    b = με²(3r²−ε²)/(r²(r²−ε²)²).
+
+It is nonnegative, and strictly positive when μ and ε are positive. Subtracting the nominal field g(x) from the enclosing center of A.2 gives exactly C−g(x) = −bn, by the radial field identity and scalar algebra.
+
+Formal references: `AsteroidPairs.newtonianAccelerationErrorBallShift_sign` and `AsteroidPairs.physicalNewtonianAccelerationBall_errorCenter` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.2 — Individual acceleration-error enclosure and attainable radial errors.** For any y with ‖y−x‖ ≤ ε write A = g(y)−g(x). Translating A.2 by −g(x) gives ‖A+bn‖ ≤ ρ, with ρ from A.2. The two admissible radial endpoints of A.5 give A₋ = −(ρ+b)n and A₊ = (ρ−b)n exactly. This does not claim that every point of the enclosing error ball is attained.
+
+Formal references: `AsteroidPairs.physicalNewtonianAcceleration_errorBall_le` and `AsteroidPairs.physicalNewtonianAcceleration_errorBall_radial_contacts` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**B.3 — Geometry-dependent two-body upper bound.** For i = 1,2 let xᵢ = rᵢnᵢ with unit nᵢ, rᵢ > εᵢ ≥ 0, and let yᵢ be any actual position with ‖yᵢ−xᵢ‖ ≤ εᵢ. Use the same μ ≥ 0 for one source, and define Aᵢ = g(yᵢ)−g(xᵢ), ρᵢ and bᵢ by A.2 and B.1 for each body. Since A₂−A₁ = (A₂+b₂n₂)−(A₁+b₁n₁)+(b₁n₁−b₂n₂), the triangle inequality and B.2 give
+
+    ‖A₂−A₁‖ ≤ U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.
+
+All terms have acceleration units. The inequality is pointwise for arbitrary three-dimensional actual positions in their respective balls; it therefore holds for any admitted correlated subset as well as the full independent product. The common-displacement case is not asserted to be sharp. The formula retains the relative direction of the nominal source radii. It supplies a universal upper bound on the maximum if that maximum is taken over an admitted compact domain; its attainment and strictness still require separate arguments.
+
+Formal reference: `AsteroidPairs.physicalIndependentDifferentialAccelerationError_le` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean). The definition `physicalIndependentDifferentialAccelerationError` takes the nominal and actual positions separately; its value is the exact difference of individual acceleration errors, irrespective of statistical independence.
+
+**Verification and limitations.** All five new theorems in B.1–B.3 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized M007 draft policy. Neither the equality classification nor a quantitative two-sided enclosure is yet recorded as verified. No statistical coverage or dynamical exclusion is established.
 
 All results from the preceding cycle remain consolidated: the [third principal result](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) and [supporting mathematics](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the acquired scientific statements, experiments and limitations. The [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) preserves the exact earlier narrative, including every intermediate stage. Verification evidence is in [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification).

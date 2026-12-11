@@ -621,4 +621,246 @@ theorem physicalIndependentDifferentialAccelerationError_le
       have hh := norm_sub_le (A₂ + b₂ • n₂) (A₁ + b₁ • n₁)
       linarith
 
+/-- Strict positivity of the enclosing radius in the nondegenerate case. -/
+theorem newtonianAccelerationBallRadius_pos
+    (μ ε : ℝ) (x : PhysicalVec3)
+    (hμ : 0 < μ) (hε : 0 < ε) (her : ε < ‖x‖) :
+    0 < newtonianAccelerationBallRadius μ ε x := by
+  have hr : 0 < ‖x‖ := hε.trans her
+  have hk : 0 < ‖x‖ ^ 2 - ε ^ 2 := by
+    have hp := mul_pos (sub_pos.mpr her) (show 0 < ‖x‖ + ε by positivity)
+    nlinarith
+  unfold newtonianAccelerationBallRadius
+  positivity
+
+/-- Boundary points of the translated individual error ball are exactly
+its two radial contact vectors, expressed relative to its center. -/
+theorem physicalNewtonianAcceleration_errorBall_contact_direction
+    (μ r ε : ℝ) (n y : PhysicalVec3)
+    (hμ : 0 < μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1)
+    (hy : ‖y - r • n‖ ≤ ε)
+    (hcontact : ‖(physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ (r • n)) +
+        newtonianAccelerationErrorBallShift μ r ε • n‖ =
+      newtonianAccelerationBallRadius μ ε (r • n)) :
+    ∃ m : PhysicalVec3, (m = n ∨ m = -n) ∧
+      (physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ (r • n)) +
+        newtonianAccelerationErrorBallShift μ r ε • n =
+      newtonianAccelerationBallRadius μ ε (r • n) • m := by
+  let x : PhysicalVec3 := r • n
+  let C := newtonianAccelerationBallCenter μ ε x
+  let ρ := newtonianAccelerationBallRadius μ ε x
+  let b := newtonianAccelerationErrorBallShift μ r ε
+  have hc : C - physicalNewtonianAcceleration μ x = (-b) • n :=
+    physicalNewtonianAccelerationBall_errorCenter μ r ε n hε her hn
+  have heq : physicalNewtonianAcceleration μ y - C =
+      (physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ x) + b • n := by
+    rw [neg_smul] at hc
+    calc
+      _ = (physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ x) -
+        (C - physicalNewtonianAcceleration μ x) := by abel
+      _ = _ := by rw [hc]; abel
+  have hnorm : ‖physicalNewtonianAcceleration μ y - C‖ = ρ := by
+    rw [heq]
+    exact hcontact
+  have hp := (physicalNewtonianAccelerationBall_contact_iff
+    μ r ε n y hμ hε her hn hy).mp hnorm
+  have hrad := physicalNewtonianAccelerationBall_radial_contacts μ r ε n hε her hn
+  have hrad₁ : physicalNewtonianAcceleration μ ((r - ε) • n) = C - ρ • n :=
+    hrad.2.2.1
+  have hrad₂ : physicalNewtonianAcceleration μ ((r + ε) • n) = C + ρ • n :=
+    hrad.2.2.2
+  change ∃ m : PhysicalVec3, (m = n ∨ m = -n) ∧
+    (physicalNewtonianAcceleration μ y -
+      physicalNewtonianAcceleration μ x) + b • n = ρ • m
+  rw [← heq]
+  rcases hp with hp | hp
+  · refine ⟨-n, Or.inr rfl, ?_⟩
+    rw [hp, hrad₁, smul_neg]
+    abel
+  · refine ⟨n, Or.inl rfl, ?_⟩
+    rw [hp, hrad₂]
+    abel
+
+/-- Equality in the norm of the difference of two positively scaled
+unit vectors forces the unit directions to be opposite. -/
+theorem physicalPositiveRadial_sub_norm_eq_imp_neg
+    (a b : ℝ) (n m : PhysicalVec3)
+    (ha : 0 < a) (hb : 0 < b) (hn : ‖n‖ = 1) (hm : ‖m‖ = 1)
+    (heq : ‖a • n - b • m‖ = a + b) :
+    n = -m := by
+  have hh := physicalRadialDistance_sq a b n m hn hm
+  rw [heq] at hh
+  have hprod : 0 < a * b := mul_pos ha hb
+  have hnorm : ‖n - m‖ ^ 2 = 4 := by
+    have hz : (a * b) * (‖n - m‖ ^ 2 - 4) = 0 := by
+      linear_combination -hh
+    rcases mul_eq_zero.mp hz with h | h
+    · exact False.elim ((ne_of_gt hprod) h)
+    · linarith
+  rw [norm_sub_sq_real, hn, hm] at hnorm
+  have hadd : ‖n + m‖ ^ 2 = 0 := by
+    rw [norm_add_sq_real, hn, hm]
+    linarith
+  have hzero : ‖n + m‖ = 0 := by
+    nlinarith
+  have hz : n + m = 0 := norm_eq_zero.mp hzero
+  calc
+    n = (n + m) - m := by abel
+    _ = -m := by rw [hz, zero_sub]
+
+/-- Attainment of the universal upper bound at any admissible pair
+forces collinearity of the two nominal radial directions. No compactness
+or independence is needed for this necessary pointwise condition. -/
+theorem physicalIndependentDifferentialAccelerationError_eq_imp_collinear
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ y₁ y₂ : PhysicalVec3)
+    (hμ : 0 < μ) (he₁ : 0 < ε₁) (he₂ : 0 < ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1)
+    (hy₁ : ‖y₁ - r₁ • n₁‖ ≤ ε₁) (hy₂ : ‖y₂ - r₂ • n₂‖ ≤ ε₂)
+    (heq : ‖physicalIndependentDifferentialAccelerationError μ
+      (r₁ • n₁) (r₂ • n₂) y₁ y₂‖ =
+      newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁) +
+      newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂) +
+      ‖newtonianAccelerationErrorBallShift μ r₁ ε₁ • n₁ -
+        newtonianAccelerationErrorBallShift μ r₂ ε₂ • n₂‖) :
+    n₂ = n₁ ∨ n₂ = -n₁ := by
+  let A₁ := physicalNewtonianAcceleration μ y₁ -
+    physicalNewtonianAcceleration μ (r₁ • n₁)
+  let A₂ := physicalNewtonianAcceleration μ y₂ -
+    physicalNewtonianAcceleration μ (r₂ • n₂)
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+  let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+  let v₁ : PhysicalVec3 := A₁ + b₁ • n₁
+  let v₂ : PhysicalVec3 := A₂ + b₂ • n₂
+  let D : PhysicalVec3 := b₁ • n₁ - b₂ • n₂
+  have h₁ : ‖v₁‖ ≤ ρ₁ :=
+    physicalNewtonianAcceleration_errorBall_le μ r₁ ε₁ n₁ y₁ hμ.le he₁.le hr₁ hn₁ hy₁
+  have h₂ : ‖v₂‖ ≤ ρ₂ :=
+    physicalNewtonianAcceleration_errorBall_le μ r₂ ε₂ n₂ y₂ hμ.le he₂.le hr₂ hn₂ hy₂
+  have hs₁ : ε₁ < ‖r₁ • n₁‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (he₁.trans hr₁), hn₁, mul_one]
+    exact hr₁
+  have hs₂ : ε₂ < ‖r₂ • n₂‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (he₂.trans hr₂), hn₂, mul_one]
+    exact hr₂
+  have hp₁ : 0 < ρ₁ := newtonianAccelerationBallRadius_pos μ ε₁ _ hμ he₁ hs₁
+  have hp₂ : 0 < ρ₂ := newtonianAccelerationBallRadius_pos μ ε₂ _ hμ he₂ hs₂
+  change ‖A₂ - A₁‖ = ρ₁ + ρ₂ + ‖D‖ at heq
+  have hdecomp : A₂ - A₁ = (v₂ - v₁) + D := by
+    dsimp only [v₁, v₂, D]
+    abel
+  rw [hdecomp] at heq
+  have htri := norm_add_le (v₂ - v₁) D
+  have hsub := norm_sub_le v₂ v₁
+  have hv₁ : ‖v₁‖ = ρ₁ := by linarith
+  have hv₂ : ‖v₂‖ = ρ₂ := by linarith
+  have hv : ‖v₂ - v₁‖ = ρ₂ + ρ₁ := by linarith
+  obtain ⟨m₁, hm₁, hv₁'⟩ :=
+    physicalNewtonianAcceleration_errorBall_contact_direction
+      μ r₁ ε₁ n₁ y₁ hμ he₁.le hr₁ hn₁ hy₁ hv₁
+  obtain ⟨m₂, hm₂, hv₂'⟩ :=
+    physicalNewtonianAcceleration_errorBall_contact_direction
+      μ r₂ ε₂ n₂ y₂ hμ he₂.le hr₂ hn₂ hy₂ hv₂
+  have hm₁u : ‖m₁‖ = 1 := by rcases hm₁ with h | h <;> simp [h, hn₁]
+  have hm₂u : ‖m₂‖ = 1 := by rcases hm₂ with h | h <;> simp [h, hn₂]
+  change v₁ = ρ₁ • m₁ at hv₁'
+  change v₂ = ρ₂ • m₂ at hv₂'
+  rw [hv₂', hv₁'] at hv
+  have hopp := physicalPositiveRadial_sub_norm_eq_imp_neg
+    ρ₂ ρ₁ m₂ m₁ hp₂ hp₁ hm₂u hm₁u hv
+  rcases hm₁ with h₁' | h₁' <;> rcases hm₂ with h₂' | h₂' <;>
+    rw [h₁', h₂'] at hopp
+  · exact Or.inr hopp
+  · exact Or.inl (by simpa using congrArg (fun v : PhysicalVec3 => -v) hopp)
+  · exact Or.inl (by simpa using hopp)
+  · exact Or.inr (by simpa using congrArg (fun v : PhysicalVec3 => -v) hopp)
+
+/-- Exact collinear upper bounds, attained at explicit admissible radial
+endpoint pairs. This constructive statement needs no compactness theorem. -/
+theorem physicalIndependentDifferentialAccelerationError_collinear_attains
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ : PhysicalVec3)
+    (hμ : 0 ≤ μ) (he₁ : 0 ≤ ε₁) (he₂ : 0 ≤ ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1)
+    (hcol : n₂ = n₁ ∨ n₂ = -n₁) :
+    ∃ y₁ y₂ : PhysicalVec3, ‖y₁ - r₁ • n₁‖ ≤ ε₁ ∧
+      ‖y₂ - r₂ • n₂‖ ≤ ε₂ ∧
+      ‖physicalIndependentDifferentialAccelerationError μ
+        (r₁ • n₁) (r₂ • n₂) y₁ y₂‖ =
+        newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁) +
+        newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂) +
+        ‖newtonianAccelerationErrorBallShift μ r₁ ε₁ • n₁ -
+          newtonianAccelerationErrorBallShift μ r₂ ε₂ • n₂‖ := by
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+  let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+  have hb₁ : 0 ≤ b₁ := (newtonianAccelerationErrorBallShift_sign μ r₁ ε₁ hμ he₁ hr₁).1
+  have hb₂ : 0 ≤ b₂ := (newtonianAccelerationErrorBallShift_sign μ r₂ ε₂ hμ he₂ hr₂).1
+  have hp₁ : 0 ≤ ρ₁ := newtonianAccelerationBallRadius_nonneg μ ε₁ _ hμ he₁
+  have hp₂ : 0 ≤ ρ₂ := newtonianAccelerationBallRadius_nonneg μ ε₂ _ hμ he₂
+  have hc₁ := physicalNewtonianAcceleration_errorBall_radial_contacts μ r₁ ε₁ n₁ he₁ hr₁ hn₁
+  have hc₂ := physicalNewtonianAcceleration_errorBall_radial_contacts μ r₂ ε₂ n₂ he₂ hr₂ hn₂
+  have hm₁ : physicalNewtonianAcceleration μ ((r₁ - ε₁) • n₁) -
+      physicalNewtonianAcceleration μ (r₁ • n₁) = (-(ρ₁ + b₁)) • n₁ := hc₁.2.2.1
+  have hm₂ : physicalNewtonianAcceleration μ ((r₂ - ε₂) • n₂) -
+      physicalNewtonianAcceleration μ (r₂ • n₂) = (-(ρ₂ + b₂)) • n₂ := hc₂.2.2.1
+  have hplus₁ : physicalNewtonianAcceleration μ ((r₁ + ε₁) • n₁) -
+      physicalNewtonianAcceleration μ (r₁ • n₁) = (ρ₁ - b₁) • n₁ := hc₁.2.2.2
+  have hplus₂ : physicalNewtonianAcceleration μ ((r₂ + ε₂) • n₂) -
+      physicalNewtonianAcceleration μ (r₂ • n₂) = (ρ₂ - b₂) • n₂ := hc₂.2.2.2
+  have hnorm (c : ℝ) : ‖c • n₁‖ = |c| := by
+    rw [norm_smul, Real.norm_eq_abs, hn₁, mul_one]
+  rcases hcol with hcol | hcol
+  · rcases le_total b₁ b₂ with hb | hb
+    · refine ⟨(r₁ + ε₁) • n₁, (r₂ - ε₂) • n₂, hc₁.2.1.le, hc₂.1.le, ?_⟩
+      unfold physicalIndependentDifferentialAccelerationError
+      rw [hm₂, hplus₁]
+      change ‖(-(ρ₂ + b₂)) • n₂ - (ρ₁ - b₁) • n₁‖ =
+        ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖
+      have hvec : (-(ρ₂ + b₂)) • n₂ - (ρ₁ - b₁) • n₁ =
+          (-(ρ₁ + ρ₂ + b₂ - b₁)) • n₁ := by
+        rw [hcol, ← sub_smul]
+        congr 1 <;> ring
+      have hd : b₁ • n₁ - b₂ • n₂ = (b₁ - b₂) • n₁ := by
+        rw [hcol, sub_smul]
+      rw [hvec, hd, hnorm, hnorm, abs_neg, abs_of_nonneg (by linarith : 0 ≤ ρ₁ + ρ₂ + b₂ - b₁),
+        abs_of_nonpos (sub_nonpos.mpr hb)]
+      ring
+    · refine ⟨(r₁ - ε₁) • n₁, (r₂ + ε₂) • n₂, hc₁.1.le, hc₂.2.1.le, ?_⟩
+      unfold physicalIndependentDifferentialAccelerationError
+      rw [hplus₂, hm₁]
+      change ‖(ρ₂ - b₂) • n₂ - (-(ρ₁ + b₁)) • n₁‖ =
+        ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖
+      have hvec : (ρ₂ - b₂) • n₂ - (-(ρ₁ + b₁)) • n₁ =
+          (ρ₁ + ρ₂ + b₁ - b₂) • n₁ := by
+        rw [hcol, ← sub_smul]
+        congr 1 <;> ring
+      have hd : b₁ • n₁ - b₂ • n₂ = (b₁ - b₂) • n₁ := by
+        rw [hcol, sub_smul]
+      rw [hvec, hd, hnorm, hnorm, abs_of_nonneg (by linarith : 0 ≤ ρ₁ + ρ₂ + b₁ - b₂),
+        abs_of_nonneg (sub_nonneg.mpr hb)]
+      ring
+  · refine ⟨(r₁ - ε₁) • n₁, (r₂ - ε₂) • n₂, hc₁.1.le, hc₂.1.le, ?_⟩
+    unfold physicalIndependentDifferentialAccelerationError
+    rw [hm₂, hm₁]
+    change ‖(-(ρ₂ + b₂)) • n₂ - (-(ρ₁ + b₁)) • n₁‖ =
+      ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖
+    have hvec : (-(ρ₂ + b₂)) • n₂ - (-(ρ₁ + b₁)) • n₁ =
+        (ρ₁ + ρ₂ + b₁ + b₂) • n₁ := by
+      rw [hcol, smul_neg, ← neg_smul, ← sub_smul]
+      congr 1 <;> ring
+    have hd : b₁ • n₁ - b₂ • n₂ = (b₁ + b₂) • n₁ := by
+      rw [hcol, smul_neg, sub_neg_eq_add, add_smul]
+    rw [hvec, hd, hnorm, hnorm,
+      abs_of_nonneg (by linarith : 0 ≤ ρ₁ + ρ₂ + b₁ + b₂),
+      abs_of_nonneg (add_nonneg hb₁ hb₂)]
+    ring
+
 end AsteroidPairs
