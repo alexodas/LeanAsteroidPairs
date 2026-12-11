@@ -444,4 +444,181 @@ theorem physicalNewtonianAccelerationBall_diameter
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity : 0 ≤ 2 * ρ),
       hn, mul_one]
 
+/-!
+## Independent positional errors and differential acceleration
+
+The error image of each body is a translate of its acceleration image.
+The pointwise two-body bound below does not require independence.
+Independence is needed when combining admissible extremizing positions.
+-/
+
+/-- Inward displacement of the acceleration-error ball center relative
+to the nominal acceleration, as a scalar function of nominal radius. -/
+noncomputable def newtonianAccelerationErrorBallShift
+    (μ r ε : ℝ) : ℝ :=
+  μ * ε ^ 2 * (3 * r ^ 2 - ε ^ 2) /
+    (r ^ 2 * (r ^ 2 - ε ^ 2) ^ 2)
+
+/-- The inward center shift is nonnegative, and is positive when the
+source parameter and the uncertainty radius are both positive. -/
+theorem newtonianAccelerationErrorBallShift_sign
+    (μ r ε : ℝ) (hμ : 0 ≤ μ) (hε : 0 ≤ ε) (her : ε < r) :
+    0 ≤ newtonianAccelerationErrorBallShift μ r ε ∧
+      (0 < μ → 0 < ε → 0 < newtonianAccelerationErrorBallShift μ r ε) := by
+  have hr : 0 < r := hε.trans_lt her
+  have hk : 0 < r ^ 2 - ε ^ 2 := by
+    have hh := mul_pos (sub_pos.mpr her) (show 0 < r + ε by linarith)
+    nlinarith
+  have hcoef : 0 < 3 * r ^ 2 - ε ^ 2 := by
+    nlinarith [sq_nonneg r]
+  unfold newtonianAccelerationErrorBallShift
+  refine ⟨?_, ?_⟩
+  · positivity
+  · intro hm he
+    positivity
+
+/-- Translation of the acceleration-image center by the nominal field.
+The explicit scalar shift retains the actual heliocentric radius. -/
+theorem physicalNewtonianAccelerationBall_errorCenter
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    newtonianAccelerationBallCenter μ ε (r • n) -
+      physicalNewtonianAcceleration μ (r • n) =
+        -(newtonianAccelerationErrorBallShift μ r ε) • n := by
+  have hr : 0 < r := hε.trans_lt her
+  have hk : r ^ 2 - ε ^ 2 ≠ 0 := by
+    have hh := mul_pos (sub_pos.mpr her) (show 0 < r + ε by linarith)
+    nlinarith
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  rw [physicalNewtonianAcceleration_radial μ r n hr hn]
+  unfold newtonianAccelerationBallCenter newtonianAccelerationErrorBallShift
+  rw [hx, smul_smul, ← sub_smul]
+  congr 1
+  field_simp [ne_of_gt hr, hk] <;> ring
+
+/-- Every individual acceleration error belongs to the translated
+enclosing ball. No restriction is imposed on the displacement direction. -/
+theorem physicalNewtonianAcceleration_errorBall_le
+    (μ r ε : ℝ) (n y : PhysicalVec3)
+    (hμ : 0 ≤ μ) (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1)
+    (hy : ‖y - r • n‖ ≤ ε) :
+    ‖(physicalNewtonianAcceleration μ y -
+        physicalNewtonianAcceleration μ (r • n)) +
+        newtonianAccelerationErrorBallShift μ r ε • n‖ ≤
+      newtonianAccelerationBallRadius μ ε (r • n) := by
+  have hr : 0 < r := hε.trans_lt her
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  have hsafe : ε < ‖r • n‖ := by rw [hx]; exact her
+  have hc := physicalNewtonianAccelerationBall_errorCenter μ r ε n hε her hn
+  have heq : newtonianAccelerationBallCenter μ ε (r • n) =
+      physicalNewtonianAcceleration μ (r • n) -
+        newtonianAccelerationErrorBallShift μ r ε • n := by
+    rw [neg_smul] at hc
+    calc
+      _ = (newtonianAccelerationBallCenter μ ε (r • n) -
+          physicalNewtonianAcceleration μ (r • n)) +
+          physicalNewtonianAcceleration μ (r • n) := by abel
+      _ = _ := by rw [hc]; abel
+  have hb := physicalNewtonianAcceleration_enclosingBall_le
+    μ ε (r • n) y hμ hε hsafe hy
+  rw [heq] at hb
+  calc
+    _ = ‖physicalNewtonianAcceleration μ y -
+        (physicalNewtonianAcceleration μ (r • n) -
+          newtonianAccelerationErrorBallShift μ r ε • n)‖ := by
+      congr 1 <;> abel
+    _ ≤ _ := hb
+
+/-- The two attainable radial error vectors, with unequal uncertainty
+radii allowed in subsequent two-body applications. -/
+theorem physicalNewtonianAcceleration_errorBall_radial_contacts
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hε : 0 ≤ ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    let x := r • n
+    let ρ := newtonianAccelerationBallRadius μ ε x
+    let b := newtonianAccelerationErrorBallShift μ r ε
+    ‖(r - ε) • n - x‖ = ε ∧
+    ‖(r + ε) • n - x‖ = ε ∧
+    physicalNewtonianAcceleration μ ((r - ε) • n) -
+      physicalNewtonianAcceleration μ x = (-(ρ + b)) • n ∧
+    physicalNewtonianAcceleration μ ((r + ε) • n) -
+      physicalNewtonianAcceleration μ x = (ρ - b) • n := by
+  dsimp only
+  let x : PhysicalVec3 := r • n
+  let C := newtonianAccelerationBallCenter μ ε x
+  let ρ := newtonianAccelerationBallRadius μ ε x
+  let b := newtonianAccelerationErrorBallShift μ r ε
+  have hc := physicalNewtonianAccelerationBall_radial_contacts μ r ε n hε her hn
+  have he : C - physicalNewtonianAcceleration μ x = (-b) • n :=
+    physicalNewtonianAccelerationBall_errorCenter μ r ε n hε her hn
+  have hc₁ : physicalNewtonianAcceleration μ ((r - ε) • n) = C - ρ • n :=
+    hc.2.2.1
+  have hc₂ : physicalNewtonianAcceleration μ ((r + ε) • n) = C + ρ • n :=
+    hc.2.2.2
+  refine ⟨hc.1, hc.2.1, ?_, ?_⟩
+  · change physicalNewtonianAcceleration μ ((r - ε) • n) -
+      physicalNewtonianAcceleration μ x = (-(ρ + b)) • n
+    rw [hc₁]
+    calc
+      _ = (C - physicalNewtonianAcceleration μ x) - ρ • n := by abel
+      _ = (-(ρ + b)) • n := by
+        rw [he, ← sub_smul]
+        congr 1 <;> ring
+  · change physicalNewtonianAcceleration μ ((r + ε) • n) -
+      physicalNewtonianAcceleration μ x = (ρ - b) • n
+    rw [hc₂]
+    calc
+      _ = (C - physicalNewtonianAcceleration μ x) + ρ • n := by abel
+      _ = (ρ - b) • n := by
+        rw [he, ← add_smul]
+        congr 1 <;> ring
+
+/-- Exact error in differential Newtonian acceleration with arbitrary,
+possibly different displacements represented by actual positions y₁,y₂.
+This is the difference of the two individual field errors. -/
+noncomputable def physicalIndependentDifferentialAccelerationError
+    (μ : ℝ) (x₁ x₂ y₁ y₂ : PhysicalVec3) : PhysicalVec3 :=
+  (physicalNewtonianAcceleration μ y₂ - physicalNewtonianAcceleration μ x₂) -
+    (physicalNewtonianAcceleration μ y₁ - physicalNewtonianAcceleration μ x₁)
+
+/-- Universal two-body enclosure retaining the relative orientation
+of the two nominal radial directions. Valid pointwise even for correlated
+displacements; no product-domain or coplanar-orbit hypothesis is needed. -/
+theorem physicalIndependentDifferentialAccelerationError_le
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ y₁ y₂ : PhysicalVec3)
+    (hμ : 0 ≤ μ) (he₁ : 0 ≤ ε₁) (he₂ : 0 ≤ ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1)
+    (hy₁ : ‖y₁ - r₁ • n₁‖ ≤ ε₁) (hy₂ : ‖y₂ - r₂ • n₂‖ ≤ ε₂) :
+    ‖physicalIndependentDifferentialAccelerationError μ
+      (r₁ • n₁) (r₂ • n₂) y₁ y₂‖ ≤
+      newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁) +
+      newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂) +
+      ‖newtonianAccelerationErrorBallShift μ r₁ ε₁ • n₁ -
+        newtonianAccelerationErrorBallShift μ r₂ ε₂ • n₂‖ := by
+  let A₁ := physicalNewtonianAcceleration μ y₁ -
+    physicalNewtonianAcceleration μ (r₁ • n₁)
+  let A₂ := physicalNewtonianAcceleration μ y₂ -
+    physicalNewtonianAcceleration μ (r₂ • n₂)
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+  let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+  have h₁ : ‖A₁ + b₁ • n₁‖ ≤ ρ₁ :=
+    physicalNewtonianAcceleration_errorBall_le μ r₁ ε₁ n₁ y₁ hμ he₁ hr₁ hn₁ hy₁
+  have h₂ : ‖A₂ + b₂ • n₂‖ ≤ ρ₂ :=
+    physicalNewtonianAcceleration_errorBall_le μ r₂ ε₂ n₂ y₂ hμ he₂ hr₂ hn₂ hy₂
+  change ‖A₂ - A₁‖ ≤ ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖
+  calc
+    ‖A₂ - A₁‖ =
+        ‖((A₂ + b₂ • n₂) - (A₁ + b₁ • n₁)) +
+          (b₁ • n₁ - b₂ • n₂)‖ := by congr 1 <;> abel
+    _ ≤ ‖(A₂ + b₂ • n₂) - (A₁ + b₁ • n₁)‖ +
+          ‖b₁ • n₁ - b₂ • n₂‖ := norm_add_le _ _
+    _ ≤ ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖ := by
+      have hh := norm_sub_le (A₂ + b₂ • n₂) (A₁ + b₁ • n₁)
+      linarith
+
 end AsteroidPairs

@@ -48,7 +48,7 @@ The [previous designated research scope](https://github.com/alexodas/LeanAsteroi
 
 ### 2.2. Intermediate results
 
-The scalar certificate, acceleration-image inclusion, strict interior inequality and radial endpoint geometry have compiled successfully with the pinned Lean and Mathlib versions. The remaining conclusions in §2.1 are research objectives, not acquired theorems.
+The single-body geometric block has compiled successfully with the pinned Lean and Mathlib versions, including exact contact characterization, minimum radius, unique center and diameter. The two-body conclusions in §2.1 remain research objectives until verified.
 
 #### 2.2.1. Scalar certificate and inclusion of the entire acceleration image
 
@@ -100,5 +100,33 @@ For μ ≥ 0, the radius ρ is nonnegative, and these two acceleration vectors a
 Formal reference: `AsteroidPairs.physicalNewtonianAccelerationBall_radial_contacts` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
 
 **Verification and limitations.** All four new declarations in A.3–A.5 compiled successfully in the pinned full Lean build. The independent Comparator was skipped under the explicitly authorized M007 draft policy. See [§4.3.2](building-and-verification.md#432-historical-verification-record). The combined contact characterization, exact diameter and minimality/uniqueness are the next proof obligations, not yet recorded as verified conclusions.
+
+#### 2.2.3. Exact contact characterization, diameter and minimum enclosing ball
+
+**A.6 — Complete contact characterization.** Retain the single-body notation of A.1–A.5 with μ > 0, r > ε ≥ 0, x = rn, ‖n‖ = 1 and ‖y−x‖ ≤ ε. The strict field inequality A.3 excludes all intermediate perturbed source radii from contact with the acceleration sphere; the radial geometry A.4 identifies the endpoint positions, and A.5 proves that both endpoints attain contact. Consequently,
+
+    ‖g(y)−C‖ = ρ  if and only if  y = (r−ε)n or y = (r+ε)n.
+
+If ε = 0 the two positions coincide. Positive μ is necessary for the stated characterization when ε > 0: a zero field sends every position to the same acceleration. The supporting radius nonnegativity theorem applies to all μ, ε ≥ 0.
+
+Formal references: `AsteroidPairs.newtonianAccelerationBallRadius_nonneg` and `AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**A.7 — Minimum radius, unique center and quantitative center penalty.** Suppose a second ball with center Z and radius s contains the entire Newtonian image of the positional ball. For μ ≥ 0 and r > ε ≥ 0 its two antipodal contact accelerations P₋ = C−ρn and P₊ = C+ρn from A.5 must both belong to that second ball. Squaring their distances to Z and using the real Euclidean parallelogram identity yields
+
+    ρ² + ‖C−Z‖² ≤ s².
+
+In particular ρ ≤ s, and if s = ρ then Z = C. Together with A.2 this proves that the explicit enclosing ball has minimum radius and unique center, including the zero-mass and zero-uncertainty cases. The quantitative squared-center penalty is stronger than the bare optimality assertion; it has squared acceleration units. It is a necessary bound, not a sufficient test for an arbitrary alternative center.
+
+Formal references: `AsteroidPairs.physicalAntipodalBall_center_penalty` (general Euclidean lemma) and `AsteroidPairs.physicalNewtonianAccelerationBall_minimal` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**A.8 — Exact diameter of the acceleration image.** For μ ≥ 0, r > ε ≥ 0 and the same nominal unit direction, every two positions y,z in the positional ball satisfy
+
+    ‖g(y)−g(z)‖ ≤ 2ρ.
+
+This follows from A.2 and the triangle inequality about C. The two admissible radial endpoints attain equality by A.5, so the diameter is exactly 2ρ. The formal theorem expresses the universal upper bound together with existence of two positions attaining it, rather than relying on any assumed supremum attainment or convexity of the image.
+
+Formal reference: `AsteroidPairs.physicalNewtonianAccelerationBall_diameter` · [source](../AsteroidPairs/NewtonianEnclosingBall.lean).
+
+**Verification and limitations.** All five new declarations in A.6–A.8 compiled successfully in the full pinned Lean build; see [§4.3.2](building-and-verification.md#432-historical-verification-record). Independent comparison was skipped under the authorized draft-development policy. The single-body geometry is now established in Lean, not individually Comparator-selected or consolidated into Chapter 1. No convexity, orbital exclusion or observational validity follows. The next development transfers the optimal balls to differential-acceleration errors.
 
 All results from the preceding cycle remain consolidated: the [third principal result](../README.md#113-certified-multiscale-enclosure-of-newtonian-differential-acceleration-errors) and [supporting mathematics](multiscale-scientific-details.md#1210-multiscale-newtonian-force-bounds-and-certified-precision) preserve the acquired scientific statements, experiments and limitations. The [full former Chapter 2](https://github.com/alexodas/LeanAsteroidPairs/blob/8c3ee284fb9847bce012880a9db125d343c9266f/docs/work-in-progress.md) preserves the exact earlier narrative, including every intermediate stage. Verification evidence is in [Chapter 4](building-and-verification.md#43-palomar-and-independent-statement-verification).
