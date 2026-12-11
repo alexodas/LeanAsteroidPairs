@@ -4,7 +4,7 @@
 
 ### 4.1. Canonical Lean module catalogue
 
-The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **47 substantive Lean files** (the root import module and 46 `AsteroidPairs/` sources) and fourteen Palomar modules (two active, twelve historical) listed below make **61 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
+The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imports all substantive sources. The **48 substantive Lean files** (the root import module and 47 `AsteroidPairs/` sources) and fourteen Palomar modules (two active, twelve historical) listed below make **62 tracked Lean files** in total. The active Challenge and Solution are maintained only in the selected candidate directory; the previous packages are preserved unchanged.
 
 - [`AsteroidPairs.lean`](../AsteroidPairs.lean) — canonical substantive import root
 - [`AsteroidPairs/AdmissibleMotion.lean`](../AsteroidPairs/AdmissibleMotion.lean)
@@ -32,6 +32,7 @@ The canonical module is [`AsteroidPairs.lean`](../AsteroidPairs.lean), which imp
 - [`AsteroidPairs/LocalExistence.lean`](../AsteroidPairs/LocalExistence.lean)
 - [`AsteroidPairs/LocalMotionBridge.lean`](../AsteroidPairs/LocalMotionBridge.lean)
 - [`AsteroidPairs/LocalUniqueness.lean`](../AsteroidPairs/LocalUniqueness.lean)
+- [`AsteroidPairs/NewtonianEnclosingBall.lean`](../AsteroidPairs/NewtonianEnclosingBall.lean) — M007 enclosing-ball geometry, under development; verification pending
 - [`AsteroidPairs/NewtonianEndpointBounds.lean`](../AsteroidPairs/NewtonianEndpointBounds.lean) — M002 endpoint-only Euclidean force bounds (Lean-compiled)
 - [`AsteroidPairs/NewtonianLocalTidalBounds.lean`](../AsteroidPairs/NewtonianLocalTidalBounds.lean) — Local radial-angular tidal envelopes and triangular variance (Lean-compiled)
 - [`AsteroidPairs/NewtonianMultiscaleBounds.lean`](../AsteroidPairs/NewtonianMultiscaleBounds.lean) — Taylor remainders, triangular interpolation and conditional multiscale precision bracket, angle-parametric enclosure and general contraction (Lean-compiled)
