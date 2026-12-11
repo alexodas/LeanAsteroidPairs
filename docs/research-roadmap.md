@@ -16,6 +16,7 @@ This chapter contains **only unresolved scientific objectives**, their dependenc
 | --- | --- | --- |
 | M006 | Uniform certification of correlated scenario families by adaptive geometric coverings | Open algorithm-centered programme; first test case Ammann–Beenker |
 | M002 | Certified residuals, response operators and numerical bounds | Direct conditional bridge and force/torque envelopes are core components |
+| M007 | Exact extremal geometry and dimension-reduced certification of Newtonian differential-acceleration errors | Exploratory mathematical direction; uses M002 bounds, supplies M006 local predicates |
 | M001 | Coupled physical model, weighted block certificate and whole-interval existence | Parallel foundation; whole-interval existence remains open |
 | M003 | Nonvacuous end-to-end examples and a rigorous checker | Algorithm implementation and soundness interface; integrate M006 and M002, then M001 |
 | M005 | Astronomical feasibility and comparative benchmarks | Start exploratory benchmarks early; rigorous conclusions require M003 |
@@ -105,8 +106,27 @@ Here K has units of inverse length to the fourth power. This candidate is no lar
 
 Here z and w lie in the closed ball centered at zero in the inverted space. For z ≠ 0 and a unit direction v, differentiation suggests a diagonal second-derivative bound with factor 1 − t² + 2nt + n(n − 1) ≤ n(n + 1), where t = |⟨z,v⟩|/‖z‖. Justify the passage to the full operator norm, including complex-valued outputs by real duality, the continuous extension of Dfₙ at zero, and integration across zero. Investigate how these estimates combine with the inverse-difference identities to produce n! (n + 1)(n + 2) = (m + 3)! and n! (n + 1) = (m + 2)! without imposing physical-segment clearance. For the finite-radius order-zero bound, investigate bilinear interpolation of the four inverted positions using the derivative estimates for f₁ (or the real-vector map z ↦ ‖z‖z).
 
+**Candidate arbitrary-order four-radius refinement.** Use the same notation as above, including the reciprocal radii a, b, c and d, and let zₐ = I(A), zᵦ = I(B), z꜀ = I(C), zᴅ = I(D). Set n = m + 1 and Γ = ‖zᴅ − z꜀ − zᵦ + zₐ‖. For s,t in [0,1], let Z(s,t) be the bilinear interpolation of zₐ, zᵦ, z꜀, zᴅ with weights (1−s)(1−t), s(1−t), (1−s)t and st, respectively. Define the following nonnegative quantities (each has units of inverse length):
+
+    ρ(s,t) = (1−s)(1−t)a + s(1−t)b + (1−s)tc + std,
+    H(t) = (1−t)abp + tcdp′,
+    V(s) = (1−s)ace₁ + sbde₂.
+
+Investigate the integrated bound
+
+    ‖Rₘ‖ ≤ n! μ ∫₀¹ ∫₀¹ [
+        n(n+1)ρ(s,t)^(n−1) H(t)V(s)
+        + (n+1)ρ(s,t)^n Γ ] ds dt.
+
+The proposed mechanism is the mixed derivative of fₙ composed with Z; its two terms are the Hessian applied to the two first derivatives of Z, and the first derivative applied to the mixed derivative of Z. The bounds ‖Z‖ ≤ ρ, ‖∂ₛZ‖ ≤ H, ‖∂ₜZ‖ ≤ V and ‖∂ₛ∂ₜZ‖ = Γ exploit exact endpoint inversion distances. Establish the mixed fundamental theorem of calculus rigorously even when Z vanishes in the parameter square, for example via the Lipschitz first derivative of fₙ and almost-everywhere differentiation. The integrand is a polynomial for each integer n ≥ 1 and can be integrated exactly using rational coefficients. For arbitrary unequal displacements, seek edge-only alternatives to computing Γ; a candidate from the two quaternion inverse identities is
+
+    Γ ≤ cdη + p min{ad(be₂ + ce₁), bc(ae₁ + de₂)}.
+
+Check this bound also under exchanging the nominal and perturbed pairs and interchanging B and C; take the minimum of valid alternatives. The integral bound need not improve the universal bound in every case; intersect valid bounds rather than assume dominance. For equal displacements on one radial half-line, investigate the equality argument at every derivative order: the first derivatives of Z have fixed radial signs and its mixed derivative has the sign of their product. In that case the scalar radial contraction of the Newtonian derivative is a signed reciprocal power and the two terms in its mixed derivative have matching signs. Establish equality analytically and distinguish it from a claim of sharpness for every prescribed quadruple geometry.
+
 **Criteria for mathematical success.**
 
+- [ ] Derive the integrated four-radius inequality and the inverse mixed-difference bounds, including the finite radial equality case for arbitrary derivative order. Compare them with the universal symmetry refinement and determine when either is tighter.
 - [ ] Verify the baseline and its symmetry refinement, the finite-radius two-point inequality and the four-radius order-zero candidate. Establish the claimed equality and sharpness regimes rigorously; seek counterexamples to stronger fixed-geometry claims and generalizations of the four-radius coefficient to higher orders and distinct displacements.
 - [ ] Establish the exact statement, or identify counterexamples and revise its hypotheses transparently. Show that the two factorial coefficients are individually optimal among universal bounds of the displayed form, using suitable radial limiting configurations with μ > 0 and d₀ > 0. Individual optimality does not imply equality of the combined bound for arbitrary fixed configurations.
 - [ ] Investigate an endpoint-only two-point inequality for the derivatives: for ‖x‖, ‖y‖ ≥ d₀, prove or disprove ‖Dᵐg(y) − Dᵐg(x)‖ ≤ (m + 2)! μ ‖y − x‖ / d₀^(m + 3). Seek refinements retaining both radii, and finite-separation equality cases.
@@ -174,6 +194,50 @@ Explore direction-dependent gravitational sensitivity estimates that exploit ani
 Compare quasiperiodic coverings with conventional Cartesian grids, adaptive quadtrees, triangular or hexagonal coverings and direct ellipsoidal enclosures. Assess their mathematical distinctiveness, certification accuracy and computational cost under comparable assumptions; prioritize the abstract coverage checker and common cell interpolation before a large tiling-specific proof development. No improvement, covariance reconstruction theorem or astronomical exclusion is assumed.
 
 **Algorithm development.** Establish the abstract soundness theorem for finite covers and sound local predicates; instantiate it with the Newtonian bridge and other proved tests. Specify a checkable refinement certificate, including closed boundaries, actual subset relations for inherited envelopes, and unresolved-cell semantics. The conditional triangular interpolation enclosure and exact width contraction are established; evaluate tighter correlated remainders only when useful. Develop an independently checkable or Lean-verified coverage certificate for the already constructed finite rhomb-triangle substitution templates, including general domain and boundary handling. Extend the existing same-domain equal-tolerance silver-ratio/dyadic comparison to nonsymmetric scenarios, certified coverage, total evaluation and checking cost, and negative outcomes; the existing symmetric benchmark showed no advantage in vertex evaluations. Analyze convergence and termination under explicit uniform-margin and regularity hypotheses. See [§1.2.10.4](multiscale-scientific-details.md#12104-cell-interpolation-self-similarity-and-a-first-adaptive-benchmark) for the analytical motivation and initial prototile experiment. The finite square dissection and radial-angular/triangular comparisons in [§1.2.10.5](multiscale-scientific-details.md#12105-local-radial-angular-bounds-and-a-silver-ratio-dissection) provide further analytical and exact-arithmetic motivation. Use the exact recursive rhomb-triangle coverage argument and checked substitution templates from [§1.2.10.7](multiscale-scientific-details.md#12107-recursive-prototile-coverage-and-a-quantitative-precision-comparison), as the basis of the coverage certificate; global matching rules are not necessary for the finite-cover theorem. Extend the Lean-compiled conditional continuous-domain precision bracket in [§1.2.10.6](multiscale-scientific-details.md#12106-towards-a-certified-multiscale-precision-theorem) and the finite-sample and tolerance development in [§1.2.10.8](multiscale-scientific-details.md#12108-finite-samples-target-precision-and-strict-improvement) to checked cell-local coverage, certified numerical widths and a possible higher-order correlated remainder. The established angle-parametric self-similar precision result in [§1.2.10.10](multiscale-scientific-details.md#121010-generalized-self-similar-precision-with-an-explicit-angle) generalizes the octagonal result to other supplied geometric covers. Remaining work concerns cover construction, certified finite-precision implementations, disk boundary treatment and computational performance. The finite recursive experiment checks exact geometric partitions, but is not a Lean-verified Ammann–Beenker generator. No claim of superiority, novelty or real-data exclusion is made.
+
+<!-- ROADMAP:M007 -->
+### M007 — Exact extremal geometry of Newtonian differential-acceleration errors
+
+**Open mathematical direction.** Determine when the maximum error in a Newtonian differential acceleration can be characterized exactly or certified through a lower-dimensional extremal problem. Unlike M002, which investigates sharp derivative and finite-difference inequalities, the central question here is the location and value of the maximum over an admitted uncertainty set. Unlike M006, this objective is not an end-to-end dynamical exclusion algorithm. It can supply sharper local predicates to that programme. No new research target is designated by adding this milestone.
+
+Let g(x) = −μx/‖x‖³, with μ = GMₛ ≥ 0, and let x₁ and x₂ be nominal nonzero Cartesian positions. For a nonempty compact joint displacement set K in Euclidean six-space, assume xᵢ + δᵢ remains nonzero throughout K (i = 1,2). Define Aᵢ(δᵢ) = g(xᵢ + δᵢ) − g(xᵢ) and the target maximum
+
+    S = max_((δ₁,δ₂) ∈ K) ‖A₂(δ₂) − A₁(δ₁)‖.
+
+All norms are Euclidean. S has units of acceleration. A supplied compact domain must have a justified physical interpretation; statistical covariance alone does not establish a deterministic enclosure.
+
+**Candidate reductions and exact cases.**
+
+- [ ] Establish boundary reduction from harmonicity of the Newtonian field away from the source: the squared residual norm is subharmonic in the three common-displacement coordinates, and also in the six independent displacement coordinates. For the closure of a bounded open region without singularities on the closure, seek equality of the maximum over the region and its boundary. For a product of two full three-dimensional balls, apply the principle separately to each factor to reduce to a product of two spheres. For a full-dimensional correlated ellipsoid, investigate reduction to its five-dimensional boundary. Do not apply a full-space harmonic maximum principle automatically to planar or rank-deficient domains. Treat zero-radius factors separately. The underlying maximum principle is classical; investigate Newtonian-specific consequences.
+- [ ] Classify extremizing displacement directions and exact maximum values for radial and symmetric tangential pairs under common spherical uncertainty. In particular, with x₁ = (−a,b,0), x₂ = (a,b,0), a,b > 0, and a common ball of radius ε < √(a²+b²), investigate when the inward radial displacement (0,−ε,0) attains S. In that case its value is 2μa[(a²+(b−ε)²)^(−3/2) − (a²+b²)^(−3/2)]. Determine explicit sufficient conditions, transitions to oblique extrema and counterexamples; do not assume that a small-uncertainty asymptotic direction gives the exact maximum at finite ε.
+- [ ] Investigate spectral certificates for small general uncertainties. Use the nominal differential Jacobian and its singular directions to obtain a first analytic enclosure, and use M002 derivative bounds to control nonlinear corrections. Analyze the effect of singular-value multiplicity and spectral gaps before claiming higher-order enclosure widths; extend to full-rank and rank-deficient joint ellipsoids separately.
+- [ ] For independent individual uncertainty regions, establish the exact support-function reduction below, its algebraic evaluation for balls and its certified outer angular enclosure. Preserve correlations in general joint regions; separability of support values requires a product domain and must not be inferred from marginal uncertainty regions.
+- [ ] Compare exact special cases, algebraic support evaluations, derivative-based certificates and existing geometric multiscale enclosures on the same admitted domains. Investigate sharpness of the angular enclosure for Newtonian residual sets, not just its universal validity for arbitrary compact sets. Assess novelty against potential theory, support-function optimization, certified polynomial root isolation and validated numerics. The general identities alone are not originality claims.
+
+**Candidate algebraic support evaluation.** For independent compact regions K₁ and K₂, define Hᵢ(u) = max_(δᵢ ∈ Kᵢ) ⟨u,Aᵢ(δᵢ)⟩ for a unit vector u. Investigate the exact identity
+
+    S = max_(‖u‖=1) [H₂(u) + H₁(−u)].
+
+This follows as a candidate by interchanging maxima over compact sets and using the Euclidean dual norm. For Kᵢ a ball of radius ε centered at zero with 0 < ε < r = ‖xᵢ‖, let c = ⟨u,xᵢ/r⟩, w = √(1−c²), and let t be the cosine of the angle between a boundary displacement and the nominal radial direction. Boundary reduction and optimization over the azimuth suggest
+
+    Hᵢ(u) = μ max_(−1 ≤ t ≤ 1) [
+        c/r² + (−c(r+εt) + εw√(1−t²)) /
+               (r²+ε²+2rεt)^(3/2) ].
+
+For −1 < t < 1, the candidate stationarity equation is
+
+    c(2r²−ε²+rεt)√(1−t²)
+        = w[(r²+ε²)t + 3rε − rεt²].
+
+Squaring gives a polynomial of degree at most four. Establish a finite evaluation algorithm using the endpoints t = ±1 and the real roots in (−1,1) that satisfy the original unsquared equation. Handle vanishing transverse projection w, repeated roots, zero uncertainty, zero source mass and any degenerate polynomial explicitly. Validate root isolation and function evaluation with outward bounds, not only floating-point root estimates.
+
+**Candidate angular certification.** For a finite nonempty set U of unit output directions with angular covering radius at most α < π/2 (α measured in radians), define L = max_(u ∈ U) [H₂(u) + H₁(−u)]. When the support values are exact, investigate
+
+    L ≤ S ≤ L/cos(α).
+
+For certified intervals for support values, replace the lower and upper occurrences of L by the respective maxima of their lower and upper endpoints. The multiplicative gap is controlled by the output angular resolution, rather than a volumetric six-dimensional mesh; the internal support computations must still be certified. For a correlated K, the corresponding joint support H(u) = max_((δ₁,δ₂) ∈ K) ⟨u,A₂(δ₂) − A₁(δ₁)⟩ can be used without separability; the same angular argument is a candidate, but it does not solve the inner joint optimization.
+
+Background mathematical tools include the classical harmonic maximum principle and the support-function framework in [Closest Farthest Widest](https://pmc.ncbi.nlm.nih.gov/articles/PMC12393779/). Establish the precise Newtonian-specific contribution and its limitations before any claim of novelty or research-level significance.
 
 <!-- ROADMAP:M004 -->
 ### M004 — Existential encounter witnesses
