@@ -9,7 +9,7 @@ REQUIRED = ("Challenge.lean", "Solution.lean", "comparator.json", "formalization
 
 # Explicitly reviewed four-declaration M007 draft selection; other candidates
 # keep their existing exact statement-specific profiles.
-M007_PACKAGE = "newtonian-enclosing-balls-and-differential-maxima"
+M007_PACKAGE = "newtonian-enclosing-balls-and-differential-maxima-v2"
 M007_SELECTION = [
     "AsteroidPairs.physicalNewtonianAccelerationBall_sharp",
     "AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff",

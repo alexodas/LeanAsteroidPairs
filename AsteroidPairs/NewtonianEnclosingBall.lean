@@ -81,7 +81,7 @@ noncomputable def newtonianAccelerationBallCenter
 /-- Candidate radius of the enclosing acceleration ball. -/
 noncomputable def newtonianAccelerationBallRadius
     (μ ε : ℝ) (x : PhysicalVec3) : ℝ :=
-  2 * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2
+  (Nat.cast (2 : ℕ) : ℝ) * μ * ‖x‖ * ε / (‖x‖ ^ 2 - ε ^ 2) ^ 2
 
 /-- The entire positional ball maps into the explicit acceleration ball.
 Zero mass and zero positional uncertainty are permitted in this inclusion.
@@ -456,7 +456,7 @@ Independence is needed when combining admissible extremizing positions.
 to the nominal acceleration, as a scalar function of nominal radius. -/
 noncomputable def newtonianAccelerationErrorBallShift
     (μ r ε : ℝ) : ℝ :=
-  μ * ε ^ 2 * (3 * r ^ 2 - ε ^ 2) /
+  μ * ε ^ 2 * ((Nat.cast (3 : ℕ) : ℝ) * r ^ 2 - ε ^ 2) /
     (r ^ 2 * (r ^ 2 - ε ^ 2) ^ 2)
 
 /-- The inward center shift is nonnegative, and is positive when the

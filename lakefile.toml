@@ -12,10 +12,10 @@ name = "AsteroidPairs"
 
 [[lean_lib]]
 name = "Challenge"
-srcDir = "palomar/newtonian-enclosing-balls-and-differential-maxima"
+srcDir = "palomar/newtonian-enclosing-balls-and-differential-maxima-v2"
 roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-srcDir = "palomar/newtonian-enclosing-balls-and-differential-maxima"
+srcDir = "palomar/newtonian-enclosing-balls-and-differential-maxima-v2"
 roots = ["Solution"]
