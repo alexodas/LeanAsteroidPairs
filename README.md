@@ -557,46 +557,69 @@ The four results concern one instantaneous, exact point-source Newtonian field. 
 
 The selected statements are the sharp enclosing-ball theorem, contact characterization, attained maximum classification and quantitative four-contact enclosure. The Lean proof uses half-chords; interpreting them through half-angle sine and cosine is standard Euclidean geometry, but a separate explicit trigonometric bridge is not part of this verified selection. Degenerate two-body parameters are covered by the pointwise bound and the supporting collinear attainment theorem; the positive-parameter iff statement must not be extended to them without separate reasoning.
 
-The [complete mathematical detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) contains the algebra, topology, proof dependencies, boundary cases and exact formal references. The [figure companion](docs/m007-explanatory-figures.md) explains every diagram. The [verified candidate package](palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml) retains its original preparation-time scientific description and metadata; the [completed verification](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) establishes the successful comparison at the recorded revision. Independent human specialist review, scientific distinctiveness, comparative performance and Registry acceptance remain separate matters. No new submission is claimed.
+The [complete mathematical detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors) contains the algebra, topology, proof dependencies, boundary cases and exact formal references. The [figure companion](docs/m007-explanatory-figures.md) explains every diagram. The [verified candidate package](palomar/newtonian-enclosing-balls-and-differential-maxima-v3/formalization.yaml) contains the current joint scientific description; the [completed verification](docs/building-and-verification.md#435-sharp-enclosing-balls-and-exact-collinear-differential-error-maxima) establishes the successful comparison at the recorded revision. Independent human specialist review, scientific distinctiveness, comparative performance and Registry acceptance remain separate matters. No new submission is claimed.
 
 <details>
-<summary>Preserved joint candidate description (verbatim preparation-time metadata)</summary>
+<summary>Joint scientific description (verbatim active Palomar metadata)</summary>
 
-The following abstract is preserved exactly to maintain agreement with the immutable v2 metadata. Its final sentence about comparison status refers to preparation time; all four declarations subsequently passed independent comparison as recorded above.
+The following self-contained abstract is identical to the active editorial v3 metadata. The previous exact description remains preserved in the immutable v2 package.
 
 <!-- MAIN_RESULT_GROUP:AsteroidPairs.physicalNewtonianAccelerationBall_sharp,AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff,AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification,AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure -->
 <!-- MAIN_RESULT_DESCRIPTION_BEGIN:AsteroidPairs.physicalNewtonianAccelerationBall_sharp -->
-**Scientific question and model.** Consider the instantaneous Newtonian acceleration g(y) = −μ y/‖y‖³ from a point source at the origin, with gravitational parameter μ = GMₛ, in real three-dimensional Euclidean space. For a nominal position x = rn, where ‖n‖ = 1 and r > ε ≥ 0, the entire positional uncertainty ball is ‖y−x‖ ≤ ε. The source is outside the ball. No restriction on orbital planes or displacement directions is imposed.
+**Question and physical model.** How tightly can we bound finite positional uncertainty in Newtonian acceleration, and when is the resulting differential-error bound exact? In real three-dimensional Euclidean space, a point source at the origin has gravitational parameter μ = GMₛ, where G is the gravitational constant and Mₛ is the source mass. Its acceleration at y ≠ 0 is g(y) = −μ y/‖y‖³. Let x = rn be a nominal position, with ‖n‖ = 1, r > 0 and positional uncertainty radius 0 ≤ ε < r. Every actual position y satisfies ‖y−x‖ ≤ ε. The source is outside this closed ball. The uncertainty is deterministic; no orbital plane, probability distribution or linearized field is assumed.
 
-**Theorem 1 — Sharp minimum enclosing ball and diameter.** For μ ≥ 0, put k = r²−ε² and define
+**Theorem 1 — Sharp minimum enclosing ball and attained diameter.** For μ ≥ 0, write k = r²−ε² and define the acceleration-space center and radius
 
     C = −μ(r²+ε²)n/k²,
     ρ = 2μεr/k².
 
-Every acceleration g(y) from the positional ball satisfies ‖g(y)−C‖ ≤ ρ. If another ball of center Z and radius s contains all these accelerations, then s² ≥ ρ²+‖C−Z‖², ρ ≤ s, and s = ρ implies Z = C. Thus the enclosing ball has minimum radius and unique center, including singleton cases. The diameter of the image is exactly 2ρ: every pair of accelerations has distance at most 2ρ and an admissible pair attains equality. The image itself is not asserted to be a ball or convex.
+Every acceleration from the positional ball satisfies ‖g(y)−C‖ ≤ ρ. If another ball of center Z and radius s contains the entire image, then
 
-**Theorem 2 — Exact contact characterization.** For μ > 0 and r > ε ≥ 0, an admissible y satisfies ‖g(y)−C‖ = ρ if and only if y = (r−ε)n or y = (r+ε)n. The two positions coincide when ε = 0. The elementary proof uses the radial source distance R = ‖y‖ and k above; the scaled squared-distance remainder is bounded by a positive factor times (r−ε−R)(r+ε−R)(rR²+kR+rk), strictly negative for intermediate R. The endpoint geometry then forces the nominal unit direction. The actual radial accelerations at the two endpoints are C−ρn and C+ρn, which also explain the sharp diameter and center penalty.
+    s² ≥ ρ²+‖C−Z‖²,   s ≥ ρ,
+    s = ρ implies Z = C.
 
-**Theorem 3 — Attained differential-error maximum and exact collinear equality.** For i = 1,2 take nominal xᵢ = rᵢnᵢ with unit nᵢ, μ > 0 and 0 < εᵢ < rᵢ. The actual positions yᵢ range independently over their full closed positional balls; the error vectors are Aᵢ = g(yᵢ)−g(xᵢ). Use each individual ρᵢ as above and define
+Thus the minimum enclosing ball has a unique center, including singleton cases. Every pair of admissible accelerations has distance at most 2ρ, and a pair attains that distance. The image is not asserted to be a ball or convex. The two radial endpoints have accelerations C−ρn and C+ρn; their squared distances to Z average to ρ²+‖C−Z‖². This gives the quantitative center penalty once inclusion is established.
+
+**Theorem 2 — Exact characterization of contacts.** For μ > 0, an admissible position y satisfies
+
+    ‖g(y)−C‖ = ρ
+      if and only if y = (r−ε)n or y = (r+ε)n.
+
+The positions coincide when ε = 0. To prove inclusion and strictness, put R = ‖y‖ and t = ⟨x,y⟩ (the Euclidean inner product). Admissibility gives 0 < r−ε ≤ R ≤ r+ε and 2t ≥ R²+k. Expanding the squared acceleration distance gives
+
+    r k² R⁴ (‖g(y)−C‖²−ρ²)/μ²
+      ≤ (r−ε−R)(r+ε−R)(rR²+kR+rk) ≤ 0.
+
+The last factor is positive; the product is strictly negative at intermediate radii. At either endpoint radius the positional distance identity forces y to have direction n. Direct evaluation gives both contacts. The zero-field case gives a singleton, not the positive-mass contact characterization.
+
+**Theorem 3 — Attained differential-error maximum and exact collinear equality.** For i = 1,2 let xᵢ = rᵢnᵢ with unit nᵢ, μ > 0 and 0 < εᵢ < rᵢ. Admit every pair of actual positions yᵢ in their respective positional balls, independently of one another. Define Aᵢ = g(yᵢ)−g(xᵢ) and S as the greatest norm ‖A₂−A₁‖ over this full product. Use the individual radii ρᵢ from Theorem 1 and define
 
     bᵢ = μεᵢ²(3rᵢ²−εᵢ²)/(rᵢ²(rᵢ²−εᵢ²)²),
     U = ρ₁+ρ₂+‖b₁n₁−b₂n₂‖.
 
-The theorem supplies an admissible pair attaining the maximum S of ‖A₂−A₁‖ over the entire product. It proves S ≤ U and S = U if and only if n₂ = n₁ or n₂ = −n₁, with S < U otherwise. In the two collinear cases substitution into U yields respectively ρ₁+ρ₂+|b₁−b₂| and ρ₁+ρ₂+b₁+b₂. The maximum exists by continuity on the compact product. Translation of each acceleration-image ball gives ‖Aᵢ+bᵢnᵢ‖ ≤ ρᵢ; equality in the resulting triangle inequalities requires both centered errors to be radial contacts and their directions to be opposite. Conversely appropriate radial endpoint choices attain U in the collinear cases. Collinearity refers to instantaneous nominal source-relative directions, not orbital planes.
+The error-image balls have centers −bᵢnᵢ and radii ρᵢ. The theorem supplies an admissible maximizing pair, proves S ≤ U, and shows that S = U if and only if n₂ = n₁ or n₂ = −n₁. Otherwise S < U. The exact maxima for the same and opposite radial directions are respectively ρ₁+ρ₂+|b₁−b₂| and ρ₁+ρ₂+b₁+b₂. Compactness and continuity give attainment. Equality in the triangle inequalities for the two centered error vectors requires radial contacts pointing oppositely. Conversely, for the same direction, choose inward for the body with the larger shift bᵢ and outward for the other; for opposite directions choose both inward. These choices attain U. Collinearity concerns instantaneous source-relative directions, not orbital planes.
 
-**Theorem 4 — Four-contact enclosure and explicit relative precision.** Retain the nondegenerate parameters of Theorem 3 and let S be the value at any admissible maximizing pair, whose existence is supplied by Theorem 3. Define L as the greatest of the four norms of differences of the radial errors −(ρᵢ+bᵢ)nᵢ and (ρᵢ−bᵢ)nᵢ. Define
+**Theorem 4 — Four-contact enclosure and relative precision.** Retain the positive parameters and full independent product. The individual radial contact errors are
+
+    Aᵢ⁻ = −(ρᵢ+bᵢ)nᵢ,   Aᵢ⁺ = (ρᵢ−bᵢ)nᵢ.
+
+Let L be the largest of the four norms ‖A₂ˢ−A₁ᵗ‖, where each sign s,t is independently chosen from − and +. Define
 
     Q = ρ₁+ρ₂+|b₁−b₂|,
     c = ‖n₁+n₂‖/2,
     d = min(b₁,b₂)‖n₁−n₂‖.
 
-The theorem proves L ≤ S ≤ U, Q > 0, L ≥ Qc and U ≤ Q+d. If n₁+n₂ ≠ 0, then L > 0 and
+For any admissible maximizing pair, whose existence follows from Theorem 3, the theorem gives Q > 0 and
+
+    Qc ≤ L ≤ S ≤ U ≤ Q+d.
+
+If n₁+n₂ ≠ 0, then L > 0 and
 
     (U−L)/L ≤ (1+d/Q)/c − 1.
 
-The proof uses the mixed radial contacts and an exact weighted squared-distance identity for two unit directions, and decomposes the center difference using the smaller shift. The chord expression avoids trigonometric assumptions: as the directions approach alignment with fixed positive radial parameters, c approaches one and d approaches zero. All bounds L,S,U,Q,d are acceleration magnitudes; c and the relative width are dimensionless.
+The lower estimate uses a mixed radial pair and the weighted Euclidean norm identity for two unit directions. The upper estimate decomposes the center difference using the smaller shift. The chord expression needs no angle functions: for fixed positive radial parameters, c tends to one and d to zero as the directions approach alignment. The width is zero at alignment. The supporting identity bᵢ/ρᵢ = εᵢ(3rᵢ²−εᵢ²)/(2rᵢ³) lies strictly between zero and one. L,S,U,Q,d have acceleration units; c, the shift-to-radius ratio and relative width are dimensionless.
 
-**Scope and evidence.** The pointwise upper bound remains valid on correlated subsets of the product, but independent admissibility of the endpoint pairs is needed for the sharpness and four-contact lower bound. Degenerate parameters are not included in the two-body equality characterization. This is a finite-uncertainty geometric result for one Newtonian source, not a trajectory or encounter certificate, observational uncertainty model, or proof of mathematical priority. The component proofs have passed the pinned Lean build; the four-declaration package is prepared for independent comparison, which is not yet claimed successful. Scientific distinctiveness and external assessment remain open.
+**Meaning and limitations.** By the single-body enclosure and inward contact, the individual worst-case norm is ρᵢ+bᵢ. The usual sum of these individual maxima exceeds or equals U; the difference is b₁+b₂−‖b₁n₁−b₂n₂‖. This follows directly from the proved formulas, without assuming the general noncollinear maximum is radial. U bounds any correlated subset of the product, but attaining U and using the four-contact lower bound require the appropriate pairs to be admitted. Zero mass and zero individual uncertainty are excluded from the positive-parameter equality classification. The results are instantaneous one-source geometric statements, not an orbit-family exclusion certificate or observational uncertainty model. All four selected statements and their supporting definitions have passed Lean and independent NanoDa and con-ron comparison together. No mathematical priority, specialist peer review, numerical performance advantage or Registry acceptance is claimed.
 <!-- MAIN_RESULT_DESCRIPTION_END:AsteroidPairs.physicalNewtonianAccelerationBall_sharp -->
 
 </details>
@@ -615,4 +638,4 @@ The proof uses the mixed radial contacts and an exact weighted squared-distance 
 - [Multiscale enclosure proof](AsteroidPairs/NewtonianMultiscaleBounds.lean) and [preserved candidate configuration](palomar/multiscale-differential-acceleration-enclosure-v3/comparator.json)
 - [Apache License 2.0](LICENSE)
 
-- [Exact Newtonian acceleration-image geometry and independent differential errors](AsteroidPairs/NewtonianEnclosingBall.lean) · [four-statement candidate metadata](palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml) · [full scientific detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors).
+- [Exact Newtonian acceleration-image geometry and independent differential errors](AsteroidPairs/NewtonianEnclosingBall.lean) · [four-statement candidate metadata](palomar/newtonian-enclosing-balls-and-differential-maxima-v3/formalization.yaml) · [full scientific detail](docs/newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors).

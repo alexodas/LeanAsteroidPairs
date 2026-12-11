@@ -2,7 +2,7 @@
 
 [Return to the fourth principal result](../README.md#114-sharp-minimum-enclosing-balls-for-newtonian-acceleration-images-and-exact-collinear-differential-error-maxima) · [Full mathematical detail](newtonian-enclosing-balls-scientific-details.md#1211-exact-newtonian-acceleration-image-geometry-and-independent-differential-errors)
 
-These figures support the four statements selected in the [M007 v2 package](../palomar/newtonian-enclosing-balls-and-differential-maxima-v2/formalization.yaml). They accompany the consolidated Chapter 1 scientific account. They are not additional independently checked theorems. All figures use the Euclidean norm and a point source at the origin.
+These figures support the four statements selected in the [M007 v3 editorial package](../palomar/newtonian-enclosing-balls-and-differential-maxima-v3/formalization.yaml). They accompany the consolidated Chapter 1 scientific account. They are not additional independently checked theorems. All figures use the Euclidean norm and a point source at the origin.
 
 For the geometric plots, a plane containing the relevant nominal radial directions is displayed. The three-dimensional positional ball maps under the radial Newtonian field g(y) = −μ y/‖y‖³; a meridional section of the image is computed by mapping the circular boundary. Indeed the radial map is one-to-one away from zero, with continuous inverse, and preserves each radial line and plane. The filled plots are therefore image sections, not a presumption of a ball or convexity. Parameter values are illustrative (μ = 1 in consistent units); plots and labels are evaluated in floating point and are not numerical interval certificates. All formal claims refer to the exact Lean statements.
 

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AsteroidPairs.physicalNewtonianAccelerationBall_sharp",
+    "AsteroidPairs.physicalNewtonianAccelerationBall_contact_iff",
+    "AsteroidPairs.physicalIndependentDifferentialAccelerationError_max_classification",
+    "AsteroidPairs.physicalIndependentDifferentialAccelerationError_fourContact_enclosure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
