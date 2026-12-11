@@ -453,7 +453,7 @@ The collinearity condition concerns the instantaneous source-relative directions
 
 | Nominal geometry | Exact maximum |
 | --- | --- |
-| Same ray, n₂=n₁ | ρ₁+ρ₂+|b₁−b₂| |
+| Same ray, n₂=n₁ | ρ₁+ρ₂+\|b₁−b₂\| |
 | Opposite rays, n₂=−n₁ | ρ₁+ρ₂+b₁+b₂ |
 
 ![Actual acceleration-error images in same-ray, opposite-ray and noncollinear cases](docs/figures/m007/theorem3-collinear-classification.svg)

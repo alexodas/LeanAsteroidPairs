@@ -28,7 +28,7 @@ Write a₋ = C−ρn and a₊ = C+ρn. Averaging the squared distances from a₋
 
 **Figure 3.** The curve is the minimum normalized squared gap at each radial distance for the illustrative parameters. All intermediate distances have strictly positive gap, whereas the two radial endpoints have zero gap.
 
-For fixed R = ‖y‖, admissibility gives 2⟨x,y⟩ ≥ R²+k. The largest distance from g(y) to C occurs when equality holds, which is on the positional sphere. In the displayed example put a = (R²+k)/(2r) and Cmag = −C·n. The gap curve is [ρ²−(1/R⁴+Cmag²−2Cmag a/R³)]/ρ² for μ = 1. Strictness on the open radial interval follows from the factorization in A.1, not from the plotted samples.
+For fixed R = ‖y‖, admissibility gives 2⟨x,y⟩ ≥ R²+k. The largest distance from g(y) to C occurs when equality holds, which is on the positional sphere. In the displayed example put a = (R²+k)/(2r) and Cmag = −C·n. The gap curve is [ρ²−(1/R⁴+Cmag²−2Cmag a/R³)]/ρ² for μ = 1. Strictness on the open radial interval follows from the factorization in [Appendix A.2](newtonian-enclosing-balls-scientific-details.md#a2-algebraic-certificate-and-strict-interior-inequality), not from the plotted samples.
 
 ### 4. Theorem 3 — Exact collinear equality
 
@@ -42,7 +42,7 @@ Each error image Aᵢ = g(yᵢ)−g(xᵢ) lies in a ball with center −bᵢnᵢ
 
 ![T4 — four radial contact pairs](figures/m007/theorem4-four-contact-pairs.svg)
 
-**Figure 5.** The four arrows connect the four admissible radial contact combinations. Their largest norm is L. Numerical labels use floating-point evaluation in illustrative dimensionless units.
+**Figure 5.** The four arrows connect the four admissible radial contact combinations. Their largest norm is L. Numerical labels use floating-point evaluation in illustrative scaled acceleration units.
 
 For each body, inward and outward errors are Aᵢ⁻ = −(ρᵢ+bᵢ)nᵢ and Aᵢ⁺ = (ρᵢ−bᵢ)nᵢ. Each of the four pairs belongs to the full product; consequently its norm cannot exceed the maximum S. L is their largest norm, not an asserted exact maximum at a general angle.
 
