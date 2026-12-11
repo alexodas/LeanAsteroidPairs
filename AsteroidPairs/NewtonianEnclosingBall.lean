@@ -1068,4 +1068,274 @@ theorem newtonianDifferentialErrorUpper_collinear_forms
     rw [hd, norm_smul, Real.norm_eq_abs, hn₁, mul_one, abs_of_nonneg (add_nonneg hb₁ hb₂)]
     ring
 
+/-!
+## Four-contact enclosure and quantitative near-alignment precision
+
+The core geometry is expressed by the chords of the unit directions,
+avoiding trigonometric functions in the main estimate.
+-/
+
+/-- Exact dimensionless ratio of the inward shift to the positive radius. -/
+theorem newtonianAccelerationErrorBallShift_div_radius
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hμ : 0 < μ) (hε : 0 < ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    newtonianAccelerationErrorBallShift μ r ε /
+      newtonianAccelerationBallRadius μ ε (r • n) =
+      ε * (3 * r ^ 2 - ε ^ 2) / (2 * r ^ 3) := by
+  have hr : 0 < r := hε.trans her
+  have hk : r ^ 2 - ε ^ 2 ≠ 0 := by
+    have hh := mul_pos (sub_pos.mpr her) (show 0 < r + ε by positivity)
+    nlinarith
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  unfold newtonianAccelerationErrorBallShift newtonianAccelerationBallRadius
+  rw [hx]
+  field_simp [ne_of_gt hμ, ne_of_gt hε, ne_of_gt hr, hk] <;> ring
+
+/-- The outward radial contact has positive magnitude in the
+nondegenerate case: the inward shift is strictly smaller than the radius. -/
+theorem newtonianAccelerationErrorBallShift_lt_radius
+    (μ r ε : ℝ) (n : PhysicalVec3)
+    (hμ : 0 < μ) (hε : 0 < ε) (her : ε < r) (hn : ‖n‖ = 1) :
+    newtonianAccelerationErrorBallShift μ r ε <
+      newtonianAccelerationBallRadius μ ε (r • n) := by
+  have hr : 0 < r := hε.trans her
+  have hx : ‖r • n‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, hn, mul_one]
+  have hs : ε < ‖r • n‖ := by rw [hx]; exact her
+  have hp := newtonianAccelerationBallRadius_pos μ ε (r • n) hμ hε hs
+  have hratio := newtonianAccelerationErrorBallShift_div_radius μ r ε n hμ hε her hn
+  have hsub : 0 < r - ε := sub_pos.mpr her
+  have hfactor : 0 < (r - ε) ^ 2 * (2 * r + ε) := by positivity
+  have hlt : ε * (3 * r ^ 2 - ε ^ 2) < 2 * r ^ 3 := by
+    nlinarith only [hfactor]
+  have hq : ε * (3 * r ^ 2 - ε ^ 2) / (2 * r ^ 3) < 1 :=
+    (div_lt_iff₀ (by positivity : 0 < 2 * r ^ 3)).2 (by simpa using hlt)
+  have hh : newtonianAccelerationErrorBallShift μ r ε /
+      newtonianAccelerationBallRadius μ ε (r • n) < 1 := hratio.trans_lt hq
+  simpa only [one_mul] using (div_lt_iff₀ hp).mp hh
+
+/-- Weighted radial sum lower bound in half-chord form. -/
+theorem physicalWeightedRadial_sum_lower
+    (a b : ℝ) (n m : PhysicalVec3)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : ‖n‖ = 1) (hm : ‖m‖ = 1) :
+    (a + b) * (‖n + m‖ / 2) ≤ ‖a • n + b • m‖ := by
+  have hid : 4 * ‖a • n + b • m‖ ^ 2 -
+      (a + b) ^ 2 * ‖n + m‖ ^ 2 =
+      (a - b) ^ 2 * ‖n - m‖ ^ 2 := by
+    rw [norm_add_sq_real, norm_add_sq_real n m, norm_sub_sq_real n m]
+    simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+      real_inner_smul_left, real_inner_smul_right, hn, hm, mul_one, one_pow]
+    ring
+  have hh : 0 ≤ (a - b) ^ 2 * ‖n - m‖ ^ 2 := by positivity
+  have hs : ((a + b) * (‖n + m‖ / 2)) ^ 2 ≤ ‖a • n + b • m‖ ^ 2 := by
+    nlinarith only [hid, hh]
+  have hnon : 0 ≤ (a + b) * (‖n + m‖ / 2) := by positivity
+  by_contra! h
+  have hp := mul_pos (sub_pos.mpr h)
+    (show 0 < (a + b) * (‖n + m‖ / 2) + ‖a • n + b • m‖ by
+      linarith [norm_nonneg (a • n + b • m)])
+  nlinarith only [hp, hs]
+
+/-- Difference of nonnegative radial shifts bounded by the aligned
+difference and a chord correction involving only the smaller shift. -/
+theorem physicalRadialShift_sub_norm_le
+    (b₁ b₂ : ℝ) (n₁ n₂ : PhysicalVec3)
+    (hb₁ : 0 ≤ b₁) (hb₂ : 0 ≤ b₂) (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1) :
+    ‖b₁ • n₁ - b₂ • n₂‖ ≤ |b₁ - b₂| + min b₁ b₂ * ‖n₁ - n₂‖ := by
+  rcases le_total b₁ b₂ with h | h
+  · rw [min_eq_left h]
+    have heq : b₁ • n₁ - b₂ • n₂ =
+        (b₁ - b₂) • n₂ + b₁ • (n₁ - n₂) := by
+      rw [sub_smul, smul_sub]
+      abel
+    rw [heq]
+    calc
+      _ ≤ ‖(b₁ - b₂) • n₂‖ + ‖b₁ • (n₁ - n₂)‖ := norm_add_le _ _
+      _ = _ := by
+        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hn₂,
+          mul_one, abs_of_nonneg hb₁]
+  · rw [min_eq_right h]
+    have heq : b₁ • n₁ - b₂ • n₂ =
+        (b₁ - b₂) • n₁ + b₂ • (n₁ - n₂) := by
+      rw [sub_smul, smul_sub]
+      abel
+    rw [heq]
+    calc
+      _ ≤ ‖(b₁ - b₂) • n₁‖ + ‖b₂ • (n₁ - n₂)‖ := norm_add_le _ _
+      _ = _ := by
+        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hn₁,
+          mul_one, abs_of_nonneg hb₂]
+
+/-- Largest norm of the four differences of radial contact errors. -/
+noncomputable def radialContactLower
+    (ρ₁ ρ₂ b₁ b₂ : ℝ) (n₁ n₂ : PhysicalVec3) : ℝ :=
+  max (max ‖(ρ₁ + b₁) • n₁ - (ρ₂ + b₂) • n₂‖
+           ‖(ρ₁ + b₁) • n₁ + (ρ₂ - b₂) • n₂‖)
+      (max ‖(ρ₁ - b₁) • n₁ + (ρ₂ + b₂) • n₂‖
+           ‖(ρ₂ - b₂) • n₂ - (ρ₁ - b₁) • n₁‖)
+
+/-- Four-evaluation lower endpoint for the actual Newtonian residual. -/
+noncomputable def newtonianDifferentialErrorLower
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ : PhysicalVec3) : ℝ :=
+  radialContactLower
+    (newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁))
+    (newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂))
+    (newtonianAccelerationErrorBallShift μ r₁ ε₁)
+    (newtonianAccelerationErrorBallShift μ r₂ ε₂) n₁ n₂
+
+/-- The mixed radial pairs give a half-chord lower bound on the four-contact maximum. -/
+theorem radialContactLower_ge_aligned_mul_halfChord
+    (ρ₁ ρ₂ b₁ b₂ : ℝ) (n₁ n₂ : PhysicalVec3)
+    (hb₁ : 0 ≤ b₁) (hb₂ : 0 ≤ b₂) (h₁ : b₁ ≤ ρ₁) (h₂ : b₂ ≤ ρ₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1) :
+    (ρ₁ + ρ₂ + |b₁ - b₂|) * (‖n₁ + n₂‖ / 2) ≤
+      radialContactLower ρ₁ ρ₂ b₁ b₂ n₁ n₂ := by
+  rcases le_total b₁ b₂ with h | h
+  · rw [abs_of_nonpos (sub_nonpos.mpr h)]
+    have hh := physicalWeightedRadial_sum_lower (ρ₁ - b₁) (ρ₂ + b₂) n₁ n₂
+      (sub_nonneg.mpr h₁) (by linarith) hn₁ hn₂
+    have heq : ρ₁ + ρ₂ + -(b₁ - b₂) = (ρ₁ - b₁) + (ρ₂ + b₂) := by ring
+    rw [heq]
+    apply hh.trans
+    unfold radialContactLower
+    exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+    have hh := physicalWeightedRadial_sum_lower (ρ₁ + b₁) (ρ₂ - b₂) n₁ n₂
+      (by linarith) (sub_nonneg.mpr h₂) hn₁ hn₂
+    have heq : ρ₁ + ρ₂ + (b₁ - b₂) = (ρ₁ + b₁) + (ρ₂ - b₂) := by ring
+    rw [heq]
+    apply hh.trans
+    unfold radialContactLower
+    exact le_trans (le_max_right _ _) (le_max_left _ _)
+
+/-- The four-contact lower endpoint is below any bound valid on the
+entire independent product. -/
+theorem newtonianDifferentialErrorLower_le_of_forall
+    (μ r₁ r₂ ε₁ ε₂ S : ℝ) (n₁ n₂ : PhysicalVec3)
+    (he₁ : 0 ≤ ε₁) (he₂ : 0 ≤ ε₂) (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂)
+    (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1)
+    (hmax : ∀ y₁ y₂ : PhysicalVec3, ‖y₁ - r₁ • n₁‖ ≤ ε₁ →
+      ‖y₂ - r₂ • n₂‖ ≤ ε₂ →
+      ‖physicalIndependentDifferentialAccelerationError μ
+        (r₁ • n₁) (r₂ • n₂) y₁ y₂‖ ≤ S) :
+    newtonianDifferentialErrorLower μ r₁ r₂ ε₁ ε₂ n₁ n₂ ≤ S := by
+  let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+  let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  have hc₁ := physicalNewtonianAcceleration_errorBall_radial_contacts μ r₁ ε₁ n₁ he₁ hr₁ hn₁
+  have hc₂ := physicalNewtonianAcceleration_errorBall_radial_contacts μ r₂ ε₂ n₂ he₂ hr₂ hn₂
+  have hm₁ : physicalNewtonianAcceleration μ ((r₁ - ε₁) • n₁) -
+      physicalNewtonianAcceleration μ (r₁ • n₁) = (-(ρ₁ + b₁)) • n₁ := hc₁.2.2.1
+  have hm₂ : physicalNewtonianAcceleration μ ((r₂ - ε₂) • n₂) -
+      physicalNewtonianAcceleration μ (r₂ • n₂) = (-(ρ₂ + b₂)) • n₂ := hc₂.2.2.1
+  have hp₁ : physicalNewtonianAcceleration μ ((r₁ + ε₁) • n₁) -
+      physicalNewtonianAcceleration μ (r₁ • n₁) = (ρ₁ - b₁) • n₁ := hc₁.2.2.2
+  have hp₂ : physicalNewtonianAcceleration μ ((r₂ + ε₂) • n₂) -
+      physicalNewtonianAcceleration μ (r₂ • n₂) = (ρ₂ - b₂) • n₂ := hc₂.2.2.2
+  have h₁ := hmax ((r₁ - ε₁) • n₁) ((r₂ - ε₂) • n₂) hc₁.1.le hc₂.1.le
+  have h₂ := hmax ((r₁ - ε₁) • n₁) ((r₂ + ε₂) • n₂) hc₁.1.le hc₂.2.1.le
+  have h₃ := hmax ((r₁ + ε₁) • n₁) ((r₂ - ε₂) • n₂) hc₁.2.1.le hc₂.1.le
+  have h₄ := hmax ((r₁ + ε₁) • n₁) ((r₂ + ε₂) • n₂) hc₁.2.1.le hc₂.2.1.le
+  unfold physicalIndependentDifferentialAccelerationError at h₁ h₂ h₃ h₄
+  rw [hm₂, hm₁, neg_smul, neg_smul] at h₁
+  rw [hp₂, hm₁, neg_smul] at h₂
+  rw [hm₂, hp₁, neg_smul] at h₃
+  rw [hp₂, hp₁] at h₄
+  have heq₁ : -((ρ₂ + b₂) • n₂) - -((ρ₁ + b₁) • n₁) =
+      (ρ₁ + b₁) • n₁ - (ρ₂ + b₂) • n₂ := by abel
+  have heq₂ : (ρ₂ - b₂) • n₂ - -((ρ₁ + b₁) • n₁) =
+      (ρ₁ + b₁) • n₁ + (ρ₂ - b₂) • n₂ := by abel
+  have heq₃ : -((ρ₂ + b₂) • n₂) - (ρ₁ - b₁) • n₁ =
+      -((ρ₁ - b₁) • n₁ + (ρ₂ + b₂) • n₂) := by abel
+  rw [heq₁] at h₁
+  rw [heq₂] at h₂
+  rw [heq₃, norm_neg] at h₃
+  change radialContactLower ρ₁ ρ₂ b₁ b₂ n₁ n₂ ≤ S
+  unfold radialContactLower
+  exact max_le (max_le h₁ h₂) (max_le h₃ h₄)
+
+/-- Arithmetic of the relative interval width. -/
+theorem differentialEnclosure_relative_width_le
+    (L U Q c d : ℝ) (hQ : 0 < Q) (hc : 0 < c) (hd : 0 ≤ d)
+    (hL : Q * c ≤ L) (hU : U ≤ Q + d) :
+    0 < L ∧ (U - L) / L ≤ (1 + d / Q) / c - 1 := by
+  have hQc := mul_pos hQ hc
+  have hLp := hQc.trans_le hL
+  have hnum : 0 ≤ Q + d := by linarith
+  have hdiv : U / L ≤ (Q + d) / (Q * c) := by
+    calc
+      _ ≤ (Q + d) / L := div_le_div_of_nonneg_right hU hLp.le
+      _ ≤ _ := div_le_div_of_nonneg_left hnum hQc hL
+  have heq₁ : (U - L) / L = U / L - 1 := by
+    rw [sub_div, div_self (ne_of_gt hLp)]
+  have heq₂ : (Q + d) / (Q * c) = (1 + d / Q) / c := by
+    field_simp [ne_of_gt hQ, ne_of_gt hc] <;> ring
+  rw [heq₂] at hdiv
+  exact ⟨hLp, by rw [heq₁]; linarith⟩
+
+/-- Quantitative four-contact enclosure at an attained maximizer.
+The relative bound excludes only the opposite nominal directions. -/
+theorem physicalIndependentDifferentialAccelerationError_fourContact_enclosure
+    (μ r₁ r₂ ε₁ ε₂ : ℝ) (n₁ n₂ y₁ y₂ : PhysicalVec3)
+    (hμ : 0 < μ) (he₁ : 0 < ε₁) (he₂ : 0 < ε₂)
+    (hr₁ : ε₁ < r₁) (hr₂ : ε₂ < r₂) (hn₁ : ‖n₁‖ = 1) (hn₂ : ‖n₂‖ = 1)
+    (hy₁ : ‖y₁ - r₁ • n₁‖ ≤ ε₁) (hy₂ : ‖y₂ - r₂ • n₂‖ ≤ ε₂)
+    (hmax : ∀ z₁ z₂ : PhysicalVec3, ‖z₁ - r₁ • n₁‖ ≤ ε₁ →
+      ‖z₂ - r₂ • n₂‖ ≤ ε₂ →
+      ‖physicalIndependentDifferentialAccelerationError μ
+        (r₁ • n₁) (r₂ • n₂) z₁ z₂‖ ≤
+      ‖physicalIndependentDifferentialAccelerationError μ
+        (r₁ • n₁) (r₂ • n₂) y₁ y₂‖) :
+    let S := ‖physicalIndependentDifferentialAccelerationError μ (r₁ • n₁) (r₂ • n₂) y₁ y₂‖
+    let L := newtonianDifferentialErrorLower μ r₁ r₂ ε₁ ε₂ n₁ n₂
+    let U := newtonianDifferentialErrorUpper μ r₁ r₂ ε₁ ε₂ n₁ n₂
+    let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+    let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+    let Q := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁) +
+      newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂) + |b₁ - b₂|
+    let c := ‖n₁ + n₂‖ / 2
+    let d := min b₁ b₂ * ‖n₁ - n₂‖
+    L ≤ S ∧ S ≤ U ∧ 0 < Q ∧ Q * c ≤ L ∧ U ≤ Q + d ∧
+      (n₁ + n₂ ≠ 0 → 0 < L ∧ (U - L) / L ≤ (1 + d / Q) / c - 1) := by
+  dsimp only
+  let S := ‖physicalIndependentDifferentialAccelerationError μ (r₁ • n₁) (r₂ • n₂) y₁ y₂‖
+  let L := newtonianDifferentialErrorLower μ r₁ r₂ ε₁ ε₂ n₁ n₂
+  let U := newtonianDifferentialErrorUpper μ r₁ r₂ ε₁ ε₂ n₁ n₂
+  let b₁ := newtonianAccelerationErrorBallShift μ r₁ ε₁
+  let b₂ := newtonianAccelerationErrorBallShift μ r₂ ε₂
+  let ρ₁ := newtonianAccelerationBallRadius μ ε₁ (r₁ • n₁)
+  let ρ₂ := newtonianAccelerationBallRadius μ ε₂ (r₂ • n₂)
+  let Q := ρ₁ + ρ₂ + |b₁ - b₂|
+  let c := ‖n₁ + n₂‖ / 2
+  let d := min b₁ b₂ * ‖n₁ - n₂‖
+  have hL : L ≤ S := newtonianDifferentialErrorLower_le_of_forall
+    μ r₁ r₂ ε₁ ε₂ S n₁ n₂ he₁.le he₂.le hr₁ hr₂ hn₁ hn₂ hmax
+  have hU : S ≤ U := physicalIndependentDifferentialAccelerationError_le
+    μ r₁ r₂ ε₁ ε₂ n₁ n₂ y₁ y₂ hμ.le he₁.le he₂.le hr₁ hr₂ hn₁ hn₂ hy₁ hy₂
+  have hb₁ : 0 ≤ b₁ := (newtonianAccelerationErrorBallShift_sign μ r₁ ε₁ hμ.le he₁.le hr₁).1
+  have hb₂ : 0 ≤ b₂ := (newtonianAccelerationErrorBallShift_sign μ r₂ ε₂ hμ.le he₂.le hr₂).1
+  have hbr₁ : b₁ < ρ₁ := newtonianAccelerationErrorBallShift_lt_radius μ r₁ ε₁ n₁ hμ he₁ hr₁ hn₁
+  have hbr₂ : b₂ < ρ₂ := newtonianAccelerationErrorBallShift_lt_radius μ r₂ ε₂ n₂ hμ he₂ hr₂ hn₂
+  have hQ : 0 < Q := by
+    dsimp only [Q]
+    linarith [abs_nonneg (b₁ - b₂)]
+  have hLc : Q * c ≤ L :=
+    radialContactLower_ge_aligned_mul_halfChord ρ₁ ρ₂ b₁ b₂ n₁ n₂ hb₁ hb₂ hbr₁.le hbr₂.le hn₁ hn₂
+  have hUc : U ≤ Q + d := by
+    have hh := physicalRadialShift_sub_norm_le b₁ b₂ n₁ n₂ hb₁ hb₂ hn₁ hn₂
+    change ρ₁ + ρ₂ + ‖b₁ • n₁ - b₂ • n₂‖ ≤
+      (ρ₁ + ρ₂ + |b₁ - b₂|) + min b₁ b₂ * ‖n₁ - n₂‖
+    linarith
+  refine ⟨hL, hU, hQ, hLc, hUc, ?_⟩
+  intro hn
+  have hc : 0 < c := by
+    dsimp only [c]
+    exact div_pos (norm_pos_iff.mpr hn) (by norm_num)
+  have hd : 0 ≤ d := by
+    dsimp only [d]
+    exact mul_nonneg (le_min hb₁ hb₂) (norm_nonneg _)
+  exact differentialEnclosure_relative_width_le L U Q c d hQ hc hd hLc hUc
+
 end AsteroidPairs
